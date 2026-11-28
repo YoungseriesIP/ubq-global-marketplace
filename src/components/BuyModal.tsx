@@ -5,6 +5,7 @@ import { buildTxExplorerUrl } from '@/onchain-facts'
 import { useAuth } from '@/auth/AuthContext'
 import { NeedsSignInError, useUsdcBalance, useWalletActions } from '@/auth/payments'
 import { useCurrency } from '@/lib/currency'
+import { parseUsdc } from '@/onchain-money'
 import { api, ApiError } from '@/lib/api'
 import { FaucetModal } from './FaucetModal'
 import { SellerBadge } from './SellerBadge'
@@ -27,13 +28,14 @@ function friendlyError(error: unknown): string {
 
 export function BuyModal({ listing, onClose }: BuyModalProps) {
   const { user, openSignIn, needsReauth, signOut } = useAuth()
-  const { payUsdc, isCircle } = useWalletActions(listing.chainId)
+  const { payUsdc, approveMarketplace, callMarketplace, isCircle } = useWalletActions(listing.chainId)
   const { balance, refresh } = useUsdcBalance(listing.chainId)
   const { localText, rateText } = useCurrency()
 
   const [confirmed, setConfirmed] = useState(false)
   const [faucetOpen, setFaucetOpen] = useState(false)
-  const [status, setStatus] = useState<'idle' | 'paying' | 'success' | 'pending' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'paying' | 'success' | 'pending' | 'held' | 'error'>('idle')
+  const [step, setStep] = useState<string | null>(null)
   const [orderId, setOrderId] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const [stepUp, setStepUp] = useState(false)
@@ -54,6 +56,7 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
   function applyResult(r: { status: string; note: string }) {
     setNote(r.note)
     if (r.status === 'verified') setStatus('success')
+    else if (r.status === 'escrowed' || r.status === 'disputed') setStatus('held')
     else if (r.status === 'failed') {
       setError(r.note)
       setStatus('error')
@@ -67,10 +70,26 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
     setStepUp(false)
     try {
       // 1. The server checks the purchase first (limits, restrictions, risk) and opens an order.
-      const intent = await api<{ orderId: string; payTo: string; amountUsdc: string }>('/payments/precheck', {
-        body: { listingId: listing.id },
-      })
+      const intent = await api<{
+        orderId: string; payTo?: string; amountUsdc: string; mode?: 'escrow'
+        escrow?: { orderIdHex: string; seller: string; localId: string; contentHash: string }
+      }>('/payments/precheck', { body: { listingId: listing.id } })
       setOrderId(intent.orderId)
+      if (intent.mode === 'escrow' && intent.escrow) {
+        // 2a. Escrow: allow the marketplace contract to take this one payment, then place it in escrow.
+        const e = intent.escrow
+        setStep('Step 1 of 2: allow this payment')
+        await approveMarketplace(intent.amountUsdc)
+        setStep('Step 2 of 2: place the money in escrow')
+        const fundTx = await callMarketplace({
+          fn: 'fundOrder',
+          args: [e.orderIdHex, e.seller, e.localId, e.contentHash, parseUsdc(intent.amountUsdc).toString()],
+        })
+        setHash(fundTx)
+        refresh()
+        applyResult(await api<{ status: string; note: string }>(`/payments/${intent.orderId}/confirm`, { body: { txHash: fundTx } }))
+        return
+      }
       // 2. The buyer pays the seller directly.
       const txHash = await payUsdc(intent.payTo as `0x${string}`, intent.amountUsdc)
       setHash(txHash)
@@ -81,6 +100,8 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
       if (e instanceof ApiError && e.status === 409) setStepUp(true)
       setError(e instanceof ApiError ? e.message : friendlyError(e))
       setStatus('error')
+    } finally {
+      setStep(null)
     }
   }
 
@@ -120,7 +141,7 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
       >
         <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--border)' }}>
           <h2 className="display font-bold text-lg" style={{ color: 'var(--ink)' }}>
-            {status === 'success' ? 'Purchase complete' : status === 'pending' ? 'Payment sent' : 'Confirm purchase'}
+            {status === 'success' ? 'Purchase complete' : status === 'held' ? 'Payment in escrow' : status === 'pending' ? 'Payment sent' : 'Confirm purchase'}
           </h2>
           {!processing && (
             <button
@@ -135,7 +156,27 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
         </div>
 
         <div className="p-6 space-y-5">
-          {status === 'pending' ? (
+          {status === 'held' ? (
+            <div className="flex flex-col items-center gap-4 py-4">
+              <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: 'rgba(26,128,71,0.12)' }}>
+                <ShieldCheck size={32} style={{ color: 'var(--success)' }} />
+              </div>
+              <div className="text-center">
+                <p className="font-bold text-base" style={{ color: 'var(--ink)' }}>Your {priceUsdc} USDC is held safely</p>
+                <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
+                  The marketplace contract holds the money, not the seller. When the item arrives, open <b>My Shop</b>, then <b>Orders</b>, and tap <b>Confirm delivery</b> to pay the seller. If you never confirm, the seller can only collect after the waiting period.
+                </p>
+              </div>
+              {explorerUrl && (
+                <a href={explorerUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-semibold hover:opacity-70" style={{ color: 'var(--accent-hover)' }}>
+                  View transaction <ExternalLink size={13} />
+                </a>
+              )}
+              <button onClick={onClose} className="w-full min-h-[44px] py-3 rounded-xl text-sm font-bold active:scale-[0.98]" style={{ background: 'var(--accent)', color: '#ffffff' }}>
+                Done
+              </button>
+            </div>
+          ) : status === 'pending' ? (
             <div className="flex flex-col items-center gap-4 py-4">
               <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: 'rgba(245,158,11,0.12)' }}>
                 <Loader size={30} className={checking ? 'animate-spin' : ''} style={{ color: '#b45309' }} />
@@ -329,7 +370,7 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
                       {processing ? (
                         <>
                           <Loader size={15} className="animate-spin" />
-                          {isCircle ? 'Approve with your PIN…' : 'Confirm in your wallet…'}
+                          {step ?? (isCircle ? 'Approve with your PIN…' : 'Confirm in your wallet…')}
                         </>
                       ) : (
                         `Pay ${local ?? `${priceUsdc} USDC`}`

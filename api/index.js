@@ -35176,7 +35176,7 @@ var functionModifiers2 = new Set([
 ]);
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
-class InvalidAbiItemError extends BaseError5 {
+class InvalidAbiItemError2 extends BaseError5 {
   constructor({ signature }) {
     super("Failed to parse ABI item.", {
       details: `parseAbiItem(${JSON.stringify(signature, null, 2)})`,
@@ -35191,7 +35191,7 @@ class InvalidAbiItemError extends BaseError5 {
   }
 }
 
-class UnknownTypeError2 extends BaseError5 {
+class UnknownTypeError3 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [
@@ -35207,7 +35207,7 @@ class UnknownTypeError2 extends BaseError5 {
   }
 }
 
-class UnknownSolidityTypeError2 extends BaseError5 {
+class UnknownSolidityTypeError3 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [`Type "${type}" is not a valid ABI type.`]
@@ -35222,7 +35222,7 @@ class UnknownSolidityTypeError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
-class InvalidAbiParametersError extends BaseError5 {
+class InvalidAbiParametersError2 extends BaseError5 {
   constructor({ params }) {
     super("Failed to parse ABI parameters.", {
       details: `parseAbiParameters(${JSON.stringify(params, null, 2)})`,
@@ -35237,7 +35237,7 @@ class InvalidAbiParametersError extends BaseError5 {
   }
 }
 
-class InvalidParameterError2 extends BaseError5 {
+class InvalidParameterError3 extends BaseError5 {
   constructor({ param }) {
     super("Invalid ABI parameter.", {
       details: param
@@ -35251,7 +35251,7 @@ class InvalidParameterError2 extends BaseError5 {
   }
 }
 
-class SolidityProtectedKeywordError2 extends BaseError5 {
+class SolidityProtectedKeywordError3 extends BaseError5 {
   constructor({ param, name }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35268,7 +35268,7 @@ class SolidityProtectedKeywordError2 extends BaseError5 {
   }
 }
 
-class InvalidModifierError2 extends BaseError5 {
+class InvalidModifierError3 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35285,7 +35285,7 @@ class InvalidModifierError2 extends BaseError5 {
   }
 }
 
-class InvalidFunctionModifierError2 extends BaseError5 {
+class InvalidFunctionModifierError3 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35303,7 +35303,7 @@ class InvalidFunctionModifierError2 extends BaseError5 {
   }
 }
 
-class InvalidAbiTypeParameterError2 extends BaseError5 {
+class InvalidAbiTypeParameterError3 extends BaseError5 {
   constructor({ abiParameter }) {
     super("Invalid ABI parameter.", {
       details: JSON.stringify(abiParameter, null, 2),
@@ -35319,7 +35319,7 @@ class InvalidAbiTypeParameterError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/signature.js
-class InvalidSignatureError2 extends BaseError5 {
+class InvalidSignatureError3 extends BaseError5 {
   constructor({ signature, type }) {
     super(`Invalid ${type} signature.`, {
       details: signature
@@ -35333,7 +35333,7 @@ class InvalidSignatureError2 extends BaseError5 {
   }
 }
 
-class UnknownSignatureError2 extends BaseError5 {
+class UnknownSignatureError3 extends BaseError5 {
   constructor({ signature }) {
     super("Unknown signature.", {
       details: signature
@@ -35347,7 +35347,7 @@ class UnknownSignatureError2 extends BaseError5 {
   }
 }
 
-class InvalidStructSignatureError2 extends BaseError5 {
+class InvalidStructSignatureError3 extends BaseError5 {
   constructor({ signature }) {
     super("Invalid struct signature.", {
       details: signature,
@@ -35363,7 +35363,7 @@ class InvalidStructSignatureError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/struct.js
-class CircularReferenceError2 extends BaseError5 {
+class CircularReferenceError3 extends BaseError5 {
   constructor({ type }) {
     super("Circular reference detected.", {
       metaMessages: [`Struct "${type}" is a circular reference.`]
@@ -35378,7 +35378,7 @@ class CircularReferenceError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
-class InvalidParenthesisError2 extends BaseError5 {
+class InvalidParenthesisError3 extends BaseError5 {
   constructor({ current, depth }) {
     super("Unbalanced parentheses.", {
       metaMessages: [
@@ -35481,17 +35481,17 @@ function parseSignature2(signature, structs = {}) {
       type: "receive",
       stateMutability: "payable"
     };
-  throw new UnknownSignatureError2({ signature });
+  throw new UnknownSignatureError3({ signature });
 }
 function parseFunctionSignature2(signature, structs = {}) {
   const match2 = execFunctionSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "function" });
+    throw new InvalidSignatureError3({ signature, type: "function" });
   const inputParams = splitParameters2(match2.parameters);
   const inputs = [];
   const inputLength = inputParams.length;
   for (let i = 0;i < inputLength; i++) {
-    inputs.push(parseAbiParameter3(inputParams[i], {
+    inputs.push(parseAbiParameter4(inputParams[i], {
       modifiers: functionModifiers2,
       structs,
       type: "function"
@@ -35502,7 +35502,7 @@ function parseFunctionSignature2(signature, structs = {}) {
     const outputParams = splitParameters2(match2.returns);
     const outputLength = outputParams.length;
     for (let i = 0;i < outputLength; i++) {
-      outputs.push(parseAbiParameter3(outputParams[i], {
+      outputs.push(parseAbiParameter4(outputParams[i], {
         modifiers: functionModifiers2,
         structs,
         type: "function"
@@ -35520,12 +35520,12 @@ function parseFunctionSignature2(signature, structs = {}) {
 function parseEventSignature2(signature, structs = {}) {
   const match2 = execEventSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "event" });
+    throw new InvalidSignatureError3({ signature, type: "event" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter3(params[i], {
+    abiParameters.push(parseAbiParameter4(params[i], {
       modifiers: eventModifiers2,
       structs,
       type: "event"
@@ -35535,23 +35535,23 @@ function parseEventSignature2(signature, structs = {}) {
 function parseErrorSignature2(signature, structs = {}) {
   const match2 = execErrorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "error" });
+    throw new InvalidSignatureError3({ signature, type: "error" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "error" }));
+    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "error" }));
   return { name: match2.name, type: "error", inputs: abiParameters };
 }
 function parseConstructorSignature2(signature, structs = {}) {
   const match2 = execConstructorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "constructor" });
+    throw new InvalidSignatureError3({ signature, type: "constructor" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "constructor" }));
+    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "constructor" }));
   return {
     type: "constructor",
     stateMutability: match2.stateMutability ?? "nonpayable",
@@ -35561,7 +35561,7 @@ function parseConstructorSignature2(signature, structs = {}) {
 function parseFallbackSignature2(signature) {
   const match2 = execFallbackSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "fallback" });
+    throw new InvalidSignatureError3({ signature, type: "fallback" });
   return {
     type: "fallback",
     stateMutability: match2.stateMutability ?? "nonpayable"
@@ -35570,16 +35570,16 @@ function parseFallbackSignature2(signature) {
 var abiParameterWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var abiParameterWithTupleRegex2 = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var dynamicIntegerRegex2 = /^u?int$/;
-function parseAbiParameter3(param, options) {
+function parseAbiParameter4(param, options) {
   const parameterCacheKey = getParameterCacheKey2(param, options?.type, options?.structs);
   if (parameterCache2.has(parameterCacheKey))
     return parameterCache2.get(parameterCacheKey);
   const isTuple = isTupleRegex2.test(param);
   const match2 = execTyped2(isTuple ? abiParameterWithTupleRegex2 : abiParameterWithoutTupleRegex2, param);
   if (!match2)
-    throw new InvalidParameterError2({ param });
+    throw new InvalidParameterError3({ param });
   if (match2.name && isSolidityKeyword2(match2.name))
-    throw new SolidityProtectedKeywordError2({ param, name: match2.name });
+    throw new SolidityProtectedKeywordError3({ param, name: match2.name });
   const name = match2.name ? { name: match2.name } : {};
   const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
   const structs = options?.structs ?? {};
@@ -35591,7 +35591,7 @@ function parseAbiParameter3(param, options) {
     const components_ = [];
     const length = params.length;
     for (let i = 0;i < length; i++) {
-      components_.push(parseAbiParameter3(params[i], { structs }));
+      components_.push(parseAbiParameter4(params[i], { structs }));
     }
     components = { components: components_ };
   } else if (match2.type in structs) {
@@ -35604,17 +35604,17 @@ function parseAbiParameter3(param, options) {
   } else {
     type = match2.type;
     if (!(options?.type === "struct") && !isSolidityType2(type))
-      throw new UnknownSolidityTypeError2({ type });
+      throw new UnknownSolidityTypeError3({ type });
   }
   if (match2.modifier) {
     if (!options?.modifiers?.has?.(match2.modifier))
-      throw new InvalidModifierError2({
+      throw new InvalidModifierError3({
         param,
         type: options?.type,
         modifier: match2.modifier
       });
     if (functionModifiers2.has(match2.modifier) && !isValidDataLocation2(type, !!match2.array))
-      throw new InvalidFunctionModifierError2({
+      throw new InvalidFunctionModifierError3({
         param,
         type: options?.type,
         modifier: match2.modifier
@@ -35648,7 +35648,7 @@ function splitParameters2(params, result = [], current = "", depth = 0) {
   if (current === "")
     return result;
   if (depth !== 0)
-    throw new InvalidParenthesisError2({ current, depth });
+    throw new InvalidParenthesisError3({ current, depth });
   result.push(current.trim());
   return result;
 }
@@ -35673,7 +35673,7 @@ function parseStructs2(signatures) {
       continue;
     const match2 = execStructSignature2(signature);
     if (!match2)
-      throw new InvalidSignatureError2({ signature, type: "struct" });
+      throw new InvalidSignatureError3({ signature, type: "struct" });
     const properties = match2.properties.split(";");
     const components = [];
     const propertiesLength = properties.length;
@@ -35682,13 +35682,13 @@ function parseStructs2(signatures) {
       const trimmed = property.trim();
       if (!trimmed)
         continue;
-      const abiParameter = parseAbiParameter3(trimmed, {
+      const abiParameter = parseAbiParameter4(trimmed, {
         type: "struct"
       });
       components.push(abiParameter);
     }
     if (!components.length)
-      throw new InvalidStructSignatureError2({ signature });
+      throw new InvalidStructSignatureError3({ signature });
     shallowStructs[match2.name] = components;
   }
   const resolvedStructs = {};
@@ -35712,11 +35712,11 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
     else {
       const match2 = execTyped2(typeWithoutTupleRegex2, abiParameter.type);
       if (!match2?.type)
-        throw new InvalidAbiTypeParameterError2({ abiParameter });
+        throw new InvalidAbiTypeParameterError3({ abiParameter });
       const { array, type } = match2;
       if (type in structs) {
         if (ancestors.has(type))
-          throw new CircularReferenceError2({ type });
+          throw new CircularReferenceError3({ type });
         components.push({
           ...abiParameter,
           type: `tuple${array ?? ""}`,
@@ -35726,7 +35726,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
         if (isSolidityType2(type))
           components.push(abiParameter);
         else
-          throw new UnknownTypeError2({ type });
+          throw new UnknownTypeError3({ type });
       }
     }
   }
@@ -35734,7 +35734,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
 }
 
 // node_modules/abitype/dist/esm/human-readable/parseAbiItem.js
-function parseAbiItem2(signature) {
+function parseAbiItem3(signature) {
   let abiItem;
   if (typeof signature === "string")
     abiItem = parseSignature2(signature);
@@ -35750,17 +35750,17 @@ function parseAbiItem2(signature) {
     }
   }
   if (!abiItem)
-    throw new InvalidAbiItemError({ signature });
+    throw new InvalidAbiItemError2({ signature });
   return abiItem;
 }
 // node_modules/abitype/dist/esm/human-readable/parseAbiParameters.js
-function parseAbiParameters2(params) {
+function parseAbiParameters3(params) {
   const abiParameters = [];
   if (typeof params === "string") {
     const parameters = splitParameters2(params);
     const length = parameters.length;
     for (let i = 0;i < length; i++) {
-      abiParameters.push(parseAbiParameter3(parameters[i], { modifiers: modifiers2 }));
+      abiParameters.push(parseAbiParameter4(parameters[i], { modifiers: modifiers2 }));
     }
   } else {
     const structs = parseStructs2(params);
@@ -35772,12 +35772,12 @@ function parseAbiParameters2(params) {
       const parameters = splitParameters2(signature);
       const length2 = parameters.length;
       for (let k = 0;k < length2; k++) {
-        abiParameters.push(parseAbiParameter3(parameters[k], { modifiers: modifiers2, structs }));
+        abiParameters.push(parseAbiParameter4(parameters[k], { modifiers: modifiers2, structs }));
       }
     }
   }
   if (abiParameters.length === 0)
-    throw new InvalidAbiParametersError({ params });
+    throw new InvalidAbiParametersError2({ params });
   return abiParameters;
 }
 // node_modules/ox/_esm/core/AbiItem.js
@@ -36195,9 +36195,9 @@ function from6(abiItem, options = {}) {
   const { prepare = true } = options;
   const item = (() => {
     if (Array.isArray(abiItem))
-      return parseAbiItem2(abiItem);
+      return parseAbiItem3(abiItem);
     if (typeof abiItem === "string")
-      return parseAbiItem2(abiItem);
+      return parseAbiItem3(abiItem);
     return abiItem;
   })();
   return {
@@ -37176,9 +37176,9 @@ function encodePacked2(types, values) {
 })(encodePacked2 || (encodePacked2 = {}));
 function from7(parameters) {
   if (Array.isArray(parameters) && typeof parameters[0] === "string")
-    return parseAbiParameters2(parameters);
+    return parseAbiParameters3(parameters);
   if (typeof parameters === "string")
-    return parseAbiParameters2(parameters);
+    return parseAbiParameters3(parameters);
   return parameters;
 }
 
@@ -42008,7 +42008,9 @@ function http(url, config = {}) {
     });
   };
 }
+
 // node_modules/viem/_esm/index.js
+init_encodeAbiParameters();
 init_isAddress();
 init_toBytes();
 init_keccak256();
@@ -47286,6 +47288,13 @@ var SEC_SCHEMA = [
   "ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_price TEXT",
   "ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchored_at DOUBLE PRECISION",
   "ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchor_tx TEXT",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS escrow INTEGER NOT NULL DEFAULT 0",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS onchain_order_id TEXT",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS onchain_order_key TEXT",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS content_hash TEXT",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS chain_status TEXT",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS funded_at DOUBLE PRECISION",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS final_at DOUBLE PRECISION",
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`
 ];
 
@@ -47368,7 +47377,7 @@ async function batch(stmts) {
   await c.transaction(stmts.map(([text, params]) => c.query(text, params ?? [])));
 }
 var readyPromise = null;
-var SCHEMA_VERSION = 6;
+var SCHEMA_VERSION = 7;
 async function init() {
   const current = await rawQuery("SELECT value FROM security_config WHERE key = 'schema_version'").catch(() => []);
   if (current[0]?.value === String(SCHEMA_VERSION))
@@ -47415,7 +47424,7 @@ async function pruneExpired() {
     [
       `UPDATE listings SET status = 'active' WHERE status = 'reserved' AND NOT EXISTS (
          SELECT 1 FROM orders o WHERE o.listing_id = listings.id
-           AND (o.status = 'verified' OR (o.status = 'unverified' AND o.created_at > $1)))`,
+           AND (o.status IN ('verified','escrowed','disputed') OR (o.status IN ('unverified','escrow_pending') AND o.created_at > $1)))`,
       [now - 6 * 3600000]
     ]
   ]);
@@ -48478,6 +48487,12 @@ var listingContentHash = (l) => keccak256(toBytes(canonicalListing(l)));
 var listingLocalId = (listingId) => keccak256(toBytes(`ubq-listing-id:${clean2(listingId)}`));
 var priceToUnits = (priceUsdc, decimals) => parseUnits2(normalisePrice(priceUsdc), decimals);
 var sellerProfileHash = (address, shopName, bio) => keccak256(toBytes(JSON.stringify({ format: "ubq-seller-v1", seller: clean2(address).toLowerCase(), shop: clean2(shopName), bio: clean2(bio) })));
+function orderIdHex(orderUuid) {
+  return keccak256(toBytes(`ubq-order:${orderUuid}`));
+}
+function orderKeyOf(buyer, seller, orderId) {
+  return keccak256(encodeAbiParameters([{ type: "address" }, { type: "address" }, { type: "bytes32" }], [buyer, seller, orderId]));
+}
 
 // server/sec/marketplaceChain.ts
 var chainId = Number(process.env.VITE_DEFAULT_CHAIN_ID ?? MARKETPLACE_DEFAULT_CHAIN_ID);
@@ -48493,7 +48508,11 @@ var marketplace = {
 var abi2 = parseAbi([
   "function sellers(address) view returns (bool registered, bytes32 profileHash, uint256 registeredAt, uint256 completedSales, uint256 completedVolume, uint256 disputesResolved, uint256 openDisputes, uint256 disputesLost, uint256 disputesWon, uint256 ratingSum, uint256 ratingCount)",
   "function verifyListing(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)",
-  "function listingPriceOf(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)"
+  "function listingPriceOf(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)",
+  "function getOrder(bytes32 key) view returns ((address buyer, address seller, bytes32 orderId, bytes32 listingId, bytes32 listingHash, uint256 amount, uint256 feeBps, address feeRecipient, uint8 status, uint256 fundedAt, uint256 disputedAt, uint256 resolvedAt, bytes32 reasonHash, address resolver, bytes32 reviewHash, uint8 rating))",
+  "function claimableOf(address account) view returns (uint256)",
+  "function releaseTimeout() view returns (uint256)",
+  "function disputeTimeout() view returns (uint256)"
 ]);
 var client2 = marketplace.enabled ? createPublicClient({ transport: http(process.env.CHAIN_RPC_URL || requireChain(chainId).rpcUrls[0], { timeout: 8000, retryCount: 1 }) }) : null;
 var cache = new Map;
@@ -48542,6 +48561,41 @@ async function anchoredPriceUnits(seller, localId, contentHash) {
 function clearSellerCache(address) {
   cache.delete(address.toLowerCase());
 }
+var ORDER_STATUS = { None: 0, Funded: 1, Disputed: 2, Released: 3, ResolvedToSeller: 4, ResolvedToBuyer: 5, Refunded: 6, AutoReleased: 7, ReclaimedAfterDisputeTimeout: 8 };
+async function readOrder(key) {
+  if (!client2)
+    return null;
+  const o = await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "getOrder", args: [key] });
+  return {
+    buyer: o.buyer.toLowerCase(),
+    seller: o.seller.toLowerCase(),
+    orderId: o.orderId,
+    listingHash: o.listingHash,
+    amount: o.amount,
+    status: Number(o.status),
+    fundedAt: Number(o.fundedAt),
+    disputedAt: Number(o.disputedAt),
+    resolvedAt: Number(o.resolvedAt)
+  };
+}
+async function readClaimable(address) {
+  if (!client2)
+    return "0";
+  return units(await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "claimableOf", args: [address] }));
+}
+var timeouts = null;
+async function readTimeouts() {
+  if (!client2)
+    return null;
+  if (timeouts)
+    return timeouts;
+  const [release, dispute] = await Promise.all([
+    client2.readContract({ address: ADDRESS, abi: abi2, functionName: "releaseTimeout" }),
+    client2.readContract({ address: ADDRESS, abi: abi2, functionName: "disputeTimeout" })
+  ]);
+  timeouts = { release: Number(release), dispute: Number(dispute) };
+  return timeouts;
+}
 
 // server/wallet.ts
 var DEFAULT_CHAIN_ID = Number(process.env.VITE_DEFAULT_CHAIN_ID ?? 5042002);
@@ -48570,7 +48624,12 @@ var ESCROW_SIGNATURES = new Set([
 var MARKETPLACE_SIGNATURES = new Set([
   "registerSeller(bytes32)",
   "updateProfile(bytes32)",
-  "anchorListing(bytes32,bytes32,uint256)"
+  "anchorListing(bytes32,bytes32,uint256)",
+  "fundOrder(bytes32,address,bytes32,bytes32,uint256)",
+  "confirmDelivery(bytes32,address)",
+  "refundBuyer(bytes32,address)",
+  "collectAfterTimeout(bytes32,address)",
+  "claim(address)"
 ]);
 var wallet = new Hono3;
 wallet.use("*", async (c, next) => {
@@ -48707,13 +48766,17 @@ wallet.post("/contract", async (c) => {
     if (!MARKETPLACE_SIGNATURES.has(signature))
       return c.json({ error: "Method not allowed." }, 403);
     contractAddress = marketplace.address;
-  } else if (!usdc || !ESCROW) {
-    return c.json({ error: "Escrow is not deployed yet." }, 503);
   } else if (target === "usdc") {
-    if (signature !== "approve(address,uint256)" || addr(params[0]) !== ESCROW) {
-      return c.json({ error: "USDC approvals are only allowed for the escrow contract." }, 403);
+    if (!usdc)
+      return c.json({ error: "USDC is not available on this network." }, 503);
+    const spender = addr(params[0]);
+    const allowed = spender !== null && (spender === ESCROW || marketplace.enabled && spender === marketplace.address);
+    if (signature !== "approve(address,uint256)" || !allowed) {
+      return c.json({ error: "USDC approvals are only allowed for the marketplace contracts." }, 403);
     }
     contractAddress = usdc.address;
+  } else if (!ESCROW) {
+    return c.json({ error: "Escrow is not deployed yet." }, 503);
   } else {
     if (!ESCROW_SIGNATURES.has(signature))
       return c.json({ error: "Method not allowed." }, 403);
@@ -48768,6 +48831,189 @@ wallet.post("/latest-tx", async (c) => {
 // server/sec/payRoutes.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
 
+// server/sec/escrow.ts
+function mapChainStatus(chain2) {
+  switch (chain2) {
+    case ORDER_STATUS.Funded:
+      return { status: "escrowed", label: "Held in escrow" };
+    case ORDER_STATUS.Disputed:
+      return { status: "disputed", label: "In dispute" };
+    case ORDER_STATUS.Released:
+      return { status: "verified", label: "Delivery confirmed, seller paid" };
+    case ORDER_STATUS.AutoReleased:
+      return { status: "verified", label: "Seller collected after the waiting period" };
+    case ORDER_STATUS.ResolvedToSeller:
+      return { status: "verified", label: "Dispute ruled for the seller" };
+    case ORDER_STATUS.ResolvedToBuyer:
+      return { status: "refunded", label: "Dispute ruled for the buyer, refunded" };
+    case ORDER_STATUS.Refunded:
+      return { status: "refunded", label: "Refunded by the seller" };
+    case ORDER_STATUS.ReclaimedAfterDisputeTimeout:
+      return { status: "refunded", label: "Buyer reclaimed the money after the dispute window" };
+    default:
+      return null;
+  }
+}
+async function syncEscrowOrder(order2, txHash) {
+  if (!marketplace.enabled || !order2.onchain_order_key)
+    return { status: order2.status, note: "Escrow is not available." };
+  const chain2 = await readOrder(order2.onchain_order_key);
+  if (!chain2 || chain2.status === ORDER_STATUS.None) {
+    return { status: order2.status, note: "We cannot see this payment on the network yet. If you already approved it, wait a moment and check again." };
+  }
+  const mapped = mapChainStatus(chain2.status);
+  if (!mapped)
+    return { status: order2.status, note: "Unknown order state." };
+  const expectedUnits = parseUnits2(order2.amount_usdc, marketplace.usdcDecimals);
+  const wrongParty = chain2.buyer !== order2.buyer || chain2.seller !== order2.seller;
+  const wrongTerms = chain2.listingHash.toLowerCase() !== (order2.content_hash ?? "").toLowerCase() || chain2.amount !== expectedUnits;
+  if (wrongParty) {
+    return { status: order2.status, note: "This onchain order does not belong to this purchase." };
+  }
+  const changed = order2.status !== mapped.status;
+  await exec(`UPDATE orders SET status = $2, chain_status = $3, funded_at = $4, final_at = $5, verify_note = $6,
+       tx_hash = COALESCE($7, tx_hash), verified_at = CASE WHEN $2 = 'verified' THEN COALESCE(verified_at, $8) ELSE verified_at END
+     WHERE id = $1`, [
+    order2.id,
+    mapped.status,
+    String(chain2.status),
+    chain2.fundedAt ? chain2.fundedAt * 1000 : null,
+    chain2.resolvedAt ? chain2.resolvedAt * 1000 : null,
+    mapped.label,
+    txHash ?? null,
+    Date.now()
+  ]);
+  if (mapped.status === "escrowed" || mapped.status === "disputed") {
+    await exec("UPDATE listings SET status = 'reserved' WHERE id = $1 AND status = 'active'", [order2.listing_id]);
+  } else if (mapped.status === "verified") {
+    await exec("UPDATE listings SET status = 'sold' WHERE id = $1 AND status IN ('active','reserved')", [order2.listing_id]);
+  } else {
+    await exec(`UPDATE listings SET status = 'active' WHERE id = $1 AND status = 'reserved' AND NOT EXISTS (
+         SELECT 1 FROM orders WHERE listing_id = $1 AND id <> $2 AND status IN ('verified','escrowed','disputed','unverified'))`, [order2.listing_id, order2.id]);
+  }
+  if (changed) {
+    await audit({ actor: "system", action: `escrow.${mapped.status}`, target: order2.id, details: { chainStatus: chain2.status, txHash: txHash ?? null } });
+  }
+  if (wrongTerms && changed) {
+    await recordEvent({ address: order2.buyer, kind: "payment_mismatch", severity: "high", details: { orderId: order2.id } });
+    await openCase({
+      kind: "payment_anomaly",
+      severity: "high",
+      subject: order2.buyer,
+      title: `Escrow amount or listing differs from order ${order2.id.slice(0, 8)}`,
+      summary: "The funds are held by the contract. The amount or listing fingerprint onchain is not what the order expected.",
+      by: "system"
+    });
+  }
+  return { status: mapped.status, note: mapped.label };
+}
+
+// server/sec/chainRoutes.ts
+var chainApi = new Hono3;
+var fingerprintOf = (l) => ({
+  id: l.id,
+  seller: l.seller,
+  title: l.title,
+  description: l.description,
+  priceUsdc: l.price_usdc,
+  category: l.category,
+  location: l.location,
+  countryCode: l.country_code,
+  imageUrl: l.image_url
+});
+chainApi.get("/marketplace", async (c) => {
+  const timeouts2 = marketplace.enabled ? await readTimeouts().catch(() => null) : null;
+  return c.json({
+    enabled: marketplace.enabled,
+    address: marketplace.address || null,
+    chainId: marketplace.chainId,
+    explorerBase: marketplace.explorerBase,
+    releaseTimeoutSeconds: timeouts2?.release ?? null,
+    disputeTimeoutSeconds: timeouts2?.dispute ?? null
+  });
+});
+chainApi.get("/claimable", requireAuth, rateLimit("claimable", 60, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ enabled: false, claimableUsdc: "0" });
+  try {
+    return c.json({ enabled: true, claimableUsdc: await readClaimable(c.get("user").address) });
+  } catch {
+    return c.json({ enabled: true, unavailable: true, claimableUsdc: "0" });
+  }
+});
+chainApi.get("/seller/:address", rateLimit("seller-read", 120, 60000), async (c) => {
+  const a2 = addr(c.req.param("address"));
+  if (!a2)
+    return c.json({ error: "Invalid address." }, 400);
+  if (!marketplace.enabled)
+    return c.json({ enabled: false });
+  try {
+    const seller = await readSeller(a2);
+    return c.json({ enabled: true, seller });
+  } catch {
+    return c.json({ enabled: true, unavailable: true });
+  }
+});
+async function ownListing(c) {
+  const user = c.get("user");
+  return one(`SELECT * FROM listings WHERE id = $1 AND seller = $2 AND status IN ('active','review')`, [c.req.param("id"), user.address]);
+}
+chainApi.post("/listings/:id/prepare", requireAuth, rateLimit("anchor-prepare", 40, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
+  const listing = await ownListing(c);
+  if (!listing)
+    return c.json({ error: "Listing not found." }, 404);
+  const user = c.get("user");
+  const localId = listingLocalId(listing.id);
+  const contentHash = listingContentHash(fingerprintOf(listing));
+  let registered = false;
+  let alreadyAt = 0;
+  try {
+    registered = (await readSeller(user.address))?.registered ?? false;
+    alreadyAt = registered ? await anchoredAt(user.address, localId, contentHash) : 0;
+  } catch {
+    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
+  }
+  const calls = [];
+  if (!registered) {
+    calls.push({ fn: "registerSeller", args: [sellerProfileHash(user.address, user.shop_name || user.display_name || "", user.shop_bio || "")] });
+  }
+  if (!alreadyAt) {
+    calls.push({ fn: "anchorListing", args: [localId, contentHash, priceToUnits(listing.price_usdc, marketplace.usdcDecimals).toString()] });
+  }
+  return c.json({ contract: marketplace.address, chainId: marketplace.chainId, localId, contentHash, registered, alreadyAnchored: alreadyAt > 0, calls });
+});
+chainApi.post("/listings/:id/confirm", requireAuth, rateLimit("anchor-confirm", 40, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
+  const listing = await ownListing(c);
+  if (!listing)
+    return c.json({ error: "Listing not found." }, 404);
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const tx = typeof body.txHash === "string" && /^0x[0-9a-fA-F]{64}$/.test(body.txHash) ? body.txHash.toLowerCase() : null;
+  const localId = listingLocalId(listing.id);
+  const contentHash = listingContentHash(fingerprintOf(listing));
+  let at = 0;
+  let price = 0n;
+  try {
+    at = await anchoredAt(user.address, localId, contentHash);
+    if (at > 0)
+      price = await anchoredPriceUnits(user.address, localId, contentHash);
+  } catch {
+    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
+  }
+  if (at === 0)
+    return c.json({ pending: true, message: "The network has not confirmed your proof yet. Try again in a few seconds." }, 202);
+  await exec(`UPDATE listings SET onchain_key = $1, onchain_hash = $2, onchain_price = $3, anchored_at = $4, anchor_tx = COALESCE($5, anchor_tx) WHERE id = $6 AND seller = $7`, [localId, contentHash, price.toString(), at * 1000, tx, listing.id, user.address]);
+  clearSellerCache(user.address);
+  await audit({ actor: user.address, action: "listing.anchored", target: listing.id, details: { hash: contentHash } }).catch(() => {
+    return;
+  });
+  return c.json({ ok: true, anchoredAt: at * 1000 });
+});
+
 // server/sec/payments.ts
 var TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 var TRANSFER_SELECTOR = "0xa9059cbb";
@@ -48814,6 +49060,10 @@ async function verifyUsdcPayment(p2) {
 var payments = new Hono3;
 payments.use("*", requireAuth);
 var TX = /^0x[0-9a-fA-F]{64}$/;
+function escrowMode() {
+  const v2 = (process.env.ESCROW_MODE ?? "optional").toLowerCase();
+  return v2 === "off" || v2 === "required" ? v2 : "optional";
+}
 var PENDING_TTL_MS = 30 * 60000;
 payments.post("/precheck", rateLimit("precheck", 30, 60000), async (c) => {
   const user = c.get("user");
@@ -48838,8 +49088,19 @@ payments.post("/precheck", rateLimit("precheck", 30, 60000), async (c) => {
   if (await activeRestriction(seller.address, "sell")) {
     return c.json({ error: "This seller is temporarily unavailable." }, 409);
   }
-  const open = await one("SELECT * FROM orders WHERE buyer = $1 AND listing_id = $2 AND status = 'pending_payment' AND expires_at > $3 AND amount_usdc = $4 ORDER BY created_at DESC LIMIT 1", [user.address, l.id, Date.now(), l.price_usdc]);
-  if (open) {
+  const open = await one("SELECT * FROM orders WHERE buyer = $1 AND listing_id = $2 AND status IN ('pending_payment','escrow_pending') AND expires_at > $3 AND amount_usdc = $4 ORDER BY created_at DESC LIMIT 1", [user.address, l.id, Date.now(), l.price_usdc]);
+  if (open && open.escrow === 1 && open.content_hash === l.onchain_hash) {
+    return c.json({
+      mode: "escrow",
+      orderId: open.id,
+      decision: "allow",
+      amountUsdc: l.price_usdc,
+      chainId: DEFAULT_CHAIN_ID,
+      reused: true,
+      escrow: { contract: marketplace.address, orderIdHex: open.onchain_order_id, seller: l.seller, localId: l.onchain_key, contentHash: l.onchain_hash }
+    });
+  }
+  if (open && open.escrow !== 1) {
     return c.json({ orderId: open.id, payTo: l.seller, amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, decision: "allow", reused: true });
   }
   const level = await levelFor(user.address, user.method);
@@ -48868,12 +49129,40 @@ payments.post("/precheck", rateLimit("precheck", 30, 60000), async (c) => {
   if (ev.decision === "step_up" && !fresh) {
     return c.json({ decision: "step_up", error: "For your safety, please sign in again to confirm this payment." }, 409);
   }
+  const mode = escrowMode();
+  const proofCurrent = marketplace.enabled && !!l.onchain_hash && listingContentHash(fingerprintOf(l)) === l.onchain_hash;
+  if (mode === "required" && !proofCurrent) {
+    return c.json({ error: "This seller has not added an up-to-date onchain proof yet, so it cannot be bought safely." }, 409);
+  }
+  if (mode !== "off" && proofCurrent) {
+    const orderUuid = randomUUID2();
+    const onchainId = orderIdHex(orderUuid);
+    const key = orderKeyOf(user.address, l.seller, onchainId);
+    await exec(`INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at, escrow, onchain_order_id, onchain_order_key, content_hash)
+       VALUES ($1, $2, $3, $4, $5, 'escrow_pending', $6, $7, $8, 1, $9, $10, $11)`, [orderUuid, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS, onchainId, key, l.onchain_hash]);
+    return c.json({
+      mode: "escrow",
+      orderId: orderUuid,
+      decision: "allow",
+      amountUsdc: l.price_usdc,
+      chainId: DEFAULT_CHAIN_ID,
+      escrow: {
+        contract: marketplace.address,
+        orderIdHex: onchainId,
+        seller: l.seller,
+        localId: l.onchain_key,
+        contentHash: l.onchain_hash
+      }
+    });
+  }
   const orderId = randomUUID2();
   await exec(`INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at)
      VALUES ($1, $2, $3, $4, $5, 'pending_payment', $6, $7, $8)`, [orderId, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS]);
   return c.json({ orderId, payTo: l.seller, amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, decision: "allow" });
 });
 async function settleOrder(order2, txHash) {
+  if (order2.escrow === 1)
+    return syncEscrowOrder(order2, txHash);
   if (order2.status === "verified")
     return { status: "verified", note: order2.verify_note ?? "Payment verified." };
   const dup = await one("SELECT id FROM orders WHERE tx_hash = $1 AND status = 'verified' AND id <> $2", [txHash, order2.id]);
@@ -48918,11 +49207,13 @@ payments.post("/:id/confirm", rateLimit("confirm", 30, 60000), async (c) => {
   const user = c.get("user");
   const body = await c.req.json().catch(() => ({}));
   const txHash = typeof body.txHash === "string" && TX.test(body.txHash) ? body.txHash.toLowerCase() : null;
-  if (!txHash)
-    return c.json({ error: "A valid transaction hash is required." }, 400);
   const order2 = await one("SELECT * FROM orders WHERE id = $1 AND buyer = $2", [c.req.param("id"), user.address]);
   if (!order2)
     return c.json({ error: "Order not found." }, 404);
+  if (order2.escrow === 1)
+    return c.json(await syncEscrowOrder(order2, txHash));
+  if (!txHash)
+    return c.json({ error: "A valid transaction hash is required." }, 400);
   if (order2.tx_hash && order2.tx_hash.toLowerCase() !== txHash && order2.status !== "pending_payment") {
     return c.json({ error: "This order already has a different payment attached." }, 409);
   }
@@ -48933,6 +49224,8 @@ payments.post("/:id/recheck", rateLimit("recheck", 20, 60000), async (c) => {
   const order2 = await one("SELECT * FROM orders WHERE id = $1 AND (buyer = $2 OR seller = $2)", [c.req.param("id"), user.address]);
   if (!order2)
     return c.json({ error: "Order not found." }, 404);
+  if (order2.escrow === 1)
+    return c.json(await syncEscrowOrder(order2));
   if (!order2.tx_hash)
     return c.json({ status: order2.status, note: "No payment has been attached yet." });
   return c.json(await settleOrder(order2, order2.tx_hash));
@@ -48952,6 +49245,8 @@ payments.get("/:id/receipt", async (c) => {
       displayCurrency: o.display_currency,
       status: o.status,
       verified: o.status === "verified",
+      escrow: o.escrow === 1,
+      onchainStatus: o.chain_status,
       note: o.verify_note,
       buyer: o.buyer,
       seller: o.seller,
@@ -49629,10 +49924,10 @@ staff.post("/orders/:id/recheck", requireStaff("orders.recheck"), async (c) => {
   const o = await one("SELECT * FROM orders WHERE id = $1", [c.req.param("id")]);
   if (!o)
     return c.json({ error: "Order not found." }, 404);
-  if (!o.tx_hash)
+  if (!o.tx_hash && o.escrow !== 1)
     return c.json({ error: "No payment is attached to this order." }, 400);
   await audit({ actor: c.get("user").address, action: "order.recheck", target: o.id });
-  return c.json(await settleOrder(o, o.tx_hash));
+  return c.json(await settleOrder(o, o.tx_hash ?? ""));
 });
 staff.get("/listings/review", requireStaff("listings.review"), async (c) => {
   const rows = await q(`SELECT l.*, (SELECT COUNT(*)::int FROM reports r WHERE r.listing_id = l.id) AS reports FROM listings l WHERE l.status = 'review' ORDER BY l.created_at DESC LIMIT 100`);
@@ -61993,93 +62288,6 @@ emailAuth.post("/verify", rateLimit("email-verify", 30, 10 * 60000), async (c) =
   }
 });
 
-// server/sec/chainRoutes.ts
-var chainApi = new Hono3;
-var fingerprintOf = (l) => ({
-  id: l.id,
-  seller: l.seller,
-  title: l.title,
-  description: l.description,
-  priceUsdc: l.price_usdc,
-  category: l.category,
-  location: l.location,
-  countryCode: l.country_code,
-  imageUrl: l.image_url
-});
-chainApi.get("/marketplace", (c) => c.json({ enabled: marketplace.enabled, address: marketplace.address || null, chainId: marketplace.chainId, explorerBase: marketplace.explorerBase }));
-chainApi.get("/seller/:address", rateLimit("seller-read", 120, 60000), async (c) => {
-  const a2 = addr(c.req.param("address"));
-  if (!a2)
-    return c.json({ error: "Invalid address." }, 400);
-  if (!marketplace.enabled)
-    return c.json({ enabled: false });
-  try {
-    const seller = await readSeller(a2);
-    return c.json({ enabled: true, seller });
-  } catch {
-    return c.json({ enabled: true, unavailable: true });
-  }
-});
-async function ownListing(c) {
-  const user = c.get("user");
-  return one(`SELECT * FROM listings WHERE id = $1 AND seller = $2 AND status IN ('active','review')`, [c.req.param("id"), user.address]);
-}
-chainApi.post("/listings/:id/prepare", requireAuth, rateLimit("anchor-prepare", 40, 60000), async (c) => {
-  if (!marketplace.enabled)
-    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
-  const listing = await ownListing(c);
-  if (!listing)
-    return c.json({ error: "Listing not found." }, 404);
-  const user = c.get("user");
-  const localId = listingLocalId(listing.id);
-  const contentHash = listingContentHash(fingerprintOf(listing));
-  let registered = false;
-  let alreadyAt = 0;
-  try {
-    registered = (await readSeller(user.address))?.registered ?? false;
-    alreadyAt = registered ? await anchoredAt(user.address, localId, contentHash) : 0;
-  } catch {
-    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
-  }
-  const calls = [];
-  if (!registered) {
-    calls.push({ fn: "registerSeller", args: [sellerProfileHash(user.address, user.shop_name || user.display_name || "", user.shop_bio || "")] });
-  }
-  if (!alreadyAt) {
-    calls.push({ fn: "anchorListing", args: [localId, contentHash, priceToUnits(listing.price_usdc, marketplace.usdcDecimals).toString()] });
-  }
-  return c.json({ contract: marketplace.address, chainId: marketplace.chainId, localId, contentHash, registered, alreadyAnchored: alreadyAt > 0, calls });
-});
-chainApi.post("/listings/:id/confirm", requireAuth, rateLimit("anchor-confirm", 40, 60000), async (c) => {
-  if (!marketplace.enabled)
-    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
-  const listing = await ownListing(c);
-  if (!listing)
-    return c.json({ error: "Listing not found." }, 404);
-  const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
-  const tx = typeof body.txHash === "string" && /^0x[0-9a-fA-F]{64}$/.test(body.txHash) ? body.txHash.toLowerCase() : null;
-  const localId = listingLocalId(listing.id);
-  const contentHash = listingContentHash(fingerprintOf(listing));
-  let at = 0;
-  let price = 0n;
-  try {
-    at = await anchoredAt(user.address, localId, contentHash);
-    if (at > 0)
-      price = await anchoredPriceUnits(user.address, localId, contentHash);
-  } catch {
-    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
-  }
-  if (at === 0)
-    return c.json({ pending: true, message: "The network has not confirmed your proof yet. Try again in a few seconds." }, 202);
-  await exec(`UPDATE listings SET onchain_key = $1, onchain_hash = $2, onchain_price = $3, anchored_at = $4, anchor_tx = COALESCE($5, anchor_tx) WHERE id = $6 AND seller = $7`, [localId, contentHash, price.toString(), at * 1000, tx, listing.id, user.address]);
-  clearSellerCache(user.address);
-  await audit({ actor: user.address, action: "listing.anchored", target: listing.id, details: { hash: contentHash } }).catch(() => {
-    return;
-  });
-  return c.json({ ok: true, anchoredAt: at * 1000 });
-});
-
 // server/sec/images.ts
 var MAX_IMAGE_BYTES = 700000;
 function detectImage(b2) {
@@ -62112,6 +62320,7 @@ api.get("/config", (c) => c.json({
   emailLogin: emailLoginReady() ? "own" : "circle",
   escrowAddress: process.env.VITE_ESCROW_ADDRESS ?? null,
   marketplace: { enabled: marketplace.enabled, address: marketplace.address || null },
+  escrowMode: escrowMode(),
   chainId: DEFAULT_CHAIN_ID
 }));
 var fxCache = null;
@@ -62437,6 +62646,11 @@ api.get("/orders/mine", requireAuth, async (c) => {
       txHash: o.tx_hash,
       status: o.status,
       verifiedNote: o.verify_note,
+      escrow: o.escrow === 1,
+      onchainOrderId: o.onchain_order_id,
+      buyer: o.buyer,
+      seller: o.seller,
+      fundedAt: o.funded_at ? Number(o.funded_at) : null,
       createdAt: new Date(Number(o.created_at)).toISOString()
     }))
   });

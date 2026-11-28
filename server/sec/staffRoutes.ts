@@ -281,9 +281,9 @@ staff.get('/orders', requireStaff('orders.read'), async (c) => {
 staff.post('/orders/:id/recheck', requireStaff('orders.recheck'), async (c) => {
   const o = await one<OrderRow>('SELECT * FROM orders WHERE id = $1', [c.req.param('id')])
   if (!o) return c.json({ error: 'Order not found.' }, 404)
-  if (!o.tx_hash) return c.json({ error: 'No payment is attached to this order.' }, 400)
+  if (!o.tx_hash && o.escrow !== 1) return c.json({ error: 'No payment is attached to this order.' }, 400)
   await audit({ actor: c.get('user').address, action: 'order.recheck', target: o.id })
-  return c.json(await settleOrder(o, o.tx_hash))
+  return c.json(await settleOrder(o, o.tx_hash ?? ''))
 })
 
 staff.get('/listings/review', requireStaff('listings.review'), async (c) => {

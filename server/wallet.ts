@@ -46,6 +46,11 @@ const MARKETPLACE_SIGNATURES = new Set([
   'registerSeller(bytes32)',
   'updateProfile(bytes32)',
   'anchorListing(bytes32,bytes32,uint256)',
+  'fundOrder(bytes32,address,bytes32,bytes32,uint256)',
+  'confirmDelivery(bytes32,address)',
+  'refundBuyer(bytes32,address)',
+  'collectAfterTimeout(bytes32,address)',
+  'claim(address)',
 ])
 
 export const wallet = new Hono()
@@ -190,13 +195,16 @@ wallet.post('/contract', async (c) => {
     if (!marketplace.enabled) return c.json({ error: 'The marketplace contract is not available on this network.' }, 503)
     if (!MARKETPLACE_SIGNATURES.has(signature)) return c.json({ error: 'Method not allowed.' }, 403)
     contractAddress = marketplace.address
-  } else if (!usdc || !ESCROW) {
-    return c.json({ error: 'Escrow is not deployed yet.' }, 503)
   } else if (target === 'usdc') {
-    if (signature !== 'approve(address,uint256)' || addr(params[0]) !== ESCROW) {
-      return c.json({ error: 'USDC approvals are only allowed for the escrow contract.' }, 403)
+    if (!usdc) return c.json({ error: 'USDC is not available on this network.' }, 503)
+    const spender = addr(params[0])
+    const allowed = spender !== null && (spender === ESCROW || (marketplace.enabled && spender === marketplace.address))
+    if (signature !== 'approve(address,uint256)' || !allowed) {
+      return c.json({ error: 'USDC approvals are only allowed for the marketplace contracts.' }, 403)
     }
     contractAddress = usdc.address
+  } else if (!ESCROW) {
+    return c.json({ error: 'Escrow is not deployed yet.' }, 503)
   } else {
     if (!ESCROW_SIGNATURES.has(signature)) return c.json({ error: 'Method not allowed.' }, 403)
     contractAddress = ESCROW

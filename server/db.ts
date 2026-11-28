@@ -92,7 +92,7 @@ export async function batch(stmts: Stmt[]): Promise<void> {
 let readyPromise: Promise<void> | null = null
 
 // Bump this whenever SCHEMA or SEC_SCHEMA changes. Cold starts then cost one cheap query instead of ~50.
-const SCHEMA_VERSION = 6
+const SCHEMA_VERSION = 7
 
 async function init(): Promise<void> {
   const current = await rawQuery<{ value: string }>(
@@ -154,7 +154,7 @@ export async function pruneExpired(): Promise<void> {
     [
       `UPDATE listings SET status = 'active' WHERE status = 'reserved' AND NOT EXISTS (
          SELECT 1 FROM orders o WHERE o.listing_id = listings.id
-           AND (o.status = 'verified' OR (o.status = 'unverified' AND o.created_at > $1)))`,
+           AND (o.status IN ('verified','escrowed','disputed') OR (o.status IN ('unverified','escrow_pending') AND o.created_at > $1)))`,
       [now - 6 * 3_600_000],
     ],
   ])
@@ -204,11 +204,18 @@ export interface OrderRow {
   display_amount: string | null
   tx_hash: string | null
   created_at: number
-  status: 'pending_payment' | 'unverified' | 'verified' | 'failed'
+  status: 'pending_payment' | 'unverified' | 'verified' | 'failed' | 'escrow_pending' | 'escrowed' | 'disputed' | 'refunded'
   verified_at: number | null
   verify_note: string | null
   risk_score: number | null
   expires_at: number | null
+  escrow: number
+  onchain_order_id: string | null
+  onchain_order_key: string | null
+  content_hash: string | null
+  chain_status: string | null
+  funded_at: number | null
+  final_at: number | null
 }
 
 // ── Demo seed (only when the listings table is empty) ────────────────────

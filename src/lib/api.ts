@@ -102,9 +102,14 @@ export interface ApiOrder {
   displayCurrency: string | null
   displayAmount: string | null
   txHash: string | null
-  status: 'pending_payment' | 'unverified' | 'verified' | 'failed'
+  status: 'pending_payment' | 'unverified' | 'verified' | 'failed' | 'escrow_pending' | 'escrowed' | 'disputed' | 'refunded'
   verifiedNote: string | null
   createdAt: string
+  escrow?: boolean
+  onchainOrderId?: string | null
+  buyer?: string
+  seller?: string
+  fundedAt?: number | null
 }
 
 import type { Listing } from '@/types'

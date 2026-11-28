@@ -221,6 +221,14 @@ export const SEC_SCHEMA: string[] = [
   'ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_price TEXT',
   'ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchored_at DOUBLE PRECISION',
   'ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchor_tx TEXT',
+  // Escrow purchases through the UbqMarketplace contract.
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS escrow INTEGER NOT NULL DEFAULT 0',
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS onchain_order_id TEXT',
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS onchain_order_key TEXT',
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS content_hash TEXT',
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS chain_status TEXT',
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS funded_at DOUBLE PRECISION',
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS final_at DOUBLE PRECISION',
   // One-time shelf clean-up: items already paid for should not stay on sale.
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`,
 ]

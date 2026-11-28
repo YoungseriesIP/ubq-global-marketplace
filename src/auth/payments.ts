@@ -143,13 +143,42 @@ export function useWalletActions(chainId: number) {
       return runCircle('/wallet/contract', { target: 'marketplace', signature: MARKETPLACE_SIGNATURE[call.fn], params: call.args }, `proof ${call.fn}`)
     }
     await ensureWagmi()
-    const hash = call.fn === 'anchorListing'
-      ? await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'anchorListing', args: [call.args[0] as `0x${string}`, call.args[1] as `0x${string}`, BigInt(call.args[2])], chainId })
-      : await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: call.fn, args: [call.args[0] as `0x${string}`], chainId })
+    const h = (v: string) => v as `0x${string}`
+    let hash: `0x${string}`
+    switch (call.fn) {
+      case 'anchorListing':
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'anchorListing', args: [h(call.args[0]), h(call.args[1]), BigInt(call.args[2])], chainId })
+        break
+      case 'fundOrder':
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'fundOrder', args: [h(call.args[0]), h(call.args[1]), h(call.args[2]), h(call.args[3]), BigInt(call.args[4])], chainId })
+        break
+      case 'confirmDelivery':
+      case 'refundBuyer':
+      case 'collectAfterTimeout':
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: call.fn, args: [h(call.args[0]), h(call.args[1])], chainId })
+        break
+      case 'claim':
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'claim', args: [h(call.args[0])], chainId })
+        break
+      default:
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: call.fn, args: [h(call.args[0])], chainId })
+    }
     return waitReceipt(hash)
   }, [marketplaceAddress, isCircle, runCircle, ensureWagmi, writeContractAsync, chainId, waitReceipt])
 
-  return { payUsdc, callEscrow, callMarketplace, isCircle, needsReauth, escrowAddress: escrowAddress ?? null, marketplaceAddress: marketplaceAddress ?? null }
+  /** Let the marketplace contract take exactly this much USDC for one purchase. */
+  const approveMarketplace = useCallback(async (amountUsdc: string): Promise<`0x${string}`> => {
+    if (!usdc || !marketplaceAddress) throw new Error('Escrow purchases are not available on this network.')
+    const units = parseUsdc(amountUsdc)
+    if (isCircle) {
+      return runCircle('/wallet/contract', { target: 'usdc', signature: 'approve(address,uint256)', params: [marketplaceAddress, units.toString()] }, 'USDC approval')
+    }
+    await ensureWagmi()
+    const hash = await writeContractAsync({ address: usdc.address as Address, abi: erc20Abi, functionName: 'approve', args: [marketplaceAddress, units], chainId })
+    return waitReceipt(hash)
+  }, [usdc, marketplaceAddress, isCircle, runCircle, ensureWagmi, writeContractAsync, chainId, waitReceipt])
+
+  return { payUsdc, callEscrow, callMarketplace, approveMarketplace, isCircle, needsReauth, escrowAddress: escrowAddress ?? null, marketplaceAddress: marketplaceAddress ?? null }
 }
 
 /** USDC balance (ERC-20 view, human-readable) for the signed-in account. */

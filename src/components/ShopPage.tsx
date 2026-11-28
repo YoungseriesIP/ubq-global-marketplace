@@ -7,6 +7,8 @@ import { api, toListing } from '@/lib/api'
 import type { ApiListing, ApiOrder } from '@/lib/api'
 import { buildTxExplorerUrl } from '@/onchain-facts'
 import { SellerBadge } from './SellerBadge'
+import { OrderActions } from './OrderActions'
+import { EarningsCard } from './EarningsCard'
 import { ListingCard } from './ListingCard'
 import type { Listing } from '../types'
 
@@ -15,6 +17,8 @@ interface ShopPageProps {
   onRemove: (id: string) => void
   onEdit: (listing: Listing) => void
   onAnchor: (listing: Listing) => void
+  /** Called when an escrow order changed, so the shelf can refresh. */
+  onOrderChanged: () => void
   /** Changes whenever a listing is created, edited or removed. */
   reloadKey: number
 }
@@ -26,6 +30,10 @@ const STATUS_LABEL: Record<ApiOrder['status'], { text: string; bg: string; fg: s
   unverified: { text: 'Awaiting confirmation', bg: 'rgba(245,158,11,0.14)', fg: '#92400e' },
   pending_payment: { text: 'Not paid yet', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
   failed: { text: 'Payment did not match', bg: 'rgba(186,43,76,0.1)', fg: 'var(--danger)' },
+  escrow_pending: { text: 'Waiting for payment', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
+  escrowed: { text: 'Held in escrow', bg: 'rgba(16,97,166,0.12)', fg: 'var(--accent-hover)' },
+  disputed: { text: 'In dispute', bg: 'rgba(245,158,11,0.14)', fg: '#92400e' },
+  refunded: { text: 'Refunded', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
 }
 
 function StatusPill({ status }: { status: ApiOrder['status'] }) {
@@ -37,10 +45,12 @@ function StatusPill({ status }: { status: ApiOrder['status'] }) {
   )
 }
 
-export function ShopPage({ onSell, onRemove, onEdit, onAnchor, reloadKey }: ShopPageProps) {
+export function ShopPage({ onSell, onRemove, onEdit, onAnchor, onOrderChanged, reloadKey }: ShopPageProps) {
   const { user, loading, openSignIn, updateProfile, config } = useAuth()
   const { localText } = useCurrency()
   const [orders, setOrders] = useState<ApiOrder[]>([])
+  const [ordersTick, setOrdersTick] = useState(0)
+  const [releaseSeconds, setReleaseSeconds] = useState<number | null>(null)
   const [listings, setListings] = useState<Listing[]>([])
   const [editing, setEditing] = useState(false)
   const [shopName, setShopName] = useState('')
@@ -73,7 +83,13 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, reloadKey }: Shop
       .then((r) => { if (!cancelled) setOrders(r.orders) })
       .catch(() => { /* orders are optional */ })
     return () => { cancelled = true }
-  }, [user])
+  }, [user, ordersTick, reloadKey])
+
+  useEffect(() => {
+    api<{ releaseTimeoutSeconds: number | null }>('/chain/marketplace', { auth: false })
+      .then((r) => setReleaseSeconds(r.releaseTimeoutSeconds))
+      .catch(() => { /* the collect date simply is not shown */ })
+  }, [])
 
   if (loading) {
     return <p className="text-center text-sm py-24" style={{ color: 'var(--muted)' }}>Loading your shop…</p>
@@ -224,6 +240,8 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, reloadKey }: Shop
         )}
       </section>
 
+      <EarningsCard chainId={chainId} reloadKey={ordersTick + reloadKey} />
+
       <section>
         <h3 className="display font-bold text-lg mb-4" style={{ color: 'var(--ink)' }}>Orders</h3>
         {orders.length === 0 ? (
@@ -253,12 +271,13 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, reloadKey }: Shop
                     <p className="text-xs flex flex-wrap items-center gap-x-2 gap-y-1" style={{ color: 'var(--subtle)' }}>
                       <span>{sold ? 'Sold' : 'Bought'} · {new Date(o.createdAt).toLocaleDateString()}</span>
                       <StatusPill status={o.status} />
-                      {(o.status === 'unverified' && o.txHash) && (
+                      {((o.status === 'unverified' && o.txHash) || (o.escrow && o.status === 'escrow_pending')) && (
                         <button onClick={() => void recheck(o.id)} className="font-semibold underline" style={{ color: 'var(--accent-hover)' }}>
                           Check again
                         </button>
                       )}
                     </p>
+                    <OrderActions order={o} chainId={chainId} releaseSeconds={releaseSeconds} onChanged={() => { setOrdersTick((t) => t + 1); onOrderChanged() }} />
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-sm font-bold tabular-nums" style={{ color: 'var(--ink)' }}>

@@ -112,3 +112,12 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - Client: `AnchorModal` (seller adds a proof), `SellerBadge` (onchain seller record), proof chips on listings.
 - Tests: `bun test server tests` (41), `bun run tests/chain-live.ts` (19, runs against a local fork of the real deployed contract), plus the earlier live suites.
 - Not done yet: phase 2 (purchases through the contract's escrow with server reads of order state) and phase 3 (disputes with admin resolution in the staff console, goods reviews anchored onchain). Direct USDC purchases are unchanged.
+
+## Update: phase 2 (escrow purchases through the contract)
+
+- A listing with a current onchain proof is bought through `UbqMarketplace`: the buyer approves USDC, then `fundOrder` holds it. The server reads the contract (`server/sec/escrow.ts`, `marketplaceChain.ts`) and mirrors order state; the browser's word is never used.
+- Order states: `escrow_pending`, `escrowed` (held), `disputed`, `verified` (seller paid), `refunded`. The shelf follows: held keeps the item reserved, paid marks it sold, refunded puts it back on sale.
+- Switch: env `ESCROW_MODE` = `off` | `optional` (default) | `required`. Listings without a proof still use the old direct payment under `optional`.
+- UI: `BuyModal` (two steps), `OrderActions` (confirm delivery, refund, collect after the waiting period), `EarningsCard` (withdraw). The wallet service allowlist gained fundOrder, confirmDelivery, refundBuyer, collectAfterTimeout, claim and USDC approvals to the marketplace.
+- Tests: `bun run tests/escrow-live.ts` (30 checks on a fork of the real contract, with USDC swapped for a test token), plus the earlier suites.
+- Phase 3 still open: disputes (open and admin ruling in the staff console) and goods reviews anchored onchain. Until then a buyer who needs a dispute has no button for it; the seller can refund or the buyer can wait out the timeouts.

@@ -210,6 +210,7 @@ export default function App() {
             reloadKey={reloadKey}
             onEdit={setEditTarget}
             onAnchor={setAnchorTarget}
+            onOrderChanged={() => setReloadKey((k) => k + 1)}
             onSell={() => setShowCreate(true)}
             onRemove={(id) => void handleRemove(id)}
           />

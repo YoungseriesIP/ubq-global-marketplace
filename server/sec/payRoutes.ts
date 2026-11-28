@@ -7,6 +7,10 @@ import { requireAuth, rateLimit, str, type AuthEnv } from '../auth'
 import { exec, one, q, type ListingRow, type OrderRow, type UserRow } from '../db'
 import { DEFAULT_CHAIN_ID } from '../wallet'
 import { audit } from './audit'
+import { syncEscrowOrder } from './escrow'
+import { marketplace } from './marketplaceChain'
+import { fingerprintOf } from './chainRoutes'
+import { listingContentHash, orderIdHex, orderKeyOf } from './proofs'
 import { verifyUsdcPayment } from './payments'
 import { activeRestriction, evaluate, isFreshDevice, levelFor, openCase, recordEvent } from './risk'
 
@@ -14,6 +18,12 @@ export const payments = new Hono<AuthEnv>()
 payments.use('*', requireAuth)
 
 const TX = /^0x[0-9a-fA-F]{64}$/
+
+/** off: old direct payments only. optional: escrow when a listing has a current proof. required: escrow only. */
+export function escrowMode(): 'off' | 'optional' | 'required' {
+  const v = (process.env.ESCROW_MODE ?? 'optional').toLowerCase()
+  return v === 'off' || v === 'required' ? v : 'optional'
+}
 const PENDING_TTL_MS = 30 * 60_000
 
 payments.post('/precheck', rateLimit('precheck', 30, 60_000), async (c) => {
@@ -41,10 +51,16 @@ payments.post('/precheck', rateLimit('precheck', 30, 60_000), async (c) => {
 
   // Idempotent: the same buyer paying for the same listing reuses one open order.
   const open = await one<OrderRow>(
-    "SELECT * FROM orders WHERE buyer = $1 AND listing_id = $2 AND status = 'pending_payment' AND expires_at > $3 AND amount_usdc = $4 ORDER BY created_at DESC LIMIT 1",
+    "SELECT * FROM orders WHERE buyer = $1 AND listing_id = $2 AND status IN ('pending_payment','escrow_pending') AND expires_at > $3 AND amount_usdc = $4 ORDER BY created_at DESC LIMIT 1",
     [user.address, l.id, Date.now(), l.price_usdc],
   )
-  if (open) {
+  if (open && open.escrow === 1 && open.content_hash === l.onchain_hash) {
+    return c.json({
+      mode: 'escrow', orderId: open.id, decision: 'allow', amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, reused: true,
+      escrow: { contract: marketplace.address, orderIdHex: open.onchain_order_id, seller: l.seller, localId: l.onchain_key, contentHash: l.onchain_hash },
+    })
+  }
+  if (open && open.escrow !== 1) {
     return c.json({ orderId: open.id, payTo: l.seller, amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, decision: 'allow', reused: true })
   }
 
@@ -76,6 +92,33 @@ payments.post('/precheck', rateLimit('precheck', 30, 60_000), async (c) => {
     return c.json({ decision: 'step_up', error: 'For your safety, please sign in again to confirm this payment.' }, 409)
   }
 
+  // Escrow path: the listing has a current onchain proof, so the money is held by the contract.
+  const mode = escrowMode()
+  const proofCurrent = marketplace.enabled && !!l.onchain_hash && listingContentHash(fingerprintOf(l)) === l.onchain_hash
+  if (mode === 'required' && !proofCurrent) {
+    return c.json({ error: 'This seller has not added an up-to-date onchain proof yet, so it cannot be bought safely.' }, 409)
+  }
+  if (mode !== 'off' && proofCurrent) {
+    const orderUuid = randomUUID()
+    const onchainId = orderIdHex(orderUuid)
+    const key = orderKeyOf(user.address, l.seller, onchainId)
+    await exec(
+      `INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at, escrow, onchain_order_id, onchain_order_key, content_hash)
+       VALUES ($1, $2, $3, $4, $5, 'escrow_pending', $6, $7, $8, 1, $9, $10, $11)`,
+      [orderUuid, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS, onchainId, key, l.onchain_hash],
+    )
+    return c.json({
+      mode: 'escrow', orderId: orderUuid, decision: 'allow', amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID,
+      escrow: {
+        contract: marketplace.address,
+        orderIdHex: onchainId,
+        seller: l.seller,
+        localId: l.onchain_key,
+        contentHash: l.onchain_hash,
+      },
+    })
+  }
+
   const orderId = randomUUID()
   await exec(
     `INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at)
@@ -87,6 +130,7 @@ payments.post('/precheck', rateLimit('precheck', 30, 60_000), async (c) => {
 
 /** Verify an order's payment on-chain and record the result. Safe to call repeatedly. */
 export async function settleOrder(order: OrderRow, txHash: string): Promise<{ status: string; note: string }> {
+  if (order.escrow === 1) return syncEscrowOrder(order, txHash)
   if (order.status === 'verified') return { status: 'verified', note: order.verify_note ?? 'Payment verified.' }
 
   const dup = await one<{ id: string }>(
@@ -142,9 +186,10 @@ payments.post('/:id/confirm', rateLimit('confirm', 30, 60_000), async (c) => {
   const user = c.get('user')
   const body = (await c.req.json().catch(() => ({}))) as Record<string, unknown>
   const txHash = typeof body.txHash === 'string' && TX.test(body.txHash) ? body.txHash.toLowerCase() : null
-  if (!txHash) return c.json({ error: 'A valid transaction hash is required.' }, 400)
   const order = await one<OrderRow>('SELECT * FROM orders WHERE id = $1 AND buyer = $2', [c.req.param('id'), user.address])
   if (!order) return c.json({ error: 'Order not found.' }, 404)
+  if (order.escrow === 1) return c.json(await syncEscrowOrder(order, txHash))
+  if (!txHash) return c.json({ error: 'A valid transaction hash is required.' }, 400)
   if (order.tx_hash && order.tx_hash.toLowerCase() !== txHash && order.status !== 'pending_payment') {
     return c.json({ error: 'This order already has a different payment attached.' }, 409)
   }
@@ -155,6 +200,7 @@ payments.post('/:id/recheck', rateLimit('recheck', 20, 60_000), async (c) => {
   const user = c.get('user')
   const order = await one<OrderRow>('SELECT * FROM orders WHERE id = $1 AND (buyer = $2 OR seller = $2)', [c.req.param('id'), user.address])
   if (!order) return c.json({ error: 'Order not found.' }, 404)
+  if (order.escrow === 1) return c.json(await syncEscrowOrder(order))
   if (!order.tx_hash) return c.json({ status: order.status, note: 'No payment has been attached yet.' })
   return c.json(await settleOrder(order, order.tx_hash))
 })
@@ -176,6 +222,8 @@ payments.get('/:id/receipt', async (c) => {
       displayCurrency: o.display_currency,
       status: o.status,
       verified: o.status === 'verified',
+      escrow: o.escrow === 1,
+      onchainStatus: o.chain_status,
       note: o.verify_note,
       buyer: o.buyer,
       seller: o.seller,

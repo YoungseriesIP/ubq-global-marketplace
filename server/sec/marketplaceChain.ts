@@ -20,6 +20,10 @@ const abi = parseAbi([
   'function sellers(address) view returns (bool registered, bytes32 profileHash, uint256 registeredAt, uint256 completedSales, uint256 completedVolume, uint256 disputesResolved, uint256 openDisputes, uint256 disputesLost, uint256 disputesWon, uint256 ratingSum, uint256 ratingCount)',
   'function verifyListing(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)',
   'function listingPriceOf(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)',
+  'function getOrder(bytes32 key) view returns ((address buyer, address seller, bytes32 orderId, bytes32 listingId, bytes32 listingHash, uint256 amount, uint256 feeBps, address feeRecipient, uint8 status, uint256 fundedAt, uint256 disputedAt, uint256 resolvedAt, bytes32 reasonHash, address resolver, bytes32 reviewHash, uint8 rating))',
+  'function claimableOf(address account) view returns (uint256)',
+  'function releaseTimeout() view returns (uint256)',
+  'function disputeTimeout() view returns (uint256)',
 ])
 
 const client = marketplace.enabled
@@ -85,4 +89,52 @@ export async function anchoredPriceUnits(seller: string, localId: Hex, contentHa
 
 export function clearSellerCache(address: string): void {
   cache.delete(address.toLowerCase())
+}
+
+/** Contract order status, same numbers as the Solidity enum. */
+export const ORDER_STATUS = { None: 0, Funded: 1, Disputed: 2, Released: 3, ResolvedToSeller: 4, ResolvedToBuyer: 5, Refunded: 6, AutoReleased: 7, ReclaimedAfterDisputeTimeout: 8 } as const
+
+export interface OnchainOrder {
+  buyer: string
+  seller: string
+  orderId: string
+  listingHash: string
+  amount: bigint
+  status: number
+  fundedAt: number
+  disputedAt: number
+  resolvedAt: number
+}
+
+export async function readOrder(key: Hex): Promise<OnchainOrder | null> {
+  if (!client) return null
+  const o = await client.readContract({ address: ADDRESS as Hex, abi, functionName: 'getOrder', args: [key] })
+  return {
+    buyer: o.buyer.toLowerCase(),
+    seller: o.seller.toLowerCase(),
+    orderId: o.orderId,
+    listingHash: o.listingHash,
+    amount: o.amount,
+    status: Number(o.status),
+    fundedAt: Number(o.fundedAt),
+    disputedAt: Number(o.disputedAt),
+    resolvedAt: Number(o.resolvedAt),
+  }
+}
+
+export async function readClaimable(address: string): Promise<string> {
+  if (!client) return '0'
+  return units(await client.readContract({ address: ADDRESS as Hex, abi, functionName: 'claimableOf', args: [address as Hex] }))
+}
+
+let timeouts: { release: number; dispute: number } | null = null
+export async function readTimeouts(): Promise<{ release: number; dispute: number } | null> {
+  if (!client) return null
+  if (timeouts) return timeouts
+  const [release, dispute] = await Promise.all([
+    client.readContract({ address: ADDRESS as Hex, abi, functionName: 'releaseTimeout' }),
+    client.readContract({ address: ADDRESS as Hex, abi, functionName: 'disputeTimeout' }),
+  ])
+  timeouts = { release: Number(release), dispute: Number(dispute) }
+  return timeouts
 }

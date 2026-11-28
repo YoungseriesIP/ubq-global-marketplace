@@ -11,7 +11,7 @@ import {
 } from './auth'
 import { wallet, circleConfigured, DEFAULT_CHAIN_ID } from './wallet'
 import { requireChain } from '../src/onchain-facts'
-import { payments } from './sec/payRoutes'
+import { escrowMode, payments } from './sec/payRoutes'
 import { security } from './sec/userRoutes'
 import { staff } from './sec/staffRoutes'
 import { emailAuth, emailLoginReady } from './sec/emailAuth'
@@ -39,6 +39,7 @@ api.get('/config', (c) =>
     emailLogin: emailLoginReady() ? 'own' : 'circle',
     escrowAddress: process.env.VITE_ESCROW_ADDRESS ?? null,
     marketplace: { enabled: marketplace.enabled, address: marketplace.address || null },
+    escrowMode: escrowMode(),
     chainId: DEFAULT_CHAIN_ID,
   }),
 )
@@ -422,6 +423,11 @@ api.get('/orders/mine', requireAuth, async (c) => {
       txHash: o.tx_hash,
       status: o.status,
       verifiedNote: o.verify_note,
+      escrow: o.escrow === 1,
+      onchainOrderId: o.onchain_order_id,
+      buyer: o.buyer,
+      seller: o.seller,
+      fundedAt: o.funded_at ? Number(o.funded_at) : null,
       createdAt: new Date(Number(o.created_at)).toISOString(),
     })),
   })

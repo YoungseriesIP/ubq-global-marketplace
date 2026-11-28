@@ -4,7 +4,7 @@ import { Hono } from 'hono'
 import type { Hex } from 'viem'
 import { addr, rateLimit, requireAuth, type AuthEnv } from '../auth'
 import { exec, one, type ListingRow, type UserRow } from '../db'
-import { anchoredAt, anchoredPriceUnits, clearSellerCache, marketplace, readSeller } from './marketplaceChain'
+import { anchoredAt, anchoredPriceUnits, clearSellerCache, marketplace, readClaimable, readSeller, readTimeouts } from './marketplaceChain'
 import { listingContentHash, listingLocalId, priceToUnits, sellerProfileHash, type ListingFingerprintInput } from './proofs'
 import { audit } from './audit'
 
@@ -22,9 +22,23 @@ export const fingerprintOf = (l: ListingRow): ListingFingerprintInput => ({
   imageUrl: l.image_url,
 })
 
-chainApi.get('/marketplace', (c) =>
-  c.json({ enabled: marketplace.enabled, address: marketplace.address || null, chainId: marketplace.chainId, explorerBase: marketplace.explorerBase }),
-)
+chainApi.get('/marketplace', async (c) => {
+  const timeouts = marketplace.enabled ? await readTimeouts().catch(() => null) : null
+  return c.json({
+    enabled: marketplace.enabled, address: marketplace.address || null, chainId: marketplace.chainId, explorerBase: marketplace.explorerBase,
+    releaseTimeoutSeconds: timeouts?.release ?? null, disputeTimeoutSeconds: timeouts?.dispute ?? null,
+  })
+})
+
+// The signed-in user's own earnings held by the contract, ready to withdraw.
+chainApi.get('/claimable', requireAuth, rateLimit('claimable', 60, 60_000), async (c) => {
+  if (!marketplace.enabled) return c.json({ enabled: false, claimableUsdc: '0' })
+  try {
+    return c.json({ enabled: true, claimableUsdc: await readClaimable(c.get('user').address) })
+  } catch {
+    return c.json({ enabled: true, unavailable: true, claimableUsdc: '0' })
+  }
+})
 
 // Public: anyone can see a seller's onchain record.
 chainApi.get('/seller/:address', rateLimit('seller-read', 120, 60_000), async (c) => {

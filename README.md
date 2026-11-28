@@ -48,6 +48,7 @@ Set these in `.env`. Never commit it.
 - `VITE_DEFAULT_CHAIN_ID`: chain used for payments, defaults to Arc Testnet (optional).
 - `DATABASE_URL`: Postgres connection string (Neon). Required. Keep it secret and server-side only.
 - `SMTP_USER`, `SMTP_PASS`: the mail account that sends sign-in codes (for Gmail, a 16-character app password). Server-side secrets. `SMTP_HOST` (default smtp.gmail.com), `SMTP_PORT` (default 587) and `SMTP_FROM` are optional.
+- `ESCROW_MODE`: optional. `optional` (default) holds payment in the marketplace contract when a listing has a current onchain proof and uses direct payment otherwise; `required` allows escrow only; `off` keeps direct payments only.
 - `MARKETPLACE_ADDRESS`: optional. Address of the UbqMarketplace contract. Defaults to the Arc Testnet deployment.
 - `CHAIN_RPC_URL`: optional. Overrides the network address the server reads the contract from.
 - `VITE_WALLETCONNECT_PROJECT_ID`: optional free project id from cloud.reown.com. Turns on a WalletConnect option so phone wallets without a browser extension can connect.
@@ -77,6 +78,7 @@ Circle Console setup for email and Google sign-in: configure email (SMTP) and th
 - Listings with prohibited wording, or reported by three people, are held for human review. Account restrictions from automatic checks last one day and can be appealed.
 - Sellers can edit a listing (price, wording, photo) until someone pays; photos can be taken or chosen on the phone and are shrunk automatically.
 - A paid item leaves the shelf (sold), an item with a payment still being confirmed is held, and a payment that never confirms puts it back on sale after six hours.
+- Buyers can pay into escrow held by the marketplace contract, confirm delivery to pay the seller, and sellers can refund, collect after the waiting period and withdraw their earnings.
 - Sellers can record a fingerprint and price of each listing in the marketplace smart contract (an "onchain proof"), and every seller's public record (sales, rating, disputes) is read from the contract.
 - A "Get free test USDC" screen opens Circle's public faucet with the user's address copied and shows the balance arriving.
 - Wallet sign-in lists every wallet found in the browser (MetaMask, Tabby, Rabby, Coinbase and others) and signs in with one tap, with plain-language errors.

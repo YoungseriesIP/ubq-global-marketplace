@@ -59,3 +59,13 @@ export const priceToUnits = (priceUsdc: string, decimals: number): bigint => par
 /** Fingerprint of a seller's public profile text. Never empty, because the contract rejects a zero hash. */
 export const sellerProfileHash = (address: string, shopName: string, bio: string): Hex =>
   keccak256(toBytes(JSON.stringify({ format: 'ubq-seller-v1', seller: clean(address).toLowerCase(), shop: clean(shopName), bio: clean(bio) })))
+
+/** The contract's order id for one of our order uuids. */
+export function orderIdHex(orderUuid: string): Hex {
+  return keccak256(toBytes(`ubq-order:${orderUuid}`))
+}
+
+/** Same derivation as the contract's orderKey(buyer, seller, orderId). */
+export function orderKeyOf(buyer: string, seller: string, orderId: Hex): Hex {
+  return keccak256(encodeAbiParameters([{ type: 'address' }, { type: 'address' }, { type: 'bytes32' }], [buyer as Hex, seller as Hex, orderId]))
+}
