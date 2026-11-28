@@ -7,6 +7,7 @@ import { NeedsSignInError, useUsdcBalance, useWalletActions } from '@/auth/payme
 import { useCurrency } from '@/lib/currency'
 import { api, ApiError } from '@/lib/api'
 import { FaucetModal } from './FaucetModal'
+import { SellerBadge } from './SellerBadge'
 import type { Listing } from '../types'
 
 interface BuyModalProps {
@@ -212,6 +213,15 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
                       {listing.sellerTrust.verifiedSales} verified {listing.sellerTrust.verifiedSales === 1 ? 'sale' : 'sales'}
                     </span>
                   </div>
+                )}
+                <div className="mt-2"><SellerBadge address={listing.sellerAddress} compact /></div>
+                {listing.proof?.anchored && (
+                  <p className="text-[11px] mt-2" style={{ color: listing.proof.current ? 'var(--success)' : '#92400e' }}>
+                    {listing.proof.current ? 'The seller recorded this exact listing and price onchain.' : 'The seller changed this listing after recording its proof.'}
+                    {listing.proof.tx && (
+                      <> <a href={buildTxExplorerUrl(listing.chainId, listing.proof.tx)} target="_blank" rel="noopener noreferrer" className="underline">View proof</a></>
+                    )}
+                  </p>
                 )}
               </div>
 

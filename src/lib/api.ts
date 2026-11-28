@@ -69,6 +69,7 @@ export interface ServerConfig {
   googleClientId: string | null
   emailLogin?: 'own' | 'circle'
   escrowAddress: string | null
+  marketplace?: { enabled: boolean; address: string | null }
   chainId: number
 }
 
@@ -88,6 +89,7 @@ export interface ApiListing {
   sellerTrust?: { emailVerified: boolean; verifiedSales: number; complaints: number; trusted: boolean }
   imageUrl: string | null
   status?: string
+  proof?: { anchored: boolean; current: boolean; anchoredAt: number | null; tx: string | null }
   createdAt: string
 }
 
@@ -124,6 +126,7 @@ export function toListing(a: ApiListing): Listing {
     isDemo: a.isDemo,
     sellerTrust: a.sellerTrust,
     status: a.status as Listing['status'],
+    proof: a.proof,
     imageUrl: a.imageUrl ?? undefined,
     createdAt: new Date(a.createdAt),
   }

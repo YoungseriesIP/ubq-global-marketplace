@@ -20,7 +20,8 @@
     "test:unit": "bun test server tests",
     "test:security": "bun run tests/security-live.ts",
     "test:email": "bun run tests/email-live.ts",
-    "test:listings": "bun run tests/listing-live.ts"
+    "test:listings": "bun run tests/listing-live.ts",
+    "test:chain": "bun run tests/chain-live.ts"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.18.0",

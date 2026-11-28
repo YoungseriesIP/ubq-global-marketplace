@@ -46,6 +46,796 @@ var __export = (target, all) => {
 var __esm = (fn, res) => () => (fn && (res = fn(fn = 0)), res);
 var __require = /* @__PURE__ */ createRequire(import.meta.url);
 
+// node_modules/viem/node_modules/abitype/dist/esm/regex.js
+function execTyped(regex, string) {
+  const match2 = regex.exec(string);
+  return match2?.groups;
+}
+var bytesRegex, integerRegex, isTupleRegex;
+var init_regex = __esm(() => {
+  bytesRegex = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
+  integerRegex = /^u?int(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
+  isTupleRegex = /^\(.+?\).*?$/;
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/formatAbiParameter.js
+function formatAbiParameter(abiParameter) {
+  let type = abiParameter.type;
+  if (tupleRegex.test(abiParameter.type) && "components" in abiParameter) {
+    type = "(";
+    const length = abiParameter.components.length;
+    for (let i = 0;i < length; i++) {
+      const component = abiParameter.components[i];
+      type += formatAbiParameter(component);
+      if (i < length - 1)
+        type += ", ";
+    }
+    const result = execTyped(tupleRegex, abiParameter.type);
+    type += `)${result?.array || ""}`;
+    return formatAbiParameter({
+      ...abiParameter,
+      type
+    });
+  }
+  if ("indexed" in abiParameter && abiParameter.indexed)
+    type = `${type} indexed`;
+  if (abiParameter.name)
+    return `${type} ${abiParameter.name}`;
+  return type;
+}
+var tupleRegex;
+var init_formatAbiParameter = __esm(() => {
+  init_regex();
+  tupleRegex = /^tuple(?<array>(\[(\d*)\])*)$/;
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/formatAbiParameters.js
+function formatAbiParameters(abiParameters) {
+  let params = "";
+  const length = abiParameters.length;
+  for (let i = 0;i < length; i++) {
+    const abiParameter = abiParameters[i];
+    params += formatAbiParameter(abiParameter);
+    if (i !== length - 1)
+      params += ", ";
+  }
+  return params;
+}
+var init_formatAbiParameters = __esm(() => {
+  init_formatAbiParameter();
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/formatAbiItem.js
+function formatAbiItem(abiItem) {
+  if (abiItem.type === "function")
+    return `function ${abiItem.name}(${formatAbiParameters(abiItem.inputs)})${abiItem.stateMutability && abiItem.stateMutability !== "nonpayable" ? ` ${abiItem.stateMutability}` : ""}${abiItem.outputs?.length ? ` returns (${formatAbiParameters(abiItem.outputs)})` : ""}`;
+  if (abiItem.type === "event")
+    return `event ${abiItem.name}(${formatAbiParameters(abiItem.inputs)})`;
+  if (abiItem.type === "error")
+    return `error ${abiItem.name}(${formatAbiParameters(abiItem.inputs)})`;
+  if (abiItem.type === "constructor")
+    return `constructor(${formatAbiParameters(abiItem.inputs)})${abiItem.stateMutability === "payable" ? " payable" : ""}`;
+  if (abiItem.type === "fallback")
+    return `fallback() external${abiItem.stateMutability === "payable" ? " payable" : ""}`;
+  return "receive() external payable";
+}
+var init_formatAbiItem = __esm(() => {
+  init_formatAbiParameters();
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/signatures.js
+function isErrorSignature(signature) {
+  return errorSignatureRegex.test(signature);
+}
+function execErrorSignature(signature) {
+  return execTyped(errorSignatureRegex, signature);
+}
+function isEventSignature(signature) {
+  return eventSignatureRegex.test(signature);
+}
+function execEventSignature(signature) {
+  return execTyped(eventSignatureRegex, signature);
+}
+function isFunctionSignature(signature) {
+  return functionSignatureRegex.test(signature);
+}
+function execFunctionSignature(signature) {
+  return execTyped(functionSignatureRegex, signature);
+}
+function isStructSignature(signature) {
+  return structSignatureRegex.test(signature);
+}
+function execStructSignature(signature) {
+  return execTyped(structSignatureRegex, signature);
+}
+function isConstructorSignature(signature) {
+  return constructorSignatureRegex.test(signature);
+}
+function execConstructorSignature(signature) {
+  return execTyped(constructorSignatureRegex, signature);
+}
+function isFallbackSignature(signature) {
+  return fallbackSignatureRegex.test(signature);
+}
+function execFallbackSignature(signature) {
+  return execTyped(fallbackSignatureRegex, signature);
+}
+function isReceiveSignature(signature) {
+  return receiveSignatureRegex.test(signature);
+}
+var errorSignatureRegex, eventSignatureRegex, functionSignatureRegex, structSignatureRegex, constructorSignatureRegex, fallbackSignatureRegex, receiveSignatureRegex, modifiers, eventModifiers, functionModifiers;
+var init_signatures = __esm(() => {
+  init_regex();
+  errorSignatureRegex = /^error (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
+  eventSignatureRegex = /^event (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
+  functionSignatureRegex = /^function (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)(?: (?<scope>external|public{1}))?(?: (?<stateMutability>pure|view|nonpayable|payable{1}))?(?: returns\s?\((?<returns>.*?)\))?$/;
+  structSignatureRegex = /^struct (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*) \{(?<properties>.*?)\}$/;
+  constructorSignatureRegex = /^constructor\((?<parameters>.*?)\)(?:\s(?<stateMutability>payable{1}))?$/;
+  fallbackSignatureRegex = /^fallback\(\) external(?:\s(?<stateMutability>payable{1}))?$/;
+  receiveSignatureRegex = /^receive\(\) external payable$/;
+  modifiers = new Set([
+    "memory",
+    "indexed",
+    "storage",
+    "calldata"
+  ]);
+  eventModifiers = new Set(["indexed"]);
+  functionModifiers = new Set([
+    "calldata",
+    "memory",
+    "storage"
+  ]);
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/version.js
+var version = "1.2.3";
+
+// node_modules/viem/node_modules/abitype/dist/esm/errors.js
+var BaseError;
+var init_errors = __esm(() => {
+  BaseError = class BaseError extends Error {
+    constructor(shortMessage, args = {}) {
+      const details = args.cause instanceof BaseError ? args.cause.details : args.cause?.message ? args.cause.message : args.details;
+      const docsPath = args.cause instanceof BaseError ? args.cause.docsPath || args.docsPath : args.docsPath;
+      const message = [
+        shortMessage || "An error occurred.",
+        "",
+        ...args.metaMessages ? [...args.metaMessages, ""] : [],
+        ...docsPath ? [`Docs: https://abitype.dev${docsPath}`] : [],
+        ...details ? [`Details: ${details}`] : [],
+        `Version: abitype@${version}`
+      ].join(`
+`);
+      super(message);
+      Object.defineProperty(this, "details", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: undefined
+      });
+      Object.defineProperty(this, "docsPath", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: undefined
+      });
+      Object.defineProperty(this, "metaMessages", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: undefined
+      });
+      Object.defineProperty(this, "shortMessage", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: undefined
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "AbiTypeError"
+      });
+      if (args.cause)
+        this.cause = args.cause;
+      this.details = details;
+      this.docsPath = docsPath;
+      this.metaMessages = args.metaMessages;
+      this.shortMessage = shortMessage;
+    }
+  };
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
+var UnknownTypeError, UnknownSolidityTypeError;
+var init_abiItem = __esm(() => {
+  init_errors();
+  UnknownTypeError = class UnknownTypeError extends BaseError {
+    constructor({ type }) {
+      super("Unknown type.", {
+        metaMessages: [
+          `Type "${type}" is not a valid ABI type. Perhaps you forgot to include a struct signature?`
+        ]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "UnknownTypeError"
+      });
+    }
+  };
+  UnknownSolidityTypeError = class UnknownSolidityTypeError extends BaseError {
+    constructor({ type }) {
+      super("Unknown type.", {
+        metaMessages: [`Type "${type}" is not a valid ABI type.`]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "UnknownSolidityTypeError"
+      });
+    }
+  };
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
+var InvalidParameterError, SolidityProtectedKeywordError, InvalidModifierError, InvalidFunctionModifierError, InvalidAbiTypeParameterError;
+var init_abiParameter = __esm(() => {
+  init_errors();
+  InvalidParameterError = class InvalidParameterError extends BaseError {
+    constructor({ param }) {
+      super("Invalid ABI parameter.", {
+        details: param
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "InvalidParameterError"
+      });
+    }
+  };
+  SolidityProtectedKeywordError = class SolidityProtectedKeywordError extends BaseError {
+    constructor({ param, name }) {
+      super("Invalid ABI parameter.", {
+        details: param,
+        metaMessages: [
+          `"${name}" is a protected Solidity keyword. More info: https://docs.soliditylang.org/en/latest/cheatsheet.html`
+        ]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "SolidityProtectedKeywordError"
+      });
+    }
+  };
+  InvalidModifierError = class InvalidModifierError extends BaseError {
+    constructor({ param, type, modifier }) {
+      super("Invalid ABI parameter.", {
+        details: param,
+        metaMessages: [
+          `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`
+        ]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "InvalidModifierError"
+      });
+    }
+  };
+  InvalidFunctionModifierError = class InvalidFunctionModifierError extends BaseError {
+    constructor({ param, type, modifier }) {
+      super("Invalid ABI parameter.", {
+        details: param,
+        metaMessages: [
+          `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`,
+          `Data location can only be specified for array, struct, or mapping types, but "${modifier}" was given.`
+        ]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "InvalidFunctionModifierError"
+      });
+    }
+  };
+  InvalidAbiTypeParameterError = class InvalidAbiTypeParameterError extends BaseError {
+    constructor({ abiParameter }) {
+      super("Invalid ABI parameter.", {
+        details: JSON.stringify(abiParameter, null, 2),
+        metaMessages: ["ABI parameter type is invalid."]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "InvalidAbiTypeParameterError"
+      });
+    }
+  };
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/signature.js
+var InvalidSignatureError, UnknownSignatureError, InvalidStructSignatureError;
+var init_signature = __esm(() => {
+  init_errors();
+  InvalidSignatureError = class InvalidSignatureError extends BaseError {
+    constructor({ signature, type }) {
+      super(`Invalid ${type} signature.`, {
+        details: signature
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "InvalidSignatureError"
+      });
+    }
+  };
+  UnknownSignatureError = class UnknownSignatureError extends BaseError {
+    constructor({ signature }) {
+      super("Unknown signature.", {
+        details: signature
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "UnknownSignatureError"
+      });
+    }
+  };
+  InvalidStructSignatureError = class InvalidStructSignatureError extends BaseError {
+    constructor({ signature }) {
+      super("Invalid struct signature.", {
+        details: signature,
+        metaMessages: ["No properties exist."]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "InvalidStructSignatureError"
+      });
+    }
+  };
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/struct.js
+var CircularReferenceError;
+var init_struct = __esm(() => {
+  init_errors();
+  CircularReferenceError = class CircularReferenceError extends BaseError {
+    constructor({ type }) {
+      super("Circular reference detected.", {
+        metaMessages: [`Struct "${type}" is a circular reference.`]
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "CircularReferenceError"
+      });
+    }
+  };
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
+var InvalidParenthesisError;
+var init_splitParameters = __esm(() => {
+  init_errors();
+  InvalidParenthesisError = class InvalidParenthesisError extends BaseError {
+    constructor({ current, depth }) {
+      super("Unbalanced parentheses.", {
+        metaMessages: [
+          `"${current.trim()}" has too many ${depth > 0 ? "opening" : "closing"} parentheses.`
+        ],
+        details: `Depth "${depth}"`
+      });
+      Object.defineProperty(this, "name", {
+        enumerable: true,
+        configurable: true,
+        writable: true,
+        value: "InvalidParenthesisError"
+      });
+    }
+  };
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/cache.js
+function getParameterCacheKey(param, type, structs) {
+  let structKey = "";
+  if (structs)
+    for (const struct of Object.entries(structs)) {
+      if (!struct)
+        continue;
+      let propertyKey = "";
+      for (const property of struct[1]) {
+        propertyKey += `[${property.type}${property.name ? `:${property.name}` : ""}]`;
+      }
+      structKey += `(${struct[0]}{${propertyKey}})`;
+    }
+  if (type)
+    return `${type}:${param}${structKey}`;
+  return `${param}${structKey}`;
+}
+var parameterCache;
+var init_cache = __esm(() => {
+  parameterCache = new Map([
+    ["address", { type: "address" }],
+    ["bool", { type: "bool" }],
+    ["bytes", { type: "bytes" }],
+    ["bytes32", { type: "bytes32" }],
+    ["int", { type: "int256" }],
+    ["int256", { type: "int256" }],
+    ["string", { type: "string" }],
+    ["uint", { type: "uint256" }],
+    ["uint8", { type: "uint8" }],
+    ["uint16", { type: "uint16" }],
+    ["uint24", { type: "uint24" }],
+    ["uint32", { type: "uint32" }],
+    ["uint64", { type: "uint64" }],
+    ["uint96", { type: "uint96" }],
+    ["uint112", { type: "uint112" }],
+    ["uint160", { type: "uint160" }],
+    ["uint192", { type: "uint192" }],
+    ["uint256", { type: "uint256" }],
+    ["address owner", { type: "address", name: "owner" }],
+    ["address to", { type: "address", name: "to" }],
+    ["bool approved", { type: "bool", name: "approved" }],
+    ["bytes _data", { type: "bytes", name: "_data" }],
+    ["bytes data", { type: "bytes", name: "data" }],
+    ["bytes signature", { type: "bytes", name: "signature" }],
+    ["bytes32 hash", { type: "bytes32", name: "hash" }],
+    ["bytes32 r", { type: "bytes32", name: "r" }],
+    ["bytes32 root", { type: "bytes32", name: "root" }],
+    ["bytes32 s", { type: "bytes32", name: "s" }],
+    ["string name", { type: "string", name: "name" }],
+    ["string symbol", { type: "string", name: "symbol" }],
+    ["string tokenURI", { type: "string", name: "tokenURI" }],
+    ["uint tokenId", { type: "uint256", name: "tokenId" }],
+    ["uint8 v", { type: "uint8", name: "v" }],
+    ["uint256 balance", { type: "uint256", name: "balance" }],
+    ["uint256 tokenId", { type: "uint256", name: "tokenId" }],
+    ["uint256 value", { type: "uint256", name: "value" }],
+    [
+      "event:address indexed from",
+      { type: "address", name: "from", indexed: true }
+    ],
+    ["event:address indexed to", { type: "address", name: "to", indexed: true }],
+    [
+      "event:uint indexed tokenId",
+      { type: "uint256", name: "tokenId", indexed: true }
+    ],
+    [
+      "event:uint256 indexed tokenId",
+      { type: "uint256", name: "tokenId", indexed: true }
+    ]
+  ]);
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/utils.js
+function parseSignature(signature, structs = {}) {
+  if (isFunctionSignature(signature))
+    return parseFunctionSignature(signature, structs);
+  if (isEventSignature(signature))
+    return parseEventSignature(signature, structs);
+  if (isErrorSignature(signature))
+    return parseErrorSignature(signature, structs);
+  if (isConstructorSignature(signature))
+    return parseConstructorSignature(signature, structs);
+  if (isFallbackSignature(signature))
+    return parseFallbackSignature(signature);
+  if (isReceiveSignature(signature))
+    return {
+      type: "receive",
+      stateMutability: "payable"
+    };
+  throw new UnknownSignatureError({ signature });
+}
+function parseFunctionSignature(signature, structs = {}) {
+  const match2 = execFunctionSignature(signature);
+  if (!match2)
+    throw new InvalidSignatureError({ signature, type: "function" });
+  const inputParams = splitParameters(match2.parameters);
+  const inputs = [];
+  const inputLength = inputParams.length;
+  for (let i = 0;i < inputLength; i++) {
+    inputs.push(parseAbiParameter(inputParams[i], {
+      modifiers: functionModifiers,
+      structs,
+      type: "function"
+    }));
+  }
+  const outputs = [];
+  if (match2.returns) {
+    const outputParams = splitParameters(match2.returns);
+    const outputLength = outputParams.length;
+    for (let i = 0;i < outputLength; i++) {
+      outputs.push(parseAbiParameter(outputParams[i], {
+        modifiers: functionModifiers,
+        structs,
+        type: "function"
+      }));
+    }
+  }
+  return {
+    name: match2.name,
+    type: "function",
+    stateMutability: match2.stateMutability ?? "nonpayable",
+    inputs,
+    outputs
+  };
+}
+function parseEventSignature(signature, structs = {}) {
+  const match2 = execEventSignature(signature);
+  if (!match2)
+    throw new InvalidSignatureError({ signature, type: "event" });
+  const params = splitParameters(match2.parameters);
+  const abiParameters = [];
+  const length = params.length;
+  for (let i = 0;i < length; i++)
+    abiParameters.push(parseAbiParameter(params[i], {
+      modifiers: eventModifiers,
+      structs,
+      type: "event"
+    }));
+  return { name: match2.name, type: "event", inputs: abiParameters };
+}
+function parseErrorSignature(signature, structs = {}) {
+  const match2 = execErrorSignature(signature);
+  if (!match2)
+    throw new InvalidSignatureError({ signature, type: "error" });
+  const params = splitParameters(match2.parameters);
+  const abiParameters = [];
+  const length = params.length;
+  for (let i = 0;i < length; i++)
+    abiParameters.push(parseAbiParameter(params[i], { structs, type: "error" }));
+  return { name: match2.name, type: "error", inputs: abiParameters };
+}
+function parseConstructorSignature(signature, structs = {}) {
+  const match2 = execConstructorSignature(signature);
+  if (!match2)
+    throw new InvalidSignatureError({ signature, type: "constructor" });
+  const params = splitParameters(match2.parameters);
+  const abiParameters = [];
+  const length = params.length;
+  for (let i = 0;i < length; i++)
+    abiParameters.push(parseAbiParameter(params[i], { structs, type: "constructor" }));
+  return {
+    type: "constructor",
+    stateMutability: match2.stateMutability ?? "nonpayable",
+    inputs: abiParameters
+  };
+}
+function parseFallbackSignature(signature) {
+  const match2 = execFallbackSignature(signature);
+  if (!match2)
+    throw new InvalidSignatureError({ signature, type: "fallback" });
+  return {
+    type: "fallback",
+    stateMutability: match2.stateMutability ?? "nonpayable"
+  };
+}
+function parseAbiParameter(param, options) {
+  const parameterCacheKey = getParameterCacheKey(param, options?.type, options?.structs);
+  if (parameterCache.has(parameterCacheKey))
+    return parameterCache.get(parameterCacheKey);
+  const isTuple = isTupleRegex.test(param);
+  const match2 = execTyped(isTuple ? abiParameterWithTupleRegex : abiParameterWithoutTupleRegex, param);
+  if (!match2)
+    throw new InvalidParameterError({ param });
+  if (match2.name && isSolidityKeyword(match2.name))
+    throw new SolidityProtectedKeywordError({ param, name: match2.name });
+  const name = match2.name ? { name: match2.name } : {};
+  const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
+  const structs = options?.structs ?? {};
+  let type;
+  let components = {};
+  if (isTuple) {
+    type = "tuple";
+    const params = splitParameters(match2.type);
+    const components_ = [];
+    const length = params.length;
+    for (let i = 0;i < length; i++) {
+      components_.push(parseAbiParameter(params[i], { structs }));
+    }
+    components = { components: components_ };
+  } else if (match2.type in structs) {
+    type = "tuple";
+    components = { components: structs[match2.type] };
+  } else if (dynamicIntegerRegex.test(match2.type)) {
+    type = `${match2.type}256`;
+  } else if (match2.type === "address payable") {
+    type = "address";
+  } else {
+    type = match2.type;
+    if (!(options?.type === "struct") && !isSolidityType(type))
+      throw new UnknownSolidityTypeError({ type });
+  }
+  if (match2.modifier) {
+    if (!options?.modifiers?.has?.(match2.modifier))
+      throw new InvalidModifierError({
+        param,
+        type: options?.type,
+        modifier: match2.modifier
+      });
+    if (functionModifiers.has(match2.modifier) && !isValidDataLocation(type, !!match2.array))
+      throw new InvalidFunctionModifierError({
+        param,
+        type: options?.type,
+        modifier: match2.modifier
+      });
+  }
+  const abiParameter = {
+    type: `${type}${match2.array ?? ""}`,
+    ...name,
+    ...indexed,
+    ...components
+  };
+  parameterCache.set(parameterCacheKey, abiParameter);
+  return abiParameter;
+}
+function splitParameters(params, result = [], current = "", depth = 0) {
+  const length = params.trim().length;
+  for (let i = 0;i < length; i++) {
+    const char = params[i];
+    const tail = params.slice(i + 1);
+    switch (char) {
+      case ",":
+        return depth === 0 ? splitParameters(tail, [...result, current.trim()]) : splitParameters(tail, result, `${current}${char}`, depth);
+      case "(":
+        return splitParameters(tail, result, `${current}${char}`, depth + 1);
+      case ")":
+        return splitParameters(tail, result, `${current}${char}`, depth - 1);
+      default:
+        return splitParameters(tail, result, `${current}${char}`, depth);
+    }
+  }
+  if (current === "")
+    return result;
+  if (depth !== 0)
+    throw new InvalidParenthesisError({ current, depth });
+  result.push(current.trim());
+  return result;
+}
+function isSolidityType(type) {
+  return type === "address" || type === "bool" || type === "function" || type === "string" || bytesRegex.test(type) || integerRegex.test(type);
+}
+function isSolidityKeyword(name) {
+  return name === "address" || name === "bool" || name === "function" || name === "string" || name === "tuple" || bytesRegex.test(name) || integerRegex.test(name) || protectedKeywordsRegex.test(name);
+}
+function isValidDataLocation(type, isArray) {
+  return isArray || type === "bytes" || type === "string" || type === "tuple";
+}
+var abiParameterWithoutTupleRegex, abiParameterWithTupleRegex, dynamicIntegerRegex, protectedKeywordsRegex;
+var init_utils = __esm(() => {
+  init_regex();
+  init_abiItem();
+  init_abiParameter();
+  init_signature();
+  init_splitParameters();
+  init_cache();
+  init_signatures();
+  abiParameterWithoutTupleRegex = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
+  abiParameterWithTupleRegex = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
+  dynamicIntegerRegex = /^u?int$/;
+  protectedKeywordsRegex = /^(?:after|alias|anonymous|apply|auto|byte|calldata|case|catch|constant|copyof|default|defined|error|event|external|false|final|function|immutable|implements|in|indexed|inline|internal|let|mapping|match|memory|mutable|null|of|override|partial|private|promise|public|pure|reference|relocatable|return|returns|sizeof|static|storage|struct|super|supports|switch|this|true|try|typedef|typeof|var|view|virtual)$/;
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/structs.js
+function parseStructs(signatures) {
+  const shallowStructs = {};
+  const signaturesLength = signatures.length;
+  for (let i = 0;i < signaturesLength; i++) {
+    const signature = signatures[i];
+    if (!isStructSignature(signature))
+      continue;
+    const match2 = execStructSignature(signature);
+    if (!match2)
+      throw new InvalidSignatureError({ signature, type: "struct" });
+    const properties = match2.properties.split(";");
+    const components = [];
+    const propertiesLength = properties.length;
+    for (let k = 0;k < propertiesLength; k++) {
+      const property = properties[k];
+      const trimmed = property.trim();
+      if (!trimmed)
+        continue;
+      const abiParameter = parseAbiParameter(trimmed, {
+        type: "struct"
+      });
+      components.push(abiParameter);
+    }
+    if (!components.length)
+      throw new InvalidStructSignatureError({ signature });
+    shallowStructs[match2.name] = components;
+  }
+  const resolvedStructs = {};
+  const entries = Object.entries(shallowStructs);
+  const entriesLength = entries.length;
+  for (let i = 0;i < entriesLength; i++) {
+    const [name, parameters] = entries[i];
+    resolvedStructs[name] = resolveStructs(parameters, shallowStructs);
+  }
+  return resolvedStructs;
+}
+function resolveStructs(abiParameters = [], structs = {}, ancestors = new Set) {
+  const components = [];
+  const length = abiParameters.length;
+  for (let i = 0;i < length; i++) {
+    const abiParameter = abiParameters[i];
+    const isTuple = isTupleRegex.test(abiParameter.type);
+    if (isTuple)
+      components.push(abiParameter);
+    else {
+      const match2 = execTyped(typeWithoutTupleRegex, abiParameter.type);
+      if (!match2?.type)
+        throw new InvalidAbiTypeParameterError({ abiParameter });
+      const { array, type } = match2;
+      if (type in structs) {
+        if (ancestors.has(type))
+          throw new CircularReferenceError({ type });
+        components.push({
+          ...abiParameter,
+          type: `tuple${array ?? ""}`,
+          components: resolveStructs(structs[type], structs, new Set([...ancestors, type]))
+        });
+      } else {
+        if (isSolidityType(type))
+          components.push(abiParameter);
+        else
+          throw new UnknownTypeError({ type });
+      }
+    }
+  }
+  return components;
+}
+var typeWithoutTupleRegex;
+var init_structs = __esm(() => {
+  init_regex();
+  init_abiItem();
+  init_abiParameter();
+  init_signature();
+  init_struct();
+  init_signatures();
+  init_utils();
+  typeWithoutTupleRegex = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*)(?<array>(?:\[\d*?\])+?)?$/;
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/human-readable/parseAbi.js
+function parseAbi(signatures) {
+  const structs = parseStructs(signatures);
+  const abi = [];
+  const length = signatures.length;
+  for (let i = 0;i < length; i++) {
+    const signature = signatures[i];
+    if (isStructSignature(signature))
+      continue;
+    abi.push(parseSignature(signature, structs));
+  }
+  return abi;
+}
+var init_parseAbi = __esm(() => {
+  init_signatures();
+  init_structs();
+  init_utils();
+});
+
+// node_modules/viem/node_modules/abitype/dist/esm/exports/index.js
+var init_exports = __esm(() => {
+  init_formatAbiItem();
+  init_parseAbi();
+});
+
 // node_modules/viem/_esm/accounts/utils/parseAccount.js
 function parseAccount(account) {
   if (typeof account === "string")
@@ -598,7 +1388,7 @@ var init_abis = __esm(() => {
 });
 
 // node_modules/viem/_esm/utils/abi/formatAbiItem.js
-function formatAbiItem(abiItem, { includeName = false } = {}) {
+function formatAbiItem2(abiItem, { includeName = false } = {}) {
   if (abiItem.type !== "function" && abiItem.type !== "event" && abiItem.type !== "error")
     throw new InvalidDefinitionTypeError(abiItem.type);
   return `${abiItem.name}(${formatAbiParams(abiItem.inputs, { includeName })})`;
@@ -614,7 +1404,7 @@ function formatAbiParam(param, { includeName }) {
   }
   return param.type + (includeName && param.name ? ` ${param.name}` : "");
 }
-var init_formatAbiItem = __esm(() => {
+var init_formatAbiItem2 = __esm(() => {
   init_abi();
 });
 
@@ -636,7 +1426,7 @@ function size2(value) {
 var init_size = () => {};
 
 // node_modules/viem/_esm/errors/version.js
-var version = "2.57.5";
+var version2 = "2.57.5";
 
 // node_modules/viem/_esm/errors/base.js
 function walk(err, fn) {
@@ -646,23 +1436,23 @@ function walk(err, fn) {
     return walk(err.cause, fn);
   return fn ? null : err;
 }
-var errorConfig, BaseError;
+var errorConfig, BaseError3;
 var init_base = __esm(() => {
   errorConfig = {
     getDocsUrl: ({ docsBaseUrl, docsPath = "", docsSlug }) => docsPath ? `${docsBaseUrl ?? "https://viem.sh"}${docsPath}${docsSlug ? `#${docsSlug}` : ""}` : undefined,
-    version: `viem@${version}`
+    version: `viem@${version2}`
   };
-  BaseError = class BaseError extends Error {
+  BaseError3 = class BaseError3 extends Error {
     constructor(shortMessage, args = {}) {
       const details = (() => {
-        if (args.cause instanceof BaseError)
+        if (args.cause instanceof BaseError3)
           return args.cause.details;
         if (args.cause?.message)
           return args.cause.message;
         return args.details;
       })();
       const docsPath = (() => {
-        if (args.cause instanceof BaseError)
+        if (args.cause instanceof BaseError3)
           return args.cause.docsPath || args.docsPath;
         return args.docsPath;
       })();
@@ -718,7 +1508,7 @@ var init_base = __esm(() => {
       this.metaMessages = args.metaMessages;
       this.name = args.name ?? this.name;
       this.shortMessage = shortMessage;
-      this.version = version;
+      this.version = version2;
     }
     walk(fn) {
       return walk(this, fn);
@@ -729,10 +1519,10 @@ var init_base = __esm(() => {
 // node_modules/viem/_esm/errors/abi.js
 var AbiConstructorNotFoundError, AbiConstructorParamsNotFoundError, AbiDecodingDataSizeTooSmallError, AbiDecodingZeroDataError, AbiEncodingArrayLengthMismatchError, AbiEncodingBytesSizeMismatchError, AbiEncodingLengthMismatchError, AbiErrorInputsNotFoundError, AbiErrorNotFoundError, AbiErrorSignatureNotFoundError, AbiEventSignatureEmptyTopicsError, AbiEventSignatureNotFoundError, AbiEventNotFoundError, AbiFunctionNotFoundError, AbiFunctionOutputsNotFoundError, AbiFunctionSignatureNotFoundError, AbiItemAmbiguityError, BytesSizeMismatchError, DecodeLogDataMismatch, DecodeLogTopicsMismatch, InvalidAbiEncodingTypeError, InvalidAbiDecodingTypeError, InvalidArrayError, InvalidDefinitionTypeError;
 var init_abi = __esm(() => {
-  init_formatAbiItem();
+  init_formatAbiItem2();
   init_size();
   init_base();
-  AbiConstructorNotFoundError = class AbiConstructorNotFoundError extends BaseError {
+  AbiConstructorNotFoundError = class AbiConstructorNotFoundError extends BaseError3 {
     constructor({ docsPath }) {
       super([
         "A constructor was not found on the ABI.",
@@ -744,7 +1534,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiConstructorParamsNotFoundError = class AbiConstructorParamsNotFoundError extends BaseError {
+  AbiConstructorParamsNotFoundError = class AbiConstructorParamsNotFoundError extends BaseError3 {
     constructor({ docsPath }) {
       super([
         "Constructor arguments were provided (`args`), but a constructor parameters (`inputs`) were not found on the ABI.",
@@ -756,7 +1546,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiDecodingDataSizeTooSmallError = class AbiDecodingDataSizeTooSmallError extends BaseError {
+  AbiDecodingDataSizeTooSmallError = class AbiDecodingDataSizeTooSmallError extends BaseError3 {
     constructor({ data, params, size: size3 }) {
       super([`Data size of ${size3} bytes is too small for given parameters.`].join(`
 `), {
@@ -789,7 +1579,7 @@ var init_abi = __esm(() => {
       this.size = size3;
     }
   };
-  AbiDecodingZeroDataError = class AbiDecodingZeroDataError extends BaseError {
+  AbiDecodingZeroDataError = class AbiDecodingZeroDataError extends BaseError3 {
     constructor({ cause } = {}) {
       super('Cannot decode zero data ("0x") with ABI parameters.', {
         name: "AbiDecodingZeroDataError",
@@ -797,7 +1587,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiEncodingArrayLengthMismatchError = class AbiEncodingArrayLengthMismatchError extends BaseError {
+  AbiEncodingArrayLengthMismatchError = class AbiEncodingArrayLengthMismatchError extends BaseError3 {
     constructor({ expectedLength, givenLength, type }) {
       super([
         `ABI encoding array length mismatch for type ${type}.`,
@@ -807,12 +1597,12 @@ var init_abi = __esm(() => {
 `), { name: "AbiEncodingArrayLengthMismatchError" });
     }
   };
-  AbiEncodingBytesSizeMismatchError = class AbiEncodingBytesSizeMismatchError extends BaseError {
+  AbiEncodingBytesSizeMismatchError = class AbiEncodingBytesSizeMismatchError extends BaseError3 {
     constructor({ expectedSize, value }) {
       super(`Size of bytes "${value}" (bytes${size2(value)}) does not match expected size (bytes${expectedSize}).`, { name: "AbiEncodingBytesSizeMismatchError" });
     }
   };
-  AbiEncodingLengthMismatchError = class AbiEncodingLengthMismatchError extends BaseError {
+  AbiEncodingLengthMismatchError = class AbiEncodingLengthMismatchError extends BaseError3 {
     constructor({ expectedLength, givenLength }) {
       super([
         "ABI encoding params/values length mismatch.",
@@ -822,7 +1612,7 @@ var init_abi = __esm(() => {
 `), { name: "AbiEncodingLengthMismatchError" });
     }
   };
-  AbiErrorInputsNotFoundError = class AbiErrorInputsNotFoundError extends BaseError {
+  AbiErrorInputsNotFoundError = class AbiErrorInputsNotFoundError extends BaseError3 {
     constructor(errorName, { docsPath }) {
       super([
         `Arguments (\`args\`) were provided to "${errorName}", but "${errorName}" on the ABI does not contain any parameters (\`inputs\`).`,
@@ -835,7 +1625,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiErrorNotFoundError = class AbiErrorNotFoundError extends BaseError {
+  AbiErrorNotFoundError = class AbiErrorNotFoundError extends BaseError3 {
     constructor(errorName, { docsPath } = {}) {
       super([
         `Error ${errorName ? `"${errorName}" ` : ""}not found on ABI.`,
@@ -847,7 +1637,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiErrorSignatureNotFoundError = class AbiErrorSignatureNotFoundError extends BaseError {
+  AbiErrorSignatureNotFoundError = class AbiErrorSignatureNotFoundError extends BaseError3 {
     constructor(signature, { docsPath, cause }) {
       super([
         `Encoded error signature "${signature}" not found on ABI.`,
@@ -868,7 +1658,7 @@ var init_abi = __esm(() => {
       this.signature = signature;
     }
   };
-  AbiEventSignatureEmptyTopicsError = class AbiEventSignatureEmptyTopicsError extends BaseError {
+  AbiEventSignatureEmptyTopicsError = class AbiEventSignatureEmptyTopicsError extends BaseError3 {
     constructor({ docsPath }) {
       super("Cannot extract event signature from empty topics.", {
         docsPath,
@@ -876,7 +1666,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiEventSignatureNotFoundError = class AbiEventSignatureNotFoundError extends BaseError {
+  AbiEventSignatureNotFoundError = class AbiEventSignatureNotFoundError extends BaseError3 {
     constructor(signature, { docsPath }) {
       super([
         `Encoded event signature "${signature}" not found on ABI.`,
@@ -889,7 +1679,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiEventNotFoundError = class AbiEventNotFoundError extends BaseError {
+  AbiEventNotFoundError = class AbiEventNotFoundError extends BaseError3 {
     constructor(eventName, { docsPath } = {}) {
       super([
         `Event ${eventName ? `"${eventName}" ` : ""}not found on ABI.`,
@@ -901,7 +1691,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiFunctionNotFoundError = class AbiFunctionNotFoundError extends BaseError {
+  AbiFunctionNotFoundError = class AbiFunctionNotFoundError extends BaseError3 {
     constructor(functionName, { docsPath } = {}) {
       super([
         `Function ${functionName ? `"${functionName}" ` : ""}not found on ABI.`,
@@ -913,7 +1703,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiFunctionOutputsNotFoundError = class AbiFunctionOutputsNotFoundError extends BaseError {
+  AbiFunctionOutputsNotFoundError = class AbiFunctionOutputsNotFoundError extends BaseError3 {
     constructor(functionName, { docsPath }) {
       super([
         `Function "${functionName}" does not contain any \`outputs\` on ABI.`,
@@ -926,7 +1716,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiFunctionSignatureNotFoundError = class AbiFunctionSignatureNotFoundError extends BaseError {
+  AbiFunctionSignatureNotFoundError = class AbiFunctionSignatureNotFoundError extends BaseError3 {
     constructor(signature, { docsPath }) {
       super([
         `Encoded function signature "${signature}" not found on ABI.`,
@@ -939,12 +1729,12 @@ var init_abi = __esm(() => {
       });
     }
   };
-  AbiItemAmbiguityError = class AbiItemAmbiguityError extends BaseError {
+  AbiItemAmbiguityError = class AbiItemAmbiguityError extends BaseError3 {
     constructor(x, y) {
       super("Found ambiguous types in overloaded ABI items.", {
         metaMessages: [
-          `\`${x.type}\` in \`${formatAbiItem(x.abiItem)}\`, and`,
-          `\`${y.type}\` in \`${formatAbiItem(y.abiItem)}\``,
+          `\`${x.type}\` in \`${formatAbiItem2(x.abiItem)}\`, and`,
+          `\`${y.type}\` in \`${formatAbiItem2(y.abiItem)}\``,
           "",
           "These types encode differently and cannot be distinguished at runtime.",
           "Remove one of the ambiguous items in the ABI."
@@ -953,14 +1743,14 @@ var init_abi = __esm(() => {
       });
     }
   };
-  BytesSizeMismatchError = class BytesSizeMismatchError extends BaseError {
+  BytesSizeMismatchError = class BytesSizeMismatchError extends BaseError3 {
     constructor({ expectedSize, givenSize }) {
       super(`Expected bytes${expectedSize}, got bytes${givenSize}.`, {
         name: "BytesSizeMismatchError"
       });
     }
   };
-  DecodeLogDataMismatch = class DecodeLogDataMismatch extends BaseError {
+  DecodeLogDataMismatch = class DecodeLogDataMismatch extends BaseError3 {
     constructor({ abiItem, data, params, size: size3 }) {
       super([
         `Data size of ${size3} bytes is too small for non-indexed event parameters.`
@@ -1002,10 +1792,10 @@ var init_abi = __esm(() => {
       this.size = size3;
     }
   };
-  DecodeLogTopicsMismatch = class DecodeLogTopicsMismatch extends BaseError {
+  DecodeLogTopicsMismatch = class DecodeLogTopicsMismatch extends BaseError3 {
     constructor({ abiItem, param }) {
       super([
-        `Expected a topic for indexed event parameter${param.name ? ` "${param.name}"` : ""} on event "${formatAbiItem(abiItem, { includeName: true })}".`
+        `Expected a topic for indexed event parameter${param.name ? ` "${param.name}"` : ""} on event "${formatAbiItem2(abiItem, { includeName: true })}".`
       ].join(`
 `), { name: "DecodeLogTopicsMismatch" });
       Object.defineProperty(this, "abiItem", {
@@ -1017,7 +1807,7 @@ var init_abi = __esm(() => {
       this.abiItem = abiItem;
     }
   };
-  InvalidAbiEncodingTypeError = class InvalidAbiEncodingTypeError extends BaseError {
+  InvalidAbiEncodingTypeError = class InvalidAbiEncodingTypeError extends BaseError3 {
     constructor(type, { docsPath }) {
       super([
         `Type "${type}" is not a valid encoding type.`,
@@ -1026,7 +1816,7 @@ var init_abi = __esm(() => {
 `), { docsPath, name: "InvalidAbiEncodingType" });
     }
   };
-  InvalidAbiDecodingTypeError = class InvalidAbiDecodingTypeError extends BaseError {
+  InvalidAbiDecodingTypeError = class InvalidAbiDecodingTypeError extends BaseError3 {
     constructor(type, { docsPath }) {
       super([
         `Type "${type}" is not a valid decoding type.`,
@@ -1035,7 +1825,7 @@ var init_abi = __esm(() => {
 `), { docsPath, name: "InvalidAbiDecodingType" });
     }
   };
-  InvalidArrayError = class InvalidArrayError extends BaseError {
+  InvalidArrayError = class InvalidArrayError extends BaseError3 {
     constructor(value) {
       super([`Value "${value}" is not a valid array.`].join(`
 `), {
@@ -1043,7 +1833,7 @@ var init_abi = __esm(() => {
       });
     }
   };
-  InvalidDefinitionTypeError = class InvalidDefinitionTypeError extends BaseError {
+  InvalidDefinitionTypeError = class InvalidDefinitionTypeError extends BaseError3 {
     constructor(type) {
       super([
         `"${type}" is not a valid definition type.`,
@@ -1058,7 +1848,7 @@ var init_abi = __esm(() => {
 var InvalidAddressError;
 var init_address = __esm(() => {
   init_base();
-  InvalidAddressError = class InvalidAddressError extends BaseError {
+  InvalidAddressError = class InvalidAddressError extends BaseError3 {
     constructor({ address }) {
       super(`Address "${address}" is invalid.`, {
         metaMessages: [
@@ -1075,17 +1865,17 @@ var init_address = __esm(() => {
 var SliceOffsetOutOfBoundsError, SizeExceedsPaddingSizeError, InvalidBytesLengthError;
 var init_data = __esm(() => {
   init_base();
-  SliceOffsetOutOfBoundsError = class SliceOffsetOutOfBoundsError extends BaseError {
+  SliceOffsetOutOfBoundsError = class SliceOffsetOutOfBoundsError extends BaseError3 {
     constructor({ offset, position, size: size3 }) {
       super(`Slice ${position === "start" ? "starting" : "ending"} at offset "${offset}" is out-of-bounds (size: ${size3}).`, { name: "SliceOffsetOutOfBoundsError" });
     }
   };
-  SizeExceedsPaddingSizeError = class SizeExceedsPaddingSizeError extends BaseError {
+  SizeExceedsPaddingSizeError = class SizeExceedsPaddingSizeError extends BaseError3 {
     constructor({ size: size3, targetSize, type }) {
       super(`${type.charAt(0).toUpperCase()}${type.slice(1).toLowerCase()} size (${size3}) exceeds padding size (${targetSize}).`, { name: "SizeExceedsPaddingSizeError" });
     }
   };
-  InvalidBytesLengthError = class InvalidBytesLengthError extends BaseError {
+  InvalidBytesLengthError = class InvalidBytesLengthError extends BaseError3 {
     constructor({ size: size3, targetSize, type }) {
       super(`${type.charAt(0).toUpperCase()}${type.slice(1).toLowerCase()} is expected to be ${targetSize} ${type} long, but is ${size3} ${type} long.`, { name: "InvalidBytesLengthError" });
     }
@@ -1134,24 +1924,24 @@ var init_pad = __esm(() => {
 var IntegerOutOfRangeError, InvalidBytesBooleanError, InvalidHexBooleanError, SizeOverflowError;
 var init_encoding = __esm(() => {
   init_base();
-  IntegerOutOfRangeError = class IntegerOutOfRangeError extends BaseError {
+  IntegerOutOfRangeError = class IntegerOutOfRangeError extends BaseError3 {
     constructor({ max, min, signed, size: size3, value }) {
       super(`Number "${value}" is not in safe ${size3 ? `${size3 * 8}-bit ${signed ? "signed" : "unsigned"} ` : ""}integer range ${max ? `(${min} to ${max})` : `(above ${min})`}`, { name: "IntegerOutOfRangeError" });
     }
   };
-  InvalidBytesBooleanError = class InvalidBytesBooleanError extends BaseError {
+  InvalidBytesBooleanError = class InvalidBytesBooleanError extends BaseError3 {
     constructor(bytes) {
       super(`Bytes value "${bytes}" is not a valid boolean. The bytes array must contain a single byte of either a 0 or 1 value.`, {
         name: "InvalidBytesBooleanError"
       });
     }
   };
-  InvalidHexBooleanError = class InvalidHexBooleanError extends BaseError {
+  InvalidHexBooleanError = class InvalidHexBooleanError extends BaseError3 {
     constructor(hex) {
       super(`Hex value "${hex}" is not a valid boolean. The hex value must be "0x0" (false) or "0x1" (true).`, { name: "InvalidHexBooleanError" });
     }
   };
-  SizeOverflowError = class SizeOverflowError extends BaseError {
+  SizeOverflowError = class SizeOverflowError extends BaseError3 {
     constructor({ givenSize, maxSize }) {
       super(`Size cannot exceed ${maxSize} bytes. Given size: ${givenSize} bytes.`, { name: "SizeOverflowError" });
     }
@@ -1343,7 +2133,7 @@ function hexToBytes(hex_, opts = {}) {
     const nibbleLeft = charCodeToBase16(hexString.charCodeAt(j++));
     const nibbleRight = charCodeToBase16(hexString.charCodeAt(j++));
     if (nibbleLeft === undefined || nibbleRight === undefined) {
-      throw new BaseError(`Invalid byte sequence ("${hexString[j - 2]}${hexString[j - 1]}" in "${hexString}").`);
+      throw new BaseError3(`Invalid byte sequence ("${hexString[j - 2]}${hexString[j - 1]}" in "${hexString}").`);
     }
     bytes[index2] = nibbleLeft * 16 + nibbleRight;
   }
@@ -1510,7 +2300,7 @@ function randomBytes(bytesLength = 32) {
   throw new Error("crypto.getRandomValues must be defined");
 }
 var isLE, swap32IfBE;
-var init_utils = __esm(() => {
+var init_utils2 = __esm(() => {
   init_cryptoNode();
   /*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) */
   isLE = /* @__PURE__ */ (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
@@ -1561,7 +2351,7 @@ function keccakP(s, rounds = 24) {
 var _0n, _1n, _2n, _7n, _256n, _0x71n, SHA3_PI, SHA3_ROTL, _SHA3_IOTA, IOTAS, SHA3_IOTA_H, SHA3_IOTA_L, rotlH = (h, l, s) => s > 32 ? rotlBH(h, l, s) : rotlSH(h, l, s), rotlL = (h, l, s) => s > 32 ? rotlBL(h, l, s) : rotlSL(h, l, s), Keccak, gen = (suffix, blockLen, outputLen) => createHasher(() => new Keccak(blockLen, suffix, outputLen)), keccak_256;
 var init_sha3 = __esm(() => {
   init__u64();
-  init_utils();
+  init_utils2();
   _0n = BigInt(0);
   _1n = BigInt(1);
   _2n = BigInt(2);
@@ -1813,19 +2603,19 @@ var init_getAddress = __esm(() => {
 var NegativeOffsetError, PositionOutOfBoundsError, RecursiveReadLimitExceededError;
 var init_cursor = __esm(() => {
   init_base();
-  NegativeOffsetError = class NegativeOffsetError extends BaseError {
+  NegativeOffsetError = class NegativeOffsetError extends BaseError3 {
     constructor({ offset }) {
       super(`Offset \`${offset}\` cannot be negative.`, {
         name: "NegativeOffsetError"
       });
     }
   };
-  PositionOutOfBoundsError = class PositionOutOfBoundsError extends BaseError {
+  PositionOutOfBoundsError = class PositionOutOfBoundsError extends BaseError3 {
     constructor({ length, position }) {
       super(`Position \`${position}\` is out of bounds (\`0 < position < ${length}\`).`, { name: "PositionOutOfBoundsError" });
     }
   };
-  RecursiveReadLimitExceededError = class RecursiveReadLimitExceededError extends BaseError {
+  RecursiveReadLimitExceededError = class RecursiveReadLimitExceededError extends BaseError3 {
     constructor({ count, limit }) {
       super(`Recursive read limit of \`${limit}\` exceeded (recursive read count: \`${count}\`).`, { name: "RecursiveReadLimitExceededError" });
     }
@@ -2112,10 +2902,10 @@ function concatHex(values) {
 }
 
 // node_modules/viem/_esm/utils/regex.js
-var bytesRegex, integerRegex;
-var init_regex = __esm(() => {
-  bytesRegex = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
-  integerRegex = /^(u?int)(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
+var bytesRegex2, integerRegex2;
+var init_regex2 = __esm(() => {
+  bytesRegex2 = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
+  integerRegex2 = /^(u?int)(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
 });
 
 // node_modules/viem/_esm/utils/abi/encodeAbiParameters.js
@@ -2157,7 +2947,7 @@ function prepareParam({ param, value }) {
   }
   if (param.type.startsWith("uint") || param.type.startsWith("int")) {
     const signed = param.type.startsWith("int");
-    const [, , size3 = "256"] = integerRegex.exec(param.type) ?? [];
+    const [, , size3 = "256"] = integerRegex2.exec(param.type) ?? [];
     return encodeNumber(value, {
       signed,
       size: Number(size3)
@@ -2264,7 +3054,7 @@ function encodeBytes(value, { param }) {
 }
 function encodeBool(value) {
   if (typeof value !== "boolean")
-    throw new BaseError(`Invalid boolean value: "${value}" (type: ${typeof value}). Expected: \`true\` or \`false\`.`);
+    throw new BaseError3(`Invalid boolean value: "${value}" (type: ${typeof value}). Expected: \`true\` or \`false\`.`);
   return { dynamic: false, encoded: padHex(boolToHex(value)) };
 }
 function encodeNumber(value, { signed, size: size3 = 256 }) {
@@ -2353,7 +3143,7 @@ var init_encodeAbiParameters = __esm(() => {
   init_size();
   init_slice();
   init_toHex();
-  init_regex();
+  init_regex2();
 });
 
 // node_modules/viem/_esm/utils/abi/decodeAbiParameters.js
@@ -2572,796 +3362,6 @@ var init_hashSignature = __esm(() => {
   init_keccak256();
 });
 
-// node_modules/viem/node_modules/abitype/dist/esm/regex.js
-function execTyped(regex, string) {
-  const match2 = regex.exec(string);
-  return match2?.groups;
-}
-var bytesRegex2, integerRegex2, isTupleRegex;
-var init_regex2 = __esm(() => {
-  bytesRegex2 = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
-  integerRegex2 = /^u?int(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
-  isTupleRegex = /^\(.+?\).*?$/;
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/formatAbiParameter.js
-function formatAbiParameter(abiParameter) {
-  let type = abiParameter.type;
-  if (tupleRegex.test(abiParameter.type) && "components" in abiParameter) {
-    type = "(";
-    const length = abiParameter.components.length;
-    for (let i = 0;i < length; i++) {
-      const component = abiParameter.components[i];
-      type += formatAbiParameter(component);
-      if (i < length - 1)
-        type += ", ";
-    }
-    const result = execTyped(tupleRegex, abiParameter.type);
-    type += `)${result?.array || ""}`;
-    return formatAbiParameter({
-      ...abiParameter,
-      type
-    });
-  }
-  if ("indexed" in abiParameter && abiParameter.indexed)
-    type = `${type} indexed`;
-  if (abiParameter.name)
-    return `${type} ${abiParameter.name}`;
-  return type;
-}
-var tupleRegex;
-var init_formatAbiParameter = __esm(() => {
-  init_regex2();
-  tupleRegex = /^tuple(?<array>(\[(\d*)\])*)$/;
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/formatAbiParameters.js
-function formatAbiParameters(abiParameters) {
-  let params = "";
-  const length = abiParameters.length;
-  for (let i = 0;i < length; i++) {
-    const abiParameter = abiParameters[i];
-    params += formatAbiParameter(abiParameter);
-    if (i !== length - 1)
-      params += ", ";
-  }
-  return params;
-}
-var init_formatAbiParameters = __esm(() => {
-  init_formatAbiParameter();
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/formatAbiItem.js
-function formatAbiItem2(abiItem) {
-  if (abiItem.type === "function")
-    return `function ${abiItem.name}(${formatAbiParameters(abiItem.inputs)})${abiItem.stateMutability && abiItem.stateMutability !== "nonpayable" ? ` ${abiItem.stateMutability}` : ""}${abiItem.outputs?.length ? ` returns (${formatAbiParameters(abiItem.outputs)})` : ""}`;
-  if (abiItem.type === "event")
-    return `event ${abiItem.name}(${formatAbiParameters(abiItem.inputs)})`;
-  if (abiItem.type === "error")
-    return `error ${abiItem.name}(${formatAbiParameters(abiItem.inputs)})`;
-  if (abiItem.type === "constructor")
-    return `constructor(${formatAbiParameters(abiItem.inputs)})${abiItem.stateMutability === "payable" ? " payable" : ""}`;
-  if (abiItem.type === "fallback")
-    return `fallback() external${abiItem.stateMutability === "payable" ? " payable" : ""}`;
-  return "receive() external payable";
-}
-var init_formatAbiItem2 = __esm(() => {
-  init_formatAbiParameters();
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/signatures.js
-function isErrorSignature(signature) {
-  return errorSignatureRegex.test(signature);
-}
-function execErrorSignature(signature) {
-  return execTyped(errorSignatureRegex, signature);
-}
-function isEventSignature(signature) {
-  return eventSignatureRegex.test(signature);
-}
-function execEventSignature(signature) {
-  return execTyped(eventSignatureRegex, signature);
-}
-function isFunctionSignature(signature) {
-  return functionSignatureRegex.test(signature);
-}
-function execFunctionSignature(signature) {
-  return execTyped(functionSignatureRegex, signature);
-}
-function isStructSignature(signature) {
-  return structSignatureRegex.test(signature);
-}
-function execStructSignature(signature) {
-  return execTyped(structSignatureRegex, signature);
-}
-function isConstructorSignature(signature) {
-  return constructorSignatureRegex.test(signature);
-}
-function execConstructorSignature(signature) {
-  return execTyped(constructorSignatureRegex, signature);
-}
-function isFallbackSignature(signature) {
-  return fallbackSignatureRegex.test(signature);
-}
-function execFallbackSignature(signature) {
-  return execTyped(fallbackSignatureRegex, signature);
-}
-function isReceiveSignature(signature) {
-  return receiveSignatureRegex.test(signature);
-}
-var errorSignatureRegex, eventSignatureRegex, functionSignatureRegex, structSignatureRegex, constructorSignatureRegex, fallbackSignatureRegex, receiveSignatureRegex, modifiers, eventModifiers, functionModifiers;
-var init_signatures = __esm(() => {
-  init_regex2();
-  errorSignatureRegex = /^error (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
-  eventSignatureRegex = /^event (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
-  functionSignatureRegex = /^function (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)(?: (?<scope>external|public{1}))?(?: (?<stateMutability>pure|view|nonpayable|payable{1}))?(?: returns\s?\((?<returns>.*?)\))?$/;
-  structSignatureRegex = /^struct (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*) \{(?<properties>.*?)\}$/;
-  constructorSignatureRegex = /^constructor\((?<parameters>.*?)\)(?:\s(?<stateMutability>payable{1}))?$/;
-  fallbackSignatureRegex = /^fallback\(\) external(?:\s(?<stateMutability>payable{1}))?$/;
-  receiveSignatureRegex = /^receive\(\) external payable$/;
-  modifiers = new Set([
-    "memory",
-    "indexed",
-    "storage",
-    "calldata"
-  ]);
-  eventModifiers = new Set(["indexed"]);
-  functionModifiers = new Set([
-    "calldata",
-    "memory",
-    "storage"
-  ]);
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/version.js
-var version2 = "1.2.3";
-
-// node_modules/viem/node_modules/abitype/dist/esm/errors.js
-var BaseError2;
-var init_errors = __esm(() => {
-  BaseError2 = class BaseError2 extends Error {
-    constructor(shortMessage, args = {}) {
-      const details = args.cause instanceof BaseError2 ? args.cause.details : args.cause?.message ? args.cause.message : args.details;
-      const docsPath = args.cause instanceof BaseError2 ? args.cause.docsPath || args.docsPath : args.docsPath;
-      const message = [
-        shortMessage || "An error occurred.",
-        "",
-        ...args.metaMessages ? [...args.metaMessages, ""] : [],
-        ...docsPath ? [`Docs: https://abitype.dev${docsPath}`] : [],
-        ...details ? [`Details: ${details}`] : [],
-        `Version: abitype@${version2}`
-      ].join(`
-`);
-      super(message);
-      Object.defineProperty(this, "details", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: undefined
-      });
-      Object.defineProperty(this, "docsPath", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: undefined
-      });
-      Object.defineProperty(this, "metaMessages", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: undefined
-      });
-      Object.defineProperty(this, "shortMessage", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: undefined
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "AbiTypeError"
-      });
-      if (args.cause)
-        this.cause = args.cause;
-      this.details = details;
-      this.docsPath = docsPath;
-      this.metaMessages = args.metaMessages;
-      this.shortMessage = shortMessage;
-    }
-  };
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
-var UnknownTypeError, UnknownSolidityTypeError;
-var init_abiItem = __esm(() => {
-  init_errors();
-  UnknownTypeError = class UnknownTypeError extends BaseError2 {
-    constructor({ type }) {
-      super("Unknown type.", {
-        metaMessages: [
-          `Type "${type}" is not a valid ABI type. Perhaps you forgot to include a struct signature?`
-        ]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "UnknownTypeError"
-      });
-    }
-  };
-  UnknownSolidityTypeError = class UnknownSolidityTypeError extends BaseError2 {
-    constructor({ type }) {
-      super("Unknown type.", {
-        metaMessages: [`Type "${type}" is not a valid ABI type.`]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "UnknownSolidityTypeError"
-      });
-    }
-  };
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
-var InvalidParameterError, SolidityProtectedKeywordError, InvalidModifierError, InvalidFunctionModifierError, InvalidAbiTypeParameterError;
-var init_abiParameter = __esm(() => {
-  init_errors();
-  InvalidParameterError = class InvalidParameterError extends BaseError2 {
-    constructor({ param }) {
-      super("Invalid ABI parameter.", {
-        details: param
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "InvalidParameterError"
-      });
-    }
-  };
-  SolidityProtectedKeywordError = class SolidityProtectedKeywordError extends BaseError2 {
-    constructor({ param, name }) {
-      super("Invalid ABI parameter.", {
-        details: param,
-        metaMessages: [
-          `"${name}" is a protected Solidity keyword. More info: https://docs.soliditylang.org/en/latest/cheatsheet.html`
-        ]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "SolidityProtectedKeywordError"
-      });
-    }
-  };
-  InvalidModifierError = class InvalidModifierError extends BaseError2 {
-    constructor({ param, type, modifier }) {
-      super("Invalid ABI parameter.", {
-        details: param,
-        metaMessages: [
-          `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`
-        ]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "InvalidModifierError"
-      });
-    }
-  };
-  InvalidFunctionModifierError = class InvalidFunctionModifierError extends BaseError2 {
-    constructor({ param, type, modifier }) {
-      super("Invalid ABI parameter.", {
-        details: param,
-        metaMessages: [
-          `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`,
-          `Data location can only be specified for array, struct, or mapping types, but "${modifier}" was given.`
-        ]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "InvalidFunctionModifierError"
-      });
-    }
-  };
-  InvalidAbiTypeParameterError = class InvalidAbiTypeParameterError extends BaseError2 {
-    constructor({ abiParameter }) {
-      super("Invalid ABI parameter.", {
-        details: JSON.stringify(abiParameter, null, 2),
-        metaMessages: ["ABI parameter type is invalid."]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "InvalidAbiTypeParameterError"
-      });
-    }
-  };
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/signature.js
-var InvalidSignatureError, UnknownSignatureError, InvalidStructSignatureError;
-var init_signature = __esm(() => {
-  init_errors();
-  InvalidSignatureError = class InvalidSignatureError extends BaseError2 {
-    constructor({ signature, type }) {
-      super(`Invalid ${type} signature.`, {
-        details: signature
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "InvalidSignatureError"
-      });
-    }
-  };
-  UnknownSignatureError = class UnknownSignatureError extends BaseError2 {
-    constructor({ signature }) {
-      super("Unknown signature.", {
-        details: signature
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "UnknownSignatureError"
-      });
-    }
-  };
-  InvalidStructSignatureError = class InvalidStructSignatureError extends BaseError2 {
-    constructor({ signature }) {
-      super("Invalid struct signature.", {
-        details: signature,
-        metaMessages: ["No properties exist."]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "InvalidStructSignatureError"
-      });
-    }
-  };
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/struct.js
-var CircularReferenceError;
-var init_struct = __esm(() => {
-  init_errors();
-  CircularReferenceError = class CircularReferenceError extends BaseError2 {
-    constructor({ type }) {
-      super("Circular reference detected.", {
-        metaMessages: [`Struct "${type}" is a circular reference.`]
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "CircularReferenceError"
-      });
-    }
-  };
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
-var InvalidParenthesisError;
-var init_splitParameters = __esm(() => {
-  init_errors();
-  InvalidParenthesisError = class InvalidParenthesisError extends BaseError2 {
-    constructor({ current, depth }) {
-      super("Unbalanced parentheses.", {
-        metaMessages: [
-          `"${current.trim()}" has too many ${depth > 0 ? "opening" : "closing"} parentheses.`
-        ],
-        details: `Depth "${depth}"`
-      });
-      Object.defineProperty(this, "name", {
-        enumerable: true,
-        configurable: true,
-        writable: true,
-        value: "InvalidParenthesisError"
-      });
-    }
-  };
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/cache.js
-function getParameterCacheKey(param, type, structs) {
-  let structKey = "";
-  if (structs)
-    for (const struct of Object.entries(structs)) {
-      if (!struct)
-        continue;
-      let propertyKey = "";
-      for (const property of struct[1]) {
-        propertyKey += `[${property.type}${property.name ? `:${property.name}` : ""}]`;
-      }
-      structKey += `(${struct[0]}{${propertyKey}})`;
-    }
-  if (type)
-    return `${type}:${param}${structKey}`;
-  return `${param}${structKey}`;
-}
-var parameterCache;
-var init_cache = __esm(() => {
-  parameterCache = new Map([
-    ["address", { type: "address" }],
-    ["bool", { type: "bool" }],
-    ["bytes", { type: "bytes" }],
-    ["bytes32", { type: "bytes32" }],
-    ["int", { type: "int256" }],
-    ["int256", { type: "int256" }],
-    ["string", { type: "string" }],
-    ["uint", { type: "uint256" }],
-    ["uint8", { type: "uint8" }],
-    ["uint16", { type: "uint16" }],
-    ["uint24", { type: "uint24" }],
-    ["uint32", { type: "uint32" }],
-    ["uint64", { type: "uint64" }],
-    ["uint96", { type: "uint96" }],
-    ["uint112", { type: "uint112" }],
-    ["uint160", { type: "uint160" }],
-    ["uint192", { type: "uint192" }],
-    ["uint256", { type: "uint256" }],
-    ["address owner", { type: "address", name: "owner" }],
-    ["address to", { type: "address", name: "to" }],
-    ["bool approved", { type: "bool", name: "approved" }],
-    ["bytes _data", { type: "bytes", name: "_data" }],
-    ["bytes data", { type: "bytes", name: "data" }],
-    ["bytes signature", { type: "bytes", name: "signature" }],
-    ["bytes32 hash", { type: "bytes32", name: "hash" }],
-    ["bytes32 r", { type: "bytes32", name: "r" }],
-    ["bytes32 root", { type: "bytes32", name: "root" }],
-    ["bytes32 s", { type: "bytes32", name: "s" }],
-    ["string name", { type: "string", name: "name" }],
-    ["string symbol", { type: "string", name: "symbol" }],
-    ["string tokenURI", { type: "string", name: "tokenURI" }],
-    ["uint tokenId", { type: "uint256", name: "tokenId" }],
-    ["uint8 v", { type: "uint8", name: "v" }],
-    ["uint256 balance", { type: "uint256", name: "balance" }],
-    ["uint256 tokenId", { type: "uint256", name: "tokenId" }],
-    ["uint256 value", { type: "uint256", name: "value" }],
-    [
-      "event:address indexed from",
-      { type: "address", name: "from", indexed: true }
-    ],
-    ["event:address indexed to", { type: "address", name: "to", indexed: true }],
-    [
-      "event:uint indexed tokenId",
-      { type: "uint256", name: "tokenId", indexed: true }
-    ],
-    [
-      "event:uint256 indexed tokenId",
-      { type: "uint256", name: "tokenId", indexed: true }
-    ]
-  ]);
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/utils.js
-function parseSignature(signature, structs = {}) {
-  if (isFunctionSignature(signature))
-    return parseFunctionSignature(signature, structs);
-  if (isEventSignature(signature))
-    return parseEventSignature(signature, structs);
-  if (isErrorSignature(signature))
-    return parseErrorSignature(signature, structs);
-  if (isConstructorSignature(signature))
-    return parseConstructorSignature(signature, structs);
-  if (isFallbackSignature(signature))
-    return parseFallbackSignature(signature);
-  if (isReceiveSignature(signature))
-    return {
-      type: "receive",
-      stateMutability: "payable"
-    };
-  throw new UnknownSignatureError({ signature });
-}
-function parseFunctionSignature(signature, structs = {}) {
-  const match2 = execFunctionSignature(signature);
-  if (!match2)
-    throw new InvalidSignatureError({ signature, type: "function" });
-  const inputParams = splitParameters(match2.parameters);
-  const inputs = [];
-  const inputLength = inputParams.length;
-  for (let i = 0;i < inputLength; i++) {
-    inputs.push(parseAbiParameter(inputParams[i], {
-      modifiers: functionModifiers,
-      structs,
-      type: "function"
-    }));
-  }
-  const outputs = [];
-  if (match2.returns) {
-    const outputParams = splitParameters(match2.returns);
-    const outputLength = outputParams.length;
-    for (let i = 0;i < outputLength; i++) {
-      outputs.push(parseAbiParameter(outputParams[i], {
-        modifiers: functionModifiers,
-        structs,
-        type: "function"
-      }));
-    }
-  }
-  return {
-    name: match2.name,
-    type: "function",
-    stateMutability: match2.stateMutability ?? "nonpayable",
-    inputs,
-    outputs
-  };
-}
-function parseEventSignature(signature, structs = {}) {
-  const match2 = execEventSignature(signature);
-  if (!match2)
-    throw new InvalidSignatureError({ signature, type: "event" });
-  const params = splitParameters(match2.parameters);
-  const abiParameters = [];
-  const length = params.length;
-  for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter(params[i], {
-      modifiers: eventModifiers,
-      structs,
-      type: "event"
-    }));
-  return { name: match2.name, type: "event", inputs: abiParameters };
-}
-function parseErrorSignature(signature, structs = {}) {
-  const match2 = execErrorSignature(signature);
-  if (!match2)
-    throw new InvalidSignatureError({ signature, type: "error" });
-  const params = splitParameters(match2.parameters);
-  const abiParameters = [];
-  const length = params.length;
-  for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter(params[i], { structs, type: "error" }));
-  return { name: match2.name, type: "error", inputs: abiParameters };
-}
-function parseConstructorSignature(signature, structs = {}) {
-  const match2 = execConstructorSignature(signature);
-  if (!match2)
-    throw new InvalidSignatureError({ signature, type: "constructor" });
-  const params = splitParameters(match2.parameters);
-  const abiParameters = [];
-  const length = params.length;
-  for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter(params[i], { structs, type: "constructor" }));
-  return {
-    type: "constructor",
-    stateMutability: match2.stateMutability ?? "nonpayable",
-    inputs: abiParameters
-  };
-}
-function parseFallbackSignature(signature) {
-  const match2 = execFallbackSignature(signature);
-  if (!match2)
-    throw new InvalidSignatureError({ signature, type: "fallback" });
-  return {
-    type: "fallback",
-    stateMutability: match2.stateMutability ?? "nonpayable"
-  };
-}
-function parseAbiParameter(param, options) {
-  const parameterCacheKey = getParameterCacheKey(param, options?.type, options?.structs);
-  if (parameterCache.has(parameterCacheKey))
-    return parameterCache.get(parameterCacheKey);
-  const isTuple = isTupleRegex.test(param);
-  const match2 = execTyped(isTuple ? abiParameterWithTupleRegex : abiParameterWithoutTupleRegex, param);
-  if (!match2)
-    throw new InvalidParameterError({ param });
-  if (match2.name && isSolidityKeyword(match2.name))
-    throw new SolidityProtectedKeywordError({ param, name: match2.name });
-  const name = match2.name ? { name: match2.name } : {};
-  const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
-  const structs = options?.structs ?? {};
-  let type;
-  let components = {};
-  if (isTuple) {
-    type = "tuple";
-    const params = splitParameters(match2.type);
-    const components_ = [];
-    const length = params.length;
-    for (let i = 0;i < length; i++) {
-      components_.push(parseAbiParameter(params[i], { structs }));
-    }
-    components = { components: components_ };
-  } else if (match2.type in structs) {
-    type = "tuple";
-    components = { components: structs[match2.type] };
-  } else if (dynamicIntegerRegex.test(match2.type)) {
-    type = `${match2.type}256`;
-  } else if (match2.type === "address payable") {
-    type = "address";
-  } else {
-    type = match2.type;
-    if (!(options?.type === "struct") && !isSolidityType(type))
-      throw new UnknownSolidityTypeError({ type });
-  }
-  if (match2.modifier) {
-    if (!options?.modifiers?.has?.(match2.modifier))
-      throw new InvalidModifierError({
-        param,
-        type: options?.type,
-        modifier: match2.modifier
-      });
-    if (functionModifiers.has(match2.modifier) && !isValidDataLocation(type, !!match2.array))
-      throw new InvalidFunctionModifierError({
-        param,
-        type: options?.type,
-        modifier: match2.modifier
-      });
-  }
-  const abiParameter = {
-    type: `${type}${match2.array ?? ""}`,
-    ...name,
-    ...indexed,
-    ...components
-  };
-  parameterCache.set(parameterCacheKey, abiParameter);
-  return abiParameter;
-}
-function splitParameters(params, result = [], current = "", depth = 0) {
-  const length = params.trim().length;
-  for (let i = 0;i < length; i++) {
-    const char = params[i];
-    const tail = params.slice(i + 1);
-    switch (char) {
-      case ",":
-        return depth === 0 ? splitParameters(tail, [...result, current.trim()]) : splitParameters(tail, result, `${current}${char}`, depth);
-      case "(":
-        return splitParameters(tail, result, `${current}${char}`, depth + 1);
-      case ")":
-        return splitParameters(tail, result, `${current}${char}`, depth - 1);
-      default:
-        return splitParameters(tail, result, `${current}${char}`, depth);
-    }
-  }
-  if (current === "")
-    return result;
-  if (depth !== 0)
-    throw new InvalidParenthesisError({ current, depth });
-  result.push(current.trim());
-  return result;
-}
-function isSolidityType(type) {
-  return type === "address" || type === "bool" || type === "function" || type === "string" || bytesRegex2.test(type) || integerRegex2.test(type);
-}
-function isSolidityKeyword(name) {
-  return name === "address" || name === "bool" || name === "function" || name === "string" || name === "tuple" || bytesRegex2.test(name) || integerRegex2.test(name) || protectedKeywordsRegex.test(name);
-}
-function isValidDataLocation(type, isArray) {
-  return isArray || type === "bytes" || type === "string" || type === "tuple";
-}
-var abiParameterWithoutTupleRegex, abiParameterWithTupleRegex, dynamicIntegerRegex, protectedKeywordsRegex;
-var init_utils2 = __esm(() => {
-  init_regex2();
-  init_abiItem();
-  init_abiParameter();
-  init_signature();
-  init_splitParameters();
-  init_cache();
-  init_signatures();
-  abiParameterWithoutTupleRegex = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
-  abiParameterWithTupleRegex = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
-  dynamicIntegerRegex = /^u?int$/;
-  protectedKeywordsRegex = /^(?:after|alias|anonymous|apply|auto|byte|calldata|case|catch|constant|copyof|default|defined|error|event|external|false|final|function|immutable|implements|in|indexed|inline|internal|let|mapping|match|memory|mutable|null|of|override|partial|private|promise|public|pure|reference|relocatable|return|returns|sizeof|static|storage|struct|super|supports|switch|this|true|try|typedef|typeof|var|view|virtual)$/;
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/runtime/structs.js
-function parseStructs(signatures) {
-  const shallowStructs = {};
-  const signaturesLength = signatures.length;
-  for (let i = 0;i < signaturesLength; i++) {
-    const signature = signatures[i];
-    if (!isStructSignature(signature))
-      continue;
-    const match2 = execStructSignature(signature);
-    if (!match2)
-      throw new InvalidSignatureError({ signature, type: "struct" });
-    const properties = match2.properties.split(";");
-    const components = [];
-    const propertiesLength = properties.length;
-    for (let k = 0;k < propertiesLength; k++) {
-      const property = properties[k];
-      const trimmed = property.trim();
-      if (!trimmed)
-        continue;
-      const abiParameter = parseAbiParameter(trimmed, {
-        type: "struct"
-      });
-      components.push(abiParameter);
-    }
-    if (!components.length)
-      throw new InvalidStructSignatureError({ signature });
-    shallowStructs[match2.name] = components;
-  }
-  const resolvedStructs = {};
-  const entries = Object.entries(shallowStructs);
-  const entriesLength = entries.length;
-  for (let i = 0;i < entriesLength; i++) {
-    const [name, parameters] = entries[i];
-    resolvedStructs[name] = resolveStructs(parameters, shallowStructs);
-  }
-  return resolvedStructs;
-}
-function resolveStructs(abiParameters = [], structs = {}, ancestors = new Set) {
-  const components = [];
-  const length = abiParameters.length;
-  for (let i = 0;i < length; i++) {
-    const abiParameter = abiParameters[i];
-    const isTuple = isTupleRegex.test(abiParameter.type);
-    if (isTuple)
-      components.push(abiParameter);
-    else {
-      const match2 = execTyped(typeWithoutTupleRegex, abiParameter.type);
-      if (!match2?.type)
-        throw new InvalidAbiTypeParameterError({ abiParameter });
-      const { array, type } = match2;
-      if (type in structs) {
-        if (ancestors.has(type))
-          throw new CircularReferenceError({ type });
-        components.push({
-          ...abiParameter,
-          type: `tuple${array ?? ""}`,
-          components: resolveStructs(structs[type], structs, new Set([...ancestors, type]))
-        });
-      } else {
-        if (isSolidityType(type))
-          components.push(abiParameter);
-        else
-          throw new UnknownTypeError({ type });
-      }
-    }
-  }
-  return components;
-}
-var typeWithoutTupleRegex;
-var init_structs = __esm(() => {
-  init_regex2();
-  init_abiItem();
-  init_abiParameter();
-  init_signature();
-  init_struct();
-  init_signatures();
-  init_utils2();
-  typeWithoutTupleRegex = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*)(?<array>(?:\[\d*?\])+?)?$/;
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/human-readable/parseAbi.js
-function parseAbi(signatures) {
-  const structs = parseStructs(signatures);
-  const abi = [];
-  const length = signatures.length;
-  for (let i = 0;i < length; i++) {
-    const signature = signatures[i];
-    if (isStructSignature(signature))
-      continue;
-    abi.push(parseSignature(signature, structs));
-  }
-  return abi;
-}
-var init_parseAbi = __esm(() => {
-  init_signatures();
-  init_structs();
-  init_utils2();
-});
-
-// node_modules/viem/node_modules/abitype/dist/esm/exports/index.js
-var init_exports = __esm(() => {
-  init_formatAbiItem2();
-  init_parseAbi();
-});
-
 // node_modules/viem/_esm/utils/hash/normalizeSignature.js
 function normalizeSignature(signature) {
   let active = true;
@@ -3402,7 +3402,7 @@ function normalizeSignature(signature) {
     current += char;
   }
   if (!valid)
-    throw new BaseError("Unable to normalize signature.");
+    throw new BaseError3("Unable to normalize signature.");
   return result;
 }
 var init_normalizeSignature = __esm(() => {
@@ -3414,7 +3414,7 @@ var toSignature = (def) => {
   const def_ = (() => {
     if (typeof def === "string")
       return def;
-    return formatAbiItem2(def);
+    return formatAbiItem(def);
   })();
   return normalizeSignature(def_);
 };
@@ -3609,14 +3609,14 @@ function prepareEncodeFunctionData(parameters) {
     throw new AbiFunctionNotFoundError(undefined, { docsPath: docsPath2 });
   return {
     abi: [abiItem],
-    functionName: toFunctionSelector(formatAbiItem(abiItem))
+    functionName: toFunctionSelector(formatAbiItem2(abiItem))
   };
 }
 var docsPath2 = "/docs/contract/encodeFunctionData";
 var init_prepareEncodeFunctionData = __esm(() => {
   init_abi();
   init_toFunctionSelector();
-  init_formatAbiItem();
+  init_formatAbiItem2();
   init_getAbiItem();
 });
 
@@ -3642,7 +3642,7 @@ var init_encodeFunctionData = __esm(() => {
 var ChainDoesNotSupportContract, ClientChainNotConfiguredError;
 var init_chain = __esm(() => {
   init_base();
-  ChainDoesNotSupportContract = class ChainDoesNotSupportContract extends BaseError {
+  ChainDoesNotSupportContract = class ChainDoesNotSupportContract extends BaseError3 {
     constructor({ blockNumber, chain, contract }) {
       super(`Chain "${chain.name}" does not support contract "${contract.name}".`, {
         metaMessages: [
@@ -3657,7 +3657,7 @@ var init_chain = __esm(() => {
       });
     }
   };
-  ClientChainNotConfiguredError = class ClientChainNotConfiguredError extends BaseError {
+  ClientChainNotConfiguredError = class ClientChainNotConfiguredError extends BaseError3 {
     constructor() {
       super("No chain was provided to the Client.", {
         name: "ClientChainNotConfiguredError"
@@ -3732,7 +3732,7 @@ function decodeErrorResult(parameters) {
   if (signature === "0x")
     throw new AbiDecodingZeroDataError({ cause });
   const abi_ = [...abi || [], solidityError, solidityPanic];
-  const abiItem = abi_.find((x) => x.type === "error" && signature === toFunctionSelector(formatAbiItem(x)));
+  const abiItem = abi_.find((x) => x.type === "error" && signature === toFunctionSelector(formatAbiItem2(x)));
   if (!abiItem)
     throw new AbiErrorSignatureNotFoundError(signature, {
       docsPath: "/docs/contract/decodeErrorResult",
@@ -3750,7 +3750,7 @@ var init_decodeErrorResult = __esm(() => {
   init_slice();
   init_toFunctionSelector();
   init_decodeAbiParameters();
-  init_formatAbiItem();
+  init_formatAbiItem2();
 });
 
 // node_modules/viem/_esm/utils/stringify.js
@@ -3928,14 +3928,14 @@ function prettyStateOverride(stateOverride) {
 var AccountStateConflictError, StateAssignmentConflictError;
 var init_stateOverride = __esm(() => {
   init_base();
-  AccountStateConflictError = class AccountStateConflictError extends BaseError {
+  AccountStateConflictError = class AccountStateConflictError extends BaseError3 {
     constructor({ address }) {
       super(`State for account "${address}" is set multiple times.`, {
         name: "AccountStateConflictError"
       });
     }
   };
-  StateAssignmentConflictError = class StateAssignmentConflictError extends BaseError {
+  StateAssignmentConflictError = class StateAssignmentConflictError extends BaseError3 {
     constructor() {
       super("state and stateDiff are set on the same account.", {
         name: "StateAssignmentConflictError"
@@ -3960,7 +3960,7 @@ var init_transaction = __esm(() => {
   init_formatEther();
   init_formatGwei();
   init_base();
-  FeePayerNonceMismatchError = class FeePayerNonceMismatchError extends BaseError {
+  FeePayerNonceMismatchError = class FeePayerNonceMismatchError extends BaseError3 {
     constructor({ filledNonce, requestedNonce }) {
       super("The filled transaction nonce does not match the requested nonce.", {
         metaMessages: [
@@ -3971,7 +3971,7 @@ var init_transaction = __esm(() => {
       });
     }
   };
-  InvalidSerializableTransactionError = class InvalidSerializableTransactionError extends BaseError {
+  InvalidSerializableTransactionError = class InvalidSerializableTransactionError extends BaseError3 {
     constructor({ transaction }) {
       super("Cannot infer a transaction type from provided transaction.", {
         metaMessages: [
@@ -3992,7 +3992,7 @@ var init_transaction = __esm(() => {
       });
     }
   };
-  TransactionExecutionError = class TransactionExecutionError extends BaseError {
+  TransactionExecutionError = class TransactionExecutionError extends BaseError3 {
     constructor(cause, { account, docsPath: docsPath3, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to, value }) {
       const prettyArgs = prettyPrint({
         chain: chain && `${chain?.name} (id: ${chain?.id})`,
@@ -4025,7 +4025,7 @@ var init_transaction = __esm(() => {
       this.cause = cause;
     }
   };
-  TransactionNotFoundError = class TransactionNotFoundError extends BaseError {
+  TransactionNotFoundError = class TransactionNotFoundError extends BaseError3 {
     constructor({ blockHash, blockNumber, blockTag, hash: hash2, index: index2 }) {
       let identifier = "Transaction";
       if (blockTag && index2 !== undefined)
@@ -4041,14 +4041,14 @@ var init_transaction = __esm(() => {
       });
     }
   };
-  TransactionReceiptNotFoundError = class TransactionReceiptNotFoundError extends BaseError {
+  TransactionReceiptNotFoundError = class TransactionReceiptNotFoundError extends BaseError3 {
     constructor({ hash: hash2 }) {
       super(`Transaction receipt with hash "${hash2}" could not be found. The Transaction may not be processed on a block yet.`, {
         name: "TransactionReceiptNotFoundError"
       });
     }
   };
-  TransactionReceiptRevertedError = class TransactionReceiptRevertedError extends BaseError {
+  TransactionReceiptRevertedError = class TransactionReceiptRevertedError extends BaseError3 {
     constructor({ receipt }) {
       super(`Transaction with hash "${receipt.transactionHash}" reverted.`, {
         metaMessages: [
@@ -4069,7 +4069,7 @@ var init_transaction = __esm(() => {
       this.receipt = receipt;
     }
   };
-  WaitForTransactionReceiptTimeoutError = class WaitForTransactionReceiptTimeoutError extends BaseError {
+  WaitForTransactionReceiptTimeoutError = class WaitForTransactionReceiptTimeoutError extends BaseError3 {
     constructor({ hash: hash2 }) {
       super(`Timed out while waiting for transaction with hash "${hash2}" to be confirmed.`, { name: "WaitForTransactionReceiptTimeoutError" });
     }
@@ -4107,7 +4107,7 @@ var CallExecutionError, ContractFunctionExecutionError, ContractFunctionReverted
 var init_contract = __esm(() => {
   init_solidity();
   init_decodeErrorResult();
-  init_formatAbiItem();
+  init_formatAbiItem2();
   init_formatAbiItemWithArgs();
   init_getAbiItem();
   init_formatEther();
@@ -4116,7 +4116,7 @@ var init_contract = __esm(() => {
   init_base();
   init_stateOverride();
   init_transaction();
-  CallExecutionError = class CallExecutionError extends BaseError {
+  CallExecutionError = class CallExecutionError extends BaseError3 {
     constructor(cause, { account: account_, docsPath: docsPath3, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to, value, stateOverride }) {
       const account = account_ ? parseAccount(account_) : undefined;
       let prettyArgs = prettyPrint({
@@ -4153,7 +4153,7 @@ ${prettyStateOverride(stateOverride)}`;
       this.cause = cause;
     }
   };
-  ContractFunctionExecutionError = class ContractFunctionExecutionError extends BaseError {
+  ContractFunctionExecutionError = class ContractFunctionExecutionError extends BaseError3 {
     constructor(cause, { abi, args, contractAddress, docsPath: docsPath3, functionName, sender }) {
       const abiItem = getAbiItem({ abi, args, name: functionName });
       const formattedArgs = abiItem ? formatAbiItemWithArgs({
@@ -4162,7 +4162,7 @@ ${prettyStateOverride(stateOverride)}`;
         includeFunctionName: false,
         includeName: false
       }) : undefined;
-      const functionWithParams = abiItem ? formatAbiItem(abiItem, { includeName: true }) : undefined;
+      const functionWithParams = abiItem ? formatAbiItem2(abiItem, { includeName: true }) : undefined;
       const prettyArgs = prettyPrint({
         address: contractAddress && getContractAddress(contractAddress),
         function: functionWithParams,
@@ -4229,7 +4229,7 @@ ${prettyStateOverride(stateOverride)}`;
       this.sender = sender;
     }
   };
-  ContractFunctionRevertedError = class ContractFunctionRevertedError extends BaseError {
+  ContractFunctionRevertedError = class ContractFunctionRevertedError extends BaseError3 {
     constructor({ abi, data, functionName, message, cause: error }) {
       let cause;
       let decodedData;
@@ -4245,7 +4245,7 @@ ${prettyStateOverride(stateOverride)}`;
             const [firstArg] = errorArgs;
             reason = panicReasons[firstArg];
           } else {
-            const errorWithParams = abiItem ? formatAbiItem(abiItem, { includeName: true }) : undefined;
+            const errorWithParams = abiItem ? formatAbiItem2(abiItem, { includeName: true }) : undefined;
             const formattedArgs = abiItem && errorArgs ? formatAbiItemWithArgs({
               abiItem,
               args: errorArgs,
@@ -4310,7 +4310,7 @@ ${prettyStateOverride(stateOverride)}`;
       this.signature = signature;
     }
   };
-  ContractFunctionZeroDataError = class ContractFunctionZeroDataError extends BaseError {
+  ContractFunctionZeroDataError = class ContractFunctionZeroDataError extends BaseError3 {
     constructor({ functionName, cause }) {
       super(`The contract function "${functionName}" returned no data ("0x").`, {
         metaMessages: [
@@ -4324,7 +4324,7 @@ ${prettyStateOverride(stateOverride)}`;
       });
     }
   };
-  CounterfactualDeploymentFailedError = class CounterfactualDeploymentFailedError extends BaseError {
+  CounterfactualDeploymentFailedError = class CounterfactualDeploymentFailedError extends BaseError3 {
     constructor({ factory }) {
       super(`Deployment for counterfactual contract call failed${factory ? ` for factory "${factory}".` : ""}`, {
         metaMessages: [
@@ -4336,7 +4336,7 @@ ${prettyStateOverride(stateOverride)}`;
       });
     }
   };
-  RawContractError = class RawContractError extends BaseError {
+  RawContractError = class RawContractError extends BaseError3 {
     constructor({ data, message }) {
       super(message || "", { name: "RawContractError" });
       Object.defineProperty(this, "code", {
@@ -4360,7 +4360,7 @@ ${prettyStateOverride(stateOverride)}`;
 function decodeFunctionData(parameters) {
   const { abi, data } = parameters;
   const signature = slice(data, 0, 4);
-  const description = abi.find((x) => x.type === "function" && signature === toFunctionSelector(formatAbiItem(x)));
+  const description = abi.find((x) => x.type === "function" && signature === toFunctionSelector(formatAbiItem2(x)));
   if (!description)
     throw new AbiFunctionSignatureNotFoundError(signature, {
       docsPath: "/docs/contract/decodeFunctionData"
@@ -4375,7 +4375,7 @@ var init_decodeFunctionData = __esm(() => {
   init_slice();
   init_toFunctionSelector();
   init_decodeAbiParameters();
-  init_formatAbiItem();
+  init_formatAbiItem2();
 });
 
 // node_modules/viem/_esm/utils/abi/encodeErrorResult.js
@@ -4390,7 +4390,7 @@ function encodeErrorResult(parameters) {
   }
   if (abiItem.type !== "error")
     throw new AbiErrorNotFoundError(undefined, { docsPath: docsPath3 });
-  const definition = formatAbiItem(abiItem);
+  const definition = formatAbiItem2(abiItem);
   const signature = toFunctionSelector(definition);
   let data = "0x";
   if (args && args.length > 0) {
@@ -4405,7 +4405,7 @@ var init_encodeErrorResult = __esm(() => {
   init_abi();
   init_toFunctionSelector();
   init_encodeAbiParameters();
-  init_formatAbiItem();
+  init_formatAbiItem2();
   init_getAbiItem();
 });
 
@@ -4488,7 +4488,7 @@ var init_localBatchGatewayRequest = __esm(() => {
 var HttpRequestError, ResponseBodyTooLargeError, RpcRequestError, TimeoutError;
 var init_request = __esm(() => {
   init_base();
-  HttpRequestError = class HttpRequestError extends BaseError {
+  HttpRequestError = class HttpRequestError extends BaseError3 {
     constructor({ body, cause, details, headers, status, url }) {
       super("HTTP request failed.", {
         cause,
@@ -4530,7 +4530,7 @@ var init_request = __esm(() => {
       this.url = url;
     }
   };
-  ResponseBodyTooLargeError = class ResponseBodyTooLargeError extends BaseError {
+  ResponseBodyTooLargeError = class ResponseBodyTooLargeError extends BaseError3 {
     constructor({ maxSize, size: size3 }) {
       super("HTTP response body exceeded the size limit.", {
         metaMessages: [`Max: ${maxSize} bytes`, `Received: ${size3} bytes`],
@@ -4552,7 +4552,7 @@ var init_request = __esm(() => {
       this.size = size3;
     }
   };
-  RpcRequestError = class RpcRequestError extends BaseError {
+  RpcRequestError = class RpcRequestError extends BaseError3 {
     constructor({ body, error, url }) {
       super("RPC Request failed.", {
         cause: error,
@@ -4583,7 +4583,7 @@ var init_request = __esm(() => {
       this.url = url;
     }
   };
-  TimeoutError = class TimeoutError extends BaseError {
+  TimeoutError = class TimeoutError extends BaseError3 {
     constructor({ body, url }) {
       super("The request took too long to respond.", {
         details: "The request timed out.",
@@ -4606,7 +4606,7 @@ var unknownErrorCode = -1, RpcError, ProviderRpcError, ParseRpcError, InvalidReq
 var init_rpc = __esm(() => {
   init_base();
   init_request();
-  RpcError = class RpcError extends BaseError {
+  RpcError = class RpcError extends BaseError3 {
     constructor(cause, { code, docsPath: docsPath5, metaMessages, name, shortMessage }) {
       super(shortMessage, {
         cause,
@@ -6041,7 +6041,7 @@ var init_isAddressEqual = __esm(() => {
 function formatBlockParameter(parameters) {
   const { blockHash, blockNumber, blockTag, requireCanonical } = parameters;
   if (requireCanonical !== undefined && !blockHash)
-    throw new BaseError("`requireCanonical` can only be provided when `blockHash` is set.");
+    throw new BaseError3("`requireCanonical` can only be provided when `blockHash` is set.");
   if (blockHash)
     return requireCanonical ? { blockHash, requireCanonical } : { blockHash };
   if (typeof blockNumber === "bigint")
@@ -6058,7 +6058,7 @@ var ExecutionRevertedError, FeeCapTooHighError, FeeCapTooLowError, NonceTooHighE
 var init_node = __esm(() => {
   init_formatGwei();
   init_base();
-  ExecutionRevertedError = class ExecutionRevertedError extends BaseError {
+  ExecutionRevertedError = class ExecutionRevertedError extends BaseError3 {
     constructor({ cause, message } = {}) {
       const reason = message?.replace("execution reverted: ", "")?.replace("execution reverted", "");
       super(`Execution reverted ${reason ? `with reason: ${reason}` : "for an unknown reason"}.`, {
@@ -6079,7 +6079,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /execution reverted|gas required exceeds allowance/
   });
-  FeeCapTooHighError = class FeeCapTooHighError extends BaseError {
+  FeeCapTooHighError = class FeeCapTooHighError extends BaseError3 {
     constructor({ cause, maxFeePerGas } = {}) {
       super(`The fee cap (\`maxFeePerGas\`${maxFeePerGas ? ` = ${formatGwei2(maxFeePerGas)} gwei` : ""}) cannot be higher than the maximum allowed value (2^256-1).`, {
         cause,
@@ -6093,7 +6093,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /max fee per gas higher than 2\^256-1|fee cap higher than 2\^256-1/
   });
-  FeeCapTooLowError = class FeeCapTooLowError extends BaseError {
+  FeeCapTooLowError = class FeeCapTooLowError extends BaseError3 {
     constructor({ cause, maxFeePerGas } = {}) {
       super(`The fee cap (\`maxFeePerGas\`${maxFeePerGas ? ` = ${formatGwei2(maxFeePerGas)}` : ""} gwei) cannot be lower than the block base fee.`, {
         cause,
@@ -6107,7 +6107,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /max fee per gas less than block base fee|fee cap less than block base fee|transaction is outdated/
   });
-  NonceTooHighError = class NonceTooHighError extends BaseError {
+  NonceTooHighError = class NonceTooHighError extends BaseError3 {
     constructor({ cause, nonce } = {}) {
       super(`Nonce provided for the transaction ${nonce ? `(${nonce}) ` : ""}is higher than the next one expected.`, { cause, name: "NonceTooHighError" });
     }
@@ -6118,7 +6118,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /nonce too high/
   });
-  NonceTooLowError = class NonceTooLowError extends BaseError {
+  NonceTooLowError = class NonceTooLowError extends BaseError3 {
     constructor({ cause, nonce } = {}) {
       super([
         `Nonce provided for the transaction ${nonce ? `(${nonce}) ` : ""}is lower than the current nonce of the account.`,
@@ -6133,7 +6133,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /nonce too low|transaction already imported|already known/
   });
-  NonceMaxValueError = class NonceMaxValueError extends BaseError {
+  NonceMaxValueError = class NonceMaxValueError extends BaseError3 {
     constructor({ cause, nonce } = {}) {
       super(`Nonce provided for the transaction ${nonce ? `(${nonce}) ` : ""}exceeds the maximum allowed nonce.`, { cause, name: "NonceMaxValueError" });
     }
@@ -6144,7 +6144,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /nonce has max value/
   });
-  InsufficientFundsError = class InsufficientFundsError extends BaseError {
+  InsufficientFundsError = class InsufficientFundsError extends BaseError3 {
     constructor({ cause } = {}) {
       super([
         "The total cost (gas * gas fee + value) of executing this transaction exceeds the balance of the account."
@@ -6171,7 +6171,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /insufficient funds|exceeds transaction sender account balance/
   });
-  IntrinsicGasTooHighError = class IntrinsicGasTooHighError extends BaseError {
+  IntrinsicGasTooHighError = class IntrinsicGasTooHighError extends BaseError3 {
     constructor({ cause, gas } = {}) {
       super(`The amount of gas ${gas ? `(${gas}) ` : ""}provided for the transaction exceeds the limit allowed for the block.`, {
         cause,
@@ -6185,7 +6185,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /intrinsic gas too high|gas limit reached/
   });
-  IntrinsicGasTooLowError = class IntrinsicGasTooLowError extends BaseError {
+  IntrinsicGasTooLowError = class IntrinsicGasTooLowError extends BaseError3 {
     constructor({ cause, gas } = {}) {
       super(`The amount of gas ${gas ? `(${gas}) ` : ""}provided for the transaction is too low.`, {
         cause,
@@ -6199,7 +6199,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /intrinsic gas too low/
   });
-  TransactionTypeNotSupportedError = class TransactionTypeNotSupportedError extends BaseError {
+  TransactionTypeNotSupportedError = class TransactionTypeNotSupportedError extends BaseError3 {
     constructor({ cause }) {
       super("The transaction type is not supported for this chain.", {
         cause,
@@ -6213,7 +6213,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /transaction type not valid/
   });
-  TipAboveFeeCapError = class TipAboveFeeCapError extends BaseError {
+  TipAboveFeeCapError = class TipAboveFeeCapError extends BaseError3 {
     constructor({ cause, maxPriorityFeePerGas, maxFeePerGas } = {}) {
       super([
         `The provided tip (\`maxPriorityFeePerGas\`${maxPriorityFeePerGas ? ` = ${formatGwei2(maxPriorityFeePerGas)} gwei` : ""}) cannot be higher than the fee cap (\`maxFeePerGas\`${maxFeePerGas ? ` = ${formatGwei2(maxFeePerGas)} gwei` : ""}).`
@@ -6230,7 +6230,7 @@ var init_node = __esm(() => {
     writable: true,
     value: /max priority fee per gas higher than max fee per gas|tip higher than fee cap/
   });
-  UnknownNodeError = class UnknownNodeError extends BaseError {
+  UnknownNodeError = class UnknownNodeError extends BaseError3 {
     constructor({ cause }) {
       super(`An error occurred while executing: ${cause?.shortMessage}`, {
         cause,
@@ -6243,8 +6243,8 @@ var init_node = __esm(() => {
 // node_modules/viem/_esm/utils/errors/getNodeError.js
 function getNodeError(err, args) {
   const message = (err.details || "").toLowerCase();
-  const executionRevertedError = err instanceof BaseError ? err.walk((e) => e?.code === ExecutionRevertedError.code) : err;
-  if (executionRevertedError instanceof BaseError)
+  const executionRevertedError = err instanceof BaseError3 ? err.walk((e) => e?.code === ExecutionRevertedError.code) : err;
+  if (executionRevertedError instanceof BaseError3)
     return new ExecutionRevertedError({
       cause: err,
       message: executionRevertedError.details
@@ -6644,7 +6644,7 @@ var init_assertRequest = __esm(() => {
 var OffchainLookupError, OffchainLookupResponseMalformedError, OffchainLookupSenderMismatchError;
 var init_ccip = __esm(() => {
   init_base();
-  OffchainLookupError = class OffchainLookupError extends BaseError {
+  OffchainLookupError = class OffchainLookupError extends BaseError3 {
     constructor({ callbackSelector, cause, data, extraData, sender, urls }) {
       super(cause.shortMessage || "An error occurred while fetching for an offchain result.", {
         cause,
@@ -6665,7 +6665,7 @@ var init_ccip = __esm(() => {
       });
     }
   };
-  OffchainLookupResponseMalformedError = class OffchainLookupResponseMalformedError extends BaseError {
+  OffchainLookupResponseMalformedError = class OffchainLookupResponseMalformedError extends BaseError3 {
     constructor({ result, url }) {
       super("Offchain gateway response is malformed. Response data must be a hex value.", {
         metaMessages: [
@@ -6676,7 +6676,7 @@ var init_ccip = __esm(() => {
       });
     }
   };
-  OffchainLookupSenderMismatchError = class OffchainLookupSenderMismatchError extends BaseError {
+  OffchainLookupSenderMismatchError = class OffchainLookupSenderMismatchError extends BaseError3 {
     constructor({ sender, to }) {
       super("Reverted sender address does not match target contract address (`to`).", {
         metaMessages: [
@@ -6834,9 +6834,9 @@ async function call(client, args) {
   const { account: account_ = client.account, authorizationList, batch = Boolean(client.batch?.multicall), blockHash, blockNumber, blockTag = client.experimental_blockTag ?? "latest", requireCanonical, accessList, blobs, blockOverrides, code, data: data_, factory, factoryData, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, nonce, requestOptions, to, value, stateOverride, ...rest } = args;
   const account = account_ ? parseAccount(account_) : undefined;
   if (code && (factory || factoryData))
-    throw new BaseError("Cannot provide both `code` & `factory`/`factoryData` as parameters.");
+    throw new BaseError3("Cannot provide both `code` & `factory`/`factoryData` as parameters.");
   if (code && to)
-    throw new BaseError("Cannot provide both `code` & `to` as parameters.");
+    throw new BaseError3("Cannot provide both `code` & `to` as parameters.");
   const deploylessCallViaBytecode = code && data_;
   const deploylessCallViaFactory = factory && factoryData && to && data_;
   const deploylessCall = deploylessCallViaBytecode || deploylessCallViaFactory;
@@ -7062,7 +7062,7 @@ function toDeploylessCallViaFactoryData(parameters) {
   });
 }
 function getRevertErrorData(err) {
-  if (!(err instanceof BaseError))
+  if (!(err instanceof BaseError3))
     return;
   const error = err.walk();
   return typeof error?.data === "object" ? error.data?.data : error.data;
@@ -7110,7 +7110,7 @@ function Maj(a, b, c) {
 }
 var HashMD, SHA256_IV;
 var init__md = __esm(() => {
-  init_utils();
+  init_utils2();
   HashMD = class HashMD extends Hash {
     constructor(blockLen, outputLen, padOffset, isLE2) {
       super();
@@ -7217,7 +7217,7 @@ var init__md = __esm(() => {
 var SHA256_K, SHA256_W, SHA256, sha2562;
 var init_sha2 = __esm(() => {
   init__md();
-  init_utils();
+  init_utils2();
   SHA256_K = /* @__PURE__ */ Uint32Array.from([
     1116352408,
     1899447441,
@@ -7360,7 +7360,7 @@ var init_sha2 = __esm(() => {
 // node_modules/@noble/hashes/esm/hmac.js
 var HMAC, hmac = (hash2, key, message) => new HMAC(hash2, key).update(message).digest();
 var init_hmac = __esm(() => {
-  init_utils();
+  init_utils2();
   HMAC = class HMAC extends Hash {
     constructor(hash2, _key) {
       super();
@@ -7896,7 +7896,7 @@ function mapHashToField(key, fieldOrder, isLE2 = false) {
 }
 var _0n4, _1n4, _2n2, _3n, _4n, _5n, _8n, FIELD_FIELDS;
 var init_modular = __esm(() => {
-  init_utils();
+  init_utils2();
   init_utils4();
   /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
   _0n4 = BigInt(0);
@@ -9062,7 +9062,7 @@ function createCurve(curveDef, defHash) {
 }
 var init__shortw_utils = __esm(() => {
   init_hmac();
-  init_utils();
+  init_utils2();
   init_weierstrass();
   /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 });
@@ -9320,7 +9320,7 @@ function schnorrVerify(signature, message, publicKey) {
 var secp256k1P, secp256k1N, _0n7, _1n7, _2n4, divNearest = (a, b) => (a + b / _2n4) / b, Fpk1, secp256k1, TAGGED_HASH_PREFIXES, pointToBytes = (point) => point.toRawBytes(true).slice(1), numTo32b = (n) => numberToBytesBE2(n, 32), modP = (x) => mod(x, secp256k1P), modN = (x) => mod(x, secp256k1N), Point, GmulAdd = (Q, a, b) => Point.BASE.multiplyAndAddUnsafe(Q, a, b), num, schnorr, isoMap, mapSWU, secp256k1_hasher, hashToCurve, encodeToCurve;
 var init_secp256k1 = __esm(() => {
   init_sha2();
-  init_utils();
+  init_utils2();
   init__shortw_utils();
   init_hash_to_curve();
   init_modular();
@@ -31803,6 +31803,9 @@ var Hono3 = class extends Hono {
 
 // server/app.ts
 import { randomBytes as randomBytes4, randomUUID as randomUUID5 } from "node:crypto";
+
+// node_modules/viem/_esm/index.js
+init_exports();
 // node_modules/viem/_esm/utils/uid.js
 var size = 256;
 var index = size;
@@ -31912,7 +31915,7 @@ init_toHex();
 init_base();
 init_contract();
 function isNullUniversalResolverError(err) {
-  if (!(err instanceof BaseError))
+  if (!(err instanceof BaseError3))
     return false;
   const cause = err.walk((e) => e instanceof ContractFunctionRevertedError);
   if (!(cause instanceof ContractFunctionRevertedError))
@@ -32031,7 +32034,7 @@ init_request();
 init_rpc();
 var EXECUTION_REVERTED_ERROR_CODE = 3;
 function getContractError(err, { abi, address, args, docsPath: docsPath5, functionName, sender }) {
-  const error = err instanceof RawContractError ? err : err instanceof BaseError ? err.walk((err2) => typeof err2 === "object" && err2 !== null && ("data" in err2)) || err.walk() : {};
+  const error = err instanceof RawContractError ? err : err instanceof BaseError3 ? err.walk((err2) => typeof err2 === "object" && err2 !== null && ("data" in err2)) || err.walk() : {};
   const { code, data, details, message, shortMessage } = error;
   const cause = (() => {
     if (err instanceof AbiDecodingZeroDataError)
@@ -32169,7 +32172,7 @@ function decodeAddress2({ coinType, data, args }) {
 // node_modules/viem/_esm/errors/ens.js
 init_base();
 
-class EnsAvatarInvalidMetadataError extends BaseError {
+class EnsAvatarInvalidMetadataError extends BaseError3 {
   constructor({ data }) {
     super("Unable to extract image from metadata. The metadata may be malformed or invalid.", {
       metaMessages: [
@@ -32182,7 +32185,7 @@ class EnsAvatarInvalidMetadataError extends BaseError {
   }
 }
 
-class EnsAvatarInvalidNftUriError extends BaseError {
+class EnsAvatarInvalidNftUriError extends BaseError3 {
   constructor({ reason }) {
     super(`ENS NFT avatar URI is invalid. ${reason}`, {
       name: "EnsAvatarInvalidNftUriError"
@@ -32190,13 +32193,13 @@ class EnsAvatarInvalidNftUriError extends BaseError {
   }
 }
 
-class EnsAvatarUriResolutionError extends BaseError {
+class EnsAvatarUriResolutionError extends BaseError3 {
   constructor({ uri }) {
     super(`Unable to resolve ENS avatar URI "${uri}". The URI may be malformed, invalid, or does not respond with a valid image.`, { name: "EnsAvatarUriResolutionError" });
   }
 }
 
-class EnsAvatarUnsupportedNamespaceError extends BaseError {
+class EnsAvatarUnsupportedNamespaceError extends BaseError3 {
   constructor({ namespace }) {
     super(`ENS NFT avatar namespace "${namespace}" is not supported. Must be "erc721" or "erc1155".`, { name: "EnsAvatarUnsupportedNamespaceError" });
   }
@@ -32598,7 +32601,7 @@ async function createAccessList(client, args) {
       params: [request, block]
     });
     if (response.error)
-      throw new BaseError(response.error, { details: response.error });
+      throw new BaseError3(response.error, { details: response.error });
     return {
       accessList: response.accessList,
       gasUsed: BigInt(response.gasUsed)
@@ -32640,7 +32643,7 @@ init_abi();
 // node_modules/viem/_esm/errors/log.js
 init_base();
 
-class FilterTypeNotSupportedError extends BaseError {
+class FilterTypeNotSupportedError extends BaseError3 {
   constructor(type) {
     super(`Filter type "${type}" is not supported.`, {
       name: "FilterTypeNotSupportedError"
@@ -32653,7 +32656,7 @@ init_toBytes();
 init_keccak256();
 init_toEventSelector();
 init_encodeAbiParameters();
-init_formatAbiItem();
+init_formatAbiItem2();
 init_getAbiItem();
 var docsPath6 = "/docs/contract/encodeEventTopics";
 function encodeEventTopics(parameters) {
@@ -32681,7 +32684,7 @@ function encodeEventTopics(parameters) {
   }
   if (abiItem.anonymous)
     return topics;
-  const definition = formatAbiItem(abiItem);
+  const definition = formatAbiItem2(abiItem);
   const signature = toEventSelector(definition);
   return [signature, ...topics];
 }
@@ -32927,7 +32930,7 @@ function getSizeOfLength(length) {
     return 3;
   if (length < 2 ** 32)
     return 4;
-  throw new BaseError("Length is too large.");
+  throw new BaseError3("Length is too large.");
 }
 
 // node_modules/viem/_esm/utils/authorization/hashAuthorization.js
@@ -32966,7 +32969,7 @@ init_formatGwei();
 init_base();
 init_transaction();
 
-class EstimateGasExecutionError extends BaseError {
+class EstimateGasExecutionError extends BaseError3 {
   constructor(cause, { account, docsPath: docsPath7, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to, value }) {
     const prettyArgs = prettyPrint({
       from: account?.address,
@@ -33023,7 +33026,7 @@ init_assertRequest();
 init_formatGwei();
 init_base();
 
-class BaseFeeScalarError extends BaseError {
+class BaseFeeScalarError extends BaseError3 {
   constructor() {
     super("`baseFeeMultiplier` must be greater than 1.", {
       name: "BaseFeeScalarError"
@@ -33031,7 +33034,7 @@ class BaseFeeScalarError extends BaseError {
   }
 }
 
-class Eip1559FeesNotSupportedError extends BaseError {
+class Eip1559FeesNotSupportedError extends BaseError3 {
   constructor() {
     super("Chain does not support EIP-1559 fees.", {
       name: "Eip1559FeesNotSupportedError"
@@ -33039,7 +33042,7 @@ class Eip1559FeesNotSupportedError extends BaseError {
   }
 }
 
-class MaxFeePerGasTooLowError extends BaseError {
+class MaxFeePerGasTooLowError extends BaseError3 {
   constructor({ maxPriorityFeePerGas }) {
     super(`\`maxFeePerGas\` cannot be less than the \`maxPriorityFeePerGas\` (${formatGwei2(maxPriorityFeePerGas)} gwei).`, { name: "MaxFeePerGasTooLowError" });
   }
@@ -33051,7 +33054,7 @@ init_fromHex();
 // node_modules/viem/_esm/errors/block.js
 init_base();
 
-class BlockNotFoundError extends BaseError {
+class BlockNotFoundError extends BaseError3 {
   constructor({ blockHash, blockNumber }) {
     let identifier = "Block";
     if (blockHash)
@@ -33390,7 +33393,7 @@ var maxBytesPerTransaction = bytesPerBlob * blobsPerTransaction - 1 - 1 * fieldE
 // node_modules/viem/_esm/errors/blob.js
 init_base();
 
-class BlobSizeTooLargeError extends BaseError {
+class BlobSizeTooLargeError extends BaseError3 {
   constructor({ maxSize, size: size5 }) {
     super("Blob size is too large.", {
       metaMessages: [`Max: ${maxSize} bytes`, `Given: ${size5} bytes`],
@@ -33399,7 +33402,7 @@ class BlobSizeTooLargeError extends BaseError {
   }
 }
 
-class EmptyBlobError extends BaseError {
+class EmptyBlobError extends BaseError3 {
   constructor() {
     super("Blob data must not be empty.", { name: "EmptyBlobError" });
   }
@@ -33875,7 +33878,7 @@ async function estimateGas(client, args) {
         return await recoverAuthorizationAddress({
           authorization: args.authorizationList[0]
         }).catch(() => {
-          throw new BaseError("`to` is required. Could not infer from `authorizationList`");
+          throw new BaseError3("`to` is required. Could not infer from `authorizationList`");
         });
       return;
     })();
@@ -34168,7 +34171,7 @@ init_cursor();
 init_size();
 init_toEventSelector();
 init_decodeAbiParameters();
-init_formatAbiItem();
+init_formatAbiItem2();
 var docsPath7 = "/docs/contract/decodeEventLog";
 function decodeEventLog(parameters) {
   const { abi, data, strict: strict_, topics } = parameters;
@@ -34176,7 +34179,7 @@ function decodeEventLog(parameters) {
   const [signature, ...argTopics] = topics;
   if (!signature)
     throw new AbiEventSignatureEmptyTopicsError({ docsPath: docsPath7 });
-  const abiItem = abi.find((x) => x.type === "event" && signature === toEventSelector(formatAbiItem(x)));
+  const abiItem = abi.find((x) => x.type === "event" && signature === toEventSelector(formatAbiItem2(x)));
   if (!(abiItem && ("name" in abiItem)) || abiItem.type !== "event")
     throw new AbiEventSignatureNotFoundError(signature, { docsPath: docsPath7 });
   const { name, inputs } = abiItem;
@@ -34443,7 +34446,7 @@ async function getDelegation(client, { address, blockNumber, blockTag = "latest"
 // node_modules/viem/_esm/errors/eip712.js
 init_base();
 
-class Eip712DomainNotFoundError extends BaseError {
+class Eip712DomainNotFoundError extends BaseError3 {
   constructor({ address }) {
     super(`No EIP-712 domain found on contract "${address}".`, {
       metaMessages: [
@@ -34864,7 +34867,7 @@ async function multicall(client, parameters) {
     }
   }
   if (results.length !== contracts.length)
-    throw new BaseError("multicall results mismatch");
+    throw new BaseError3("multicall results mismatch");
   return results;
 }
 async function scheduleMulticall2(client, parameters) {
@@ -35173,7 +35176,7 @@ var functionModifiers2 = new Set([
 ]);
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
-class InvalidAbiItemError2 extends BaseError5 {
+class InvalidAbiItemError extends BaseError5 {
   constructor({ signature }) {
     super("Failed to parse ABI item.", {
       details: `parseAbiItem(${JSON.stringify(signature, null, 2)})`,
@@ -35188,7 +35191,7 @@ class InvalidAbiItemError2 extends BaseError5 {
   }
 }
 
-class UnknownTypeError3 extends BaseError5 {
+class UnknownTypeError2 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [
@@ -35204,7 +35207,7 @@ class UnknownTypeError3 extends BaseError5 {
   }
 }
 
-class UnknownSolidityTypeError3 extends BaseError5 {
+class UnknownSolidityTypeError2 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [`Type "${type}" is not a valid ABI type.`]
@@ -35219,7 +35222,7 @@ class UnknownSolidityTypeError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
-class InvalidAbiParametersError2 extends BaseError5 {
+class InvalidAbiParametersError extends BaseError5 {
   constructor({ params }) {
     super("Failed to parse ABI parameters.", {
       details: `parseAbiParameters(${JSON.stringify(params, null, 2)})`,
@@ -35234,7 +35237,7 @@ class InvalidAbiParametersError2 extends BaseError5 {
   }
 }
 
-class InvalidParameterError3 extends BaseError5 {
+class InvalidParameterError2 extends BaseError5 {
   constructor({ param }) {
     super("Invalid ABI parameter.", {
       details: param
@@ -35248,7 +35251,7 @@ class InvalidParameterError3 extends BaseError5 {
   }
 }
 
-class SolidityProtectedKeywordError3 extends BaseError5 {
+class SolidityProtectedKeywordError2 extends BaseError5 {
   constructor({ param, name }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35265,7 +35268,7 @@ class SolidityProtectedKeywordError3 extends BaseError5 {
   }
 }
 
-class InvalidModifierError3 extends BaseError5 {
+class InvalidModifierError2 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35282,7 +35285,7 @@ class InvalidModifierError3 extends BaseError5 {
   }
 }
 
-class InvalidFunctionModifierError3 extends BaseError5 {
+class InvalidFunctionModifierError2 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35300,7 +35303,7 @@ class InvalidFunctionModifierError3 extends BaseError5 {
   }
 }
 
-class InvalidAbiTypeParameterError3 extends BaseError5 {
+class InvalidAbiTypeParameterError2 extends BaseError5 {
   constructor({ abiParameter }) {
     super("Invalid ABI parameter.", {
       details: JSON.stringify(abiParameter, null, 2),
@@ -35316,7 +35319,7 @@ class InvalidAbiTypeParameterError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/signature.js
-class InvalidSignatureError3 extends BaseError5 {
+class InvalidSignatureError2 extends BaseError5 {
   constructor({ signature, type }) {
     super(`Invalid ${type} signature.`, {
       details: signature
@@ -35330,7 +35333,7 @@ class InvalidSignatureError3 extends BaseError5 {
   }
 }
 
-class UnknownSignatureError3 extends BaseError5 {
+class UnknownSignatureError2 extends BaseError5 {
   constructor({ signature }) {
     super("Unknown signature.", {
       details: signature
@@ -35344,7 +35347,7 @@ class UnknownSignatureError3 extends BaseError5 {
   }
 }
 
-class InvalidStructSignatureError3 extends BaseError5 {
+class InvalidStructSignatureError2 extends BaseError5 {
   constructor({ signature }) {
     super("Invalid struct signature.", {
       details: signature,
@@ -35360,7 +35363,7 @@ class InvalidStructSignatureError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/struct.js
-class CircularReferenceError3 extends BaseError5 {
+class CircularReferenceError2 extends BaseError5 {
   constructor({ type }) {
     super("Circular reference detected.", {
       metaMessages: [`Struct "${type}" is a circular reference.`]
@@ -35375,7 +35378,7 @@ class CircularReferenceError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
-class InvalidParenthesisError3 extends BaseError5 {
+class InvalidParenthesisError2 extends BaseError5 {
   constructor({ current, depth }) {
     super("Unbalanced parentheses.", {
       metaMessages: [
@@ -35478,17 +35481,17 @@ function parseSignature2(signature, structs = {}) {
       type: "receive",
       stateMutability: "payable"
     };
-  throw new UnknownSignatureError3({ signature });
+  throw new UnknownSignatureError2({ signature });
 }
 function parseFunctionSignature2(signature, structs = {}) {
   const match2 = execFunctionSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "function" });
+    throw new InvalidSignatureError2({ signature, type: "function" });
   const inputParams = splitParameters2(match2.parameters);
   const inputs = [];
   const inputLength = inputParams.length;
   for (let i = 0;i < inputLength; i++) {
-    inputs.push(parseAbiParameter4(inputParams[i], {
+    inputs.push(parseAbiParameter3(inputParams[i], {
       modifiers: functionModifiers2,
       structs,
       type: "function"
@@ -35499,7 +35502,7 @@ function parseFunctionSignature2(signature, structs = {}) {
     const outputParams = splitParameters2(match2.returns);
     const outputLength = outputParams.length;
     for (let i = 0;i < outputLength; i++) {
-      outputs.push(parseAbiParameter4(outputParams[i], {
+      outputs.push(parseAbiParameter3(outputParams[i], {
         modifiers: functionModifiers2,
         structs,
         type: "function"
@@ -35517,12 +35520,12 @@ function parseFunctionSignature2(signature, structs = {}) {
 function parseEventSignature2(signature, structs = {}) {
   const match2 = execEventSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "event" });
+    throw new InvalidSignatureError2({ signature, type: "event" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], {
+    abiParameters.push(parseAbiParameter3(params[i], {
       modifiers: eventModifiers2,
       structs,
       type: "event"
@@ -35532,23 +35535,23 @@ function parseEventSignature2(signature, structs = {}) {
 function parseErrorSignature2(signature, structs = {}) {
   const match2 = execErrorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "error" });
+    throw new InvalidSignatureError2({ signature, type: "error" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "error" }));
+    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "error" }));
   return { name: match2.name, type: "error", inputs: abiParameters };
 }
 function parseConstructorSignature2(signature, structs = {}) {
   const match2 = execConstructorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "constructor" });
+    throw new InvalidSignatureError2({ signature, type: "constructor" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "constructor" }));
+    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "constructor" }));
   return {
     type: "constructor",
     stateMutability: match2.stateMutability ?? "nonpayable",
@@ -35558,7 +35561,7 @@ function parseConstructorSignature2(signature, structs = {}) {
 function parseFallbackSignature2(signature) {
   const match2 = execFallbackSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "fallback" });
+    throw new InvalidSignatureError2({ signature, type: "fallback" });
   return {
     type: "fallback",
     stateMutability: match2.stateMutability ?? "nonpayable"
@@ -35567,16 +35570,16 @@ function parseFallbackSignature2(signature) {
 var abiParameterWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var abiParameterWithTupleRegex2 = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var dynamicIntegerRegex2 = /^u?int$/;
-function parseAbiParameter4(param, options) {
+function parseAbiParameter3(param, options) {
   const parameterCacheKey = getParameterCacheKey2(param, options?.type, options?.structs);
   if (parameterCache2.has(parameterCacheKey))
     return parameterCache2.get(parameterCacheKey);
   const isTuple = isTupleRegex2.test(param);
   const match2 = execTyped2(isTuple ? abiParameterWithTupleRegex2 : abiParameterWithoutTupleRegex2, param);
   if (!match2)
-    throw new InvalidParameterError3({ param });
+    throw new InvalidParameterError2({ param });
   if (match2.name && isSolidityKeyword2(match2.name))
-    throw new SolidityProtectedKeywordError3({ param, name: match2.name });
+    throw new SolidityProtectedKeywordError2({ param, name: match2.name });
   const name = match2.name ? { name: match2.name } : {};
   const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
   const structs = options?.structs ?? {};
@@ -35588,7 +35591,7 @@ function parseAbiParameter4(param, options) {
     const components_ = [];
     const length = params.length;
     for (let i = 0;i < length; i++) {
-      components_.push(parseAbiParameter4(params[i], { structs }));
+      components_.push(parseAbiParameter3(params[i], { structs }));
     }
     components = { components: components_ };
   } else if (match2.type in structs) {
@@ -35601,17 +35604,17 @@ function parseAbiParameter4(param, options) {
   } else {
     type = match2.type;
     if (!(options?.type === "struct") && !isSolidityType2(type))
-      throw new UnknownSolidityTypeError3({ type });
+      throw new UnknownSolidityTypeError2({ type });
   }
   if (match2.modifier) {
     if (!options?.modifiers?.has?.(match2.modifier))
-      throw new InvalidModifierError3({
+      throw new InvalidModifierError2({
         param,
         type: options?.type,
         modifier: match2.modifier
       });
     if (functionModifiers2.has(match2.modifier) && !isValidDataLocation2(type, !!match2.array))
-      throw new InvalidFunctionModifierError3({
+      throw new InvalidFunctionModifierError2({
         param,
         type: options?.type,
         modifier: match2.modifier
@@ -35645,7 +35648,7 @@ function splitParameters2(params, result = [], current = "", depth = 0) {
   if (current === "")
     return result;
   if (depth !== 0)
-    throw new InvalidParenthesisError3({ current, depth });
+    throw new InvalidParenthesisError2({ current, depth });
   result.push(current.trim());
   return result;
 }
@@ -35670,7 +35673,7 @@ function parseStructs2(signatures) {
       continue;
     const match2 = execStructSignature2(signature);
     if (!match2)
-      throw new InvalidSignatureError3({ signature, type: "struct" });
+      throw new InvalidSignatureError2({ signature, type: "struct" });
     const properties = match2.properties.split(";");
     const components = [];
     const propertiesLength = properties.length;
@@ -35679,13 +35682,13 @@ function parseStructs2(signatures) {
       const trimmed = property.trim();
       if (!trimmed)
         continue;
-      const abiParameter = parseAbiParameter4(trimmed, {
+      const abiParameter = parseAbiParameter3(trimmed, {
         type: "struct"
       });
       components.push(abiParameter);
     }
     if (!components.length)
-      throw new InvalidStructSignatureError3({ signature });
+      throw new InvalidStructSignatureError2({ signature });
     shallowStructs[match2.name] = components;
   }
   const resolvedStructs = {};
@@ -35709,11 +35712,11 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
     else {
       const match2 = execTyped2(typeWithoutTupleRegex2, abiParameter.type);
       if (!match2?.type)
-        throw new InvalidAbiTypeParameterError3({ abiParameter });
+        throw new InvalidAbiTypeParameterError2({ abiParameter });
       const { array, type } = match2;
       if (type in structs) {
         if (ancestors.has(type))
-          throw new CircularReferenceError3({ type });
+          throw new CircularReferenceError2({ type });
         components.push({
           ...abiParameter,
           type: `tuple${array ?? ""}`,
@@ -35723,7 +35726,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
         if (isSolidityType2(type))
           components.push(abiParameter);
         else
-          throw new UnknownTypeError3({ type });
+          throw new UnknownTypeError2({ type });
       }
     }
   }
@@ -35731,7 +35734,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
 }
 
 // node_modules/abitype/dist/esm/human-readable/parseAbiItem.js
-function parseAbiItem3(signature) {
+function parseAbiItem2(signature) {
   let abiItem;
   if (typeof signature === "string")
     abiItem = parseSignature2(signature);
@@ -35747,17 +35750,17 @@ function parseAbiItem3(signature) {
     }
   }
   if (!abiItem)
-    throw new InvalidAbiItemError2({ signature });
+    throw new InvalidAbiItemError({ signature });
   return abiItem;
 }
 // node_modules/abitype/dist/esm/human-readable/parseAbiParameters.js
-function parseAbiParameters3(params) {
+function parseAbiParameters2(params) {
   const abiParameters = [];
   if (typeof params === "string") {
     const parameters = splitParameters2(params);
     const length = parameters.length;
     for (let i = 0;i < length; i++) {
-      abiParameters.push(parseAbiParameter4(parameters[i], { modifiers: modifiers2 }));
+      abiParameters.push(parseAbiParameter3(parameters[i], { modifiers: modifiers2 }));
     }
   } else {
     const structs = parseStructs2(params);
@@ -35769,12 +35772,12 @@ function parseAbiParameters3(params) {
       const parameters = splitParameters2(signature);
       const length2 = parameters.length;
       for (let k = 0;k < length2; k++) {
-        abiParameters.push(parseAbiParameter4(parameters[k], { modifiers: modifiers2, structs }));
+        abiParameters.push(parseAbiParameter3(parameters[k], { modifiers: modifiers2, structs }));
       }
     }
   }
   if (abiParameters.length === 0)
-    throw new InvalidAbiParametersError2({ params });
+    throw new InvalidAbiParametersError({ params });
   return abiParameters;
 }
 // node_modules/ox/_esm/core/AbiItem.js
@@ -36192,9 +36195,9 @@ function from6(abiItem, options = {}) {
   const { prepare = true } = options;
   const item = (() => {
     if (Array.isArray(abiItem))
-      return parseAbiItem3(abiItem);
+      return parseAbiItem2(abiItem);
     if (typeof abiItem === "string")
-      return parseAbiItem3(abiItem);
+      return parseAbiItem2(abiItem);
     return abiItem;
   })();
   return {
@@ -37173,9 +37176,9 @@ function encodePacked2(types, values) {
 })(encodePacked2 || (encodePacked2 = {}));
 function from7(parameters) {
   if (Array.isArray(parameters) && typeof parameters[0] === "string")
-    return parseAbiParameters3(parameters);
+    return parseAbiParameters2(parameters);
   if (typeof parameters === "string")
-    return parseAbiParameters3(parameters);
+    return parseAbiParameters2(parameters);
   return parameters;
 }
 
@@ -37378,7 +37381,7 @@ async function simulateCalls(client, parameters) {
   const { blockNumber, blockTag, calls, stateOverrides, traceAssetChanges, traceTransfers, validation } = parameters;
   const account = parameters.account ? parseAccount(parameters.account) : undefined;
   if (traceAssetChanges && !account)
-    throw new BaseError("`account` is required when `traceAssetChanges` is true");
+    throw new BaseError3("`account` is required when `traceAssetChanges` is true");
   const getBalanceData = account ? encode3(from8("constructor(bytes, bytes)"), {
     bytecode: deploylessCallViaBytecodeBytecode,
     args: [
@@ -37394,7 +37397,7 @@ async function simulateCalls(client, parameters) {
     else {
       const block2 = await getBlock(client, { blockTag: blockTag_ });
       if (typeof block2.number !== "bigint")
-        throw new BaseError(`Block tag \`${blockTag_}\` did not resolve to a number.`);
+        throw new BaseError3(`Block tag \`${blockTag_}\` did not resolve to a number.`);
       baseBlockNumber = block2.number;
     }
   }
@@ -37881,10 +37884,10 @@ init_sha2();
 
 // node_modules/ox/node_modules/@noble/curves/esm/_shortw_utils.js
 init_hmac();
-init_utils();
+init_utils2();
 
 // node_modules/ox/node_modules/@noble/curves/esm/abstract/modular.js
-init_utils();
+init_utils2();
 init_utils3();
 /*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
 var _0n8 = BigInt(0);
@@ -39836,7 +39839,7 @@ init_address();
 // node_modules/viem/_esm/errors/typedData.js
 init_base();
 
-class InvalidDomainError extends BaseError {
+class InvalidDomainError extends BaseError3 {
   constructor({ domain }) {
     super(`Invalid domain "${stringify(domain)}".`, {
       metaMessages: ["Must be a valid EIP-712 domain."]
@@ -39844,7 +39847,7 @@ class InvalidDomainError extends BaseError {
   }
 }
 
-class InvalidPrimaryTypeError extends BaseError {
+class InvalidPrimaryTypeError extends BaseError3 {
   constructor({ primaryType, types }) {
     super(`Invalid primary type \`${primaryType}\` must be one of \`${JSON.stringify(Object.keys(types))}\`.`, {
       docsPath: "/api/glossary/Errors#typeddatainvalidprimarytypeerror",
@@ -39853,7 +39856,7 @@ class InvalidPrimaryTypeError extends BaseError {
   }
 }
 
-class InvalidStructTypeError extends BaseError {
+class InvalidStructTypeError extends BaseError3 {
   constructor({ type }) {
     super(`Struct type "${type}" is invalid.`, {
       metaMessages: ["Struct type must not be a Solidity type."],
@@ -39862,7 +39865,7 @@ class InvalidStructTypeError extends BaseError {
   }
 }
 
-class InvalidTypedDataTypeError extends BaseError {
+class InvalidTypedDataTypeError extends BaseError3 {
   constructor({ type }) {
     const canonicalType = type.replace(/^(u?int)/, "$&256");
     super(`Type "${type}" is not a valid EIP-712 type.`, {
@@ -39876,7 +39879,7 @@ class InvalidTypedDataTypeError extends BaseError {
 init_isAddress();
 init_size();
 init_toHex();
-init_regex();
+init_regex2();
 function validateTypedData2(parameters) {
   const { domain, message, primaryType, types } = parameters;
   const validateData = (struct, data) => {
@@ -39886,7 +39889,7 @@ function validateTypedData2(parameters) {
       const baseType = type.replace(/(\[[0-9]*\])+$/, "");
       if (baseType === "int" || baseType === "uint")
         throw new InvalidTypedDataTypeError({ type });
-      const integerMatch = type.match(integerRegex);
+      const integerMatch = type.match(integerRegex2);
       if (integerMatch && (typeof value === "number" || typeof value === "bigint")) {
         const [_type, base, size_] = integerMatch;
         numberToHex(value, {
@@ -39896,7 +39899,7 @@ function validateTypedData2(parameters) {
       }
       if (type === "address" && typeof value === "string" && !isAddress(value))
         throw new InvalidAddressError({ address: value });
-      const bytesMatch = type.match(bytesRegex);
+      const bytesMatch = type.match(bytesRegex2);
       if (bytesMatch) {
         const [_type, size_] = bytesMatch;
         if (size_ && size2(value) !== Number.parseInt(size_, 10))
@@ -41260,7 +41263,7 @@ init_abis();
 // node_modules/viem/_esm/errors/account.js
 init_base();
 
-class AccountNotFoundError extends BaseError {
+class AccountNotFoundError extends BaseError3 {
   constructor({ docsPath: docsPath8 } = {}) {
     super([
       "Could not find an Account to execute with this Action.",
@@ -41482,7 +41485,7 @@ init_request();
 // node_modules/viem/_esm/errors/transport.js
 init_base();
 
-class UrlRequiredError extends BaseError {
+class UrlRequiredError extends BaseError3 {
   constructor() {
     super("No URL was provided to the Transport. Please provide a valid RPC URL to the Transport.", {
       docsPath: "/docs/clients/intro",
@@ -41838,7 +41841,7 @@ function buildRequest2(request, options = {}) {
           case WalletConnectSessionSettlementError.code:
             throw new WalletConnectSessionSettlementError(err);
           default:
-            if (err_ instanceof BaseError)
+            if (err_ instanceof BaseError3)
               throw err_;
             throw new UnknownRpcError(err);
         }
@@ -42005,9 +42008,10 @@ function http(url, config = {}) {
     });
   };
 }
-
 // node_modules/viem/_esm/index.js
 init_isAddress();
+init_toBytes();
+init_keccak256();
 
 // node_modules/viem/_esm/utils/signature/verifyMessage.js
 init_getAddress();
@@ -47277,6 +47281,11 @@ var SEC_SCHEMA = [
     created_at DOUBLE PRECISION NOT NULL
   )`,
   "CREATE INDEX IF NOT EXISTS idx_images_owner ON images (owner)",
+  "ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_key TEXT",
+  "ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_hash TEXT",
+  "ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_price TEXT",
+  "ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchored_at DOUBLE PRECISION",
+  "ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchor_tx TEXT",
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`
 ];
 
@@ -47359,7 +47368,7 @@ async function batch(stmts) {
   await c.transaction(stmts.map(([text, params]) => c.query(text, params ?? [])));
 }
 var readyPromise = null;
-var SCHEMA_VERSION = 5;
+var SCHEMA_VERSION = 6;
 async function init() {
   const current = await rawQuery("SELECT value FROM security_config WHERE key = 'schema_version'").catch(() => []);
   if (current[0]?.value === String(SCHEMA_VERSION))
@@ -48441,6 +48450,99 @@ function buildTxExplorerUrl(chainId, txHash) {
   return requireChain(chainId).explorerBase + "/tx/" + txHash;
 }
 
+// server/sec/proofs.ts
+var MARKETPLACE_DEFAULT_ADDRESS = "0x0e9fa5ee5bcd8948fd984e4bf950cc3b6d534635";
+var MARKETPLACE_DEFAULT_CHAIN_ID = 5042002;
+var FORMAT = "ubq-listing-v1";
+var clean2 = (s) => (s ?? "").normalize("NFC").trim();
+function normalisePrice(price) {
+  const [whole = "0", frac = ""] = clean2(price).split(".");
+  const f = frac.replace(/0+$/, "");
+  return f ? `${whole.replace(/^0+(?=\d)/, "")}.${f}` : whole.replace(/^0+(?=\d)/, "");
+}
+function canonicalListing(l) {
+  return JSON.stringify({
+    format: FORMAT,
+    id: clean2(l.id),
+    seller: clean2(l.seller).toLowerCase(),
+    title: clean2(l.title),
+    description: clean2(l.description),
+    price: normalisePrice(l.priceUsdc),
+    category: clean2(l.category),
+    location: clean2(l.location),
+    country: clean2(l.countryCode).toUpperCase(),
+    image: clean2(l.imageUrl)
+  });
+}
+var listingContentHash = (l) => keccak256(toBytes(canonicalListing(l)));
+var listingLocalId = (listingId) => keccak256(toBytes(`ubq-listing-id:${clean2(listingId)}`));
+var priceToUnits = (priceUsdc, decimals) => parseUnits2(normalisePrice(priceUsdc), decimals);
+var sellerProfileHash = (address, shopName, bio) => keccak256(toBytes(JSON.stringify({ format: "ubq-seller-v1", seller: clean2(address).toLowerCase(), shop: clean2(shopName), bio: clean2(bio) })));
+
+// server/sec/marketplaceChain.ts
+var chainId = Number(process.env.VITE_DEFAULT_CHAIN_ID ?? MARKETPLACE_DEFAULT_CHAIN_ID);
+var override = (process.env.MARKETPLACE_ADDRESS ?? "").trim().toLowerCase();
+var ADDRESS = /^0x[0-9a-f]{40}$/.test(override) ? override : chainId === MARKETPLACE_DEFAULT_CHAIN_ID ? MARKETPLACE_DEFAULT_ADDRESS : "";
+var marketplace = {
+  enabled: ADDRESS !== "",
+  address: ADDRESS,
+  chainId,
+  usdcDecimals: getUsdc(chainId)?.decimals ?? 6,
+  explorerBase: requireChain(chainId).explorerBase
+};
+var abi2 = parseAbi([
+  "function sellers(address) view returns (bool registered, bytes32 profileHash, uint256 registeredAt, uint256 completedSales, uint256 completedVolume, uint256 disputesResolved, uint256 openDisputes, uint256 disputesLost, uint256 disputesWon, uint256 ratingSum, uint256 ratingCount)",
+  "function verifyListing(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)",
+  "function listingPriceOf(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)"
+]);
+var client2 = marketplace.enabled ? createPublicClient({ transport: http(process.env.CHAIN_RPC_URL || requireChain(chainId).rpcUrls[0], { timeout: 8000, retryCount: 1 }) }) : null;
+var cache = new Map;
+function units(n) {
+  const d = BigInt(marketplace.usdcDecimals);
+  const whole = n / 10n ** d;
+  const frac = (n % 10n ** d).toString().padStart(Number(d), "0").replace(/0+$/, "");
+  return frac ? `${whole}.${frac}` : whole.toString();
+}
+async function readSeller(address) {
+  if (!client2 || !marketplace.enabled)
+    return null;
+  const key = address.toLowerCase();
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < 30000)
+    return hit.value;
+  const r = await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "sellers", args: [key] });
+  const [registered, , registeredAt, sales, volume, resolved, open, lost, , ratingSum, ratingCount] = r;
+  const value = {
+    registered,
+    completedSales: Number(sales),
+    completedVolumeUsdc: units(volume),
+    disputesResolved: Number(resolved),
+    openDisputes: Number(open),
+    disputesLost: Number(lost),
+    ratingCount: Number(ratingCount),
+    rating: ratingCount > 0n ? Math.round(Number(ratingSum * 10n / ratingCount)) / 10 : null,
+    registeredAt: registered ? Number(registeredAt) : null
+  };
+  cache.set(key, { at: Date.now(), value });
+  if (cache.size > 500)
+    cache.clear();
+  return value;
+}
+async function anchoredAt(seller, localId, contentHash) {
+  if (!client2)
+    return 0;
+  const t = await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "verifyListing", args: [seller, localId, contentHash] });
+  return Number(t);
+}
+async function anchoredPriceUnits(seller, localId, contentHash) {
+  if (!client2)
+    return 0n;
+  return client2.readContract({ address: ADDRESS, abi: abi2, functionName: "listingPriceOf", args: [seller, localId, contentHash] });
+}
+function clearSellerCache(address) {
+  cache.delete(address.toLowerCase());
+}
+
 // server/wallet.ts
 var DEFAULT_CHAIN_ID = Number(process.env.VITE_DEFAULT_CHAIN_ID ?? 5042002);
 var chain = requireChain(DEFAULT_CHAIN_ID);
@@ -48448,9 +48550,9 @@ var usdc = getUsdc(DEFAULT_CHAIN_ID);
 var BLOCKCHAIN = chain.scpBlockchain;
 var ESCROW = addr(process.env.VITE_ESCROW_ADDRESS);
 var apiKey = process.env.CIRCLE_API_KEY;
-var client2 = apiKey ? import_user_controlled_wallets.initiateUserControlledWalletsClient({ apiKey }) : null;
-var circleConfigured = client2 !== null;
-var circleClient = client2;
+var client3 = apiKey ? import_user_controlled_wallets.initiateUserControlledWalletsClient({ apiKey }) : null;
+var circleConfigured = client3 !== null;
+var circleClient = client3;
 function circleError(e) {
   const err = e;
   return {
@@ -48465,9 +48567,14 @@ var ESCROW_SIGNATURES = new Set([
   "refund(bytes32,address)",
   "claim()"
 ]);
+var MARKETPLACE_SIGNATURES = new Set([
+  "registerSeller(bytes32)",
+  "updateProfile(bytes32)",
+  "anchorListing(bytes32,bytes32,uint256)"
+]);
 var wallet = new Hono3;
 wallet.use("*", async (c, next) => {
-  if (!client2)
+  if (!client3)
     return c.json({ error: "Wallet service is not configured on this server." }, 503);
   await next();
 });
@@ -48480,7 +48587,7 @@ wallet.post("/request-otp", async (c) => {
     return c.json({ error: "A valid email and device id are required." }, 400);
   }
   try {
-    const r = await client2.createDeviceTokenForEmailLogin({ deviceId, email });
+    const r = await client3.createDeviceTokenForEmailLogin({ deviceId, email });
     return c.json(r.data);
   } catch (e) {
     const { code, message } = circleError(e);
@@ -48493,7 +48600,7 @@ wallet.post("/device-token", async (c) => {
   if (!deviceId)
     return c.json({ error: "Device id required." }, 400);
   try {
-    const r = await client2.createDeviceTokenForSocialLogin({ deviceId });
+    const r = await client3.createDeviceTokenForSocialLogin({ deviceId });
     return c.json(r.data);
   } catch (e) {
     const { code, message } = circleError(e);
@@ -48506,7 +48613,7 @@ wallet.post("/initialize", async (c) => {
   if (!userToken)
     return c.json({ error: "userToken required." }, 400);
   try {
-    const r = await client2.createUserPinWithWallets({
+    const r = await client3.createUserPinWithWallets({
       userToken,
       blockchains: [BLOCKCHAIN],
       accountType: "EOA"
@@ -48525,7 +48632,7 @@ wallet.post("/session", async (c) => {
   if (!userToken)
     return c.json({ error: "userToken required." }, 400);
   try {
-    const r = await client2.listWallets({ userToken });
+    const r = await client3.listWallets({ userToken });
     const w = (r.data?.wallets ?? []).find((x2) => x2.blockchain === BLOCKCHAIN);
     if (!w?.address)
       return c.json({ needsWallet: true });
@@ -48548,7 +48655,7 @@ wallet.post("/balance", async (c) => {
   if (!userToken || !walletId)
     return c.json({ error: "userToken and walletId required." }, 400);
   try {
-    const r = await client2.getWalletTokenBalance({ walletId, userToken });
+    const r = await client3.getWalletTokenBalance({ walletId, userToken });
     const usdcBal = (r.data?.tokenBalances ?? []).find((t) => t.token?.symbol === "USDC" || t.token?.tokenAddress?.toLowerCase() === usdc?.address.toLowerCase());
     return c.json({ usdc: usdcBal?.amount ?? "0" });
   } catch (e) {
@@ -48568,7 +48675,7 @@ wallet.post("/transfer", async (c) => {
     return c.json({ error: "userToken, walletId, a valid recipient and amount are required." }, 400);
   }
   try {
-    const r = await client2.createTransaction({
+    const r = await client3.createTransaction({
       userToken,
       walletId,
       destinationAddress: to2,
@@ -48584,19 +48691,25 @@ wallet.post("/transfer", async (c) => {
   }
 });
 wallet.post("/contract", async (c) => {
-  if (!usdc || !ESCROW)
-    return c.json({ error: "Escrow is not deployed yet." }, 503);
   const body = await c.req.json().catch(() => ({}));
   const userToken = str(body.userToken, 4000);
   const walletId = str(body.walletId, 100);
-  const target = body.target === "usdc" || body.target === "escrow" ? body.target : null;
+  const target = body.target === "usdc" || body.target === "escrow" || body.target === "marketplace" ? body.target : null;
   const signature = str(body.signature, 120);
   const params = Array.isArray(body.params) ? body.params.map((p2) => String(p2).slice(0, 200)) : null;
   if (!userToken || !walletId || !target || !signature || !params) {
     return c.json({ error: "Invalid request." }, 400);
   }
   let contractAddress;
-  if (target === "usdc") {
+  if (target === "marketplace") {
+    if (!marketplace.enabled)
+      return c.json({ error: "The marketplace contract is not available on this network." }, 503);
+    if (!MARKETPLACE_SIGNATURES.has(signature))
+      return c.json({ error: "Method not allowed." }, 403);
+    contractAddress = marketplace.address;
+  } else if (!usdc || !ESCROW) {
+    return c.json({ error: "Escrow is not deployed yet." }, 503);
+  } else if (target === "usdc") {
     if (signature !== "approve(address,uint256)" || addr(params[0]) !== ESCROW) {
       return c.json({ error: "USDC approvals are only allowed for the escrow contract." }, 403);
     }
@@ -48607,7 +48720,7 @@ wallet.post("/contract", async (c) => {
     contractAddress = ESCROW;
   }
   try {
-    const r = await client2.createUserTransactionContractExecutionChallenge({
+    const r = await client3.createUserTransactionContractExecutionChallenge({
       userToken,
       walletId,
       contractAddress,
@@ -48628,7 +48741,7 @@ wallet.post("/tx", async (c) => {
   if (!userToken || !id)
     return c.json({ error: "userToken and id required." }, 400);
   try {
-    const r = await client2.getTransaction({ userToken, id });
+    const r = await client3.getTransaction({ userToken, id });
     const t = r.data?.transaction;
     return c.json({ state: t?.state, txHash: t?.txHash, errorReason: t?.errorReason });
   } catch (e) {
@@ -48643,7 +48756,7 @@ wallet.post("/latest-tx", async (c) => {
   if (!userToken || !walletId)
     return c.json({ error: "userToken and walletId required." }, 400);
   try {
-    const r = await client2.listTransactions({ userToken, walletIds: [walletId], pageSize: 1 });
+    const r = await client3.listTransactions({ userToken, walletIds: [walletId], pageSize: 1 });
     const t = r.data?.transactions?.[0];
     return c.json({ id: t?.id, state: t?.state, txHash: t?.txHash });
   } catch (e) {
@@ -48675,11 +48788,11 @@ async function verifyUsdcPayment(p2) {
   if (!usdc2 || !rpc2)
     return { status: "pending", note: "Payment verification is not available on this network yet." };
   const min = parseUnits2(p2.amountUsdc, usdc2.decimals);
-  const client3 = createPublicClient({ transport: http(rpc2, { timeout: 8000 }) });
+  const client4 = createPublicClient({ transport: http(rpc2, { timeout: 8000 }) });
   const hash3 = p2.txHash;
   let receipt;
   try {
-    receipt = await client3.getTransactionReceipt({ hash: hash3 });
+    receipt = await client4.getTransactionReceipt({ hash: hash3 });
   } catch {
     return { status: "pending", note: "The network has not confirmed this transaction yet." };
   }
@@ -48689,7 +48802,7 @@ async function verifyUsdcPayment(p2) {
     return { status: "verified", note: "USDC transfer confirmed on-chain." };
   }
   try {
-    const tx = await client3.getTransaction({ hash: hash3 });
+    const tx = await client4.getTransaction({ hash: hash3 });
     if (tx.to?.toLowerCase() === usdc2.address.toLowerCase() && tx.from.toLowerCase() === p2.from.toLowerCase() && matchesTransferInput(tx.input, p2.to, min)) {
       return { status: "verified", note: "USDC transfer confirmed on-chain." };
     }
@@ -56589,9 +56702,9 @@ class DKIMSigner {
     if (!this.cache || !this.cachePath) {
       return;
     }
-    const cache = this.cache;
+    const cache2 = this.cache;
     this.cache = false;
-    cache.destroy();
+    cache2.destroy();
     fs4.unlink(this.cachePath, () => false);
   }
   createReadCache() {
@@ -61880,6 +61993,93 @@ emailAuth.post("/verify", rateLimit("email-verify", 30, 10 * 60000), async (c) =
   }
 });
 
+// server/sec/chainRoutes.ts
+var chainApi = new Hono3;
+var fingerprintOf = (l) => ({
+  id: l.id,
+  seller: l.seller,
+  title: l.title,
+  description: l.description,
+  priceUsdc: l.price_usdc,
+  category: l.category,
+  location: l.location,
+  countryCode: l.country_code,
+  imageUrl: l.image_url
+});
+chainApi.get("/marketplace", (c) => c.json({ enabled: marketplace.enabled, address: marketplace.address || null, chainId: marketplace.chainId, explorerBase: marketplace.explorerBase }));
+chainApi.get("/seller/:address", rateLimit("seller-read", 120, 60000), async (c) => {
+  const a2 = addr(c.req.param("address"));
+  if (!a2)
+    return c.json({ error: "Invalid address." }, 400);
+  if (!marketplace.enabled)
+    return c.json({ enabled: false });
+  try {
+    const seller = await readSeller(a2);
+    return c.json({ enabled: true, seller });
+  } catch {
+    return c.json({ enabled: true, unavailable: true });
+  }
+});
+async function ownListing(c) {
+  const user = c.get("user");
+  return one(`SELECT * FROM listings WHERE id = $1 AND seller = $2 AND status IN ('active','review')`, [c.req.param("id"), user.address]);
+}
+chainApi.post("/listings/:id/prepare", requireAuth, rateLimit("anchor-prepare", 40, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
+  const listing = await ownListing(c);
+  if (!listing)
+    return c.json({ error: "Listing not found." }, 404);
+  const user = c.get("user");
+  const localId = listingLocalId(listing.id);
+  const contentHash = listingContentHash(fingerprintOf(listing));
+  let registered = false;
+  let alreadyAt = 0;
+  try {
+    registered = (await readSeller(user.address))?.registered ?? false;
+    alreadyAt = registered ? await anchoredAt(user.address, localId, contentHash) : 0;
+  } catch {
+    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
+  }
+  const calls = [];
+  if (!registered) {
+    calls.push({ fn: "registerSeller", args: [sellerProfileHash(user.address, user.shop_name || user.display_name || "", user.shop_bio || "")] });
+  }
+  if (!alreadyAt) {
+    calls.push({ fn: "anchorListing", args: [localId, contentHash, priceToUnits(listing.price_usdc, marketplace.usdcDecimals).toString()] });
+  }
+  return c.json({ contract: marketplace.address, chainId: marketplace.chainId, localId, contentHash, registered, alreadyAnchored: alreadyAt > 0, calls });
+});
+chainApi.post("/listings/:id/confirm", requireAuth, rateLimit("anchor-confirm", 40, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
+  const listing = await ownListing(c);
+  if (!listing)
+    return c.json({ error: "Listing not found." }, 404);
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const tx = typeof body.txHash === "string" && /^0x[0-9a-fA-F]{64}$/.test(body.txHash) ? body.txHash.toLowerCase() : null;
+  const localId = listingLocalId(listing.id);
+  const contentHash = listingContentHash(fingerprintOf(listing));
+  let at = 0;
+  let price = 0n;
+  try {
+    at = await anchoredAt(user.address, localId, contentHash);
+    if (at > 0)
+      price = await anchoredPriceUnits(user.address, localId, contentHash);
+  } catch {
+    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
+  }
+  if (at === 0)
+    return c.json({ pending: true, message: "The network has not confirmed your proof yet. Try again in a few seconds." }, 202);
+  await exec(`UPDATE listings SET onchain_key = $1, onchain_hash = $2, onchain_price = $3, anchored_at = $4, anchor_tx = COALESCE($5, anchor_tx) WHERE id = $6 AND seller = $7`, [localId, contentHash, price.toString(), at * 1000, tx, listing.id, user.address]);
+  clearSellerCache(user.address);
+  await audit({ actor: user.address, action: "listing.anchored", target: listing.id, details: { hash: contentHash } }).catch(() => {
+    return;
+  });
+  return c.json({ ok: true, anchoredAt: at * 1000 });
+});
+
 // server/sec/images.ts
 var MAX_IMAGE_BYTES = 700000;
 function detectImage(b2) {
@@ -61911,6 +62111,7 @@ api.get("/config", (c) => c.json({
   contactEmail: process.env.CONTACT_EMAIL ?? null,
   emailLogin: emailLoginReady() ? "own" : "circle",
   escrowAddress: process.env.VITE_ESCROW_ADDRESS ?? null,
+  marketplace: { enabled: marketplace.enabled, address: marketplace.address || null },
   chainId: DEFAULT_CHAIN_ID
 }));
 var fxCache = null;
@@ -62019,8 +62220,18 @@ api.get("/shops/:address", async (c) => {
     listings: rows.map(toListing)
   });
 });
+function proofOf(r) {
+  const anchored = !!r.onchain_hash;
+  return {
+    anchored,
+    current: anchored && listingContentHash(fingerprintOf(r)) === r.onchain_hash,
+    anchoredAt: r.anchored_at ?? null,
+    tx: r.anchor_tx ?? null
+  };
+}
 function toListing(r) {
   return {
+    proof: proofOf(r),
     id: r.id,
     title: r.title,
     description: r.description,
@@ -62233,6 +62444,7 @@ api.get("/orders/mine", requireAuth, async (c) => {
 api.route("/wallet", wallet);
 api.route("/email", emailAuth);
 api.route("/payments", payments);
+api.route("/chain", chainApi);
 api.route("/security", security);
 api.route("/staff", staff);
 var app = new Hono3;

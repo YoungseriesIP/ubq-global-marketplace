@@ -11,6 +11,7 @@ import { getUsdc, requireChain } from '@/onchain-facts'
 import { parseUsdc, formatUsdc } from '@/onchain-money'
 import { waitForSuccessfulTransaction } from '@/onchain-wait'
 import { api } from '@/lib/api'
+import { MARKETPLACE_ABI, MARKETPLACE_SIGNATURE, type MarketplaceCall } from '@/lib/marketplace'
 import { useAuth } from './AuthContext'
 
 export const ESCROW_ABI = [
@@ -45,6 +46,7 @@ export function useWalletActions(chainId: number) {
   const publicClient = usePublicClient({ chainId })
   const usdc = getUsdc(chainId)
   const escrowAddress = config?.escrowAddress as Address | null | undefined
+  const marketplaceAddress = (config?.marketplace?.enabled ? config.marketplace.address : null) as Address | null
 
   const isCircle = user?.method === 'circle'
 
@@ -134,7 +136,20 @@ export function useWalletActions(chainId: number) {
     return waitReceipt(hash)
   }, [usdc, escrowAddress, isCircle, runCircle, ensureWagmi, writeContractAsync, chainId, waitReceipt])
 
-  return { payUsdc, callEscrow, isCircle, needsReauth, escrowAddress: escrowAddress ?? null }
+  /** Register as a seller or anchor a listing proof on UbqMarketplace. */
+  const callMarketplace = useCallback(async (call: MarketplaceCall): Promise<`0x${string}`> => {
+    if (!marketplaceAddress) throw new Error('Onchain proofs are not available on this network.')
+    if (isCircle) {
+      return runCircle('/wallet/contract', { target: 'marketplace', signature: MARKETPLACE_SIGNATURE[call.fn], params: call.args }, `proof ${call.fn}`)
+    }
+    await ensureWagmi()
+    const hash = call.fn === 'anchorListing'
+      ? await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'anchorListing', args: [call.args[0] as `0x${string}`, call.args[1] as `0x${string}`, BigInt(call.args[2])], chainId })
+      : await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: call.fn, args: [call.args[0] as `0x${string}`], chainId })
+    return waitReceipt(hash)
+  }, [marketplaceAddress, isCircle, runCircle, ensureWagmi, writeContractAsync, chainId, waitReceipt])
+
+  return { payUsdc, callEscrow, callMarketplace, isCircle, needsReauth, escrowAddress: escrowAddress ?? null, marketplaceAddress: marketplaceAddress ?? null }
 }
 
 /** USDC balance (ERC-20 view, human-readable) for the signed-in account. */

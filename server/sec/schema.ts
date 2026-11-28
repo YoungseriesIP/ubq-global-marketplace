@@ -215,6 +215,12 @@ export const SEC_SCHEMA: string[] = [
     created_at DOUBLE PRECISION NOT NULL
   )`,
   'CREATE INDEX IF NOT EXISTS idx_images_owner ON images (owner)',
+  // Onchain proofs (UbqMarketplace): what was anchored for each listing.
+  'ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_key TEXT',
+  'ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_hash TEXT',
+  'ALTER TABLE listings ADD COLUMN IF NOT EXISTS onchain_price TEXT',
+  'ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchored_at DOUBLE PRECISION',
+  'ALTER TABLE listings ADD COLUMN IF NOT EXISTS anchor_tx TEXT',
   // One-time shelf clean-up: items already paid for should not stay on sale.
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`,
 ]

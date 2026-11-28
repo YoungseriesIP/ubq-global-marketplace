@@ -1,3 +1,11 @@
+/** What the marketplace contract holds for a listing. current = the text and price still match the proof. */
+export interface ListingProof {
+  anchored: boolean
+  current: boolean
+  anchoredAt: number | null
+  tx: string | null
+}
+
 export interface Listing {
   id: string
   title: string
@@ -21,6 +29,7 @@ export interface Listing {
   /** active = for sale, review = held for a check, reserved = payment pending, sold = paid. */
   status?: 'active' | 'review' | 'reserved' | 'sold'
   sellerTrust?: { emailVerified: boolean; verifiedSales: number; complaints: number; trusted: boolean }
+  proof?: ListingProof
 }
 
 export type Category =

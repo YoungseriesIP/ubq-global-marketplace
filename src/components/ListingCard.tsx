@@ -1,4 +1,4 @@
-import { MapPin, Tag, Clock, Store } from 'lucide-react'
+import { MapPin, Tag, Clock, Store, ShieldCheck, ShieldAlert } from 'lucide-react'
 import { TokenUSDC } from '@web3icons/react'
 import { useCurrency } from '@/lib/currency'
 import type { Listing } from '../types'
@@ -9,6 +9,7 @@ interface ListingCardProps {
   isOwner?: boolean
   onRemove?: (id: string) => void
   onEdit?: (listing: Listing) => void
+  onAnchor?: (listing: Listing) => void
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -22,7 +23,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   Other: '#374151',
 }
 
-export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit }: ListingCardProps) {
+export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAnchor }: ListingCardProps) {
   const categoryColor = CATEGORY_COLORS[listing.category] ?? CATEGORY_COLORS['Other']
   const timeAgo = getTimeAgo(listing.createdAt)
   const { localText } = useCurrency()
@@ -91,6 +92,18 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit }: Listi
           </p>
         )}
 
+        {listing.proof?.anchored && (
+          <p
+            className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full mb-2"
+            style={listing.proof.current
+              ? { background: 'rgba(26,128,71,0.12)', color: 'var(--success)' }
+              : { background: 'rgba(245,158,11,0.14)', color: '#92400e' }}
+          >
+            {listing.proof.current ? <ShieldCheck size={11} /> : <ShieldAlert size={11} />}
+            {listing.proof.current ? 'Proof onchain' : 'Edited since proof'}
+          </p>
+        )}
+
         {/* Location + time */}
         <div className="flex items-center gap-3 mb-3">
           <span className="flex items-center gap-1 text-xs" style={{ color: 'var(--subtle)' }}>
@@ -137,6 +150,15 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit }: Listi
               <div className="flex items-center gap-2">
                 {listing.status === 'review' && (
                   <span className="text-xs font-semibold" style={{ color: '#92400e' }}>Under review</span>
+                )}
+                {listing.status !== 'review' && !listing.proof?.current && onAnchor && (
+                  <button
+                    onClick={() => onAnchor(listing)}
+                    className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95"
+                    style={{ background: 'var(--accent)', color: '#fff' }}
+                  >
+                    {listing.proof?.anchored ? 'Update proof' : 'Add proof'}
+                  </button>
                 )}
                 <button
                   onClick={() => onEdit?.(listing)}

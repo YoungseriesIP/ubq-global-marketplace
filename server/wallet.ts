@@ -5,6 +5,7 @@
 import { Hono } from 'hono'
 import { initiateUserControlledWalletsClient } from '@circle-fin/user-controlled-wallets'
 import { requireChain, getUsdc } from '../src/onchain-facts'
+import { marketplace } from './sec/marketplaceChain'
 import { addr, str, usdcAmount, rateLimit, createSession, upsertUser, clientMeta } from './auth'
 
 export const DEFAULT_CHAIN_ID = Number(process.env.VITE_DEFAULT_CHAIN_ID ?? 5042002)
@@ -39,6 +40,12 @@ const ESCROW_SIGNATURES = new Set([
   'dispute(bytes32,address)',
   'refund(bytes32,address)',
   'claim()',
+])
+
+const MARKETPLACE_SIGNATURES = new Set([
+  'registerSeller(bytes32)',
+  'updateProfile(bytes32)',
+  'anchorListing(bytes32,bytes32,uint256)',
 ])
 
 export const wallet = new Hono()
@@ -169,18 +176,23 @@ wallet.post('/transfer', async (c) => {
 
 // Allowlisted contract calls: USDC approve (to the escrow only) and escrow methods.
 wallet.post('/contract', async (c) => {
-  if (!usdc || !ESCROW) return c.json({ error: 'Escrow is not deployed yet.' }, 503)
   const body = await c.req.json().catch(() => ({})) as Record<string, unknown>
   const userToken = str(body.userToken, 4000)
   const walletId = str(body.walletId, 100)
-  const target = body.target === 'usdc' || body.target === 'escrow' ? body.target : null
+  const target = body.target === 'usdc' || body.target === 'escrow' || body.target === 'marketplace' ? body.target : null
   const signature = str(body.signature, 120)
   const params = Array.isArray(body.params) ? body.params.map((p) => String(p).slice(0, 200)) : null
   if (!userToken || !walletId || !target || !signature || !params) {
     return c.json({ error: 'Invalid request.' }, 400)
   }
   let contractAddress: string
-  if (target === 'usdc') {
+  if (target === 'marketplace') {
+    if (!marketplace.enabled) return c.json({ error: 'The marketplace contract is not available on this network.' }, 503)
+    if (!MARKETPLACE_SIGNATURES.has(signature)) return c.json({ error: 'Method not allowed.' }, 403)
+    contractAddress = marketplace.address
+  } else if (!usdc || !ESCROW) {
+    return c.json({ error: 'Escrow is not deployed yet.' }, 503)
+  } else if (target === 'usdc') {
     if (signature !== 'approve(address,uint256)' || addr(params[0]) !== ESCROW) {
       return c.json({ error: 'USDC approvals are only allowed for the escrow contract.' }, 403)
     }

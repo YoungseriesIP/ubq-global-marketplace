@@ -15,6 +15,9 @@ import { payments } from './sec/payRoutes'
 import { security } from './sec/userRoutes'
 import { staff } from './sec/staffRoutes'
 import { emailAuth, emailLoginReady } from './sec/emailAuth'
+import { chainApi, fingerprintOf } from './sec/chainRoutes'
+import { marketplace } from './sec/marketplaceChain'
+import { listingContentHash } from './sec/proofs'
 import { activeRestriction, evaluate, getConfig, isFreshDevice, levelFor, openCase, prohibitedHits, recordEvent } from './sec/risk'
 import { detectImage, isOwnImagePath, MAX_IMAGE_BYTES } from './sec/images'
 import { audit } from './sec/audit'
@@ -35,6 +38,7 @@ api.get('/config', (c) =>
     contactEmail: process.env.CONTACT_EMAIL ?? null,
     emailLogin: emailLoginReady() ? 'own' : 'circle',
     escrowAddress: process.env.VITE_ESCROW_ADDRESS ?? null,
+    marketplace: { enabled: marketplace.enabled, address: marketplace.address || null },
     chainId: DEFAULT_CHAIN_ID,
   }),
 )
@@ -169,8 +173,20 @@ type ListingJoin = ListingRow & {
   seller_method: string; verified_sales: number; complaints: number
 }
 
+function proofOf(r: ListingJoin) {
+  const anchored = !!r.onchain_hash
+  return {
+    anchored,
+    // False once the listing text, price or photo changed after it was anchored.
+    current: anchored && listingContentHash(fingerprintOf(r)) === r.onchain_hash,
+    anchoredAt: r.anchored_at ?? null,
+    tx: r.anchor_tx ?? null,
+  }
+}
+
 function toListing(r: ListingJoin) {
   return {
+    proof: proofOf(r),
     id: r.id,
     title: r.title,
     description: r.description,
@@ -414,6 +430,7 @@ api.get('/orders/mine', requireAuth, async (c) => {
 api.route('/wallet', wallet as unknown as Hono<AuthEnv>)
 api.route('/email', emailAuth as unknown as Hono<AuthEnv>)
 api.route('/payments', payments)
+api.route('/chain', chainApi)
 api.route('/security', security)
 api.route('/staff', staff as unknown as Hono<AuthEnv>)
 

@@ -6,6 +6,7 @@ import { useCurrency } from '@/lib/currency'
 import { api, toListing } from '@/lib/api'
 import type { ApiListing, ApiOrder } from '@/lib/api'
 import { buildTxExplorerUrl } from '@/onchain-facts'
+import { SellerBadge } from './SellerBadge'
 import { ListingCard } from './ListingCard'
 import type { Listing } from '../types'
 
@@ -13,6 +14,7 @@ interface ShopPageProps {
   onSell: () => void
   onRemove: (id: string) => void
   onEdit: (listing: Listing) => void
+  onAnchor: (listing: Listing) => void
   /** Changes whenever a listing is created, edited or removed. */
   reloadKey: number
 }
@@ -35,7 +37,7 @@ function StatusPill({ status }: { status: ApiOrder['status'] }) {
   )
 }
 
-export function ShopPage({ onSell, onRemove, onEdit, reloadKey }: ShopPageProps) {
+export function ShopPage({ onSell, onRemove, onEdit, onAnchor, reloadKey }: ShopPageProps) {
   const { user, loading, openSignIn, updateProfile, config } = useAuth()
   const { localText } = useCurrency()
   const [orders, setOrders] = useState<ApiOrder[]>([])
@@ -182,6 +184,7 @@ export function ShopPage({ onSell, onRemove, onEdit, reloadKey }: ShopPageProps)
                 {user.shopBio || 'Add a short description so buyers know who you are.'}
               </p>
               <p className="text-xs mt-3 font-mono truncate" style={{ color: 'var(--subtle)' }}>{user.address}</p>
+              <div className="mt-2"><SellerBadge address={user.address} /></div>
             </div>
             <button
               onClick={startEdit}
@@ -215,7 +218,7 @@ export function ShopPage({ onSell, onRemove, onEdit, reloadKey }: ShopPageProps)
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {listings.map((l) => (
-              <ListingCard key={l.id} listing={l} onBuy={() => {}} isOwner onRemove={onRemove} onEdit={onEdit} />
+              <ListingCard key={l.id} listing={l} onBuy={() => {}} isOwner onRemove={onRemove} onEdit={onEdit} onAnchor={onAnchor} />
             ))}
           </div>
         )}

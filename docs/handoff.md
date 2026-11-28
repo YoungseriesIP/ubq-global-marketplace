@@ -104,3 +104,11 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 
 - Circle's faucet API (`/v1/faucet/drips`) needs a mainnet-upgraded account, so a test key gets 403. The app uses the public faucet at faucet.circle.com instead: `FaucetModal` copies the address, opens the faucet and polls the balance. It shows only on testnets.
 - Wallet sign-in uses wagmi's EIP-6963 discovery (each installed wallet appears by name) through `WalletSection`; ConnectKit was removed to make the page lighter. Optional `VITE_WALLETCONNECT_PROJECT_ID` adds a WalletConnect option. Wrong-network and rejected-request cases have plain-language messages (`walletErrors.ts`). Real wallets (MetaMask, Tabby) could not be tested in the build sandbox; the first live test on a phone and a desktop is the proof.
+
+## Update: UbqMarketplace wired in, phase 1 (onchain proofs)
+
+- Contract: Arc Testnet 0x0e9fa5ee5bcd8948fd984e4bf950cc3b6d534635 (see AGENTS.md). Server default lives in `server/sec/proofs.ts`; env `MARKETPLACE_ADDRESS` overrides it.
+- Server: `server/sec/proofs.ts` (fingerprint rules, pinned by a test), `marketplaceChain.ts` (reads the contract), `chainRoutes.ts` (`/api/chain/seller/:address`, `/api/chain/listings/:id/prepare` and `/confirm`). The wallet service allows only registerSeller, updateProfile and anchorListing on the contract.
+- Client: `AnchorModal` (seller adds a proof), `SellerBadge` (onchain seller record), proof chips on listings.
+- Tests: `bun test server tests` (41), `bun run tests/chain-live.ts` (19, runs against a local fork of the real deployed contract), plus the earlier live suites.
+- Not done yet: phase 2 (purchases through the contract's escrow with server reads of order state) and phase 3 (disputes with admin resolution in the staff console, goods reviews anchored onchain). Direct USDC purchases are unchanged.

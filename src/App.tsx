@@ -23,6 +23,7 @@ import { CurrencyProvider } from './lib/currency'
 import { api, toListing } from './lib/api'
 import type { ApiListing } from './lib/api'
 import { ShopPage } from './components/ShopPage'
+import { AnchorModal } from './components/AnchorModal'
 import type { Listing, Category } from './types'
 
 // ─── Admin wallet addresses (lowercase) ──────────────────────────────────────
@@ -59,6 +60,7 @@ export default function App() {
   const [showAdmin, setShowAdmin] = useState(false)
   const [showCreate, setShowCreate] = useState(false)
   const [editTarget, setEditTarget] = useState<Listing | null>(null)
+  const [anchorTarget, setAnchorTarget] = useState<Listing | null>(null)
   const [buyTarget, setBuyTarget] = useState<Listing | null>(null)
   const [listings, setListings]   = useState<Listing[]>([])
   const [listingsLoading, setListingsLoading] = useState(true)
@@ -207,6 +209,7 @@ export default function App() {
           <ShopPage
             reloadKey={reloadKey}
             onEdit={setEditTarget}
+            onAnchor={setAnchorTarget}
             onSell={() => setShowCreate(true)}
             onRemove={(id) => void handleRemove(id)}
           />
@@ -220,6 +223,13 @@ export default function App() {
           onClose={() => { setShowCreate(false); setEditTarget(null) }}
           onCreated={handleCreated}
           onChanged={() => setReloadKey((k) => k + 1)}
+        />
+      )}
+      {anchorTarget && (
+        <AnchorModal
+          listing={anchorTarget}
+          onClose={() => { setAnchorTarget(null); setReloadKey((k) => k + 1) }}
+          onDone={() => setReloadKey((k) => k + 1)}
         />
       )}
       {buyTarget && (

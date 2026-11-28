@@ -92,7 +92,7 @@ export async function batch(stmts: Stmt[]): Promise<void> {
 let readyPromise: Promise<void> | null = null
 
 // Bump this whenever SCHEMA or SEC_SCHEMA changes. Cold starts then cost one cheap query instead of ~50.
-const SCHEMA_VERSION = 5
+const SCHEMA_VERSION = 6
 
 async function init(): Promise<void> {
   const current = await rawQuery<{ value: string }>(
@@ -187,6 +187,11 @@ export interface ListingRow {
   image_url: string | null
   status: string
   created_at: number
+  onchain_key?: string | null
+  onchain_hash?: string | null
+  onchain_price?: string | null
+  anchored_at?: number | null
+  anchor_tx?: string | null
 }
 
 export interface OrderRow {

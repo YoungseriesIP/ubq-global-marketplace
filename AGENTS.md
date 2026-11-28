@@ -49,3 +49,9 @@ bun run dev
 - Trust layer: `server/sec/` (schema, audit hash chain, TOTP + AES-GCM, RBAC, risk engine, payment verifier) with routes in `payRoutes.ts` (/api/payments), `userRoutes.ts` (/api/security), `staffRoutes.ts` + `staffAdmin.ts` (/api/staff). UI in `src/security/`. Schema is versioned in `server/db.ts` (SCHEMA_VERSION): bump it when SQL changes. Env: APP_ENCRYPTION_KEY, ADMIN_BOOTSTRAP_ADDRESSES (+ DATABASE_URL, CIRCLE_API_KEY). Tests: `bun run test:unit`, `bun run test:security`. After changing `server/`, run `bun run build:api` and commit `api/index.js`.
 
 - Handoff for a new chat: read docs/handoff.md first (state, pending work, how the owner likes to work).
+
+## UbqMarketplace contract (Arc Testnet)
+- Address: 0x0e9fa5ee5bcd8948fd984e4bf950cc3b6d534635 (deployed 2026-11-28, tx 0x73d8755414561f4ed489745972c3ca1dda8f296160cefcd9244cb210863a29fa).
+- Source: contracts/UbqMarketplace.sol. Design: contracts/UbqMarketplace-design.md. Tests: contracts/test/UbqMarketplace.*.t.sol (112 pass).
+- Constructor: USDC 0x3600...0000, fee wallet 0x515e...31a7, admin 0x1e38...62af, fee 200 bps, seller collect 14 days, buyer reclaim 7 days.
+- Fixed contract, no upgrade path. Needs an independent audit before any mainnet use. Not yet wired into the app.
