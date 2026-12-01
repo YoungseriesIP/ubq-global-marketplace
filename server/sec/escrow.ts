@@ -45,13 +45,15 @@ export async function syncEscrowOrder(order: OrderRow, txHash?: string | null): 
   const changed = order.status !== mapped.status
   await exec(
     `UPDATE orders SET status = $2, chain_status = $3, funded_at = $4, final_at = $5, verify_note = $6,
-       tx_hash = COALESCE($7, tx_hash), verified_at = CASE WHEN $2 = 'verified' THEN COALESCE(verified_at, $8) ELSE verified_at END
+       tx_hash = COALESCE($7, tx_hash), verified_at = CASE WHEN $2 = 'verified' THEN COALESCE(verified_at, $8) ELSE verified_at END,
+       disputed_at = $9
      WHERE id = $1`,
     [
       order.id, mapped.status, String(chain.status),
       chain.fundedAt ? chain.fundedAt * 1000 : null,
       chain.resolvedAt ? chain.resolvedAt * 1000 : null,
       mapped.label, txHash ?? null, Date.now(),
+      chain.disputedAt ? chain.disputedAt * 1000 : null,
     ],
   )
 
@@ -70,6 +72,21 @@ export async function syncEscrowOrder(order: OrderRow, txHash?: string | null): 
 
   if (changed) {
     await audit({ actor: 'system', action: `escrow.${mapped.status}`, target: order.id, details: { chainStatus: chain.status, txHash: txHash ?? null } })
+  }
+  if (changed && mapped.status === 'disputed') {
+    await openCase({
+      kind: 'dispute', severity: 'medium', subject: order.buyer,
+      title: `Dispute on order ${order.id.slice(0, 8)}`,
+      summary: 'A buyer or seller opened a dispute. The money stays in escrow until it is ruled on or the dispute window ends.',
+      by: 'system',
+    })
+  }
+  if (chain.status === S.ResolvedToSeller || chain.status === S.ResolvedToBuyer) {
+    // The written ruling is only "confirmed" once its fingerprint is the one the contract recorded.
+    await exec(
+      `UPDATE dispute_rulings SET confirmed_at = $2 WHERE order_id = $1 AND confirmed_at IS NULL AND lower(reason_hash) = $3`,
+      [order.id, Date.now(), chain.reasonHash.toLowerCase()],
+    )
   }
   if (wrongTerms && changed) {
     await recordEvent({ address: order.buyer, kind: 'payment_mismatch', severity: 'high', details: { orderId: order.id } })

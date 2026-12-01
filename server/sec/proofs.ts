@@ -69,3 +69,15 @@ export function orderIdHex(orderUuid: string): Hex {
 export function orderKeyOf(buyer: string, seller: string, orderId: Hex): Hex {
   return keccak256(encodeAbiParameters([{ type: 'address' }, { type: 'address' }, { type: 'bytes32' }], [buyer as Hex, seller as Hex, orderId]))
 }
+
+/** The written ruling whose fingerprint the contract records as reasonHash. Fixed key order, never reformatted. */
+export function canonicalRuling(r: { orderId: string; outcome: 'seller' | 'buyer'; reason: string; decidedBy: string }): string {
+  return JSON.stringify({ v: 'ubq-ruling-v1', orderId: r.orderId, outcome: r.outcome, reason: clean(r.reason), decidedBy: r.decidedBy.toLowerCase() })
+}
+export const rulingHash = (r: Parameters<typeof canonicalRuling>[0]): Hex => keccak256(toBytes(canonicalRuling(r)))
+
+/** The review text whose fingerprint the buyer records onchain. */
+export function canonicalReview(r: { orderId: string; seller: string; buyer: string; rating: number; body: string }): string {
+  return JSON.stringify({ v: 'ubq-review-v1', orderId: r.orderId, seller: r.seller.toLowerCase(), buyer: r.buyer.toLowerCase(), rating: r.rating, body: clean(r.body) })
+}
+export const reviewHash = (r: Parameters<typeof canonicalReview>[0]): Hex => keccak256(toBytes(canonicalReview(r)))

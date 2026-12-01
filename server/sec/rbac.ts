@@ -14,6 +14,7 @@ export type Permission =
   | 'overview.read' | 'cases.read' | 'cases.write' | 'users.read' | 'restrictions.write' | 'appeals.review'
   | 'orders.read' | 'orders.recheck' | 'audit.read' | 'events.read' | 'incidents.manage' | 'listings.review'
   | 'config.read' | 'config.write' | 'staff.manage' | 'privacy.execute'
+  | 'disputes.read' | 'disputes.rule' | 'reviews.moderate'
 
 export const PERMISSIONS: Record<Permission, Role[]> = {
   'overview.read': ['support', 'compliance', 'finance', 'admin'],
@@ -32,6 +33,9 @@ export const PERMISSIONS: Record<Permission, Role[]> = {
   'config.write': ['admin'],
   'staff.manage': ['admin'],
   'privacy.execute': ['admin'],
+  'disputes.read': ['support', 'compliance', 'admin'],
+  'disputes.rule': ['admin'],
+  'reviews.moderate': ['compliance', 'admin'],
 }
 
 export const ROLES: Role[] = ['support', 'compliance', 'finance', 'admin']

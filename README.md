@@ -78,6 +78,7 @@ Circle Console setup for email and Google sign-in: configure email (SMTP) and th
 - Listings with prohibited wording, or reported by three people, are held for human review. Account restrictions from automatic checks last one day and can be appealed.
 - Sellers can edit a listing (price, wording, photo) until someone pays; photos can be taken or chosen on the phone and are shrunk automatically.
 - A paid item leaves the shelf (sold), an item with a payment still being confirmed is held, and a payment that never confirms puts it back on sale after six hours.
+- Buyers and sellers can open a dispute with written evidence, a marketplace admin rules on it with a written reason, and buyers can review sellers after a completed order. Review text stays in the app; only its fingerprint and rating are recorded onchain.
 - Buyers can pay into escrow held by the marketplace contract, confirm delivery to pay the seller, and sellers can refund, collect after the waiting period and withdraw their earnings.
 - Sellers can record a fingerprint and price of each listing in the marketplace smart contract (an "onchain proof"), and every seller's public record (sales, rating, disputes) is read from the contract.
 - A "Get free test USDC" screen opens Circle's public faucet with the user's address copied and shows the balance arriving.

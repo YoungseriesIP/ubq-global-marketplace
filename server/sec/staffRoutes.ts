@@ -12,6 +12,9 @@ import {
   checkTotp, elevateSession, requireStaff, rolesFor, startTotpEnrollment, totpStatus, type StaffEnv,
 } from './rbac'
 import { createRestriction, levelFor, openCase, recordEvent, type RestrictionRow } from './risk'
+import { syncEscrowOrder } from './escrow'
+import { readAdmin, readTimeouts } from './marketplaceChain'
+import { rulingHash } from './proofs'
 import { adminCount, createRequest } from './rbac'
 
 export const staff = new Hono<StaffEnv>()
@@ -305,3 +308,103 @@ staff.post('/listings/:id/decision', requireStaff('listings.review'), async (c) 
 })
 
 staff.route('/', staffAdmin)
+
+// ── Disputes: read the evidence, write a ruling, the admin wallet signs it onchain ──
+staff.get('/disputes', requireStaff('disputes.read'), async (c) => {
+  const rows = await q<OrderRow & { title: string; notes: number; ruling: string | null }>(
+    `SELECT o.*, l.title,
+       (SELECT COUNT(*)::int FROM dispute_notes n WHERE n.order_id = o.id) AS notes,
+       (SELECT outcome FROM dispute_rulings r WHERE r.order_id = o.id AND r.confirmed_at IS NOT NULL) AS ruling
+     FROM orders o JOIN listings l ON l.id = o.listing_id
+     WHERE o.escrow = 1 AND (o.status = 'disputed' OR o.chain_status IN ('4','5') AND o.final_at > $1)
+     ORDER BY o.created_at DESC LIMIT 100`,
+    [Date.now() - 14 * 86_400_000],
+  )
+  const timeouts = await readTimeouts().catch(() => null)
+  return c.json({
+    adminWallet: await readAdmin().catch(() => null),
+    disputeSeconds: timeouts?.dispute ?? null,
+    disputes: rows.map((o) => ({
+      orderId: o.id, title: o.title, amountUsdc: o.amount_usdc, buyer: o.buyer, seller: o.seller,
+      status: o.status, chainStatus: o.chain_status, notes: o.notes, ruling: o.ruling,
+      createdAt: Number(o.created_at), finalAt: o.final_at ? Number(o.final_at) : null,
+    })),
+  })
+})
+
+staff.get('/disputes/:orderId', requireStaff('disputes.read'), async (c) => {
+  const o = await one<OrderRow & { title: string }>(
+    'SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id WHERE o.id = $1 AND o.escrow = 1', [c.req.param('orderId')],
+  )
+  if (!o) return c.json({ error: 'Order not found.' }, 404)
+  await audit({ actor: c.get('user').address, action: 'dispute.view', target: o.id })
+  const notes = await q<{ id: string; author: string; body: string; created_at: number }>(
+    'SELECT id, author, body, created_at FROM dispute_notes WHERE order_id = $1 ORDER BY id ASC', [o.id],
+  )
+  const ruling = await one('SELECT outcome, reason, reason_hash, decided_by, created_at, confirmed_at FROM dispute_rulings WHERE order_id = $1', [o.id])
+  return c.json({
+    order: { id: o.id, title: o.title, amountUsdc: o.amount_usdc, buyer: o.buyer, seller: o.seller, status: o.status, chainStatus: o.chain_status },
+    notes: notes.map((n) => ({ role: n.author === o.buyer ? 'buyer' : 'seller', body: n.body, at: Number(n.created_at) })),
+    ruling,
+    adminWallet: await readAdmin().catch(() => null),
+  })
+})
+
+// Step 1: record the written reasoning and return the exact call the contract admin must sign.
+staff.post('/disputes/:orderId/prepare', requireStaff('disputes.rule'), rateLimit('dispute-prepare', 30, 60_000), async (c) => {
+  const user = c.get('user')
+  const body = (await c.req.json().catch(() => ({}))) as Record<string, unknown>
+  const outcome = body.outcome === 'seller' || body.outcome === 'buyer' ? body.outcome : null
+  const reason = str(body.reason, 2000)
+  if (!outcome) return c.json({ error: 'Choose who the money goes to.' }, 400)
+  if (!reason || reason.length < 20) return c.json({ error: 'Write the reasoning in at least a couple of sentences. The buyer and seller can read it.' }, 400)
+  const o = await one<OrderRow>('SELECT * FROM orders WHERE id = $1 AND escrow = 1', [c.req.param('orderId')])
+  if (!o || !o.onchain_order_key) return c.json({ error: 'Order not found.' }, 404)
+  const synced = await syncEscrowOrder(o)
+  if (synced.status !== 'disputed') return c.json({ error: 'This order is not in dispute.' }, 409)
+
+  const hash = rulingHash({ orderId: o.id, outcome, reason, decidedBy: user.address })
+  await exec(
+    `INSERT INTO dispute_rulings (order_id, outcome, reason, reason_hash, decided_by, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     ON CONFLICT (order_id) DO UPDATE SET outcome = EXCLUDED.outcome, reason = EXCLUDED.reason, reason_hash = EXCLUDED.reason_hash,
+       decided_by = EXCLUDED.decided_by, created_at = EXCLUDED.created_at WHERE dispute_rulings.confirmed_at IS NULL`,
+    [o.id, outcome, reason.normalize('NFC').trim(), hash, user.address, Date.now()],
+  )
+  await audit({ actor: user.address, action: 'dispute.ruling_prepared', target: o.id, details: { outcome, reasonHash: hash } })
+  return c.json({
+    adminWallet: await readAdmin().catch(() => null),
+    reasonHash: hash,
+    call: { fn: 'resolveDispute', args: [o.onchain_order_key, outcome === 'seller' ? 'true' : 'false', hash] },
+  })
+})
+
+// Step 2: after the admin wallet signed, read the contract and confirm the ruling matches what was written.
+staff.post('/disputes/:orderId/confirm', requireStaff('disputes.rule'), rateLimit('dispute-confirm', 30, 60_000), async (c) => {
+  const o = await one<OrderRow>('SELECT * FROM orders WHERE id = $1 AND escrow = 1', [c.req.param('orderId')])
+  if (!o) return c.json({ error: 'Order not found.' }, 404)
+  const result = await syncEscrowOrder(o)
+  const ruling = await one<{ confirmed_at: number | null }>('SELECT confirmed_at FROM dispute_rulings WHERE order_id = $1', [o.id])
+  if (ruling?.confirmed_at) {
+    await audit({ actor: c.get('user').address, action: 'dispute.ruling_confirmed', target: o.id, details: { status: result.status } })
+  }
+  return c.json({ ...result, confirmed: !!ruling?.confirmed_at })
+})
+
+staff.get('/reviews', requireStaff('reviews.moderate'), async (c) => {
+  const rows = await q<{ id: string; seller: string; rating: number; body: string; status: string; created_at: number }>(
+    `SELECT id, seller, rating, body, status, created_at FROM goods_reviews WHERE status IN ('published','hidden') ORDER BY created_at DESC LIMIT 100`,
+  )
+  return c.json({ reviews: rows.map((r) => ({ ...r, created_at: Number(r.created_at) })) })
+})
+
+// A hidden review stays fingerprinted onchain, but the readable text is withdrawn from the app.
+staff.post('/reviews/:id/hide', requireStaff('reviews.moderate'), async (c) => {
+  const body = (await c.req.json().catch(() => ({}))) as Record<string, unknown>
+  const reason = str(body.reason, 500)
+  if (!reason || reason.length < 10) return c.json({ error: 'Say why, so there is a record.' }, 400)
+  const r = await q("UPDATE goods_reviews SET status = 'hidden', hidden_reason = $2 WHERE id = $1 AND status = 'published' RETURNING id", [c.req.param('id'), reason])
+  if (r.length === 0) return c.json({ error: 'Review not found.' }, 404)
+  await audit({ actor: c.get('user').address, action: 'review.hide', target: c.req.param('id'), details: { reason } })
+  return c.json({ ok: true })
+})

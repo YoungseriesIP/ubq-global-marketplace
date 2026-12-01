@@ -110,6 +110,9 @@ export interface ApiOrder {
   buyer?: string
   seller?: string
   fundedAt?: number | null
+  disputedAt?: number | null
+  chainStatus?: string | null
+  reviewStatus?: string | null
 }
 
 import type { Listing } from '@/types'

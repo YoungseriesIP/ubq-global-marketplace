@@ -262,3 +262,21 @@ The app would hash each listing and ask the seller to anchor it, pass the listin
 - Anchored listing prices and seller-scoped listing keys were added after review findings on fake sales and listing-id front-running.
 - USDC issuer blocklisting of this contract freezes all escrow and credits. It is an accepted custody assumption: pause new funding and follow the incident plan; there is no recovery inside the contract.
 - Open at the round cap: a Low diagnostic improvement (add numbers to the remaining custom errors) and one design question about reviews after a timeout reclaim (see F7).
+
+## Deployed behaviour notes (added after integration checks)
+
+The deployed contract is the source of truth. Where this document differs, these notes apply:
+
+- `anchorListing(localId, contentHash, priceUnits)` records a price per anchored version. `fundOrder` and `deposit` require `amount >= price`. Older versions stay purchasable at their own price.
+- Listing keys are `keccak256(abi.encode(seller, localId))`, so one seller cannot take another seller's local id.
+- Order statuses include `ReclaimedAfterDisputeTimeout` (a buyer reclaim after admin silence). Reviews are refused on that status.
+- Seller stats are `completedSales`, `completedVolume`, `disputesResolved`, `disputesWon`, `disputesLost`, `openDisputes`, `ratingSum`, `ratingCount`. Disputes only change the resolved, won and lost counts when the admin rules.
+- The admin can rule on a dispute only until `disputedAt + disputeTimeout`. After that only the buyer's reclaim works.
+- `claim(to)` rejects the zero address and the contract's own address.
+- `updateProfile` and every settlement, dispute, review and claim function keep working while paused. Pause stops only `registerSeller`, `anchorListing`, `fundOrder` and `deposit`.
+- Fees round down: a very small order can pay a fee of zero.
+- Overpayment above the listing price is escrowed in full.
+
+## Integration check record (2026-11-29)
+
+52 checks passed on a local fork of Arc Testnet using real Arc USDC. The deployed bytecode matches the audited build once the ten immutable values are masked. Still unverified: USDC blocklisting of any address, and live-network gas and finality behaviour. The script is kept at `/home/user/fork-tests/UbqMarketplace.integration.test.ts`.

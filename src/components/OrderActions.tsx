@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Loader } from 'lucide-react'
 import { toast } from 'sonner'
+import { DisputeModal } from './DisputeModal'
+import { ReviewModal } from './ReviewModal'
 import { useWalletActions } from '@/auth/payments'
 import { api, ApiError } from '@/lib/api'
 import type { ApiOrder } from '@/lib/api'
@@ -11,6 +13,8 @@ interface Props {
   chainId: number
   /** Seconds a seller must wait before collecting without a buyer confirmation. */
   releaseSeconds: number | null
+  /** Seconds the admin has to rule on a dispute. */
+  disputeSeconds: number | null
   onChanged: () => void
 }
 
@@ -24,13 +28,17 @@ function friendly(e: unknown): string {
 }
 
 /** What the buyer or seller can do next with an escrow order. */
-export function OrderActions({ order, chainId, releaseSeconds, onChanged }: Props) {
+export function OrderActions({ order, chainId, releaseSeconds, disputeSeconds, onChanged }: Props) {
   const { callMarketplace } = useWalletActions(chainId)
   const [busy, setBusy] = useState(false)
   const [now] = useState(() => Date.now())
   const [armed, setArmed] = useState<'refund' | null>(null)
+  const [dispute, setDispute] = useState(false)
+  const [review, setReview] = useState(false)
 
-  if (!order.escrow || !order.onchainOrderId || order.status !== 'escrowed') return null
+  if (!order.escrow || !order.onchainOrderId) return null
+  const reviewable = order.role === 'buyer' && (order.status === 'verified' || order.status === 'refunded') && order.chainStatus !== '8'
+  if (order.status !== 'escrowed' && order.status !== 'disputed' && !reviewable) return null
   const orderId = order.onchainOrderId
   const buyer = order.buyer ?? ''
   const seller = order.seller ?? ''
@@ -56,7 +64,7 @@ export function OrderActions({ order, chainId, releaseSeconds, onChanged }: Prop
   const base = 'min-h-[36px] px-3 rounded-lg text-xs font-bold active:scale-95 disabled:opacity-60 flex items-center gap-1.5'
   return (
     <div className="flex flex-wrap items-center gap-2 pt-2">
-      {order.role === 'buyer' && (
+      {order.status === 'escrowed' && order.role === 'buyer' && (
         <button
           disabled={busy}
           onClick={() => void run({ fn: 'confirmDelivery', args: [orderId, seller] }, 'Delivery confirmed. The seller has been paid.')}
@@ -66,7 +74,7 @@ export function OrderActions({ order, chainId, releaseSeconds, onChanged }: Prop
           {busy && <Loader size={12} className="animate-spin" />} Confirm delivery
         </button>
       )}
-      {order.role === 'seller' && (
+      {order.status === 'escrowed' && order.role === 'seller' && (
         <>
           <button
             disabled={busy}
@@ -92,6 +100,25 @@ export function OrderActions({ order, chainId, releaseSeconds, onChanged }: Prop
           ) : null}
         </>
       )}
+      {order.status === 'escrowed' && (
+        <button onClick={() => setDispute(true)} className={base} style={{ background: 'transparent', color: 'var(--danger)', border: '1px solid var(--danger)' }}>
+          Open dispute
+        </button>
+      )}
+      {order.status === 'disputed' && (
+        <button onClick={() => setDispute(true)} className={base} style={{ background: 'rgba(245,158,11,0.14)', color: '#92400e' }}>
+          View dispute
+        </button>
+      )}
+      {reviewable && (order.reviewStatus === 'published' ? (
+        <span className="text-[11px] font-semibold" style={{ color: 'var(--success)' }}>Reviewed</span>
+      ) : (
+        <button onClick={() => setReview(true)} className={base} style={{ background: 'var(--surface-muted)', color: 'var(--ink)' }}>
+          Leave a review
+        </button>
+      ))}
+      {dispute && <DisputeModal order={order} chainId={chainId} disputeSeconds={disputeSeconds} onClose={() => setDispute(false)} onChanged={onChanged} />}
+      {review && <ReviewModal order={order} chainId={chainId} onClose={() => setReview(false)} onDone={onChanged} />}
     </div>
   )
 }

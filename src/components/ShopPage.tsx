@@ -51,6 +51,7 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, onOrderChanged, r
   const [orders, setOrders] = useState<ApiOrder[]>([])
   const [ordersTick, setOrdersTick] = useState(0)
   const [releaseSeconds, setReleaseSeconds] = useState<number | null>(null)
+  const [disputeSeconds, setDisputeSeconds] = useState<number | null>(null)
   const [listings, setListings] = useState<Listing[]>([])
   const [editing, setEditing] = useState(false)
   const [shopName, setShopName] = useState('')
@@ -86,8 +87,8 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, onOrderChanged, r
   }, [user, ordersTick, reloadKey])
 
   useEffect(() => {
-    api<{ releaseTimeoutSeconds: number | null }>('/chain/marketplace', { auth: false })
-      .then((r) => setReleaseSeconds(r.releaseTimeoutSeconds))
+    api<{ releaseTimeoutSeconds: number | null; disputeTimeoutSeconds: number | null }>('/chain/marketplace', { auth: false })
+      .then((r) => { setReleaseSeconds(r.releaseTimeoutSeconds); setDisputeSeconds(r.disputeTimeoutSeconds) })
       .catch(() => { /* the collect date simply is not shown */ })
   }, [])
 
@@ -277,7 +278,7 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, onOrderChanged, r
                         </button>
                       )}
                     </p>
-                    <OrderActions order={o} chainId={chainId} releaseSeconds={releaseSeconds} onChanged={() => { setOrdersTick((t) => t + 1); onOrderChanged() }} />
+                    <OrderActions order={o} chainId={chainId} releaseSeconds={releaseSeconds} disputeSeconds={disputeSeconds} onChanged={() => { setOrdersTick((t) => t + 1); onOrderChanged() }} />
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-sm font-bold tabular-nums" style={{ color: 'var(--ink)' }}>

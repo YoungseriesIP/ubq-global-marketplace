@@ -229,6 +229,42 @@ export const SEC_SCHEMA: string[] = [
   'ALTER TABLE orders ADD COLUMN IF NOT EXISTS chain_status TEXT',
   'ALTER TABLE orders ADD COLUMN IF NOT EXISTS funded_at DOUBLE PRECISION',
   'ALTER TABLE orders ADD COLUMN IF NOT EXISTS final_at DOUBLE PRECISION',
+  // Disputes: evidence from both sides, and the admin's written ruling (its fingerprint goes onchain).
+  `CREATE TABLE IF NOT EXISTS dispute_notes (
+    id BIGSERIAL PRIMARY KEY,
+    order_id TEXT NOT NULL,
+    author TEXT NOT NULL,
+    body TEXT NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL
+  )`,
+  'CREATE INDEX IF NOT EXISTS idx_dispute_notes_order ON dispute_notes (order_id, id)',
+  `CREATE TABLE IF NOT EXISTS dispute_rulings (
+    order_id TEXT PRIMARY KEY,
+    outcome TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    reason_hash TEXT NOT NULL,
+    decided_by TEXT NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL,
+    confirmed_at DOUBLE PRECISION
+  )`,
+  // Reviews of completed orders. The text lives here; its fingerprint and rating live onchain.
+  `CREATE TABLE IF NOT EXISTS goods_reviews (
+    id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL UNIQUE,
+    listing_id TEXT NOT NULL,
+    seller TEXT NOT NULL,
+    buyer TEXT NOT NULL,
+    rating INTEGER NOT NULL,
+    body TEXT NOT NULL,
+    review_hash TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'draft',
+    created_at DOUBLE PRECISION NOT NULL,
+    anchored_at DOUBLE PRECISION,
+    anchor_tx TEXT,
+    hidden_reason TEXT
+  )`,
+  'CREATE INDEX IF NOT EXISTS idx_goods_reviews_seller ON goods_reviews (seller, status, created_at)',
+  'ALTER TABLE orders ADD COLUMN IF NOT EXISTS disputed_at DOUBLE PRECISION',
   // One-time shelf clean-up: items already paid for should not stay on sale.
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`,
 ]

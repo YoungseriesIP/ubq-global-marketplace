@@ -29,3 +29,17 @@ test('the order key depends on buyer, seller and order id', () => {
   expect(orderKeyOf(s, b, id)).not.toBe(k)
   expect(orderKeyOf(b, s, orderIdHex('44444444-4444-4444-4444-444444444444'))).not.toBe(k)
 })
+
+import { canonicalReview, canonicalRuling, reviewHash, rulingHash } from './proofs'
+
+test('a ruling and a review fingerprint change if a single word changes', () => {
+  const r = { orderId: 'o1', outcome: 'buyer' as const, reason: 'Tracking number does not exist.', decidedBy: '0x00000000000000000000000000000000000000AA' }
+  expect(rulingHash(r)).toBe(rulingHash({ ...r }))
+  expect(rulingHash({ ...r, reason: 'Tracking number does exist.' })).not.toBe(rulingHash(r))
+  expect(rulingHash({ ...r, outcome: 'seller' })).not.toBe(rulingHash(r))
+  expect(canonicalRuling(r)).toContain('"decidedBy":"0x00000000000000000000000000000000000000aa"')
+  const v = { orderId: 'o1', seller: '0xAA', buyer: '0xBB', rating: 4, body: '  Good seller.  ' }
+  expect(reviewHash(v)).toBe(reviewHash({ ...v, body: 'Good seller.' }))
+  expect(reviewHash({ ...v, rating: 5 })).not.toBe(reviewHash(v))
+  expect(canonicalReview(v)).toContain('"v":"ubq-review-v1"')
+})

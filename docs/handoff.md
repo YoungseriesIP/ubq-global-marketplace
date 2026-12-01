@@ -121,3 +121,12 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - UI: `BuyModal` (two steps), `OrderActions` (confirm delivery, refund, collect after the waiting period), `EarningsCard` (withdraw). The wallet service allowlist gained fundOrder, confirmDelivery, refundBuyer, collectAfterTimeout, claim and USDC approvals to the marketplace.
 - Tests: `bun run tests/escrow-live.ts` (30 checks on a fork of the real contract, with USDC swapped for a test token), plus the earlier suites.
 - Phase 3 still open: disputes (open and admin ruling in the staff console) and goods reviews anchored onchain. Until then a buyer who needs a dispute has no button for it; the seller can refund or the buyer can wait out the timeouts.
+
+## Update: phase 3 (disputes and onchain reviews)
+
+- Disputes: either side adds written evidence (`dispute_notes`) and opens the dispute onchain (`openDispute`). The staff console has a **Disputes** tab: staff read both sides, write a reason, the server stores it and its fingerprint (`dispute_rulings`), and the contract admin wallet signs `resolveDispute`. The ruling only counts as confirmed once the fingerprint onchain matches the written reason. Buyers can reclaim after the dispute window if the admin stays silent.
+- Reviews: after a completed order (not after a timeout reclaim) the buyer writes a review, signs `anchorReview` (fingerprint plus rating), and the server publishes it only after reading the same fingerprint from the contract. Public: `/api/chain/reviews/:seller` and `/api/chain/reviews/:id/verify`. Staff can hide text (`reviews.moderate`); the onchain fingerprint stays.
+- The contract admin wallet is read from the contract (`admin()`). Only that wallet can send a ruling; other staff can read and prepare.
+- Code: `server/sec/orderExtras.ts`, `escrow.ts`, staff routes in `staffRoutes.ts`; UI `DisputeModal`, `ReviewModal`, `SellerReviews`, `src/security/StaffDisputes.tsx`.
+- Tests: `bun run tests/dispute-live.ts` (45 checks on a fork of the real contract).
+- Still open: independent audit, two-person admin approval, legal review, identity checks, mainnet.

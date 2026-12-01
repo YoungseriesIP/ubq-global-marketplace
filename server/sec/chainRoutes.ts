@@ -3,9 +3,9 @@
 import { Hono } from 'hono'
 import type { Hex } from 'viem'
 import { addr, rateLimit, requireAuth, type AuthEnv } from '../auth'
-import { exec, one, type ListingRow, type UserRow } from '../db'
-import { anchoredAt, anchoredPriceUnits, clearSellerCache, marketplace, readClaimable, readSeller, readTimeouts } from './marketplaceChain'
-import { listingContentHash, listingLocalId, priceToUnits, sellerProfileHash, type ListingFingerprintInput } from './proofs'
+import { exec, one, q, type ListingRow, type UserRow } from '../db'
+import { anchoredAt, anchoredPriceUnits, clearSellerCache, marketplace, readClaimable, readOrder, readSeller, readTimeouts } from './marketplaceChain'
+import { canonicalReview, listingContentHash, listingLocalId, priceToUnits, reviewHash, sellerProfileHash, type ListingFingerprintInput } from './proofs'
 import { audit } from './audit'
 
 export const chainApi = new Hono<AuthEnv>()
@@ -110,4 +110,33 @@ chainApi.post('/listings/:id/confirm', requireAuth, rateLimit('anchor-confirm', 
   clearSellerCache(user.address)
   await audit({ actor: user.address, action: 'listing.anchored', target: listing.id, details: { hash: contentHash } }).catch(() => undefined)
   return c.json({ ok: true, anchoredAt: at * 1000 })
+})
+
+// Public: what buyers wrote about a seller. Only reviews whose fingerprint is recorded onchain are listed.
+chainApi.get('/reviews/:seller', rateLimit('reviews-read', 120, 60_000), async (c) => {
+  const a = addr(c.req.param('seller'))
+  if (!a) return c.json({ error: 'Invalid address.' }, 400)
+  const rows = await q<{ id: string; rating: number; body: string; created_at: number; review_hash: string; anchor_tx: string | null }>(
+    `SELECT id, rating, body, created_at, review_hash, anchor_tx FROM goods_reviews WHERE seller = $1 AND status = 'published' ORDER BY created_at DESC LIMIT 20`,
+    [a],
+  )
+  return c.json({
+    reviews: rows.map((r) => ({ id: r.id, rating: r.rating, body: r.body, at: Number(r.created_at), reviewHash: r.review_hash, tx: r.anchor_tx })),
+  })
+})
+
+// Public: anyone can check that a review's text still matches what was recorded onchain.
+chainApi.get('/reviews/:id/verify', rateLimit('reviews-verify', 60, 60_000), async (c) => {
+  const r = await one<{ order_id: string; seller: string; buyer: string; rating: number; body: string; review_hash: string }>(
+    `SELECT order_id, seller, buyer, rating, body, review_hash FROM goods_reviews WHERE id = $1 AND status = 'published'`, [c.req.param('id')],
+  )
+  if (!r) return c.json({ error: 'Review not found.' }, 404)
+  const order = await one<{ onchain_order_key: string | null }>('SELECT onchain_order_key FROM orders WHERE id = $1', [r.order_id])
+  const canonical = canonicalReview({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body })
+  const recomputed = reviewHash({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body })
+  const chain = order?.onchain_order_key ? await readOrder(order.onchain_order_key as `0x${string}`).catch(() => null) : null
+  return c.json({
+    canonical, recomputedHash: recomputed, onchainHash: chain?.reviewHash ?? null,
+    matches: !!chain && chain.reviewHash.toLowerCase() === recomputed.toLowerCase(),
+  })
 })

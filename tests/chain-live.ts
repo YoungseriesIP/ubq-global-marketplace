@@ -109,7 +109,7 @@ try {
   check('an up-to-date listing needs nothing more', prep3.json.alreadyAnchored === true && prep3.json.calls?.length === 0, prep3.json)
 
   // The wallet allow-list only accepts the three proof calls
-  const bad1 = await call('POST', '/wallet/contract', undefined, { userToken: 'x'.repeat(20), walletId: 'w', target: 'marketplace', signature: 'resolveDispute(bytes32,bool,bytes32)', params: [] })
+  const bad1 = await call('POST', '/wallet/contract', undefined, { userToken: 'x'.repeat(20), walletId: 'w', target: 'marketplace', signature: 'setFee(uint256)', params: [] })
   check('the wallet service refuses other marketplace calls', bad1.status === 403, bad1)
 } finally {
   server.kill()

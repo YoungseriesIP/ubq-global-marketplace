@@ -22,6 +22,7 @@ const abi = parseAbi([
   'function listingPriceOf(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)',
   'function getOrder(bytes32 key) view returns ((address buyer, address seller, bytes32 orderId, bytes32 listingId, bytes32 listingHash, uint256 amount, uint256 feeBps, address feeRecipient, uint8 status, uint256 fundedAt, uint256 disputedAt, uint256 resolvedAt, bytes32 reasonHash, address resolver, bytes32 reviewHash, uint8 rating))',
   'function claimableOf(address account) view returns (uint256)',
+  'function admin() view returns (address)',
   'function releaseTimeout() view returns (uint256)',
   'function disputeTimeout() view returns (uint256)',
 ])
@@ -104,6 +105,9 @@ export interface OnchainOrder {
   fundedAt: number
   disputedAt: number
   resolvedAt: number
+  reasonHash: string
+  reviewHash: string
+  rating: number
 }
 
 export async function readOrder(key: Hex): Promise<OnchainOrder | null> {
@@ -119,6 +123,9 @@ export async function readOrder(key: Hex): Promise<OnchainOrder | null> {
     fundedAt: Number(o.fundedAt),
     disputedAt: Number(o.disputedAt),
     resolvedAt: Number(o.resolvedAt),
+    reasonHash: o.reasonHash,
+    reviewHash: o.reviewHash,
+    rating: Number(o.rating),
   }
 }
 
@@ -137,4 +144,14 @@ export async function readTimeouts(): Promise<{ release: number; dispute: number
   ])
   timeouts = { release: Number(release), dispute: Number(dispute) }
   return timeouts
+}
+
+let adminCache: { at: number; value: string } | null = null
+/** The wallet that may rule on disputes. */
+export async function readAdmin(): Promise<string | null> {
+  if (!client) return null
+  if (adminCache && Date.now() - adminCache.at < 60_000) return adminCache.value
+  const a = (await client.readContract({ address: ADDRESS as Hex, abi, functionName: 'admin' })).toLowerCase()
+  adminCache = { at: Date.now(), value: a }
+  return a
 }

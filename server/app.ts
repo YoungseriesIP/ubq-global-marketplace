@@ -12,6 +12,7 @@ import {
 import { wallet, circleConfigured, DEFAULT_CHAIN_ID } from './wallet'
 import { requireChain } from '../src/onchain-facts'
 import { escrowMode, payments } from './sec/payRoutes'
+import { orderExtras } from './sec/orderExtras'
 import { security } from './sec/userRoutes'
 import { staff } from './sec/staffRoutes'
 import { emailAuth, emailLoginReady } from './sec/emailAuth'
@@ -406,8 +407,9 @@ api.post('/listings/:id/report', requireAuth, rateLimit('report', 10, 3_600_000)
 // ── Orders (read-only here; payments are created and verified under /payments) ──
 api.get('/orders/mine', requireAuth, async (c) => {
   const user = c.get('user')
-  const rows = await q<OrderRow & { title: string }>(
-    `SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id
+  const rows = await q<OrderRow & { title: string; review_status: string | null }>(
+    `SELECT o.*, l.title, (SELECT r.status FROM goods_reviews r WHERE r.order_id = o.id) AS review_status
+     FROM orders o JOIN listings l ON l.id = o.listing_id
      WHERE o.buyer = $1 OR o.seller = $1 ORDER BY o.created_at DESC LIMIT 200`,
     [user.address],
   )
@@ -428,6 +430,9 @@ api.get('/orders/mine', requireAuth, async (c) => {
       buyer: o.buyer,
       seller: o.seller,
       fundedAt: o.funded_at ? Number(o.funded_at) : null,
+      disputedAt: o.disputed_at ? Number(o.disputed_at) : null,
+      chainStatus: o.chain_status,
+      reviewStatus: o.review_status,
       createdAt: new Date(Number(o.created_at)).toISOString(),
     })),
   })
@@ -436,6 +441,7 @@ api.get('/orders/mine', requireAuth, async (c) => {
 api.route('/wallet', wallet as unknown as Hono<AuthEnv>)
 api.route('/email', emailAuth as unknown as Hono<AuthEnv>)
 api.route('/payments', payments)
+api.route('/orders', orderExtras)
 api.route('/chain', chainApi)
 api.route('/security', security)
 api.route('/staff', staff as unknown as Hono<AuthEnv>)

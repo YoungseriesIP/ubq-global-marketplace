@@ -152,9 +152,19 @@ export function useWalletActions(chainId: number) {
       case 'fundOrder':
         hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'fundOrder', args: [h(call.args[0]), h(call.args[1]), h(call.args[2]), h(call.args[3]), BigInt(call.args[4])], chainId })
         break
+      case 'openDispute':
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'openDispute', args: [h(call.args[0]), h(call.args[1]), h(call.args[2])], chainId })
+        break
+      case 'resolveDispute':
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'resolveDispute', args: [h(call.args[0]), call.args[1] === 'true', h(call.args[2])], chainId })
+        break
+      case 'anchorReview':
+        hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: 'anchorReview', args: [h(call.args[0]), h(call.args[1]), Number(call.args[2])], chainId })
+        break
       case 'confirmDelivery':
       case 'refundBuyer':
       case 'collectAfterTimeout':
+      case 'reclaimAfterDisputeTimeout':
         hash = await writeContractAsync({ address: marketplaceAddress, abi: MARKETPLACE_ABI, functionName: call.fn, args: [h(call.args[0]), h(call.args[1])], chainId })
         break
       case 'claim':

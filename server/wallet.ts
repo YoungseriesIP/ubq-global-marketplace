@@ -51,6 +51,10 @@ const MARKETPLACE_SIGNATURES = new Set([
   'refundBuyer(bytes32,address)',
   'collectAfterTimeout(bytes32,address)',
   'claim(address)',
+  'openDispute(bytes32,address,address)',
+  'reclaimAfterDisputeTimeout(bytes32,address)',
+  'resolveDispute(bytes32,bool,bytes32)',
+  'anchorReview(bytes32,bytes32,uint8)',
 ])
 
 export const wallet = new Hono()

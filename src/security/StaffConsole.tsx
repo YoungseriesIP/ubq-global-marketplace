@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { useAuth } from '@/auth/AuthContext'
 import { api, ApiError } from '@/lib/api'
 import { Btn, Card, Field } from './ui'
+import { DisputesTab } from './StaffDisputes'
 import { AlertsTab, AuditTab, CasesTab, ConfigTab, IncidentsTab, OverviewTab, QueuesTab, TeamTab } from './StaffTabs'
 
 interface Me {
@@ -14,7 +15,7 @@ interface Me {
   elevatedUntil: number
 }
 
-const TABS = ['Overview', 'Cases', 'Alerts', 'Queues', 'Incidents', 'Audit log', 'Settings', 'Team'] as const
+const TABS = ['Overview', 'Cases', 'Alerts', 'Queues', 'Disputes', 'Incidents', 'Audit log', 'Settings', 'Team'] as const
 type Tab = (typeof TABS)[number]
 
 export function StaffConsole({ onBack }: { onBack: () => void }) {
@@ -154,6 +155,7 @@ export function StaffConsole({ onBack }: { onBack: () => void }) {
       {tab === 'Cases' && <CasesTab onLocked={relock} />}
       {tab === 'Alerts' && <AlertsTab onLocked={relock} />}
       {tab === 'Queues' && <QueuesTab onLocked={relock} />}
+      {tab === 'Disputes' && <DisputesTab onLocked={relock} />}
       {tab === 'Incidents' && <IncidentsTab onLocked={relock} />}
       {tab === 'Audit log' && <AuditTab onLocked={relock} />}
       {tab === 'Settings' && <ConfigTab onLocked={relock} />}

@@ -183,7 +183,7 @@ try {
   check('and the item stays on sale', (await publicIds()).includes(idE))
   const again = await call('POST', '/payments/precheck', stranger, { listingId: idE })
   check('asking again reuses the same open order', again.json.orderId === pre.json.orderId && again.json.reused === true, again.json)
-  check('the wallet service allows the escrow calls only for the marketplace contract', (await call('POST', '/wallet/contract', undefined, { userToken: 'x'.repeat(20), walletId: 'w', target: 'marketplace', signature: 'resolveDispute(bytes32,bool,bytes32)', params: [] })).status === 403)
+  check('the wallet service allows the escrow calls only for the marketplace contract', (await call('POST', '/wallet/contract', undefined, { userToken: 'x'.repeat(20), walletId: 'w', target: 'marketplace', signature: 'setFee(uint256)', params: [] })).status === 403)
 } finally {
   server.kill()
   anvil.kill()

@@ -31802,7 +31802,7 @@ var Hono3 = class extends Hono {
 };
 
 // server/app.ts
-import { randomBytes as randomBytes4, randomUUID as randomUUID5 } from "node:crypto";
+import { randomBytes as randomBytes4, randomUUID as randomUUID6 } from "node:crypto";
 
 // node_modules/viem/_esm/index.js
 init_exports();
@@ -47295,6 +47295,40 @@ var SEC_SCHEMA = [
   "ALTER TABLE orders ADD COLUMN IF NOT EXISTS chain_status TEXT",
   "ALTER TABLE orders ADD COLUMN IF NOT EXISTS funded_at DOUBLE PRECISION",
   "ALTER TABLE orders ADD COLUMN IF NOT EXISTS final_at DOUBLE PRECISION",
+  `CREATE TABLE IF NOT EXISTS dispute_notes (
+    id BIGSERIAL PRIMARY KEY,
+    order_id TEXT NOT NULL,
+    author TEXT NOT NULL,
+    body TEXT NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL
+  )`,
+  "CREATE INDEX IF NOT EXISTS idx_dispute_notes_order ON dispute_notes (order_id, id)",
+  `CREATE TABLE IF NOT EXISTS dispute_rulings (
+    order_id TEXT PRIMARY KEY,
+    outcome TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    reason_hash TEXT NOT NULL,
+    decided_by TEXT NOT NULL,
+    created_at DOUBLE PRECISION NOT NULL,
+    confirmed_at DOUBLE PRECISION
+  )`,
+  `CREATE TABLE IF NOT EXISTS goods_reviews (
+    id TEXT PRIMARY KEY,
+    order_id TEXT NOT NULL UNIQUE,
+    listing_id TEXT NOT NULL,
+    seller TEXT NOT NULL,
+    buyer TEXT NOT NULL,
+    rating INTEGER NOT NULL,
+    body TEXT NOT NULL,
+    review_hash TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'draft',
+    created_at DOUBLE PRECISION NOT NULL,
+    anchored_at DOUBLE PRECISION,
+    anchor_tx TEXT,
+    hidden_reason TEXT
+  )`,
+  "CREATE INDEX IF NOT EXISTS idx_goods_reviews_seller ON goods_reviews (seller, status, created_at)",
+  "ALTER TABLE orders ADD COLUMN IF NOT EXISTS disputed_at DOUBLE PRECISION",
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`
 ];
 
@@ -47377,7 +47411,7 @@ async function batch(stmts) {
   await c.transaction(stmts.map(([text, params]) => c.query(text, params ?? [])));
 }
 var readyPromise = null;
-var SCHEMA_VERSION = 7;
+var SCHEMA_VERSION = 9;
 async function init() {
   const current = await rawQuery("SELECT value FROM security_config WHERE key = 'schema_version'").catch(() => []);
   if (current[0]?.value === String(SCHEMA_VERSION))
@@ -48493,6 +48527,14 @@ function orderIdHex(orderUuid) {
 function orderKeyOf(buyer, seller, orderId) {
   return keccak256(encodeAbiParameters([{ type: "address" }, { type: "address" }, { type: "bytes32" }], [buyer, seller, orderId]));
 }
+function canonicalRuling(r) {
+  return JSON.stringify({ v: "ubq-ruling-v1", orderId: r.orderId, outcome: r.outcome, reason: clean2(r.reason), decidedBy: r.decidedBy.toLowerCase() });
+}
+var rulingHash = (r) => keccak256(toBytes(canonicalRuling(r)));
+function canonicalReview(r) {
+  return JSON.stringify({ v: "ubq-review-v1", orderId: r.orderId, seller: r.seller.toLowerCase(), buyer: r.buyer.toLowerCase(), rating: r.rating, body: clean2(r.body) });
+}
+var reviewHash = (r) => keccak256(toBytes(canonicalReview(r)));
 
 // server/sec/marketplaceChain.ts
 var chainId = Number(process.env.VITE_DEFAULT_CHAIN_ID ?? MARKETPLACE_DEFAULT_CHAIN_ID);
@@ -48511,6 +48553,7 @@ var abi2 = parseAbi([
   "function listingPriceOf(address seller, bytes32 localId, bytes32 contentHash) view returns (uint256)",
   "function getOrder(bytes32 key) view returns ((address buyer, address seller, bytes32 orderId, bytes32 listingId, bytes32 listingHash, uint256 amount, uint256 feeBps, address feeRecipient, uint8 status, uint256 fundedAt, uint256 disputedAt, uint256 resolvedAt, bytes32 reasonHash, address resolver, bytes32 reviewHash, uint8 rating))",
   "function claimableOf(address account) view returns (uint256)",
+  "function admin() view returns (address)",
   "function releaseTimeout() view returns (uint256)",
   "function disputeTimeout() view returns (uint256)"
 ]);
@@ -48575,7 +48618,10 @@ async function readOrder(key) {
     status: Number(o.status),
     fundedAt: Number(o.fundedAt),
     disputedAt: Number(o.disputedAt),
-    resolvedAt: Number(o.resolvedAt)
+    resolvedAt: Number(o.resolvedAt),
+    reasonHash: o.reasonHash,
+    reviewHash: o.reviewHash,
+    rating: Number(o.rating)
   };
 }
 async function readClaimable(address) {
@@ -48595,6 +48641,16 @@ async function readTimeouts() {
   ]);
   timeouts = { release: Number(release), dispute: Number(dispute) };
   return timeouts;
+}
+var adminCache = null;
+async function readAdmin() {
+  if (!client2)
+    return null;
+  if (adminCache && Date.now() - adminCache.at < 60000)
+    return adminCache.value;
+  const a2 = (await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "admin" })).toLowerCase();
+  adminCache = { at: Date.now(), value: a2 };
+  return a2;
 }
 
 // server/wallet.ts
@@ -48629,7 +48685,11 @@ var MARKETPLACE_SIGNATURES = new Set([
   "confirmDelivery(bytes32,address)",
   "refundBuyer(bytes32,address)",
   "collectAfterTimeout(bytes32,address)",
-  "claim(address)"
+  "claim(address)",
+  "openDispute(bytes32,address,address)",
+  "reclaimAfterDisputeTimeout(bytes32,address)",
+  "resolveDispute(bytes32,bool,bytes32)",
+  "anchorReview(bytes32,bytes32,uint8)"
 ]);
 var wallet = new Hono3;
 wallet.use("*", async (c, next) => {
@@ -48872,7 +48932,8 @@ async function syncEscrowOrder(order2, txHash) {
   }
   const changed = order2.status !== mapped.status;
   await exec(`UPDATE orders SET status = $2, chain_status = $3, funded_at = $4, final_at = $5, verify_note = $6,
-       tx_hash = COALESCE($7, tx_hash), verified_at = CASE WHEN $2 = 'verified' THEN COALESCE(verified_at, $8) ELSE verified_at END
+       tx_hash = COALESCE($7, tx_hash), verified_at = CASE WHEN $2 = 'verified' THEN COALESCE(verified_at, $8) ELSE verified_at END,
+       disputed_at = $9
      WHERE id = $1`, [
     order2.id,
     mapped.status,
@@ -48881,7 +48942,8 @@ async function syncEscrowOrder(order2, txHash) {
     chain2.resolvedAt ? chain2.resolvedAt * 1000 : null,
     mapped.label,
     txHash ?? null,
-    Date.now()
+    Date.now(),
+    chain2.disputedAt ? chain2.disputedAt * 1000 : null
   ]);
   if (mapped.status === "escrowed" || mapped.status === "disputed") {
     await exec("UPDATE listings SET status = 'reserved' WHERE id = $1 AND status = 'active'", [order2.listing_id]);
@@ -48893,6 +48955,19 @@ async function syncEscrowOrder(order2, txHash) {
   }
   if (changed) {
     await audit({ actor: "system", action: `escrow.${mapped.status}`, target: order2.id, details: { chainStatus: chain2.status, txHash: txHash ?? null } });
+  }
+  if (changed && mapped.status === "disputed") {
+    await openCase({
+      kind: "dispute",
+      severity: "medium",
+      subject: order2.buyer,
+      title: `Dispute on order ${order2.id.slice(0, 8)}`,
+      summary: "A buyer or seller opened a dispute. The money stays in escrow until it is ruled on or the dispute window ends.",
+      by: "system"
+    });
+  }
+  if (chain2.status === ORDER_STATUS.ResolvedToSeller || chain2.status === ORDER_STATUS.ResolvedToBuyer) {
+    await exec(`UPDATE dispute_rulings SET confirmed_at = $2 WHERE order_id = $1 AND confirmed_at IS NULL AND lower(reason_hash) = $3`, [order2.id, Date.now(), chain2.reasonHash.toLowerCase()]);
   }
   if (wrongTerms && changed) {
     await recordEvent({ address: order2.buyer, kind: "payment_mismatch", severity: "high", details: { orderId: order2.id } });
@@ -49012,6 +49087,30 @@ chainApi.post("/listings/:id/confirm", requireAuth, rateLimit("anchor-confirm", 
     return;
   });
   return c.json({ ok: true, anchoredAt: at * 1000 });
+});
+chainApi.get("/reviews/:seller", rateLimit("reviews-read", 120, 60000), async (c) => {
+  const a2 = addr(c.req.param("seller"));
+  if (!a2)
+    return c.json({ error: "Invalid address." }, 400);
+  const rows = await q(`SELECT id, rating, body, created_at, review_hash, anchor_tx FROM goods_reviews WHERE seller = $1 AND status = 'published' ORDER BY created_at DESC LIMIT 20`, [a2]);
+  return c.json({
+    reviews: rows.map((r) => ({ id: r.id, rating: r.rating, body: r.body, at: Number(r.created_at), reviewHash: r.review_hash, tx: r.anchor_tx }))
+  });
+});
+chainApi.get("/reviews/:id/verify", rateLimit("reviews-verify", 60, 60000), async (c) => {
+  const r = await one(`SELECT order_id, seller, buyer, rating, body, review_hash FROM goods_reviews WHERE id = $1 AND status = 'published'`, [c.req.param("id")]);
+  if (!r)
+    return c.json({ error: "Review not found." }, 404);
+  const order2 = await one("SELECT onchain_order_key FROM orders WHERE id = $1", [r.order_id]);
+  const canonical = canonicalReview({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body });
+  const recomputed = reviewHash({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body });
+  const chain2 = order2?.onchain_order_key ? await readOrder(order2.onchain_order_key).catch(() => null) : null;
+  return c.json({
+    canonical,
+    recomputedHash: recomputed,
+    onchainHash: chain2?.reviewHash ?? null,
+    matches: !!chain2 && chain2.reviewHash.toLowerCase() === recomputed.toLowerCase()
+  });
 });
 
 // server/sec/payments.ts
@@ -49258,8 +49357,112 @@ payments.get("/:id/receipt", async (c) => {
   });
 });
 
-// server/sec/userRoutes.ts
+// server/sec/orderExtras.ts
 import { randomUUID as randomUUID3 } from "node:crypto";
+var orderExtras = new Hono3;
+orderExtras.use("*", requireAuth);
+var TX2 = /^0x[0-9a-fA-F]{64}$/;
+async function myEscrowOrder(id, address) {
+  return one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND (buyer = $2 OR seller = $2)", [id, address]);
+}
+orderExtras.get("/:id/dispute", async (c) => {
+  const user = c.get("user");
+  const o = await myEscrowOrder(c.req.param("id"), user.address);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  const notes = await q("SELECT id, author, body, created_at FROM dispute_notes WHERE order_id = $1 ORDER BY id ASC LIMIT 100", [o.id]);
+  const ruling = await one("SELECT outcome, reason, reason_hash, created_at, confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
+  return c.json({
+    status: o.status,
+    notes: notes.map((n) => ({
+      id: Number(n.id),
+      mine: n.author === user.address,
+      role: n.author === o.buyer ? "buyer" : "seller",
+      body: n.body,
+      at: Number(n.created_at)
+    })),
+    ruling: ruling && ruling.confirmed_at ? { outcome: ruling.outcome, reason: ruling.reason, reasonHash: ruling.reason_hash } : null
+  });
+});
+orderExtras.post("/:id/dispute/notes", rateLimit("dispute-note", 20, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const o = await myEscrowOrder(c.req.param("id"), user.address);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  if (!["escrowed", "disputed"].includes(o.status))
+    return c.json({ error: "This order is not open for a dispute." }, 409);
+  const body = await c.req.json().catch(() => ({}));
+  const text = str(body.body, 2000);
+  if (!text || text.length < 10)
+    return c.json({ error: "Please write at least a sentence about what happened." }, 400);
+  const count = await one("SELECT COUNT(*)::int AS n FROM dispute_notes WHERE order_id = $1 AND author = $2", [o.id, user.address]);
+  if ((count?.n ?? 0) >= 20)
+    return c.json({ error: "You have added the maximum number of notes." }, 429);
+  await exec("INSERT INTO dispute_notes (order_id, author, body, created_at) VALUES ($1, $2, $3, $4)", [o.id, user.address, text, Date.now()]);
+  return c.json({ ok: true }, 201);
+});
+var REVIEWABLE = new Set([ORDER_STATUS.Released, ORDER_STATUS.AutoReleased, ORDER_STATUS.ResolvedToSeller, ORDER_STATUS.ResolvedToBuyer, ORDER_STATUS.Refunded]);
+orderExtras.post("/:id/review/prepare", rateLimit("review-prepare", 10, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND buyer = $2", [c.req.param("id"), user.address]);
+  if (!o || !o.onchain_order_key)
+    return c.json({ error: "Order not found." }, 404);
+  const body = await c.req.json().catch(() => ({}));
+  const rating = Number(body.rating);
+  const text = str(body.body, 1000);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5)
+    return c.json({ error: "Choose a rating from 1 to 5." }, 400);
+  if (!text || text.length < 10)
+    return c.json({ error: "Please write at least a sentence." }, 400);
+  const chain2 = await readOrder(o.onchain_order_key);
+  if (!chain2 || !REVIEWABLE.has(chain2.status)) {
+    return c.json({ error: "This order cannot be reviewed. Reviews open once the money has reached the seller, or a refund was agreed or ruled." }, 409);
+  }
+  if (/^0x0+$/.test(chain2.reviewHash)) {} else {
+    return c.json({ error: "You have already reviewed this order." }, 409);
+  }
+  const hash3 = reviewHash({ orderId: o.id, seller: o.seller, buyer: o.buyer, rating, body: text });
+  const existing = await one("SELECT id FROM goods_reviews WHERE order_id = $1", [o.id]);
+  const id = existing?.id ?? randomUUID3();
+  if (existing) {
+    await exec("UPDATE goods_reviews SET rating = $2, body = $3, review_hash = $4, status = 'draft', created_at = $5 WHERE id = $1 AND status = 'draft'", [id, rating, text.normalize("NFC").trim(), hash3, Date.now()]);
+  } else {
+    await exec(`INSERT INTO goods_reviews (id, order_id, listing_id, seller, buyer, rating, body, review_hash, status, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'draft', $9)`, [id, o.id, o.listing_id, o.seller, o.buyer, rating, text.normalize("NFC").trim(), hash3, Date.now()]);
+  }
+  return c.json({ call: { fn: "anchorReview", args: [o.onchain_order_key, hash3, String(rating)] }, reviewHash: hash3 });
+});
+orderExtras.post("/:id/review/confirm", rateLimit("review-confirm", 20, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND buyer = $2", [c.req.param("id"), user.address]);
+  if (!o || !o.onchain_order_key)
+    return c.json({ error: "Order not found." }, 404);
+  const body = await c.req.json().catch(() => ({}));
+  const tx = typeof body.txHash === "string" && TX2.test(body.txHash) ? body.txHash.toLowerCase() : null;
+  const review = await one("SELECT id, rating, review_hash, status FROM goods_reviews WHERE order_id = $1", [o.id]);
+  if (!review)
+    return c.json({ error: "Prepare the review first." }, 404);
+  if (review.status === "published")
+    return c.json({ ok: true, already: true });
+  const chain2 = await readOrder(o.onchain_order_key);
+  if (!chain2 || chain2.reviewHash.toLowerCase() !== review.review_hash.toLowerCase() || chain2.rating !== review.rating) {
+    return c.json({ pending: true, note: "We cannot see the review on the network yet. Wait a moment and try again." }, 202);
+  }
+  await exec("UPDATE goods_reviews SET status = 'published', anchored_at = $2, anchor_tx = $3 WHERE id = $1", [review.id, Date.now(), tx]);
+  await audit({ actor: "system", action: "review.published", target: review.id, details: { orderId: o.id, rating: review.rating } });
+  return c.json({ ok: true });
+});
+orderExtras.get("/:id/review", async (c) => {
+  const user = c.get("user");
+  const o = await myEscrowOrder(c.req.param("id"), user.address);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  const r = await one("SELECT rating, body, status FROM goods_reviews WHERE order_id = $1", [o.id]);
+  return c.json({ review: r ? { rating: r.rating, body: r.body, status: r.status } : null });
+});
+
+// server/sec/userRoutes.ts
+import { randomUUID as randomUUID4 } from "node:crypto";
 var security = new Hono3;
 security.use("*", requireAuth);
 security.get("/status", async (c) => {
@@ -49334,7 +49537,7 @@ security.post("/appeals", rateLimit("appeal", 10, 3600000), async (c) => {
   const open = await one("SELECT 1 AS x FROM appeals WHERE restriction_id = $1 AND status = $2", [restrictionId, "open"]);
   if (open)
     return c.json({ error: "You already have an open appeal for this restriction." }, 409);
-  const id = randomUUID3();
+  const id = randomUUID4();
   await exec("INSERT INTO appeals (id, address, restriction_id, message, created_at) VALUES ($1, $2, $3, $4, $5)", [id, user.address, restrictionId, message, Date.now()]);
   await audit({ actor: user.address, action: "appeal.create", target: id, details: { restrictionId } });
   return c.json({ id }, 201);
@@ -49396,7 +49599,7 @@ security.post("/delete-request", rateLimit("delete-request", 3, 86400000), async
 });
 
 // server/sec/rbac.ts
-import { randomUUID as randomUUID4 } from "node:crypto";
+import { randomUUID as randomUUID5 } from "node:crypto";
 var PERMISSIONS = {
   "overview.read": ["support", "compliance", "finance", "admin"],
   "cases.read": ["support", "compliance", "admin"],
@@ -49413,7 +49616,10 @@ var PERMISSIONS = {
   "config.read": ["compliance", "admin"],
   "config.write": ["admin"],
   "staff.manage": ["admin"],
-  "privacy.execute": ["admin"]
+  "privacy.execute": ["admin"],
+  "disputes.read": ["support", "compliance", "admin"],
+  "disputes.rule": ["admin"],
+  "reviews.moderate": ["compliance", "admin"]
 };
 var ROLES = ["support", "compliance", "finance", "admin"];
 var ELEVATION_MS = 30 * 60000;
@@ -49483,7 +49689,7 @@ async function adminCount() {
   return new Set([...rows.map((r) => r.address), ...bootstrapAdmins()]).size;
 }
 async function createRequest(action, payload, reason, by) {
-  const id = randomUUID4();
+  const id = randomUUID5();
   await exec("INSERT INTO admin_requests (id, action, payload, reason, requested_by, created_at) VALUES ($1, $2, $3, $4, $5, $6)", [id, action, JSON.stringify(payload), reason.slice(0, 500), by, Date.now()]);
   await audit({ actor: by, action: "request.create", target: id, details: { action, reason } });
   return id;
@@ -49947,6 +50153,99 @@ staff.post("/listings/:id/decision", requireStaff("listings.review"), async (c) 
   return c.json({ ok: true });
 });
 staff.route("/", staffAdmin);
+staff.get("/disputes", requireStaff("disputes.read"), async (c) => {
+  const rows = await q(`SELECT o.*, l.title,
+       (SELECT COUNT(*)::int FROM dispute_notes n WHERE n.order_id = o.id) AS notes,
+       (SELECT outcome FROM dispute_rulings r WHERE r.order_id = o.id AND r.confirmed_at IS NOT NULL) AS ruling
+     FROM orders o JOIN listings l ON l.id = o.listing_id
+     WHERE o.escrow = 1 AND (o.status = 'disputed' OR o.chain_status IN ('4','5') AND o.final_at > $1)
+     ORDER BY o.created_at DESC LIMIT 100`, [Date.now() - 14 * 86400000]);
+  const timeouts2 = await readTimeouts().catch(() => null);
+  return c.json({
+    adminWallet: await readAdmin().catch(() => null),
+    disputeSeconds: timeouts2?.dispute ?? null,
+    disputes: rows.map((o) => ({
+      orderId: o.id,
+      title: o.title,
+      amountUsdc: o.amount_usdc,
+      buyer: o.buyer,
+      seller: o.seller,
+      status: o.status,
+      chainStatus: o.chain_status,
+      notes: o.notes,
+      ruling: o.ruling,
+      createdAt: Number(o.created_at),
+      finalAt: o.final_at ? Number(o.final_at) : null
+    }))
+  });
+});
+staff.get("/disputes/:orderId", requireStaff("disputes.read"), async (c) => {
+  const o = await one("SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id WHERE o.id = $1 AND o.escrow = 1", [c.req.param("orderId")]);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  await audit({ actor: c.get("user").address, action: "dispute.view", target: o.id });
+  const notes = await q("SELECT id, author, body, created_at FROM dispute_notes WHERE order_id = $1 ORDER BY id ASC", [o.id]);
+  const ruling = await one("SELECT outcome, reason, reason_hash, decided_by, created_at, confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
+  return c.json({
+    order: { id: o.id, title: o.title, amountUsdc: o.amount_usdc, buyer: o.buyer, seller: o.seller, status: o.status, chainStatus: o.chain_status },
+    notes: notes.map((n) => ({ role: n.author === o.buyer ? "buyer" : "seller", body: n.body, at: Number(n.created_at) })),
+    ruling,
+    adminWallet: await readAdmin().catch(() => null)
+  });
+});
+staff.post("/disputes/:orderId/prepare", requireStaff("disputes.rule"), rateLimit("dispute-prepare", 30, 60000), async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const outcome = body.outcome === "seller" || body.outcome === "buyer" ? body.outcome : null;
+  const reason = str(body.reason, 2000);
+  if (!outcome)
+    return c.json({ error: "Choose who the money goes to." }, 400);
+  if (!reason || reason.length < 20)
+    return c.json({ error: "Write the reasoning in at least a couple of sentences. The buyer and seller can read it." }, 400);
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1", [c.req.param("orderId")]);
+  if (!o || !o.onchain_order_key)
+    return c.json({ error: "Order not found." }, 404);
+  const synced = await syncEscrowOrder(o);
+  if (synced.status !== "disputed")
+    return c.json({ error: "This order is not in dispute." }, 409);
+  const hash3 = rulingHash({ orderId: o.id, outcome, reason, decidedBy: user.address });
+  await exec(`INSERT INTO dispute_rulings (order_id, outcome, reason, reason_hash, decided_by, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     ON CONFLICT (order_id) DO UPDATE SET outcome = EXCLUDED.outcome, reason = EXCLUDED.reason, reason_hash = EXCLUDED.reason_hash,
+       decided_by = EXCLUDED.decided_by, created_at = EXCLUDED.created_at WHERE dispute_rulings.confirmed_at IS NULL`, [o.id, outcome, reason.normalize("NFC").trim(), hash3, user.address, Date.now()]);
+  await audit({ actor: user.address, action: "dispute.ruling_prepared", target: o.id, details: { outcome, reasonHash: hash3 } });
+  return c.json({
+    adminWallet: await readAdmin().catch(() => null),
+    reasonHash: hash3,
+    call: { fn: "resolveDispute", args: [o.onchain_order_key, outcome === "seller" ? "true" : "false", hash3] }
+  });
+});
+staff.post("/disputes/:orderId/confirm", requireStaff("disputes.rule"), rateLimit("dispute-confirm", 30, 60000), async (c) => {
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1", [c.req.param("orderId")]);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  const result = await syncEscrowOrder(o);
+  const ruling = await one("SELECT confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
+  if (ruling?.confirmed_at) {
+    await audit({ actor: c.get("user").address, action: "dispute.ruling_confirmed", target: o.id, details: { status: result.status } });
+  }
+  return c.json({ ...result, confirmed: !!ruling?.confirmed_at });
+});
+staff.get("/reviews", requireStaff("reviews.moderate"), async (c) => {
+  const rows = await q(`SELECT id, seller, rating, body, status, created_at FROM goods_reviews WHERE status IN ('published','hidden') ORDER BY created_at DESC LIMIT 100`);
+  return c.json({ reviews: rows.map((r) => ({ ...r, created_at: Number(r.created_at) })) });
+});
+staff.post("/reviews/:id/hide", requireStaff("reviews.moderate"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const reason = str(body.reason, 500);
+  if (!reason || reason.length < 10)
+    return c.json({ error: "Say why, so there is a record." }, 400);
+  const r = await q("UPDATE goods_reviews SET status = 'hidden', hidden_reason = $2 WHERE id = $1 AND status = 'published' RETURNING id", [c.req.param("id"), reason]);
+  if (r.length === 0)
+    return c.json({ error: "Review not found." }, 404);
+  await audit({ actor: c.get("user").address, action: "review.hide", target: c.req.param("id"), details: { reason } });
+  return c.json({ ok: true });
+});
 
 // node_modules/nodemailer/dist/esm/mailer/index.js
 import { EventEmitter } from "node:events";
@@ -62497,7 +62796,7 @@ api.post("/listings", requireAuth, rateLimit("listing", 20, 60000), async (c) =>
     deviceHash: c.get("session").deviceHash
   });
   const flagged = ev.decision === "review" || ev.decision === "blocked" || ev.reasons.some((r) => r.startsWith("Listing text matches"));
-  const id = randomUUID5();
+  const id = randomUUID6();
   await exec(`INSERT INTO listings (id, seller, title, description, price_usdc, category, location, country_code, chain, chain_id, image_url, status, created_at)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`, [id, user.address, title, description, price, category, location, cc, DEFAULT_CHAIN.name.split(" ")[0], DEFAULT_CHAIN_ID, imageUrl, flagged ? "review" : "active", Date.now()]);
   if (flagged) {
@@ -62527,7 +62826,7 @@ api.post("/uploads/image", requireAuth, rateLimit("upload", 20, 600000), async (
   const owned = await one("SELECT COUNT(*)::int AS n FROM images WHERE owner = $1", [user.address]);
   if ((owned?.n ?? 0) >= 60)
     return c.json({ error: "You have reached the photo limit. Remove unused listings first." }, 429);
-  const id = randomUUID5();
+  const id = randomUUID6();
   await exec("INSERT INTO images (id, owner, mime, data, created_at) VALUES ($1, $2, $3, $4, $5)", [id, user.address, mime, Buffer.from(bytes).toString("base64"), Date.now()]);
   return c.json({ url: `/api/images/${id}` }, 201);
 });
@@ -62616,7 +62915,7 @@ api.post("/listings/:id/report", requireAuth, rateLimit("report", 10, 3600000), 
   if (l.seller === user.address)
     return c.json({ error: "You cannot report your own listing." }, 400);
   const rows = await q(`INSERT INTO reports (id, listing_id, reporter, kind, details, created_at) VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT (listing_id, reporter, kind) DO NOTHING RETURNING id`, [randomUUID5(), l.id, user.address, kind, optStr(body.details, 1000), Date.now()]);
+     ON CONFLICT (listing_id, reporter, kind) DO NOTHING RETURNING id`, [randomUUID6(), l.id, user.address, kind, optStr(body.details, 1000), Date.now()]);
   if (rows.length === 0)
     return c.json({ ok: true, duplicate: true });
   const distinct = await one("SELECT COUNT(DISTINCT reporter)::int AS n FROM reports WHERE listing_id = $1", [l.id]);
@@ -62632,7 +62931,8 @@ api.post("/listings/:id/report", requireAuth, rateLimit("report", 10, 3600000), 
 });
 api.get("/orders/mine", requireAuth, async (c) => {
   const user = c.get("user");
-  const rows = await q(`SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id
+  const rows = await q(`SELECT o.*, l.title, (SELECT r.status FROM goods_reviews r WHERE r.order_id = o.id) AS review_status
+     FROM orders o JOIN listings l ON l.id = o.listing_id
      WHERE o.buyer = $1 OR o.seller = $1 ORDER BY o.created_at DESC LIMIT 200`, [user.address]);
   return c.json({
     orders: rows.map((o) => ({
@@ -62651,6 +62951,9 @@ api.get("/orders/mine", requireAuth, async (c) => {
       buyer: o.buyer,
       seller: o.seller,
       fundedAt: o.funded_at ? Number(o.funded_at) : null,
+      disputedAt: o.disputed_at ? Number(o.disputed_at) : null,
+      chainStatus: o.chain_status,
+      reviewStatus: o.review_status,
       createdAt: new Date(Number(o.created_at)).toISOString()
     }))
   });
@@ -62658,6 +62961,7 @@ api.get("/orders/mine", requireAuth, async (c) => {
 api.route("/wallet", wallet);
 api.route("/email", emailAuth);
 api.route("/payments", payments);
+api.route("/orders", orderExtras);
 api.route("/chain", chainApi);
 api.route("/security", security);
 api.route("/staff", staff);
