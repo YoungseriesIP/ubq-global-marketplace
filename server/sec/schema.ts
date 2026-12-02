@@ -270,6 +270,11 @@ export const SEC_SCHEMA: string[] = [
      body TEXT NOT NULL, ref TEXT, created_at DOUBLE PRECISION NOT NULL, read_at DOUBLE PRECISION)`,
   'CREATE INDEX IF NOT EXISTS idx_notifications_address ON notifications (address, created_at DESC)',
   'CREATE UNIQUE INDEX IF NOT EXISTS uq_notifications_ref ON notifications (address, kind, ref) WHERE ref IS NOT NULL',
+  `CREATE TABLE IF NOT EXISTS notification_emails (
+     address TEXT PRIMARY KEY, email_enc TEXT NOT NULL, email_hash TEXT NOT NULL,
+     verified INTEGER NOT NULL DEFAULT 0, enabled INTEGER NOT NULL DEFAULT 0,
+     code_hash TEXT, code_expires DOUBLE PRECISION, attempts INTEGER NOT NULL DEFAULT 0, last_code_at DOUBLE PRECISION,
+     sends_day TEXT, sends_count INTEGER NOT NULL DEFAULT 0, created_at DOUBLE PRECISION NOT NULL)`,
   // One-time shelf clean-up: items already paid for should not stay on sale.
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`,
 ]

@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { useAuth } from '@/auth/AuthContext'
 import { api, ApiError } from '@/lib/api'
 import { Btn, Card, Field, Pill, sevTone, when } from './ui'
+import { EmailAlerts } from './EmailAlerts'
 
 interface Status {
   level: number
@@ -205,6 +206,8 @@ export function SecurityPage({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
       </Card>
+
+      <EmailAlerts />
 
       <Card title="Recent activity">
         {events.length === 0 ? (

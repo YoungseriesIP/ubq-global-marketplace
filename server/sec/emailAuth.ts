@@ -4,7 +4,7 @@
 // hash (shortened) becomes the user's pseudonymous Circle user id.
 
 import { Hono } from 'hono'
-import nodemailer from 'nodemailer'
+import { devMode, mailerReady, sendMail } from './mailer'
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto'
 import { exec, one } from '../db'
 import { rateLimit } from '../auth'
@@ -59,13 +59,8 @@ function secret(): string | null {
   return k && /^[0-9a-f]{64}$/i.test(k) ? k : null
 }
 
-// Dev mode prints the code to the server console instead of sending it. It is
-// refused on Vercel, so it can never be switched on in production.
-const devMode = () => process.env.EMAIL_DEV_MODE === '1' && !process.env.VERCEL
-const smtpConfigured = () => Boolean(process.env.SMTP_USER && process.env.SMTP_PASS)
-
 export function emailLoginReady(): boolean {
-  return Boolean(circleClient) && secret() !== null && (smtpConfigured() || devMode())
+  return Boolean(circleClient) && secret() !== null && mailerReady()
 }
 
 async function sendCode(to: string, code: string): Promise<void> {
@@ -73,18 +68,7 @@ async function sendCode(to: string, code: string): Promise<void> {
     console.log(`[email-dev] ${to} ${code}`)
     return
   }
-  const port = Number(process.env.SMTP_PORT ?? 587)
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST ?? 'smtp.gmail.com',
-    port,
-    secure: port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    connectionTimeout: 10_000,
-    socketTimeout: 15_000,
-  })
-  const from = process.env.SMTP_FROM ?? process.env.SMTP_USER
-  await transport.sendMail({
-    from: `"UBQ Global Marketplace" <${from}>`,
+  await sendMail({
     to,
     subject: `${code} is your UBQ Global Marketplace sign-in code`,
     text: `Your sign-in code is ${code}\n\nIt expires in 10 minutes. If you did not ask for it, ignore this email.\n`,

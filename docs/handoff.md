@@ -137,3 +137,10 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - New listings now open the onchain-proof window straight away. Editing a listing that had a proof offers to update it. The marketplace has an "Only listings with onchain proof" toggle.
 - In-app notifications (bell in the top bar): order paid, payment held, dispute opened, money released, refund ready, new review. Table `notifications`, routes `/api/notifications`, code `server/sec/notify.ts`, hooks in `escrow.ts`, `payRoutes.ts`, `orderExtras.ts`. Email notifications are not built: the app does not store emails.
 - Integration check record: 52 fork checks on the deployed contract (`tests/marketplace-integration.fork.ts`).
+
+## Update: opt-in order emails
+
+- Security page, **Email me about my orders**: the user enters an address, confirms it with a 6-digit code, and then gets a short email for each in-app notification (paid order, dispute, release, refund, review), up to 10 a day. The address is stored encrypted (AES-256-GCM, key `APP_ENCRYPTION_KEY`) in `notification_emails`, can be deleted by the user, and every email carries a signed one-tap stop link (`/api/unsubscribe?t=`).
+- Sends through the same Gmail SMTP as sign-in codes (`SMTP_USER`, `SMTP_PASS`). Optional `PUBLIC_SITE_URL` sets the link base (default: the live Vercel address).
+- Code: `server/sec/notifyEmail.ts`, `mailer.ts`, hook in `notify.ts`, UI `src/security/EmailAlerts.tsx`. Tests: `bun run tests/notify-email-live.ts` (22 checks) and `server/sec/notifyEmail.test.ts`.
+- Privacy notice updated to say what is stored.

@@ -86,3 +86,5 @@ Circle Console setup for email and Google sign-in: configure email (SMTP) and th
 - Data export and deletion requests; identity documents are never stored.
 
 Not included yet: identity (KYC) and business (KYB) verification, sanctions and wallet screening, real-inbox email alerts. These need provider accounts and legal review. Run the checks with `bun run test:unit`, `bun run test:security` and `bun run test:email` and `bun run test:listings` (the second uses the real database with throwaway data).
+
+- `PUBLIC_SITE_URL` (optional): public address used in links inside order emails.

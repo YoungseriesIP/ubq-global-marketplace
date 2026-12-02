@@ -2,6 +2,7 @@
 import { Hono } from 'hono'
 import { exec, q } from '../db'
 import { requireAuth, type AuthEnv } from '../auth'
+import { emailNotification } from './notifyEmail'
 
 export interface NotifyInput {
   address: string
@@ -14,11 +15,13 @@ export interface NotifyInput {
 
 export async function notify(n: NotifyInput): Promise<void> {
   try {
-    await exec(
+    const inserted = await q<{ id: string }>(
       `INSERT INTO notifications (address, kind, title, body, ref, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`,
+       VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING RETURNING id`,
       [n.address.toLowerCase(), n.kind, n.title.slice(0, 120), n.body.slice(0, 400), n.ref ?? null, Date.now()],
     )
+    // Only a genuinely new notification is also emailed, so repeats never double-send.
+    if (inserted.length > 0) await emailNotification(n.address, n.title.slice(0, 120), n.body.slice(0, 400))
   } catch {
     // intentionally ignored
   }

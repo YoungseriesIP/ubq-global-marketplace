@@ -25,7 +25,8 @@ function Privacy({ contact }: { contact: string }) {
       <Section title="What we collect">
         <ul className="list-disc space-y-1 pl-5">
           <li>Your wallet address. It is your account identity and it is public on the blockchain.</li>
-          <li>Your sign-in method. If you sign in with email or Google, our wallet provider (Circle) checks your email and creates your wallet. We do not store your email address.</li>
+          <li>Your sign-in method. If you sign in with email or Google, our wallet provider (Circle) checks your email and creates your wallet. We do not store your email address for sign-in.</li>
+          <li>Order emails, only if you turn them on in the Security page. We then store the address you give us, encrypted, and use it only to send you short emails about your orders, disputes and reviews (up to 10 a day). You confirm it with a code, every email has a stop link, and turning it off deletes the address.</li>
           <li>Profile details you choose to add, such as a display name, shop name, bio and country.</li>
           <li>Listings, orders, reports and messages you create in the app, including payment transaction references.</li>
           <li>Security data: a random device ID kept in your browser, a one-way hash of your device and network address, a shortened browser description, and sign-in and security events.</li>

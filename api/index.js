@@ -35176,7 +35176,7 @@ var functionModifiers2 = new Set([
 ]);
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
-class InvalidAbiItemError2 extends BaseError5 {
+class InvalidAbiItemError extends BaseError5 {
   constructor({ signature }) {
     super("Failed to parse ABI item.", {
       details: `parseAbiItem(${JSON.stringify(signature, null, 2)})`,
@@ -35191,7 +35191,7 @@ class InvalidAbiItemError2 extends BaseError5 {
   }
 }
 
-class UnknownTypeError3 extends BaseError5 {
+class UnknownTypeError2 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [
@@ -35207,7 +35207,7 @@ class UnknownTypeError3 extends BaseError5 {
   }
 }
 
-class UnknownSolidityTypeError3 extends BaseError5 {
+class UnknownSolidityTypeError2 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [`Type "${type}" is not a valid ABI type.`]
@@ -35222,7 +35222,7 @@ class UnknownSolidityTypeError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
-class InvalidAbiParametersError2 extends BaseError5 {
+class InvalidAbiParametersError extends BaseError5 {
   constructor({ params }) {
     super("Failed to parse ABI parameters.", {
       details: `parseAbiParameters(${JSON.stringify(params, null, 2)})`,
@@ -35237,7 +35237,7 @@ class InvalidAbiParametersError2 extends BaseError5 {
   }
 }
 
-class InvalidParameterError3 extends BaseError5 {
+class InvalidParameterError2 extends BaseError5 {
   constructor({ param }) {
     super("Invalid ABI parameter.", {
       details: param
@@ -35251,7 +35251,7 @@ class InvalidParameterError3 extends BaseError5 {
   }
 }
 
-class SolidityProtectedKeywordError3 extends BaseError5 {
+class SolidityProtectedKeywordError2 extends BaseError5 {
   constructor({ param, name }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35268,7 +35268,7 @@ class SolidityProtectedKeywordError3 extends BaseError5 {
   }
 }
 
-class InvalidModifierError3 extends BaseError5 {
+class InvalidModifierError2 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35285,7 +35285,7 @@ class InvalidModifierError3 extends BaseError5 {
   }
 }
 
-class InvalidFunctionModifierError3 extends BaseError5 {
+class InvalidFunctionModifierError2 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35303,7 +35303,7 @@ class InvalidFunctionModifierError3 extends BaseError5 {
   }
 }
 
-class InvalidAbiTypeParameterError3 extends BaseError5 {
+class InvalidAbiTypeParameterError2 extends BaseError5 {
   constructor({ abiParameter }) {
     super("Invalid ABI parameter.", {
       details: JSON.stringify(abiParameter, null, 2),
@@ -35319,7 +35319,7 @@ class InvalidAbiTypeParameterError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/signature.js
-class InvalidSignatureError3 extends BaseError5 {
+class InvalidSignatureError2 extends BaseError5 {
   constructor({ signature, type }) {
     super(`Invalid ${type} signature.`, {
       details: signature
@@ -35333,7 +35333,7 @@ class InvalidSignatureError3 extends BaseError5 {
   }
 }
 
-class UnknownSignatureError3 extends BaseError5 {
+class UnknownSignatureError2 extends BaseError5 {
   constructor({ signature }) {
     super("Unknown signature.", {
       details: signature
@@ -35347,7 +35347,7 @@ class UnknownSignatureError3 extends BaseError5 {
   }
 }
 
-class InvalidStructSignatureError3 extends BaseError5 {
+class InvalidStructSignatureError2 extends BaseError5 {
   constructor({ signature }) {
     super("Invalid struct signature.", {
       details: signature,
@@ -35363,7 +35363,7 @@ class InvalidStructSignatureError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/struct.js
-class CircularReferenceError3 extends BaseError5 {
+class CircularReferenceError2 extends BaseError5 {
   constructor({ type }) {
     super("Circular reference detected.", {
       metaMessages: [`Struct "${type}" is a circular reference.`]
@@ -35378,7 +35378,7 @@ class CircularReferenceError3 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
-class InvalidParenthesisError3 extends BaseError5 {
+class InvalidParenthesisError2 extends BaseError5 {
   constructor({ current, depth }) {
     super("Unbalanced parentheses.", {
       metaMessages: [
@@ -35481,17 +35481,17 @@ function parseSignature2(signature, structs = {}) {
       type: "receive",
       stateMutability: "payable"
     };
-  throw new UnknownSignatureError3({ signature });
+  throw new UnknownSignatureError2({ signature });
 }
 function parseFunctionSignature2(signature, structs = {}) {
   const match2 = execFunctionSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "function" });
+    throw new InvalidSignatureError2({ signature, type: "function" });
   const inputParams = splitParameters2(match2.parameters);
   const inputs = [];
   const inputLength = inputParams.length;
   for (let i = 0;i < inputLength; i++) {
-    inputs.push(parseAbiParameter4(inputParams[i], {
+    inputs.push(parseAbiParameter3(inputParams[i], {
       modifiers: functionModifiers2,
       structs,
       type: "function"
@@ -35502,7 +35502,7 @@ function parseFunctionSignature2(signature, structs = {}) {
     const outputParams = splitParameters2(match2.returns);
     const outputLength = outputParams.length;
     for (let i = 0;i < outputLength; i++) {
-      outputs.push(parseAbiParameter4(outputParams[i], {
+      outputs.push(parseAbiParameter3(outputParams[i], {
         modifiers: functionModifiers2,
         structs,
         type: "function"
@@ -35520,12 +35520,12 @@ function parseFunctionSignature2(signature, structs = {}) {
 function parseEventSignature2(signature, structs = {}) {
   const match2 = execEventSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "event" });
+    throw new InvalidSignatureError2({ signature, type: "event" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], {
+    abiParameters.push(parseAbiParameter3(params[i], {
       modifiers: eventModifiers2,
       structs,
       type: "event"
@@ -35535,23 +35535,23 @@ function parseEventSignature2(signature, structs = {}) {
 function parseErrorSignature2(signature, structs = {}) {
   const match2 = execErrorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "error" });
+    throw new InvalidSignatureError2({ signature, type: "error" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "error" }));
+    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "error" }));
   return { name: match2.name, type: "error", inputs: abiParameters };
 }
 function parseConstructorSignature2(signature, structs = {}) {
   const match2 = execConstructorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "constructor" });
+    throw new InvalidSignatureError2({ signature, type: "constructor" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "constructor" }));
+    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "constructor" }));
   return {
     type: "constructor",
     stateMutability: match2.stateMutability ?? "nonpayable",
@@ -35561,7 +35561,7 @@ function parseConstructorSignature2(signature, structs = {}) {
 function parseFallbackSignature2(signature) {
   const match2 = execFallbackSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "fallback" });
+    throw new InvalidSignatureError2({ signature, type: "fallback" });
   return {
     type: "fallback",
     stateMutability: match2.stateMutability ?? "nonpayable"
@@ -35570,16 +35570,16 @@ function parseFallbackSignature2(signature) {
 var abiParameterWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var abiParameterWithTupleRegex2 = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var dynamicIntegerRegex2 = /^u?int$/;
-function parseAbiParameter4(param, options) {
+function parseAbiParameter3(param, options) {
   const parameterCacheKey = getParameterCacheKey2(param, options?.type, options?.structs);
   if (parameterCache2.has(parameterCacheKey))
     return parameterCache2.get(parameterCacheKey);
   const isTuple = isTupleRegex2.test(param);
   const match2 = execTyped2(isTuple ? abiParameterWithTupleRegex2 : abiParameterWithoutTupleRegex2, param);
   if (!match2)
-    throw new InvalidParameterError3({ param });
+    throw new InvalidParameterError2({ param });
   if (match2.name && isSolidityKeyword2(match2.name))
-    throw new SolidityProtectedKeywordError3({ param, name: match2.name });
+    throw new SolidityProtectedKeywordError2({ param, name: match2.name });
   const name = match2.name ? { name: match2.name } : {};
   const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
   const structs = options?.structs ?? {};
@@ -35591,7 +35591,7 @@ function parseAbiParameter4(param, options) {
     const components_ = [];
     const length = params.length;
     for (let i = 0;i < length; i++) {
-      components_.push(parseAbiParameter4(params[i], { structs }));
+      components_.push(parseAbiParameter3(params[i], { structs }));
     }
     components = { components: components_ };
   } else if (match2.type in structs) {
@@ -35604,17 +35604,17 @@ function parseAbiParameter4(param, options) {
   } else {
     type = match2.type;
     if (!(options?.type === "struct") && !isSolidityType2(type))
-      throw new UnknownSolidityTypeError3({ type });
+      throw new UnknownSolidityTypeError2({ type });
   }
   if (match2.modifier) {
     if (!options?.modifiers?.has?.(match2.modifier))
-      throw new InvalidModifierError3({
+      throw new InvalidModifierError2({
         param,
         type: options?.type,
         modifier: match2.modifier
       });
     if (functionModifiers2.has(match2.modifier) && !isValidDataLocation2(type, !!match2.array))
-      throw new InvalidFunctionModifierError3({
+      throw new InvalidFunctionModifierError2({
         param,
         type: options?.type,
         modifier: match2.modifier
@@ -35648,7 +35648,7 @@ function splitParameters2(params, result = [], current = "", depth = 0) {
   if (current === "")
     return result;
   if (depth !== 0)
-    throw new InvalidParenthesisError3({ current, depth });
+    throw new InvalidParenthesisError2({ current, depth });
   result.push(current.trim());
   return result;
 }
@@ -35673,7 +35673,7 @@ function parseStructs2(signatures) {
       continue;
     const match2 = execStructSignature2(signature);
     if (!match2)
-      throw new InvalidSignatureError3({ signature, type: "struct" });
+      throw new InvalidSignatureError2({ signature, type: "struct" });
     const properties = match2.properties.split(";");
     const components = [];
     const propertiesLength = properties.length;
@@ -35682,13 +35682,13 @@ function parseStructs2(signatures) {
       const trimmed = property.trim();
       if (!trimmed)
         continue;
-      const abiParameter = parseAbiParameter4(trimmed, {
+      const abiParameter = parseAbiParameter3(trimmed, {
         type: "struct"
       });
       components.push(abiParameter);
     }
     if (!components.length)
-      throw new InvalidStructSignatureError3({ signature });
+      throw new InvalidStructSignatureError2({ signature });
     shallowStructs[match2.name] = components;
   }
   const resolvedStructs = {};
@@ -35712,11 +35712,11 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
     else {
       const match2 = execTyped2(typeWithoutTupleRegex2, abiParameter.type);
       if (!match2?.type)
-        throw new InvalidAbiTypeParameterError3({ abiParameter });
+        throw new InvalidAbiTypeParameterError2({ abiParameter });
       const { array, type } = match2;
       if (type in structs) {
         if (ancestors.has(type))
-          throw new CircularReferenceError3({ type });
+          throw new CircularReferenceError2({ type });
         components.push({
           ...abiParameter,
           type: `tuple${array ?? ""}`,
@@ -35726,7 +35726,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
         if (isSolidityType2(type))
           components.push(abiParameter);
         else
-          throw new UnknownTypeError3({ type });
+          throw new UnknownTypeError2({ type });
       }
     }
   }
@@ -35734,7 +35734,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
 }
 
 // node_modules/abitype/dist/esm/human-readable/parseAbiItem.js
-function parseAbiItem3(signature) {
+function parseAbiItem2(signature) {
   let abiItem;
   if (typeof signature === "string")
     abiItem = parseSignature2(signature);
@@ -35750,17 +35750,17 @@ function parseAbiItem3(signature) {
     }
   }
   if (!abiItem)
-    throw new InvalidAbiItemError2({ signature });
+    throw new InvalidAbiItemError({ signature });
   return abiItem;
 }
 // node_modules/abitype/dist/esm/human-readable/parseAbiParameters.js
-function parseAbiParameters3(params) {
+function parseAbiParameters2(params) {
   const abiParameters = [];
   if (typeof params === "string") {
     const parameters = splitParameters2(params);
     const length = parameters.length;
     for (let i = 0;i < length; i++) {
-      abiParameters.push(parseAbiParameter4(parameters[i], { modifiers: modifiers2 }));
+      abiParameters.push(parseAbiParameter3(parameters[i], { modifiers: modifiers2 }));
     }
   } else {
     const structs = parseStructs2(params);
@@ -35772,12 +35772,12 @@ function parseAbiParameters3(params) {
       const parameters = splitParameters2(signature);
       const length2 = parameters.length;
       for (let k = 0;k < length2; k++) {
-        abiParameters.push(parseAbiParameter4(parameters[k], { modifiers: modifiers2, structs }));
+        abiParameters.push(parseAbiParameter3(parameters[k], { modifiers: modifiers2, structs }));
       }
     }
   }
   if (abiParameters.length === 0)
-    throw new InvalidAbiParametersError2({ params });
+    throw new InvalidAbiParametersError({ params });
   return abiParameters;
 }
 // node_modules/ox/_esm/core/AbiItem.js
@@ -36195,9 +36195,9 @@ function from6(abiItem, options = {}) {
   const { prepare = true } = options;
   const item = (() => {
     if (Array.isArray(abiItem))
-      return parseAbiItem3(abiItem);
+      return parseAbiItem2(abiItem);
     if (typeof abiItem === "string")
-      return parseAbiItem3(abiItem);
+      return parseAbiItem2(abiItem);
     return abiItem;
   })();
   return {
@@ -37176,9 +37176,9 @@ function encodePacked2(types, values) {
 })(encodePacked2 || (encodePacked2 = {}));
 function from7(parameters) {
   if (Array.isArray(parameters) && typeof parameters[0] === "string")
-    return parseAbiParameters3(parameters);
+    return parseAbiParameters2(parameters);
   if (typeof parameters === "string")
-    return parseAbiParameters3(parameters);
+    return parseAbiParameters2(parameters);
   return parameters;
 }
 
@@ -47334,6 +47334,11 @@ var SEC_SCHEMA = [
      body TEXT NOT NULL, ref TEXT, created_at DOUBLE PRECISION NOT NULL, read_at DOUBLE PRECISION)`,
   "CREATE INDEX IF NOT EXISTS idx_notifications_address ON notifications (address, created_at DESC)",
   "CREATE UNIQUE INDEX IF NOT EXISTS uq_notifications_ref ON notifications (address, kind, ref) WHERE ref IS NOT NULL",
+  `CREATE TABLE IF NOT EXISTS notification_emails (
+     address TEXT PRIMARY KEY, email_enc TEXT NOT NULL, email_hash TEXT NOT NULL,
+     verified INTEGER NOT NULL DEFAULT 0, enabled INTEGER NOT NULL DEFAULT 0,
+     code_hash TEXT, code_expires DOUBLE PRECISION, attempts INTEGER NOT NULL DEFAULT 0, last_code_at DOUBLE PRECISION,
+     sends_day TEXT, sends_count INTEGER NOT NULL DEFAULT 0, created_at DOUBLE PRECISION NOT NULL)`,
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`
 ];
 
@@ -47416,7 +47421,7 @@ async function batch(stmts) {
   await c.transaction(stmts.map(([text, params]) => c.query(text, params ?? [])));
 }
 var readyPromise = null;
-var SCHEMA_VERSION = 10;
+var SCHEMA_VERSION = 11;
 async function init() {
   const current = await rawQuery("SELECT value FROM security_config WHERE key = 'schema_version'").catch(() => []);
   if (current[0]?.value === String(SCHEMA_VERSION))
@@ -48896,1411 +48901,8 @@ wallet.post("/latest-tx", async (c) => {
 // server/sec/payRoutes.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
 
-// server/sec/notify.ts
-async function notify(n) {
-  try {
-    await exec(`INSERT INTO notifications (address, kind, title, body, ref, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`, [n.address.toLowerCase(), n.kind, n.title.slice(0, 120), n.body.slice(0, 400), n.ref ?? null, Date.now()]);
-  } catch {}
-}
-var notifications = new Hono3;
-notifications.use("*", requireAuth);
-notifications.get("/", async (c) => {
-  const user = c.get("user");
-  const items = await q("SELECT id, kind, title, body, created_at, read_at FROM notifications WHERE address = $1 ORDER BY created_at DESC LIMIT 25", [user.address]);
-  const unread = items.filter((i) => i.read_at === null).length;
-  return c.json({
-    unread,
-    items: items.map((i) => ({ id: String(i.id), kind: i.kind, title: i.title, body: i.body, at: i.created_at, read: i.read_at !== null }))
-  });
-});
-notifications.post("/read", async (c) => {
-  const user = c.get("user");
-  await exec("UPDATE notifications SET read_at = $2 WHERE address = $1 AND read_at IS NULL", [user.address, Date.now()]);
-  return c.json({ ok: true });
-});
-
-// server/sec/escrow.ts
-function mapChainStatus(chain2) {
-  switch (chain2) {
-    case ORDER_STATUS.Funded:
-      return { status: "escrowed", label: "Held in escrow" };
-    case ORDER_STATUS.Disputed:
-      return { status: "disputed", label: "In dispute" };
-    case ORDER_STATUS.Released:
-      return { status: "verified", label: "Delivery confirmed, seller paid" };
-    case ORDER_STATUS.AutoReleased:
-      return { status: "verified", label: "Seller collected after the waiting period" };
-    case ORDER_STATUS.ResolvedToSeller:
-      return { status: "verified", label: "Dispute ruled for the seller" };
-    case ORDER_STATUS.ResolvedToBuyer:
-      return { status: "refunded", label: "Dispute ruled for the buyer, refunded" };
-    case ORDER_STATUS.Refunded:
-      return { status: "refunded", label: "Refunded by the seller" };
-    case ORDER_STATUS.ReclaimedAfterDisputeTimeout:
-      return { status: "refunded", label: "Buyer reclaimed the money after the dispute window" };
-    default:
-      return null;
-  }
-}
-async function syncEscrowOrder(order2, txHash) {
-  if (!marketplace.enabled || !order2.onchain_order_key)
-    return { status: order2.status, note: "Escrow is not available." };
-  const chain2 = await readOrder(order2.onchain_order_key);
-  if (!chain2 || chain2.status === ORDER_STATUS.None) {
-    return { status: order2.status, note: "We cannot see this payment on the network yet. If you already approved it, wait a moment and check again." };
-  }
-  const mapped = mapChainStatus(chain2.status);
-  if (!mapped)
-    return { status: order2.status, note: "Unknown order state." };
-  const expectedUnits = parseUnits2(order2.amount_usdc, marketplace.usdcDecimals);
-  const wrongParty = chain2.buyer !== order2.buyer || chain2.seller !== order2.seller;
-  const wrongTerms = chain2.listingHash.toLowerCase() !== (order2.content_hash ?? "").toLowerCase() || chain2.amount !== expectedUnits;
-  if (wrongParty) {
-    return { status: order2.status, note: "This onchain order does not belong to this purchase." };
-  }
-  const changed = order2.status !== mapped.status;
-  await exec(`UPDATE orders SET status = $2, chain_status = $3, funded_at = $4, final_at = $5, verify_note = $6,
-       tx_hash = COALESCE($7, tx_hash), verified_at = CASE WHEN $2 = 'verified' THEN COALESCE(verified_at, $8) ELSE verified_at END,
-       disputed_at = $9
-     WHERE id = $1`, [
-    order2.id,
-    mapped.status,
-    String(chain2.status),
-    chain2.fundedAt ? chain2.fundedAt * 1000 : null,
-    chain2.resolvedAt ? chain2.resolvedAt * 1000 : null,
-    mapped.label,
-    txHash ?? null,
-    Date.now(),
-    chain2.disputedAt ? chain2.disputedAt * 1000 : null
-  ]);
-  if (mapped.status === "escrowed" || mapped.status === "disputed") {
-    await exec("UPDATE listings SET status = 'reserved' WHERE id = $1 AND status = 'active'", [order2.listing_id]);
-  } else if (mapped.status === "verified") {
-    await exec("UPDATE listings SET status = 'sold' WHERE id = $1 AND status IN ('active','reserved')", [order2.listing_id]);
-  } else {
-    await exec(`UPDATE listings SET status = 'active' WHERE id = $1 AND status = 'reserved' AND NOT EXISTS (
-         SELECT 1 FROM orders WHERE listing_id = $1 AND id <> $2 AND status IN ('verified','escrowed','disputed','unverified'))`, [order2.listing_id, order2.id]);
-  }
-  if (changed) {
-    await audit({ actor: "system", action: `escrow.${mapped.status}`, target: order2.id, details: { chainStatus: chain2.status, txHash: txHash ?? null } });
-  }
-  if (changed)
-    await notifyTransition(order2, mapped.status);
-  if (changed && mapped.status === "disputed") {
-    await openCase({
-      kind: "dispute",
-      severity: "medium",
-      subject: order2.buyer,
-      title: `Dispute on order ${order2.id.slice(0, 8)}`,
-      summary: "A buyer or seller opened a dispute. The money stays in escrow until it is ruled on or the dispute window ends.",
-      by: "system"
-    });
-  }
-  if (chain2.status === ORDER_STATUS.ResolvedToSeller || chain2.status === ORDER_STATUS.ResolvedToBuyer) {
-    await exec(`UPDATE dispute_rulings SET confirmed_at = $2 WHERE order_id = $1 AND confirmed_at IS NULL AND lower(reason_hash) = $3`, [order2.id, Date.now(), chain2.reasonHash.toLowerCase()]);
-  }
-  if (wrongTerms && changed) {
-    await recordEvent({ address: order2.buyer, kind: "payment_mismatch", severity: "high", details: { orderId: order2.id } });
-    await openCase({
-      kind: "payment_anomaly",
-      severity: "high",
-      subject: order2.buyer,
-      title: `Escrow amount or listing differs from order ${order2.id.slice(0, 8)}`,
-      summary: "The funds are held by the contract. The amount or listing fingerprint onchain is not what the order expected.",
-      by: "system"
-    });
-  }
-  return { status: mapped.status, note: mapped.label };
-}
-async function notifyTransition(order2, next) {
-  const l = await one("SELECT title FROM listings WHERE id = $1", [order2.listing_id]);
-  const item = l?.title ?? "an item";
-  const ref = `${order2.id}:${next}`;
-  const wasDisputed = order2.status === "disputed";
-  if (next === "escrowed") {
-    await notify({ address: order2.seller, kind: "order_paid", ref, title: "New order paid", body: `A buyer paid for "${item}". The money is held safely until delivery is confirmed.` });
-    await notify({ address: order2.buyer, kind: "order_held", ref, title: "Payment held safely", body: `Your payment for "${item}" is held in escrow. Confirm delivery when it arrives.` });
-  } else if (next === "disputed") {
-    const body = `A dispute was opened on "${item}". The money stays in escrow. Add your side of the story in My Shop, Orders.`;
-    await notify({ address: order2.seller, kind: "dispute_opened", ref, title: "Dispute opened", body });
-    await notify({ address: order2.buyer, kind: "dispute_opened", ref, title: "Dispute opened", body });
-  } else if (next === "verified") {
-    const body = wasDisputed ? `The dispute on "${item}" was ruled for the seller.` : `Delivery of "${item}" is confirmed.`;
-    await notify({ address: order2.seller, kind: "payment_released", ref, title: "Money released to you", body: `${body} Withdraw your earnings in My Shop.` });
-    await notify({ address: order2.buyer, kind: "order_complete", ref, title: "Order complete", body: `${body} You can now leave a review.` });
-  } else if (next === "refunded") {
-    const body = wasDisputed ? `The dispute on "${item}" was ruled for the buyer.` : `The order for "${item}" was refunded.`;
-    await notify({ address: order2.buyer, kind: "refund_ready", ref, title: "Refund ready to withdraw", body: `${body} Withdraw it in My Shop.` });
-    await notify({ address: order2.seller, kind: "order_refunded", ref, title: "Order refunded", body });
-  }
-}
-
-// server/sec/chainRoutes.ts
-var chainApi = new Hono3;
-var fingerprintOf = (l) => ({
-  id: l.id,
-  seller: l.seller,
-  title: l.title,
-  description: l.description,
-  priceUsdc: l.price_usdc,
-  category: l.category,
-  location: l.location,
-  countryCode: l.country_code,
-  imageUrl: l.image_url
-});
-chainApi.get("/marketplace", async (c) => {
-  const timeouts2 = marketplace.enabled ? await readTimeouts().catch(() => null) : null;
-  return c.json({
-    enabled: marketplace.enabled,
-    address: marketplace.address || null,
-    chainId: marketplace.chainId,
-    explorerBase: marketplace.explorerBase,
-    releaseTimeoutSeconds: timeouts2?.release ?? null,
-    disputeTimeoutSeconds: timeouts2?.dispute ?? null
-  });
-});
-chainApi.get("/claimable", requireAuth, rateLimit("claimable", 60, 60000), async (c) => {
-  if (!marketplace.enabled)
-    return c.json({ enabled: false, claimableUsdc: "0" });
-  try {
-    return c.json({ enabled: true, claimableUsdc: await readClaimable(c.get("user").address) });
-  } catch {
-    return c.json({ enabled: true, unavailable: true, claimableUsdc: "0" });
-  }
-});
-chainApi.get("/seller/:address", rateLimit("seller-read", 120, 60000), async (c) => {
-  const a2 = addr(c.req.param("address"));
-  if (!a2)
-    return c.json({ error: "Invalid address." }, 400);
-  if (!marketplace.enabled)
-    return c.json({ enabled: false });
-  try {
-    const seller = await readSeller(a2);
-    return c.json({ enabled: true, seller });
-  } catch {
-    return c.json({ enabled: true, unavailable: true });
-  }
-});
-async function ownListing(c) {
-  const user = c.get("user");
-  return one(`SELECT * FROM listings WHERE id = $1 AND seller = $2 AND status IN ('active','review')`, [c.req.param("id"), user.address]);
-}
-chainApi.post("/listings/:id/prepare", requireAuth, rateLimit("anchor-prepare", 40, 60000), async (c) => {
-  if (!marketplace.enabled)
-    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
-  const listing = await ownListing(c);
-  if (!listing)
-    return c.json({ error: "Listing not found." }, 404);
-  const user = c.get("user");
-  const localId = listingLocalId(listing.id);
-  const contentHash = listingContentHash(fingerprintOf(listing));
-  let registered = false;
-  let alreadyAt = 0;
-  try {
-    registered = (await readSeller(user.address))?.registered ?? false;
-    alreadyAt = registered ? await anchoredAt(user.address, localId, contentHash) : 0;
-  } catch {
-    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
-  }
-  const calls = [];
-  if (!registered) {
-    calls.push({ fn: "registerSeller", args: [sellerProfileHash(user.address, user.shop_name || user.display_name || "", user.shop_bio || "")] });
-  }
-  if (!alreadyAt) {
-    calls.push({ fn: "anchorListing", args: [localId, contentHash, priceToUnits(listing.price_usdc, marketplace.usdcDecimals).toString()] });
-  }
-  return c.json({ contract: marketplace.address, chainId: marketplace.chainId, localId, contentHash, registered, alreadyAnchored: alreadyAt > 0, calls });
-});
-chainApi.post("/listings/:id/confirm", requireAuth, rateLimit("anchor-confirm", 40, 60000), async (c) => {
-  if (!marketplace.enabled)
-    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
-  const listing = await ownListing(c);
-  if (!listing)
-    return c.json({ error: "Listing not found." }, 404);
-  const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
-  const tx = typeof body.txHash === "string" && /^0x[0-9a-fA-F]{64}$/.test(body.txHash) ? body.txHash.toLowerCase() : null;
-  const localId = listingLocalId(listing.id);
-  const contentHash = listingContentHash(fingerprintOf(listing));
-  let at = 0;
-  let price = 0n;
-  try {
-    at = await anchoredAt(user.address, localId, contentHash);
-    if (at > 0)
-      price = await anchoredPriceUnits(user.address, localId, contentHash);
-  } catch {
-    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
-  }
-  if (at === 0)
-    return c.json({ pending: true, message: "The network has not confirmed your proof yet. Try again in a few seconds." }, 202);
-  await exec(`UPDATE listings SET onchain_key = $1, onchain_hash = $2, onchain_price = $3, anchored_at = $4, anchor_tx = COALESCE($5, anchor_tx) WHERE id = $6 AND seller = $7`, [localId, contentHash, price.toString(), at * 1000, tx, listing.id, user.address]);
-  clearSellerCache(user.address);
-  await audit({ actor: user.address, action: "listing.anchored", target: listing.id, details: { hash: contentHash } }).catch(() => {
-    return;
-  });
-  return c.json({ ok: true, anchoredAt: at * 1000 });
-});
-chainApi.get("/reviews/:seller", rateLimit("reviews-read", 120, 60000), async (c) => {
-  const a2 = addr(c.req.param("seller"));
-  if (!a2)
-    return c.json({ error: "Invalid address." }, 400);
-  const rows = await q(`SELECT id, rating, body, created_at, review_hash, anchor_tx FROM goods_reviews WHERE seller = $1 AND status = 'published' ORDER BY created_at DESC LIMIT 20`, [a2]);
-  return c.json({
-    reviews: rows.map((r) => ({ id: r.id, rating: r.rating, body: r.body, at: Number(r.created_at), reviewHash: r.review_hash, tx: r.anchor_tx }))
-  });
-});
-chainApi.get("/reviews/:id/verify", rateLimit("reviews-verify", 60, 60000), async (c) => {
-  const r = await one(`SELECT order_id, seller, buyer, rating, body, review_hash FROM goods_reviews WHERE id = $1 AND status = 'published'`, [c.req.param("id")]);
-  if (!r)
-    return c.json({ error: "Review not found." }, 404);
-  const order2 = await one("SELECT onchain_order_key FROM orders WHERE id = $1", [r.order_id]);
-  const canonical = canonicalReview({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body });
-  const recomputed = reviewHash({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body });
-  const chain2 = order2?.onchain_order_key ? await readOrder(order2.onchain_order_key).catch(() => null) : null;
-  return c.json({
-    canonical,
-    recomputedHash: recomputed,
-    onchainHash: chain2?.reviewHash ?? null,
-    matches: !!chain2 && chain2.reviewHash.toLowerCase() === recomputed.toLowerCase()
-  });
-});
-
-// server/sec/payments.ts
-var TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
-var TRANSFER_SELECTOR = "0xa9059cbb";
-var topicToAddress = (t) => t ? `0x${t.slice(-40)}`.toLowerCase() : "";
-function hasTransfer(logs, usdc2, from16, to2, min) {
-  return logs.some((l) => l.address.toLowerCase() === usdc2.toLowerCase() && l.topics[0]?.toLowerCase() === TRANSFER_TOPIC && topicToAddress(l.topics[1]) === from16.toLowerCase() && topicToAddress(l.topics[2]) === to2.toLowerCase() && BigInt(l.data || "0x0") >= min);
-}
-function matchesTransferInput(input, to2, min) {
-  if (!input.toLowerCase().startsWith(TRANSFER_SELECTOR) || input.length < 10 + 128)
-    return false;
-  const dest = `0x${input.slice(10 + 24, 10 + 64)}`.toLowerCase();
-  return dest === to2.toLowerCase() && BigInt(`0x${input.slice(10 + 64, 10 + 128)}`) >= min;
-}
-async function verifyUsdcPayment(p2) {
-  const usdc2 = getUsdc(p2.chainId);
-  const chain2 = requireChain(p2.chainId);
-  const rpc2 = chain2.rpcUrls[0];
-  if (!usdc2 || !rpc2)
-    return { status: "pending", note: "Payment verification is not available on this network yet." };
-  const min = parseUnits2(p2.amountUsdc, usdc2.decimals);
-  const client4 = createPublicClient({ transport: http(rpc2, { timeout: 8000 }) });
-  const hash3 = p2.txHash;
-  let receipt;
-  try {
-    receipt = await client4.getTransactionReceipt({ hash: hash3 });
-  } catch {
-    return { status: "pending", note: "The network has not confirmed this transaction yet." };
-  }
-  if (receipt.status !== "success")
-    return { status: "failed", note: "The transaction failed on the network." };
-  if (hasTransfer(receipt.logs, usdc2.address, p2.from, p2.to, min)) {
-    return { status: "verified", note: "USDC transfer confirmed on-chain." };
-  }
-  try {
-    const tx = await client4.getTransaction({ hash: hash3 });
-    if (tx.to?.toLowerCase() === usdc2.address.toLowerCase() && tx.from.toLowerCase() === p2.from.toLowerCase() && matchesTransferInput(tx.input, p2.to, min)) {
-      return { status: "verified", note: "USDC transfer confirmed on-chain." };
-    }
-  } catch {}
-  return { status: "failed", note: "The transaction does not pay the expected amount to the seller." };
-}
-
-// server/sec/payRoutes.ts
-var payments = new Hono3;
-payments.use("*", requireAuth);
-var TX = /^0x[0-9a-fA-F]{64}$/;
-function escrowMode() {
-  const v2 = (process.env.ESCROW_MODE ?? "optional").toLowerCase();
-  return v2 === "off" || v2 === "required" ? v2 : "optional";
-}
-var PENDING_TTL_MS = 30 * 60000;
-payments.post("/precheck", rateLimit("precheck", 30, 60000), async (c) => {
-  const user = c.get("user");
-  const session = c.get("session");
-  const body = await c.req.json().catch(() => ({}));
-  const listingId = str(body.listingId, 80);
-  if (!listingId)
-    return c.json({ error: "listingId is required." }, 400);
-  const l = await one("SELECT * FROM listings WHERE id = $1 AND status = 'active'", [listingId]);
-  if (!l)
-    return c.json({ error: "Listing not found." }, 404);
-  if (l.seller === user.address)
-    return c.json({ error: "You cannot buy your own listing." }, 400);
-  const seller = await one("SELECT * FROM users WHERE address = $1", [l.seller]);
-  if (!seller || seller.is_demo === 1) {
-    return c.json({ error: "This is a demo listing and cannot be bought. Sign in with a second account to test a real purchase." }, 400);
-  }
-  const restricted = await activeRestriction(user.address, "buy");
-  if (restricted) {
-    return c.json({ decision: "blocked", error: "Purchases on your account are temporarily paused. You can appeal from the Security page.", restrictionId: restricted.id }, 403);
-  }
-  if (await activeRestriction(seller.address, "sell")) {
-    return c.json({ error: "This seller is temporarily unavailable." }, 409);
-  }
-  const open = await one("SELECT * FROM orders WHERE buyer = $1 AND listing_id = $2 AND status IN ('pending_payment','escrow_pending') AND expires_at > $3 AND amount_usdc = $4 ORDER BY created_at DESC LIMIT 1", [user.address, l.id, Date.now(), l.price_usdc]);
-  if (open && open.escrow === 1 && open.content_hash === l.onchain_hash) {
-    return c.json({
-      mode: "escrow",
-      orderId: open.id,
-      decision: "allow",
-      amountUsdc: l.price_usdc,
-      chainId: DEFAULT_CHAIN_ID,
-      reused: true,
-      escrow: { contract: marketplace.address, orderIdHex: open.onchain_order_id, seller: l.seller, localId: l.onchain_key, contentHash: l.onchain_hash }
-    });
-  }
-  if (open && open.escrow !== 1) {
-    return c.json({ orderId: open.id, payTo: l.seller, amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, decision: "allow", reused: true });
-  }
-  const level = await levelFor(user.address, user.method);
-  const ev = await evaluate({
-    action: "order",
-    address: user.address,
-    level,
-    amountUsdc: Number(l.price_usdc),
-    newDevice: await isFreshDevice(user.address, session.deviceHash),
-    deviceHash: session.deviceHash,
-    sellerAddress: l.seller
-  });
-  if (ev.decision === "review") {
-    return c.json({ decision: "review", error: "This payment needs a quick manual review before it can go ahead. We opened a case and will be in touch. You can appeal from the Security page.", caseId: ev.caseId }, 403);
-  }
-  if (ev.overLimit) {
-    return c.json({
-      decision: "limit",
-      error: `This amount is above the ${ev.overLimit.kind === "single" ? "per-payment" : "daily"} limit of ${ev.overLimit.limit} USDC for your verification level. Higher limits need identity verification, which is not switched on yet.`
-    }, 403);
-  }
-  if (ev.decision === "blocked") {
-    return c.json({ decision: "blocked", error: "We could not approve this payment automatically. Please try again later or contact support." }, 403);
-  }
-  const fresh = session.createdAt > Date.now() - 10 * 60000 || session.elevatedUntil > Date.now();
-  if (ev.decision === "step_up" && !fresh) {
-    return c.json({ decision: "step_up", error: "For your safety, please sign in again to confirm this payment." }, 409);
-  }
-  const mode = escrowMode();
-  const proofCurrent = marketplace.enabled && !!l.onchain_hash && listingContentHash(fingerprintOf(l)) === l.onchain_hash;
-  if (mode === "required" && !proofCurrent) {
-    return c.json({ error: "This seller has not added an up-to-date onchain proof yet, so it cannot be bought safely." }, 409);
-  }
-  if (mode !== "off" && proofCurrent) {
-    const orderUuid = randomUUID2();
-    const onchainId = orderIdHex(orderUuid);
-    const key = orderKeyOf(user.address, l.seller, onchainId);
-    await exec(`INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at, escrow, onchain_order_id, onchain_order_key, content_hash)
-       VALUES ($1, $2, $3, $4, $5, 'escrow_pending', $6, $7, $8, 1, $9, $10, $11)`, [orderUuid, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS, onchainId, key, l.onchain_hash]);
-    return c.json({
-      mode: "escrow",
-      orderId: orderUuid,
-      decision: "allow",
-      amountUsdc: l.price_usdc,
-      chainId: DEFAULT_CHAIN_ID,
-      escrow: {
-        contract: marketplace.address,
-        orderIdHex: onchainId,
-        seller: l.seller,
-        localId: l.onchain_key,
-        contentHash: l.onchain_hash
-      }
-    });
-  }
-  const orderId = randomUUID2();
-  await exec(`INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at)
-     VALUES ($1, $2, $3, $4, $5, 'pending_payment', $6, $7, $8)`, [orderId, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS]);
-  return c.json({ orderId, payTo: l.seller, amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, decision: "allow" });
-});
-async function settleOrder(order2, txHash) {
-  if (order2.escrow === 1)
-    return syncEscrowOrder(order2, txHash);
-  if (order2.status === "verified")
-    return { status: "verified", note: order2.verify_note ?? "Payment verified." };
-  const dup = await one("SELECT id FROM orders WHERE tx_hash = $1 AND status = 'verified' AND id <> $2", [txHash, order2.id]);
-  if (dup) {
-    await recordEvent({ address: order2.buyer, kind: "duplicate_payment", severity: "high", details: { orderId: order2.id, otherOrder: dup.id } });
-    return { status: "failed", note: "This transaction was already used for another order." };
-  }
-  const result = await verifyUsdcPayment({
-    chainId: DEFAULT_CHAIN_ID,
-    txHash,
-    from: order2.buyer,
-    to: order2.seller,
-    amountUsdc: order2.amount_usdc
-  });
-  const status = result.status === "verified" ? "verified" : result.status === "failed" ? "failed" : "unverified";
-  try {
-    await exec(`UPDATE orders SET tx_hash = $2, status = $3, verify_note = $4, verified_at = $5 WHERE id = $1 AND status <> 'verified'`, [order2.id, txHash, status, result.note, status === "verified" ? Date.now() : null]);
-  } catch {
-    return { status: "failed", note: "This transaction was already used for another order." };
-  }
-  if (status === "verified") {
-    const other = await one("SELECT id FROM orders WHERE listing_id = $1 AND status = 'verified' AND id <> $2 LIMIT 1", [order2.listing_id, order2.id]);
-    if (other) {
-      await openCase({ kind: "payment_anomaly", severity: "high", subject: order2.seller, title: `Item sold twice: order ${order2.id.slice(0, 8)}`, summary: "Two buyers paid for the same item. The later buyer may need a refund from the seller.", by: "system" });
-    }
-    await exec("UPDATE listings SET status = 'sold' WHERE id = $1 AND status IN ('active','reserved')", [order2.listing_id]);
-  } else if (status === "unverified") {
-    await exec("UPDATE listings SET status = 'reserved' WHERE id = $1 AND status = 'active'", [order2.listing_id]);
-  } else {
-    await exec(`UPDATE listings SET status = 'active' WHERE id = $1 AND status = 'reserved' AND NOT EXISTS (
-         SELECT 1 FROM orders WHERE listing_id = $1 AND id <> $2 AND status IN ('unverified','verified'))`, [order2.listing_id, order2.id]);
-  }
-  if (status === "verified") {
-    await audit({ actor: "system", action: "payment.verified", target: order2.id, details: { txHash, amount: order2.amount_usdc } });
-    await notify({ address: order2.seller, kind: "payment_received", ref: `${order2.id}:paid`, title: "You were paid", body: "A buyer paid for one of your items." });
-  } else if (status === "failed") {
-    await recordEvent({ address: order2.buyer, kind: "payment_mismatch", severity: "high", details: { orderId: order2.id, txHash, note: result.note } });
-    await openCase({ kind: "payment_anomaly", severity: "high", subject: order2.buyer, title: `Payment did not match order ${order2.id.slice(0, 8)}`, summary: result.note, by: "system" });
-  }
-  return { status, note: result.note };
-}
-payments.post("/:id/confirm", rateLimit("confirm", 30, 60000), async (c) => {
-  const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
-  const txHash = typeof body.txHash === "string" && TX.test(body.txHash) ? body.txHash.toLowerCase() : null;
-  const order2 = await one("SELECT * FROM orders WHERE id = $1 AND buyer = $2", [c.req.param("id"), user.address]);
-  if (!order2)
-    return c.json({ error: "Order not found." }, 404);
-  if (order2.escrow === 1)
-    return c.json(await syncEscrowOrder(order2, txHash));
-  if (!txHash)
-    return c.json({ error: "A valid transaction hash is required." }, 400);
-  if (order2.tx_hash && order2.tx_hash.toLowerCase() !== txHash && order2.status !== "pending_payment") {
-    return c.json({ error: "This order already has a different payment attached." }, 409);
-  }
-  return c.json(await settleOrder(order2, txHash));
-});
-payments.post("/:id/recheck", rateLimit("recheck", 20, 60000), async (c) => {
-  const user = c.get("user");
-  const order2 = await one("SELECT * FROM orders WHERE id = $1 AND (buyer = $2 OR seller = $2)", [c.req.param("id"), user.address]);
-  if (!order2)
-    return c.json({ error: "Order not found." }, 404);
-  if (order2.escrow === 1)
-    return c.json(await syncEscrowOrder(order2));
-  if (!order2.tx_hash)
-    return c.json({ status: order2.status, note: "No payment has been attached yet." });
-  return c.json(await settleOrder(order2, order2.tx_hash));
-});
-payments.get("/:id/receipt", async (c) => {
-  const user = c.get("user");
-  const rows = await q(`SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id
-     WHERE o.id = $1 AND (o.buyer = $2 OR o.seller = $2)`, [c.req.param("id"), user.address]);
-  const o = rows[0];
-  if (!o)
-    return c.json({ error: "Order not found." }, 404);
-  return c.json({
-    receipt: {
-      orderId: o.id,
-      item: o.title,
-      amountUsdc: o.amount_usdc,
-      displayCurrency: o.display_currency,
-      status: o.status,
-      verified: o.status === "verified",
-      escrow: o.escrow === 1,
-      onchainStatus: o.chain_status,
-      note: o.verify_note,
-      buyer: o.buyer,
-      seller: o.seller,
-      txHash: o.tx_hash,
-      explorerUrl: o.tx_hash ? buildTxExplorerUrl(DEFAULT_CHAIN_ID, o.tx_hash) : null,
-      createdAt: new Date(Number(o.created_at)).toISOString(),
-      verifiedAt: o.verified_at ? new Date(Number(o.verified_at)).toISOString() : null
-    }
-  });
-});
-
-// server/sec/orderExtras.ts
-import { randomUUID as randomUUID3 } from "node:crypto";
-var orderExtras = new Hono3;
-orderExtras.use("*", requireAuth);
-var TX2 = /^0x[0-9a-fA-F]{64}$/;
-async function myEscrowOrder(id, address) {
-  return one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND (buyer = $2 OR seller = $2)", [id, address]);
-}
-orderExtras.get("/:id/dispute", async (c) => {
-  const user = c.get("user");
-  const o = await myEscrowOrder(c.req.param("id"), user.address);
-  if (!o)
-    return c.json({ error: "Order not found." }, 404);
-  const notes = await q("SELECT id, author, body, created_at FROM dispute_notes WHERE order_id = $1 ORDER BY id ASC LIMIT 100", [o.id]);
-  const ruling = await one("SELECT outcome, reason, reason_hash, created_at, confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
-  return c.json({
-    status: o.status,
-    notes: notes.map((n) => ({
-      id: Number(n.id),
-      mine: n.author === user.address,
-      role: n.author === o.buyer ? "buyer" : "seller",
-      body: n.body,
-      at: Number(n.created_at)
-    })),
-    ruling: ruling && ruling.confirmed_at ? { outcome: ruling.outcome, reason: ruling.reason, reasonHash: ruling.reason_hash } : null
-  });
-});
-orderExtras.post("/:id/dispute/notes", rateLimit("dispute-note", 20, 10 * 60000), async (c) => {
-  const user = c.get("user");
-  const o = await myEscrowOrder(c.req.param("id"), user.address);
-  if (!o)
-    return c.json({ error: "Order not found." }, 404);
-  if (!["escrowed", "disputed"].includes(o.status))
-    return c.json({ error: "This order is not open for a dispute." }, 409);
-  const body = await c.req.json().catch(() => ({}));
-  const text = str(body.body, 2000);
-  if (!text || text.length < 10)
-    return c.json({ error: "Please write at least a sentence about what happened." }, 400);
-  const count = await one("SELECT COUNT(*)::int AS n FROM dispute_notes WHERE order_id = $1 AND author = $2", [o.id, user.address]);
-  if ((count?.n ?? 0) >= 20)
-    return c.json({ error: "You have added the maximum number of notes." }, 429);
-  await exec("INSERT INTO dispute_notes (order_id, author, body, created_at) VALUES ($1, $2, $3, $4)", [o.id, user.address, text, Date.now()]);
-  return c.json({ ok: true }, 201);
-});
-var REVIEWABLE = new Set([ORDER_STATUS.Released, ORDER_STATUS.AutoReleased, ORDER_STATUS.ResolvedToSeller, ORDER_STATUS.ResolvedToBuyer, ORDER_STATUS.Refunded]);
-orderExtras.post("/:id/review/prepare", rateLimit("review-prepare", 10, 10 * 60000), async (c) => {
-  const user = c.get("user");
-  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND buyer = $2", [c.req.param("id"), user.address]);
-  if (!o || !o.onchain_order_key)
-    return c.json({ error: "Order not found." }, 404);
-  const body = await c.req.json().catch(() => ({}));
-  const rating = Number(body.rating);
-  const text = str(body.body, 1000);
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5)
-    return c.json({ error: "Choose a rating from 1 to 5." }, 400);
-  if (!text || text.length < 10)
-    return c.json({ error: "Please write at least a sentence." }, 400);
-  const chain2 = await readOrder(o.onchain_order_key);
-  if (!chain2 || !REVIEWABLE.has(chain2.status)) {
-    return c.json({ error: "This order cannot be reviewed. Reviews open once the money has reached the seller, or a refund was agreed or ruled." }, 409);
-  }
-  if (/^0x0+$/.test(chain2.reviewHash)) {} else {
-    return c.json({ error: "You have already reviewed this order." }, 409);
-  }
-  const hash3 = reviewHash({ orderId: o.id, seller: o.seller, buyer: o.buyer, rating, body: text });
-  const existing = await one("SELECT id FROM goods_reviews WHERE order_id = $1", [o.id]);
-  const id = existing?.id ?? randomUUID3();
-  if (existing) {
-    await exec("UPDATE goods_reviews SET rating = $2, body = $3, review_hash = $4, status = 'draft', created_at = $5 WHERE id = $1 AND status = 'draft'", [id, rating, text.normalize("NFC").trim(), hash3, Date.now()]);
-  } else {
-    await exec(`INSERT INTO goods_reviews (id, order_id, listing_id, seller, buyer, rating, body, review_hash, status, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'draft', $9)`, [id, o.id, o.listing_id, o.seller, o.buyer, rating, text.normalize("NFC").trim(), hash3, Date.now()]);
-  }
-  return c.json({ call: { fn: "anchorReview", args: [o.onchain_order_key, hash3, String(rating)] }, reviewHash: hash3 });
-});
-orderExtras.post("/:id/review/confirm", rateLimit("review-confirm", 20, 10 * 60000), async (c) => {
-  const user = c.get("user");
-  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND buyer = $2", [c.req.param("id"), user.address]);
-  if (!o || !o.onchain_order_key)
-    return c.json({ error: "Order not found." }, 404);
-  const body = await c.req.json().catch(() => ({}));
-  const tx = typeof body.txHash === "string" && TX2.test(body.txHash) ? body.txHash.toLowerCase() : null;
-  const review = await one("SELECT id, rating, review_hash, status FROM goods_reviews WHERE order_id = $1", [o.id]);
-  if (!review)
-    return c.json({ error: "Prepare the review first." }, 404);
-  if (review.status === "published")
-    return c.json({ ok: true, already: true });
-  const chain2 = await readOrder(o.onchain_order_key);
-  if (!chain2 || chain2.reviewHash.toLowerCase() !== review.review_hash.toLowerCase() || chain2.rating !== review.rating) {
-    return c.json({ pending: true, note: "We cannot see the review on the network yet. Wait a moment and try again." }, 202);
-  }
-  await exec("UPDATE goods_reviews SET status = 'published', anchored_at = $2, anchor_tx = $3 WHERE id = $1", [review.id, Date.now(), tx]);
-  await notify({ address: o.seller, kind: "review_received", ref: review.id, title: "New review", body: `A buyer left a ${review.rating}-star review.` });
-  await audit({ actor: "system", action: "review.published", target: review.id, details: { orderId: o.id, rating: review.rating } });
-  return c.json({ ok: true });
-});
-orderExtras.get("/:id/review", async (c) => {
-  const user = c.get("user");
-  const o = await myEscrowOrder(c.req.param("id"), user.address);
-  if (!o)
-    return c.json({ error: "Order not found." }, 404);
-  const r = await one("SELECT rating, body, status FROM goods_reviews WHERE order_id = $1", [o.id]);
-  return c.json({ review: r ? { rating: r.rating, body: r.body, status: r.status } : null });
-});
-
-// server/sec/userRoutes.ts
-import { randomUUID as randomUUID4 } from "node:crypto";
-var security = new Hono3;
-security.use("*", requireAuth);
-security.get("/status", async (c) => {
-  const user = c.get("user");
-  const [cfg, level] = [await getConfig(), await levelFor(user.address, user.method)];
-  const restrictions = await q(`SELECT * FROM restrictions WHERE address = $1 AND lifted_at IS NULL AND (expires_at IS NULL OR expires_at > $2) ORDER BY created_at DESC`, [user.address, Date.now()]);
-  const appeals = await q("SELECT id, restriction_id, status, decision_note, created_at FROM appeals WHERE address = $1 ORDER BY created_at DESC LIMIT 20", [user.address]);
-  const consents = await q("SELECT kind, version, at FROM consents WHERE address = $1", [user.address]);
-  return c.json({
-    level,
-    limits: cfg.limits[String(level)] ?? cfg.limits["0"],
-    verification: level >= 2 ? "provider-verified" : level === 1 ? "email verified at sign-in" : "wallet only",
-    restrictions: restrictions.map((r) => ({
-      id: r.id,
-      scope: r.scope,
-      reason: r.reason,
-      expiresAt: r.expires_at ? Number(r.expires_at) : null,
-      auto: r.auto === 1,
-      appealed: appeals.some((a2) => a2.restriction_id === r.id && a2.status === "open")
-    })),
-    appeals: appeals.map((a2) => ({ id: a2.id, restrictionId: a2.restriction_id, status: a2.status, note: a2.decision_note, createdAt: Number(a2.created_at) })),
-    consents
-  });
-});
-security.get("/sessions", async (c) => {
-  const user = c.get("user");
-  const current = c.get("session");
-  const rows = await q("SELECT token, created_at, last_seen, user_agent, expires_at FROM sessions WHERE address = $1 AND expires_at > $2 ORDER BY last_seen DESC NULLS LAST", [user.address, Date.now()]);
-  return c.json({
-    sessions: rows.map((r) => ({
-      id: r.token.slice(0, 16),
-      current: r.token === current.tokenHash,
-      device: (r.user_agent ?? "Unknown device").slice(0, 120),
-      createdAt: r.created_at ? Number(r.created_at) : null,
-      lastSeen: r.last_seen ? Number(r.last_seen) : null
-    }))
-  });
-});
-security.delete("/sessions/:id", async (c) => {
-  const user = c.get("user");
-  const id = c.req.param("id");
-  if (!/^[0-9a-f]{16}$/.test(id))
-    return c.json({ error: "Invalid session." }, 400);
-  const gone = await q("DELETE FROM sessions WHERE address = $1 AND token LIKE $2 RETURNING token", [user.address, `${id}%`]);
-  if (gone.length === 0)
-    return c.json({ error: "Session not found." }, 404);
-  await recordEvent({ address: user.address, kind: "session_revoked", severity: "info" });
-  return c.json({ ok: true });
-});
-security.post("/sessions/revoke-others", async (c) => {
-  const user = c.get("user");
-  const current = c.get("session");
-  const gone = await q("DELETE FROM sessions WHERE address = $1 AND token <> $2 RETURNING token", [user.address, current.tokenHash]);
-  await recordEvent({ address: user.address, kind: "sessions_revoked_all", severity: "info", details: { count: gone.length } });
-  return c.json({ revoked: gone.length });
-});
-security.get("/events", async (c) => {
-  const user = c.get("user");
-  const rows = await q("SELECT id, at, kind, severity FROM security_events WHERE address = $1 ORDER BY at DESC LIMIT 50", [user.address]);
-  return c.json({ events: rows.map((e) => ({ id: e.id, at: Number(e.at), kind: e.kind, severity: e.severity })) });
-});
-security.post("/appeals", rateLimit("appeal", 10, 3600000), async (c) => {
-  const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
-  const restrictionId = str(body.restrictionId, 80);
-  const message = str(body.message, 1500);
-  if (!restrictionId || !message || message.length < 20)
-    return c.json({ error: "Please explain your appeal in at least 20 characters." }, 400);
-  const r = await one("SELECT * FROM restrictions WHERE id = $1 AND address = $2 AND lifted_at IS NULL", [restrictionId, user.address]);
-  if (!r)
-    return c.json({ error: "Restriction not found." }, 404);
-  const open = await one("SELECT 1 AS x FROM appeals WHERE restriction_id = $1 AND status = $2", [restrictionId, "open"]);
-  if (open)
-    return c.json({ error: "You already have an open appeal for this restriction." }, 409);
-  const id = randomUUID4();
-  await exec("INSERT INTO appeals (id, address, restriction_id, message, created_at) VALUES ($1, $2, $3, $4, $5)", [id, user.address, restrictionId, message, Date.now()]);
-  await audit({ actor: user.address, action: "appeal.create", target: id, details: { restrictionId } });
-  return c.json({ id }, 201);
-});
-security.post("/consent", async (c) => {
-  const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
-  const kind = body.kind === "terms" || body.kind === "privacy" ? body.kind : null;
-  const version5 = str(body.version, 20);
-  if (!kind || !version5)
-    return c.json({ error: "kind and version required." }, 400);
-  await exec("INSERT INTO consents (address, kind, version, at) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING", [user.address, kind, version5, Date.now()]);
-  return c.json({ ok: true });
-});
-security.get("/export", rateLimit("export", 5, 3600000), async (c) => {
-  const user = c.get("user");
-  const [listings, orders, events, consents, devices] = await Promise.all([
-    q("SELECT id, title, description, price_usdc, category, location, status, created_at FROM listings WHERE seller = $1", [user.address]),
-    q("SELECT id, listing_id, buyer, seller, amount_usdc, status, tx_hash, created_at FROM orders WHERE buyer = $1 OR seller = $1", [user.address]),
-    q("SELECT at, kind, severity FROM security_events WHERE address = $1 ORDER BY at DESC LIMIT 500", [user.address]),
-    q("SELECT kind, version, at FROM consents WHERE address = $1", [user.address]),
-    q("SELECT first_seen, last_seen FROM user_devices WHERE address = $1", [user.address])
-  ]);
-  await audit({ actor: user.address, action: "privacy.export", target: user.address });
-  return c.json({
-    exportedAt: new Date().toISOString(),
-    profile: {
-      address: user.address,
-      signInMethod: user.method,
-      displayName: user.display_name,
-      shopName: user.shop_name,
-      shopBio: user.shop_bio,
-      countryCode: user.country_code,
-      createdAt: Number(user.created_at)
-    },
-    listings,
-    orders,
-    securityEvents: events,
-    consents,
-    devices,
-    note: "Identity documents are never stored by this app. Payment records are kept for the legal retention period."
-  });
-});
-security.post("/delete-request", rateLimit("delete-request", 3, 86400000), async (c) => {
-  const user = c.get("user");
-  const existing = await one("SELECT id FROM cases WHERE kind = 'data_deletion' AND subject = $1 AND status <> 'closed'", [user.address]);
-  if (existing)
-    return c.json({ caseId: existing.id, alreadyOpen: true });
-  const caseId = await openCase({
-    kind: "data_deletion",
-    severity: "medium",
-    subject: user.address,
-    title: "Data deletion request",
-    summary: "The account holder asked for their personal data to be deleted. Payment records are retained as required.",
-    by: user.address
-  });
-  await recordEvent({ address: user.address, kind: "data_deletion_requested", severity: "info", details: { caseId } });
-  return c.json({ caseId }, 201);
-});
-
-// server/sec/rbac.ts
-import { randomUUID as randomUUID5 } from "node:crypto";
-var PERMISSIONS = {
-  "overview.read": ["support", "compliance", "finance", "admin"],
-  "cases.read": ["support", "compliance", "admin"],
-  "cases.write": ["compliance", "admin"],
-  "users.read": ["support", "compliance", "finance", "admin"],
-  "restrictions.write": ["compliance", "admin"],
-  "appeals.review": ["compliance", "admin"],
-  "orders.read": ["finance", "compliance", "admin"],
-  "orders.recheck": ["finance", "admin"],
-  "audit.read": ["compliance", "finance", "admin"],
-  "events.read": ["support", "compliance", "admin"],
-  "incidents.manage": ["compliance", "admin"],
-  "listings.review": ["support", "compliance", "admin"],
-  "config.read": ["compliance", "admin"],
-  "config.write": ["admin"],
-  "staff.manage": ["admin"],
-  "privacy.execute": ["admin"],
-  "disputes.read": ["support", "compliance", "admin"],
-  "disputes.rule": ["admin"],
-  "reviews.moderate": ["compliance", "admin"]
-};
-var ROLES = ["support", "compliance", "finance", "admin"];
-var ELEVATION_MS = 30 * 60000;
-function bootstrapAdmins() {
-  return new Set((process.env.ADMIN_BOOTSTRAP_ADDRESSES ?? "").split(",").map((a2) => a2.trim().toLowerCase()).filter((a2) => /^0x[0-9a-f]{40}$/.test(a2)));
-}
-async function rolesFor(address) {
-  const out = new Set;
-  if (bootstrapAdmins().has(address))
-    out.add("admin");
-  const rows = await q("SELECT role FROM staff_roles WHERE address = $1", [address]);
-  for (const r of rows)
-    out.add(r.role);
-  return [...out];
-}
-var can = (roles, p2) => roles.some((r) => PERMISSIONS[p2].includes(r));
-function requireStaff(permission) {
-  return async (c, next) => {
-    const user = c.get("user");
-    const session = c.get("session");
-    const roles = await rolesFor(user.address);
-    if (!can(roles, permission)) {
-      await recordEvent({ address: user.address, kind: "staff_denied", severity: "warn", details: { permission, path: c.req.path } });
-      return c.json({ error: "You do not have permission for this." }, 403);
-    }
-    if (session.elevatedUntil < Date.now()) {
-      return c.json({ error: "Confirm your authenticator code to continue.", code: "elevation_required" }, 401);
-    }
-    c.set("roles", roles);
-    await next();
-  };
-}
-async function totpStatus(address) {
-  const r = await one("SELECT enabled FROM staff_totp WHERE address = $1", [address]);
-  return { enrolled: !!r, enabled: r?.enabled === 1 };
-}
-async function startTotpEnrollment(address) {
-  if (!encryptionConfigured())
-    throw new Error("Staff authentication is not configured on this server.");
-  const status = await totpStatus(address);
-  if (status.enabled)
-    throw new Error("An authenticator is already active. Ask an admin to reset it.");
-  const secret = newTotpSecret();
-  await exec(`INSERT INTO staff_totp (address, secret_enc, enabled, created_at) VALUES ($1, $2, 0, $3)
-     ON CONFLICT (address) DO UPDATE SET secret_enc = EXCLUDED.secret_enc, enabled = 0, created_at = EXCLUDED.created_at`, [address, encryptSecret(secret), Date.now()]);
-  await audit({ actor: address, action: "staff.totp_enroll_start", target: address });
-  return { secret, uri: totpUri(address.slice(0, 10), secret) };
-}
-async function checkTotp(address, code, opts) {
-  const r = await one("SELECT secret_enc, enabled FROM staff_totp WHERE address = $1", [address]);
-  if (!r)
-    return false;
-  if (r.enabled !== 1 && !opts?.activate)
-    return false;
-  const ok = verifyTotp(decryptSecret(r.secret_enc), code);
-  if (ok && opts?.activate && r.enabled !== 1) {
-    await exec("UPDATE staff_totp SET enabled = 1 WHERE address = $1", [address]);
-    await audit({ actor: address, action: "staff.totp_enabled", target: address });
-  }
-  return ok;
-}
-async function elevateSession(tokenHash) {
-  await exec("UPDATE sessions SET elevated_until = $2 WHERE token = $1", [tokenHash, Date.now() + ELEVATION_MS]);
-}
-async function adminCount() {
-  const rows = await q("SELECT address FROM staff_roles WHERE role = 'admin'");
-  return new Set([...rows.map((r) => r.address), ...bootstrapAdmins()]).size;
-}
-async function createRequest(action, payload, reason, by) {
-  const id = randomUUID5();
-  await exec("INSERT INTO admin_requests (id, action, payload, reason, requested_by, created_at) VALUES ($1, $2, $3, $4, $5, $6)", [id, action, JSON.stringify(payload), reason.slice(0, 500), by, Date.now()]);
-  await audit({ actor: by, action: "request.create", target: id, details: { action, reason } });
-  return id;
-}
-
-// server/sec/staffAdmin.ts
-var staffAdmin = new Hono3;
-staffAdmin.get("/audit", requireStaff("audit.read"), async (c) => {
-  const before = Number(c.req.query("before")) || undefined;
-  const rows = await listAudit(50, before);
-  return c.json({ entries: rows.map((r) => ({ id: Number(r.id), at: Number(r.at), actor: r.actor, action: r.action, target: r.target, details: r.details })) });
-});
-staffAdmin.get("/audit/verify", requireStaff("audit.read"), async (c) => {
-  return c.json(await verifyAuditLog());
-});
-function validConfig(input) {
-  if (typeof input !== "object" || input === null)
-    return null;
-  const o = input;
-  const t = { ...DEFAULT_CONFIG.thresholds, ...o.thresholds };
-  const num2 = (v2) => typeof v2 === "number" && Number.isFinite(v2) && v2 >= 0;
-  if (![t.stepUp, t.blocked, t.review].every(num2) || !(t.stepUp < t.blocked && t.blocked < t.review) || t.review > 100)
-    return null;
-  const limits = { ...DEFAULT_CONFIG.limits, ...o.limits };
-  if (!Object.values(limits).every((l) => num2(l.single) && num2(l.daily)))
-    return null;
-  const terms = Array.isArray(o.prohibitedTerms) ? o.prohibitedTerms.filter((x2) => typeof x2 === "string").map((x2) => x2.slice(0, 60)).slice(0, 200) : DEFAULT_CONFIG.prohibitedTerms;
-  return {
-    thresholds: t,
-    weights: { ...DEFAULT_CONFIG.weights, ...o.weights },
-    limits,
-    prohibitedTerms: terms,
-    retentionDays: { ...DEFAULT_CONFIG.retentionDays, ...o.retentionDays }
-  };
-}
-async function execute(action, payload, actor) {
-  switch (action) {
-    case "staff.grant": {
-      const address = addr(payload.address);
-      const role = ROLES.find((r) => r === payload.role);
-      if (!address || !role)
-        throw new Error("Invalid staff grant.");
-      await exec(`INSERT INTO staff_roles (address, role, granted_by, created_at) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (address) DO UPDATE SET role = EXCLUDED.role, granted_by = EXCLUDED.granted_by`, [address, role, actor, Date.now()]);
-      return `Granted ${role} to ${address}`;
-    }
-    case "staff.revoke": {
-      const address = addr(payload.address);
-      if (!address)
-        throw new Error("Invalid address.");
-      if (bootstrapAdmins().has(address))
-        throw new Error("Bootstrap admins are set in the server settings and cannot be revoked here.");
-      await exec("DELETE FROM staff_roles WHERE address = $1", [address]);
-      await exec("DELETE FROM staff_totp WHERE address = $1", [address]);
-      return `Revoked staff access for ${address}`;
-    }
-    case "config.update": {
-      const cfg = validConfig(payload.config);
-      if (!cfg)
-        throw new Error("Invalid configuration.");
-      await exec(`INSERT INTO security_config (key, value, updated_by, updated_at) VALUES ('risk', $1, $2, $3)
-         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`, [JSON.stringify(cfg), actor, Date.now()]);
-      return "Security configuration updated";
-    }
-    case "restriction.indefinite": {
-      const address = addr(payload.address);
-      const scope = ["sell", "buy", "all"].includes(String(payload.scope)) ? payload.scope : null;
-      if (!address || !scope)
-        throw new Error("Invalid restriction.");
-      const id = await createRestriction({ address, scope, reason: optStr(payload.reason, 500) || "Restricted after review", by: actor, days: null, caseId: str(payload.caseId, 40) });
-      return `Restriction ${id} created`;
-    }
-    case "user.anonymize": {
-      const address = addr(payload.address);
-      if (!address)
-        throw new Error("Invalid address.");
-      const u = await one("SELECT * FROM users WHERE address = $1", [address]);
-      if (!u)
-        throw new Error("User not found.");
-      await exec("UPDATE users SET display_name = '', shop_name = '', shop_bio = '', email = NULL, circle_wallet_id = NULL, country_code = NULL WHERE address = $1", [address]);
-      await exec("DELETE FROM sessions WHERE address = $1", [address]);
-      await exec("DELETE FROM user_devices WHERE address = $1", [address]);
-      await exec("UPDATE listings SET status = 'removed' WHERE seller = $1", [address]);
-      await exec("UPDATE cases SET status = 'closed', closed_at = $2, resolution = 'Profile data anonymised on request' WHERE kind = 'data_deletion' AND subject = $1 AND status <> 'closed'", [address, Date.now()]);
-      return `Anonymised profile data for ${address}`;
-    }
-    case "totp.reset": {
-      const address = addr(payload.address);
-      if (!address)
-        throw new Error("Invalid address.");
-      await exec("DELETE FROM staff_totp WHERE address = $1", [address]);
-      return `Authenticator reset for ${address}`;
-    }
-  }
-}
-async function runSensitive(action, payload, reason, actor) {
-  if (await adminCount() <= 1) {
-    const summary = await execute(action, payload, actor);
-    await audit({ actor, action: `sensitive.${action}`, details: { payload, reason, mode: "single_admin_override" } });
-    return { executed: true, summary };
-  }
-  const requestId = await createRequest(action, payload, reason, actor);
-  return { executed: false, requestId };
-}
-staffAdmin.get("/config", requireStaff("config.read"), async (c) => c.json({ config: await getConfig(), defaults: DEFAULT_CONFIG }));
-staffAdmin.put("/config", requireStaff("config.write"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const reason = str(body.reason, 500);
-  if (!reason || reason.length < 10)
-    return c.json({ error: "Explain why this change is needed (10+ characters)." }, 400);
-  if (!validConfig(body.config))
-    return c.json({ error: "Those settings are not valid. Thresholds must rise in order and limits must be positive." }, 400);
-  const r = await runSensitive("config.update", { config: body.config }, reason, c.get("user").address);
-  return c.json(r, r.executed ? 200 : 202);
-});
-staffAdmin.get("/team", requireStaff("staff.manage"), async (c) => {
-  const rows = await q("SELECT * FROM staff_roles ORDER BY created_at DESC");
-  const totp = await q("SELECT address, enabled FROM staff_totp");
-  return c.json({
-    bootstrap: [...bootstrapAdmins()],
-    staff: rows.map((r) => ({ ...r, created_at: Number(r.created_at), totp: totp.some((t) => t.address === r.address && t.enabled === 1) }))
-  });
-});
-staffAdmin.post("/team/grant", requireStaff("staff.manage"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const address = addr(body.address);
-  const role = ROLES.find((r2) => r2 === body.role);
-  const reason = str(body.reason, 500);
-  if (!address || !role || !reason)
-    return c.json({ error: "Address, role and a reason are required." }, 400);
-  const r = await runSensitive("staff.grant", { address, role }, reason, c.get("user").address);
-  return c.json(r, r.executed ? 200 : 202);
-});
-staffAdmin.post("/team/revoke", requireStaff("staff.manage"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const address = addr(body.address);
-  const reason = str(body.reason, 500);
-  if (!address || !reason)
-    return c.json({ error: "Address and a reason are required." }, 400);
-  const r = await runSensitive("staff.revoke", { address }, reason, c.get("user").address);
-  return c.json(r, r.executed ? 200 : 202);
-});
-staffAdmin.post("/team/reset-totp", requireStaff("staff.manage"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const address = addr(body.address);
-  const reason = str(body.reason, 500);
-  if (!address || !reason)
-    return c.json({ error: "Address and a reason are required." }, 400);
-  const r = await runSensitive("totp.reset", { address }, reason, c.get("user").address);
-  return c.json(r, r.executed ? 200 : 202);
-});
-staffAdmin.post("/privacy/anonymize", requireStaff("privacy.execute"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const address = addr(body.address);
-  const reason = str(body.reason, 500);
-  if (!address || !reason)
-    return c.json({ error: "Address and a reason are required." }, 400);
-  const r = await runSensitive("user.anonymize", { address }, reason, c.get("user").address);
-  return c.json(r, r.executed ? 200 : 202);
-});
-staffAdmin.get("/requests", requireStaff("staff.manage"), async (c) => {
-  const rows = await q("SELECT * FROM admin_requests ORDER BY (status = 'pending') DESC, created_at DESC LIMIT 100");
-  return c.json({ requests: rows.map((r) => ({ ...r, created_at: Number(r.created_at) })) });
-});
-staffAdmin.post("/requests/:id/approve", requireStaff("staff.manage"), async (c) => {
-  const actor = c.get("user").address;
-  const req = await one("SELECT * FROM admin_requests WHERE id = $1 AND status = 'pending'", [c.req.param("id")]);
-  if (!req)
-    return c.json({ error: "Pending request not found." }, 404);
-  if (req.requested_by === actor)
-    return c.json({ error: "A different admin must approve this." }, 403);
-  const claimed = await q("UPDATE admin_requests SET status = 'executed', approved_by = $2, resolved_at = $3 WHERE id = $1 AND status = 'pending' RETURNING id", [req.id, actor, Date.now()]);
-  if (claimed.length === 0)
-    return c.json({ error: "Already handled." }, 409);
-  try {
-    const summary = await execute(req.action, JSON.parse(req.payload), req.requested_by);
-    await audit({ actor, action: `sensitive.${req.action}`, target: req.id, details: { requestedBy: req.requested_by, summary, mode: "two_person" } });
-    return c.json({ ok: true, summary });
-  } catch (e) {
-    await exec("UPDATE admin_requests SET status = 'rejected' WHERE id = $1", [req.id]);
-    return c.json({ error: e instanceof Error ? e.message : "Could not apply the change." }, 400);
-  }
-});
-staffAdmin.post("/requests/:id/reject", requireStaff("staff.manage"), async (c) => {
-  const actor = c.get("user").address;
-  const gone = await q("UPDATE admin_requests SET status = 'rejected', approved_by = $2, resolved_at = $3 WHERE id = $1 AND status = 'pending' RETURNING id", [c.req.param("id"), actor, Date.now()]);
-  if (gone.length === 0)
-    return c.json({ error: "Pending request not found." }, 404);
-  await audit({ actor, action: "request.reject", target: c.req.param("id") });
-  return c.json({ ok: true });
-});
-
-// server/sec/staffRoutes.ts
-var staff = new Hono3;
-staff.use("*", requireAuth);
-staff.get("/me", async (c) => {
-  const user = c.get("user");
-  const roles = await rolesFor(user.address);
-  const totp = await totpStatus(user.address);
-  return c.json({
-    roles,
-    totp,
-    configured: encryptionConfigured(),
-    elevated: c.get("session").elevatedUntil > Date.now(),
-    elevatedUntil: c.get("session").elevatedUntil
-  });
-});
-staff.post("/totp/enroll", rateLimit("totp-enroll", 5, 3600000), async (c) => {
-  const user = c.get("user");
-  if ((await rolesFor(user.address)).length === 0)
-    return c.json({ error: "Staff only." }, 403);
-  try {
-    return c.json(await startTotpEnrollment(user.address));
-  } catch (e) {
-    return c.json({ error: e instanceof Error ? e.message : "Could not start enrollment." }, 409);
-  }
-});
-async function confirmCode(user, tokenHash, body, activate) {
-  const code = str(body.code, 8);
-  if (!code)
-    return { ok: false, error: "Enter the 6-digit code." };
-  if ((await rolesFor(user.address)).length === 0)
-    return { ok: false, error: "Staff only." };
-  const ok = await checkTotp(user.address, code, { activate });
-  if (!ok) {
-    await recordEvent({ address: user.address, kind: "staff_totp_failed", severity: "warn" });
-    return { ok: false, error: "That code did not match." };
-  }
-  await elevateSession(tokenHash);
-  await audit({ actor: user.address, action: "staff.elevate" });
-  return { ok: true };
-}
-staff.post("/totp/confirm", rateLimit("totp", 10, 300000), async (c) => {
-  const r = await confirmCode(c.get("user"), c.get("session").tokenHash, await c.req.json().catch(() => ({})), true);
-  return r.ok ? c.json({ ok: true }) : c.json({ error: r.error }, 401);
-});
-staff.post("/elevate", rateLimit("totp", 10, 300000), async (c) => {
-  const r = await confirmCode(c.get("user"), c.get("session").tokenHash, await c.req.json().catch(() => ({})), false);
-  return r.ok ? c.json({ ok: true }) : c.json({ error: r.error }, 401);
-});
-staff.get("/overview", requireStaff("overview.read"), async (c) => {
-  const day = Date.now() - 86400000;
-  const [cases, events, restr, appeals, incidents, orders, review, staffCount] = await Promise.all([
-    one("SELECT COUNT(*)::int AS n FROM cases WHERE status <> 'closed'"),
-    one("SELECT COUNT(*)::int AS n FROM security_events WHERE at > $1 AND severity IN ('high','critical')", [day]),
-    one("SELECT COUNT(*)::int AS n FROM restrictions WHERE lifted_at IS NULL AND (expires_at IS NULL OR expires_at > $1)", [Date.now()]),
-    one("SELECT COUNT(*)::int AS n FROM appeals WHERE status = 'open'"),
-    one("SELECT COUNT(*)::int AS n FROM incidents WHERE status <> 'resolved'"),
-    one("SELECT COUNT(*)::int AS n FROM orders WHERE status IN ('unverified','failed')"),
-    one("SELECT COUNT(*)::int AS n FROM listings WHERE status = 'review'"),
-    adminCount()
-  ]);
-  return c.json({
-    openCases: cases?.n ?? 0,
-    highAlerts24h: events?.n ?? 0,
-    activeRestrictions: restr?.n ?? 0,
-    openAppeals: appeals?.n ?? 0,
-    openIncidents: incidents?.n ?? 0,
-    ordersNeedingAttention: orders?.n ?? 0,
-    listingsInReview: review?.n ?? 0,
-    admins: staffCount
-  });
-});
-staff.get("/cases", requireStaff("cases.read"), async (c) => {
-  const status = c.req.query("status");
-  const rows = await q(`SELECT * FROM cases WHERE ($1::text IS NULL OR status = $1) ORDER BY
-     CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END, created_at DESC LIMIT 200`, [status ?? null]);
-  return c.json({ cases: rows });
-});
-staff.get("/cases/:id", requireStaff("cases.read"), async (c) => {
-  const row = await one("SELECT * FROM cases WHERE id = $1", [c.req.param("id")]);
-  if (!row)
-    return c.json({ error: "Case not found." }, 404);
-  const notes = await q("SELECT id, author, kind, body, at FROM case_notes WHERE case_id = $1 ORDER BY at ASC", [row.id]);
-  return c.json({ case: row, notes });
-});
-staff.post("/cases", requireStaff("cases.write"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const title = str(body.title, 200);
-  const severity = ["low", "medium", "high", "critical"].includes(String(body.severity)) ? body.severity : "medium";
-  if (!title)
-    return c.json({ error: "A title is required." }, 400);
-  const id = await openCase({
-    kind: str(body.kind, 40) ?? "manual",
-    severity,
-    subject: addr(body.subject),
-    title,
-    summary: optStr(body.summary, 2000),
-    by: c.get("user").address
-  });
-  return c.json({ id }, 201);
-});
-staff.post("/cases/:id/notes", requireStaff("cases.write"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const text = str(body.body, 3000);
-  const kind = ["note", "finding", "decision", "escalation"].includes(String(body.kind)) ? String(body.kind) : "note";
-  if (!text)
-    return c.json({ error: "Write something first." }, 400);
-  const actor = c.get("user").address;
-  await exec("INSERT INTO case_notes (case_id, author, kind, body, at) VALUES ($1, $2, $3, $4, $5)", [c.req.param("id"), actor, kind, text, Date.now()]);
-  await exec("UPDATE cases SET updated_at = $2 WHERE id = $1", [c.req.param("id"), Date.now()]);
-  await audit({ actor, action: `case.${kind}`, target: c.req.param("id") });
-  return c.json({ ok: true }, 201);
-});
-staff.patch("/cases/:id", requireStaff("cases.write"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const actor = c.get("user").address;
-  const status = ["open", "investigating", "escalated", "closed"].includes(String(body.status)) ? String(body.status) : null;
-  const resolution = optStr(body.resolution, 2000);
-  if (status === "closed" && resolution.length < 10)
-    return c.json({ error: "Record the decision before closing a case." }, 400);
-  await exec(`UPDATE cases SET status = COALESCE($2, status), assignee = COALESCE($3, assignee), resolution = CASE WHEN $4 <> '' THEN $4 ELSE resolution END,
-       updated_at = $5, closed_at = CASE WHEN $2 = 'closed' THEN $5 ELSE closed_at END WHERE id = $1`, [c.req.param("id"), status, addr(body.assignee), resolution, Date.now()]);
-  await audit({ actor, action: "case.update", target: c.req.param("id"), details: { status } });
-  return c.json({ ok: true });
-});
-staff.get("/events", requireStaff("events.read"), async (c) => {
-  const rows = await q(`SELECT id, at, address, kind, severity, details FROM security_events
-     WHERE ($1::text IS NULL OR kind = $1) AND ($2::text IS NULL OR severity = $2) AND ($3::text IS NULL OR address = $3)
-     ORDER BY at DESC LIMIT 200`, [c.req.query("kind") ?? null, c.req.query("severity") ?? null, addr(c.req.query("address")) ?? null]);
-  return c.json({ events: rows.map((e) => ({ ...e, at: Number(e.at) })) });
-});
-staff.get("/users/:address", requireStaff("users.read"), async (c) => {
-  const address = addr(c.req.param("address"));
-  if (!address)
-    return c.json({ error: "Invalid address." }, 400);
-  const u = await one("SELECT * FROM users WHERE address = $1", [address]);
-  if (!u)
-    return c.json({ error: "User not found." }, 404);
-  await audit({ actor: c.get("user").address, action: "user.view", target: address });
-  const [restrictions, risk, counts, level] = await Promise.all([
-    q("SELECT * FROM restrictions WHERE address = $1 ORDER BY created_at DESC LIMIT 20", [address]),
-    q("SELECT at, action, score, decision, reasons FROM risk_assessments WHERE address = $1 ORDER BY at DESC LIMIT 20", [address]),
-    one(`SELECT (SELECT COUNT(*)::int FROM listings WHERE seller = $1) AS listings,
-              (SELECT COUNT(*)::int FROM orders WHERE buyer = $1 OR seller = $1) AS orders,
-              (SELECT COUNT(*)::int FROM user_devices WHERE address = $1) AS devices`, [address]),
-    levelFor(address, u.method)
-  ]);
-  return c.json({
-    user: { address, method: u.method, shopName: u.shop_name, countryCode: u.country_code, createdAt: Number(u.created_at), isDemo: u.is_demo === 1, level },
-    counts,
-    restrictions,
-    risk
-  });
-});
-staff.get("/restrictions", requireStaff("cases.read"), async (c) => {
-  const rows = await q(`SELECT * FROM restrictions WHERE lifted_at IS NULL AND (expires_at IS NULL OR expires_at > $1) ORDER BY created_at DESC LIMIT 200`, [Date.now()]);
-  return c.json({ restrictions: rows });
-});
-staff.post("/restrictions", requireStaff("restrictions.write"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const actor = c.get("user").address;
-  const address = addr(body.address);
-  const scope = ["sell", "buy", "all"].includes(String(body.scope)) ? body.scope : null;
-  const reason = str(body.reason, 500);
-  if (!address || !scope || !reason || reason.length < 10)
-    return c.json({ error: "Address, scope and a reason of at least 10 characters are required." }, 400);
-  if (body.indefinite === true) {
-    const id2 = await createRequest("restriction.indefinite", { address, scope, reason, caseId: str(body.caseId, 40) }, reason, actor);
-    return c.json({ requestId: id2, needsApproval: true }, 202);
-  }
-  const days = Math.min(30, Math.max(1, Number(body.days) || 7));
-  const id = await createRestriction({ address, scope, reason, by: actor, days, caseId: str(body.caseId, 40) });
-  return c.json({ id }, 201);
-});
-staff.post("/restrictions/:id/lift", requireStaff("restrictions.write"), async (c) => {
-  const actor = c.get("user").address;
-  const gone = await q("UPDATE restrictions SET lifted_at = $2, lifted_by = $3 WHERE id = $1 AND lifted_at IS NULL RETURNING id", [c.req.param("id"), Date.now(), actor]);
-  if (gone.length === 0)
-    return c.json({ error: "Restriction not found or already lifted." }, 404);
-  await audit({ actor, action: "restriction.lift", target: c.req.param("id") });
-  return c.json({ ok: true });
-});
-staff.get("/appeals", requireStaff("appeals.review"), async (c) => {
-  const rows = await q("SELECT id, address, restriction_id, message, status, created_at FROM appeals ORDER BY (status = 'open') DESC, created_at DESC LIMIT 100");
-  return c.json({ appeals: rows.map((a2) => ({ ...a2, created_at: Number(a2.created_at) })) });
-});
-staff.post("/appeals/:id/resolve", requireStaff("appeals.review"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const actor = c.get("user").address;
-  const note = str(body.note, 1000);
-  if (!note || note.length < 10)
-    return c.json({ error: "Record the reason for your decision." }, 400);
-  const accept = body.accept === true;
-  const a2 = await one("SELECT restriction_id FROM appeals WHERE id = $1 AND status = 'open'", [c.req.param("id")]);
-  if (!a2)
-    return c.json({ error: "Open appeal not found." }, 404);
-  await exec("UPDATE appeals SET status = $2, reviewed_by = $3, decision_note = $4, resolved_at = $5 WHERE id = $1", [c.req.param("id"), accept ? "accepted" : "rejected", actor, note, Date.now()]);
-  if (accept)
-    await exec("UPDATE restrictions SET lifted_at = $2, lifted_by = $3 WHERE id = $1 AND lifted_at IS NULL", [a2.restriction_id, Date.now(), actor]);
-  await audit({ actor, action: accept ? "appeal.accept" : "appeal.reject", target: c.req.param("id") });
-  return c.json({ ok: true });
-});
-staff.get("/incidents", requireStaff("incidents.manage"), async (c) => {
-  const rows = await q("SELECT * FROM incidents ORDER BY created_at DESC LIMIT 100");
-  return c.json({ incidents: rows });
-});
-staff.post("/incidents", requireStaff("incidents.manage"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const title = str(body.title, 200);
-  if (!title)
-    return c.json({ error: "A title is required." }, 400);
-  const severity = ["low", "medium", "high", "critical"].includes(String(body.severity)) ? String(body.severity) : "medium";
-  const id = `INC-${Date.now().toString(36).toUpperCase()}`;
-  await exec("INSERT INTO incidents (id, title, severity, description, created_by, created_at) VALUES ($1, $2, $3, $4, $5, $6)", [id, title, severity, optStr(body.description, 3000), c.get("user").address, Date.now()]);
-  await audit({ actor: c.get("user").address, action: "incident.open", target: id, details: { severity } });
-  return c.json({ id }, 201);
-});
-staff.get("/incidents/:id", requireStaff("incidents.manage"), async (c) => {
-  const row = await one("SELECT * FROM incidents WHERE id = $1", [c.req.param("id")]);
-  if (!row)
-    return c.json({ error: "Incident not found." }, 404);
-  const notes = await q("SELECT id, author, body, at FROM incident_notes WHERE incident_id = $1 ORDER BY at ASC", [c.req.param("id")]);
-  return c.json({ incident: row, notes });
-});
-staff.post("/incidents/:id/notes", requireStaff("incidents.manage"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const text = str(body.body, 3000);
-  if (!text)
-    return c.json({ error: "Write something first." }, 400);
-  await exec("INSERT INTO incident_notes (incident_id, author, body, at) VALUES ($1, $2, $3, $4)", [c.req.param("id"), c.get("user").address, text, Date.now()]);
-  return c.json({ ok: true }, 201);
-});
-staff.patch("/incidents/:id", requireStaff("incidents.manage"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const status = ["open", "investigating", "contained", "resolved"].includes(String(body.status)) ? String(body.status) : null;
-  if (!status)
-    return c.json({ error: "Invalid status." }, 400);
-  await exec("UPDATE incidents SET status = $2, resolved_at = CASE WHEN $2 = $3 THEN $4 ELSE resolved_at END WHERE id = $1", [c.req.param("id"), status, "resolved", Date.now()]);
-  await audit({ actor: c.get("user").address, action: "incident.update", target: c.req.param("id"), details: { status } });
-  return c.json({ ok: true });
-});
-staff.get("/orders", requireStaff("orders.read"), async (c) => {
-  const rows = await q(`SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id WHERE ($1::text IS NULL OR o.status = $1) ORDER BY o.created_at DESC LIMIT 200`, [c.req.query("status") ?? null]);
-  return c.json({ orders: rows.map((o) => ({ ...o, created_at: Number(o.created_at) })) });
-});
-staff.post("/orders/:id/recheck", requireStaff("orders.recheck"), async (c) => {
-  const o = await one("SELECT * FROM orders WHERE id = $1", [c.req.param("id")]);
-  if (!o)
-    return c.json({ error: "Order not found." }, 404);
-  if (!o.tx_hash && o.escrow !== 1)
-    return c.json({ error: "No payment is attached to this order." }, 400);
-  await audit({ actor: c.get("user").address, action: "order.recheck", target: o.id });
-  return c.json(await settleOrder(o, o.tx_hash ?? ""));
-});
-staff.get("/listings/review", requireStaff("listings.review"), async (c) => {
-  const rows = await q(`SELECT l.*, (SELECT COUNT(*)::int FROM reports r WHERE r.listing_id = l.id) AS reports FROM listings l WHERE l.status = 'review' ORDER BY l.created_at DESC LIMIT 100`);
-  return c.json({ listings: rows });
-});
-staff.post("/listings/:id/decision", requireStaff("listings.review"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const note = str(body.note, 500);
-  if (!note || note.length < 5)
-    return c.json({ error: "Add a short reason." }, 400);
-  const next = body.approve === true ? "active" : "removed";
-  const r = await q("UPDATE listings SET status = $2 WHERE id = $1 AND status = 'review' RETURNING id", [c.req.param("id"), next]);
-  if (r.length === 0)
-    return c.json({ error: "Listing is not waiting for review." }, 404);
-  await exec("UPDATE reports SET status = 'reviewed' WHERE listing_id = $1", [c.req.param("id")]);
-  await audit({ actor: c.get("user").address, action: `listing.${next === "active" ? "approve" : "remove"}`, target: c.req.param("id"), details: { note } });
-  return c.json({ ok: true });
-});
-staff.route("/", staffAdmin);
-staff.get("/disputes", requireStaff("disputes.read"), async (c) => {
-  const rows = await q(`SELECT o.*, l.title,
-       (SELECT COUNT(*)::int FROM dispute_notes n WHERE n.order_id = o.id) AS notes,
-       (SELECT outcome FROM dispute_rulings r WHERE r.order_id = o.id AND r.confirmed_at IS NOT NULL) AS ruling
-     FROM orders o JOIN listings l ON l.id = o.listing_id
-     WHERE o.escrow = 1 AND (o.status = 'disputed' OR o.chain_status IN ('4','5') AND o.final_at > $1)
-     ORDER BY o.created_at DESC LIMIT 100`, [Date.now() - 14 * 86400000]);
-  const timeouts2 = await readTimeouts().catch(() => null);
-  return c.json({
-    adminWallet: await readAdmin().catch(() => null),
-    disputeSeconds: timeouts2?.dispute ?? null,
-    disputes: rows.map((o) => ({
-      orderId: o.id,
-      title: o.title,
-      amountUsdc: o.amount_usdc,
-      buyer: o.buyer,
-      seller: o.seller,
-      status: o.status,
-      chainStatus: o.chain_status,
-      notes: o.notes,
-      ruling: o.ruling,
-      createdAt: Number(o.created_at),
-      finalAt: o.final_at ? Number(o.final_at) : null
-    }))
-  });
-});
-staff.get("/disputes/:orderId", requireStaff("disputes.read"), async (c) => {
-  const o = await one("SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id WHERE o.id = $1 AND o.escrow = 1", [c.req.param("orderId")]);
-  if (!o)
-    return c.json({ error: "Order not found." }, 404);
-  await audit({ actor: c.get("user").address, action: "dispute.view", target: o.id });
-  const notes = await q("SELECT id, author, body, created_at FROM dispute_notes WHERE order_id = $1 ORDER BY id ASC", [o.id]);
-  const ruling = await one("SELECT outcome, reason, reason_hash, decided_by, created_at, confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
-  return c.json({
-    order: { id: o.id, title: o.title, amountUsdc: o.amount_usdc, buyer: o.buyer, seller: o.seller, status: o.status, chainStatus: o.chain_status },
-    notes: notes.map((n) => ({ role: n.author === o.buyer ? "buyer" : "seller", body: n.body, at: Number(n.created_at) })),
-    ruling,
-    adminWallet: await readAdmin().catch(() => null)
-  });
-});
-staff.post("/disputes/:orderId/prepare", requireStaff("disputes.rule"), rateLimit("dispute-prepare", 30, 60000), async (c) => {
-  const user = c.get("user");
-  const body = await c.req.json().catch(() => ({}));
-  const outcome = body.outcome === "seller" || body.outcome === "buyer" ? body.outcome : null;
-  const reason = str(body.reason, 2000);
-  if (!outcome)
-    return c.json({ error: "Choose who the money goes to." }, 400);
-  if (!reason || reason.length < 20)
-    return c.json({ error: "Write the reasoning in at least a couple of sentences. The buyer and seller can read it." }, 400);
-  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1", [c.req.param("orderId")]);
-  if (!o || !o.onchain_order_key)
-    return c.json({ error: "Order not found." }, 404);
-  const synced = await syncEscrowOrder(o);
-  if (synced.status !== "disputed")
-    return c.json({ error: "This order is not in dispute." }, 409);
-  const hash3 = rulingHash({ orderId: o.id, outcome, reason, decidedBy: user.address });
-  await exec(`INSERT INTO dispute_rulings (order_id, outcome, reason, reason_hash, decided_by, created_at)
-     VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT (order_id) DO UPDATE SET outcome = EXCLUDED.outcome, reason = EXCLUDED.reason, reason_hash = EXCLUDED.reason_hash,
-       decided_by = EXCLUDED.decided_by, created_at = EXCLUDED.created_at WHERE dispute_rulings.confirmed_at IS NULL`, [o.id, outcome, reason.normalize("NFC").trim(), hash3, user.address, Date.now()]);
-  await audit({ actor: user.address, action: "dispute.ruling_prepared", target: o.id, details: { outcome, reasonHash: hash3 } });
-  return c.json({
-    adminWallet: await readAdmin().catch(() => null),
-    reasonHash: hash3,
-    call: { fn: "resolveDispute", args: [o.onchain_order_key, outcome === "seller" ? "true" : "false", hash3] }
-  });
-});
-staff.post("/disputes/:orderId/confirm", requireStaff("disputes.rule"), rateLimit("dispute-confirm", 30, 60000), async (c) => {
-  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1", [c.req.param("orderId")]);
-  if (!o)
-    return c.json({ error: "Order not found." }, 404);
-  const result = await syncEscrowOrder(o);
-  const ruling = await one("SELECT confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
-  if (ruling?.confirmed_at) {
-    await audit({ actor: c.get("user").address, action: "dispute.ruling_confirmed", target: o.id, details: { status: result.status } });
-  }
-  return c.json({ ...result, confirmed: !!ruling?.confirmed_at });
-});
-staff.get("/reviews", requireStaff("reviews.moderate"), async (c) => {
-  const rows = await q(`SELECT id, seller, rating, body, status, created_at FROM goods_reviews WHERE status IN ('published','hidden') ORDER BY created_at DESC LIMIT 100`);
-  return c.json({ reviews: rows.map((r) => ({ ...r, created_at: Number(r.created_at) })) });
-});
-staff.post("/reviews/:id/hide", requireStaff("reviews.moderate"), async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const reason = str(body.reason, 500);
-  if (!reason || reason.length < 10)
-    return c.json({ error: "Say why, so there is a record." }, 400);
-  const r = await q("UPDATE goods_reviews SET status = 'hidden', hidden_reason = $2 WHERE id = $1 AND status = 'published' RETURNING id", [c.req.param("id"), reason]);
-  if (r.length === 0)
-    return c.json({ error: "Review not found." }, 404);
-  await audit({ actor: c.get("user").address, action: "review.hide", target: c.req.param("id"), details: { reason } });
-  return c.json({ ok: true });
-});
+// server/sec/notifyEmail.ts
+import { createHmac as createHmac3, timingSafeEqual as timingSafeEqual3 } from "node:crypto";
 
 // node_modules/nodemailer/dist/esm/mailer/index.js
 import { EventEmitter } from "node:events";
@@ -59369,18 +57971,18 @@ class SMTPConnection extends EventEmitter2 {
       throw new Error("ret: " + JSON.stringify(ret));
     }
     const envid = (params.envid || params.id || "").toString() || null;
-    let notify2 = params.notify || null;
-    if (notify2) {
-      if (typeof notify2 === "string") {
-        notify2 = notify2.split(",");
+    let notify = params.notify || null;
+    if (notify) {
+      if (typeof notify === "string") {
+        notify = notify.split(",");
       }
-      notify2 = notify2.map((n) => n.trim().toUpperCase());
+      notify = notify.map((n) => n.trim().toUpperCase());
       const validNotify = ["NEVER", "SUCCESS", "FAILURE", "DELAY"];
-      const invalidNotify = notify2.filter((n) => !validNotify.includes(n));
-      if (invalidNotify.length || notify2.length > 1 && notify2.includes("NEVER")) {
-        throw new Error("notify: " + JSON.stringify(notify2.join(",")));
+      const invalidNotify = notify.filter((n) => !validNotify.includes(n));
+      if (invalidNotify.length || notify.length > 1 && notify.includes("NEVER")) {
+        throw new Error("notify: " + JSON.stringify(notify.join(",")));
       }
-      notify2 = notify2.join(",");
+      notify = notify.join(",");
     }
     let orcpt = (params.recipient || params.orcpt || "").toString() || null;
     if (orcpt && orcpt.indexOf(";") < 0) {
@@ -59389,7 +57991,7 @@ class SMTPConnection extends EventEmitter2 {
     return {
       ret,
       envid,
-      notify: notify2,
+      notify,
       orcpt
     };
   }
@@ -62490,6 +61092,28 @@ var nodemailer = {
 };
 var nodemailer_default = nodemailer;
 
+// server/sec/mailer.ts
+var devMode = () => process.env.EMAIL_DEV_MODE === "1" && !process.env.VERCEL;
+var smtpConfigured = () => Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+var mailerReady = () => smtpConfigured() || devMode();
+async function sendMail(m) {
+  if (devMode()) {
+    console.log(`[email-dev] ${m.to} ${m.subject}`);
+    return;
+  }
+  const port = Number(process.env.SMTP_PORT ?? 587);
+  const transport = nodemailer_default.createTransport({
+    host: process.env.SMTP_HOST ?? "smtp.gmail.com",
+    port,
+    secure: port === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    connectionTimeout: 1e4,
+    socketTimeout: 15000
+  });
+  const from16 = process.env.SMTP_FROM ?? process.env.SMTP_USER;
+  await transport.sendMail({ from: `"UBQ Global Marketplace" <${from16}>`, ...m });
+}
+
 // server/sec/emailAuth.ts
 import { createHmac as createHmac2, randomInt, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
 var CODE_TTL_MS = 10 * 60000;
@@ -62530,28 +61154,15 @@ function secret() {
   const k = process.env.APP_ENCRYPTION_KEY;
   return k && /^[0-9a-f]{64}$/i.test(k) ? k : null;
 }
-var devMode = () => process.env.EMAIL_DEV_MODE === "1" && !process.env.VERCEL;
-var smtpConfigured = () => Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
 function emailLoginReady() {
-  return Boolean(circleClient) && secret() !== null && (smtpConfigured() || devMode());
+  return Boolean(circleClient) && secret() !== null && mailerReady();
 }
 async function sendCode(to2, code) {
   if (devMode()) {
     console.log(`[email-dev] ${to2} ${code}`);
     return;
   }
-  const port = Number(process.env.SMTP_PORT ?? 587);
-  const transport = nodemailer_default.createTransport({
-    host: process.env.SMTP_HOST ?? "smtp.gmail.com",
-    port,
-    secure: port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    connectionTimeout: 1e4,
-    socketTimeout: 15000
-  });
-  const from16 = process.env.SMTP_FROM ?? process.env.SMTP_USER;
-  await transport.sendMail({
-    from: `"UBQ Global Marketplace" <${from16}>`,
+  await sendMail({
     to: to2,
     subject: `${code} is your UBQ Global Marketplace sign-in code`,
     text: `Your sign-in code is ${code}
@@ -62640,6 +61251,1594 @@ emailAuth.post("/verify", rateLimit("email-verify", 30, 10 * 60000), async (c) =
   } catch {
     return c.json({ error: "The wallet service is busy. Please try again." }, 502);
   }
+});
+
+// server/sec/notifyEmail.ts
+var DAILY_CAP = 10;
+function maskEmail(email) {
+  const [name2 = "", domain = ""] = email.split("@");
+  return `${name2.slice(0, 1)}***@${domain}`;
+}
+var dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
+function unsubscribeToken(address, secret2) {
+  const sig = createHmac3("sha256", secret2).update(`unsubscribe:${address.toLowerCase()}`).digest("hex").slice(0, 32);
+  return Buffer.from(`${address.toLowerCase()}.${sig}`).toString("base64url");
+}
+function addressFromUnsubscribeToken(token, secret2) {
+  let raw2 = "";
+  try {
+    raw2 = Buffer.from(token, "base64url").toString("utf8");
+  } catch {
+    return null;
+  }
+  const [address, sig] = raw2.split(".");
+  if (!address || !sig || !/^0x[0-9a-f]{40}$/.test(address))
+    return null;
+  const want = unsubscribeToken(address, secret2);
+  const a2 = Buffer.from(token), b2 = Buffer.from(want);
+  return a2.length === b2.length && timingSafeEqual3(a2, b2) ? address : null;
+}
+var secret2 = () => {
+  const k = process.env.APP_ENCRYPTION_KEY;
+  return k && /^[0-9a-f]{64}$/i.test(k) ? k : null;
+};
+var siteUrl = () => (process.env.PUBLIC_SITE_URL ?? "https://ubq-global-marketplace.vercel.app").replace(/\/$/, "");
+var emailAlertsAvailable = () => encryptionConfigured() && secret2() !== null && mailerReady();
+async function emailNotification(address, title, body) {
+  try {
+    const key = secret2();
+    if (!key || !mailerReady())
+      return;
+    const row = await one("SELECT * FROM notification_emails WHERE address = $1 AND verified = 1 AND enabled = 1", [address.toLowerCase()]);
+    if (!row)
+      return;
+    const day = dayKey(Date.now());
+    const slot = await one(`UPDATE notification_emails
+         SET sends_day = $2, sends_count = CASE WHEN sends_day = $2 THEN sends_count + 1 ELSE 1 END
+       WHERE address = $1 AND (sends_day IS DISTINCT FROM $2 OR sends_count < $3)
+       RETURNING sends_count`, [address.toLowerCase(), day, DAILY_CAP]);
+    if (!slot)
+      return;
+    const to2 = decryptSecret(row.email_enc);
+    const link = `${siteUrl()}/`;
+    const unsub = `${siteUrl()}/api/unsubscribe?t=${unsubscribeToken(address, key)}`;
+    await Promise.race([
+      sendMail({
+        to: to2,
+        subject: title,
+        text: `${body}
+
+Open the marketplace: ${link}
+
+You get this because you turned on order emails. Stop them: ${unsub}
+`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:460px;margin:auto;padding:24px;color:#14233f">
+          <h2 style="margin:0 0 12px">${escapeHtml(title)}</h2>
+          <p style="margin:0 0 16px">${escapeHtml(body)}</p>
+          <p style="margin:0 0 20px"><a href="${link}" style="background:#14233f;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none">Open the marketplace</a></p>
+          <p style="color:#5a6b86;font-size:12px;margin:0">You get this because you turned on order emails. <a href="${unsub}">Stop these emails</a>.</p></div>`
+      }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("mail timeout")), 6000))
+    ]);
+  } catch {}
+}
+var escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var notifyEmail = new Hono3;
+notifyEmail.use("*", requireAuth);
+notifyEmail.get("/", async (c) => {
+  const user = c.get("user");
+  const row = await one("SELECT * FROM notification_emails WHERE address = $1", [user.address]);
+  let masked = null;
+  if (row) {
+    try {
+      masked = maskEmail(decryptSecret(row.email_enc));
+    } catch {
+      masked = null;
+    }
+  }
+  return c.json({
+    available: emailAlertsAvailable(),
+    enabled: !!row && row.verified === 1 && row.enabled === 1,
+    pending: !!row && row.verified === 0,
+    masked,
+    dailyCap: DAILY_CAP
+  });
+});
+notifyEmail.post("/request", rateLimit("notify-email-request", 6, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const key = secret2();
+  if (!emailAlertsAvailable() || !key)
+    return c.json({ error: "Email alerts are not available right now." }, 503);
+  const body = await c.req.json().catch(() => ({}));
+  const email = normalizeEmail(body.email);
+  if (!email)
+    return c.json({ error: "Enter a valid email address." }, 400);
+  const now = Date.now();
+  const existing = await one("SELECT * FROM notification_emails WHERE address = $1", [user.address]);
+  if (existing?.last_code_at && now - existing.last_code_at < RESEND_GAP_MS) {
+    return c.json({ error: "Please wait a moment before asking for another code." }, 429);
+  }
+  const code = makeCode();
+  await exec(`INSERT INTO notification_emails (address, email_enc, email_hash, verified, enabled, code_hash, code_expires, attempts, last_code_at, created_at)
+     VALUES ($1, $2, $3, 0, 0, $4, $5, 0, $6, $6)
+     ON CONFLICT (address) DO UPDATE SET email_enc = EXCLUDED.email_enc, email_hash = EXCLUDED.email_hash,
+       verified = 0, enabled = 0, code_hash = EXCLUDED.code_hash, code_expires = EXCLUDED.code_expires,
+       attempts = 0, last_code_at = EXCLUDED.last_code_at`, [user.address, encryptSecret(email), emailHash(email, key), codeHash(code, email, key), now + CODE_TTL_MS, now]);
+  try {
+    if (devMode())
+      console.log(`[email-dev] ${email} ${code}`);
+    else {
+      await sendMail({
+        to: email,
+        subject: `${code} confirms your order emails`,
+        text: `Your confirmation code is ${code}
+
+It expires in 10 minutes. If you did not ask for it, ignore this email.
+`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:420px;margin:auto;padding:24px;color:#14233f">
+          <h2 style="margin:0 0 12px">UBQ Global Marketplace</h2><p style="margin:0 0 8px">Your confirmation code is</p>
+          <p style="font-size:32px;letter-spacing:6px;font-weight:700;margin:0 0 16px">${code}</p>
+          <p style="color:#5a6b86;font-size:13px;margin:0">It expires in 10 minutes.</p></div>`
+      });
+    }
+  } catch {
+    return c.json({ error: "We could not send the email. Please try again." }, 502);
+  }
+  return c.json({ ok: true });
+});
+notifyEmail.post("/verify", rateLimit("notify-email-verify", 20, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const key = secret2();
+  if (!key)
+    return c.json({ error: "Email alerts are not available right now." }, 503);
+  const body = await c.req.json().catch(() => ({}));
+  const code = typeof body.code === "string" ? body.code.trim() : "";
+  if (!/^\d{6}$/.test(code))
+    return c.json({ error: "Enter the 6-digit code." }, 400);
+  const row = await one("SELECT * FROM notification_emails WHERE address = $1 AND verified = 0", [user.address]);
+  if (!row || !row.code_hash || !row.code_expires)
+    return c.json({ error: "Ask for a new code first." }, 400);
+  const email = decryptSecret(row.email_enc);
+  const result = checkCode({ code_hash: row.code_hash, expires_at: row.code_expires, attempts: row.attempts }, code, email, key, Date.now());
+  if (result === "expired")
+    return c.json({ error: "That code has expired. Ask for a new one." }, 400);
+  if (result === "locked")
+    return c.json({ error: "Too many wrong tries. Ask for a new code." }, 429);
+  if (result === "wrong") {
+    await exec("UPDATE notification_emails SET attempts = attempts + 1 WHERE address = $1", [user.address]);
+    return c.json({ error: `That code is not right. ${Math.max(0, MAX_ATTEMPTS - row.attempts - 1)} tries left.` }, 400);
+  }
+  await exec("UPDATE notification_emails SET verified = 1, enabled = 1, code_hash = NULL, code_expires = NULL, attempts = 0 WHERE address = $1", [user.address]);
+  await audit({ actor: user.address, action: "notify_email.enabled", target: user.address });
+  return c.json({ ok: true, masked: maskEmail(email) });
+});
+notifyEmail.delete("/", async (c) => {
+  const user = c.get("user");
+  await exec("DELETE FROM notification_emails WHERE address = $1", [user.address]);
+  await audit({ actor: user.address, action: "notify_email.removed", target: user.address });
+  return c.json({ ok: true });
+});
+var unsubscribe = new Hono3;
+unsubscribe.get("/", async (c) => {
+  const key = secret2();
+  const address = key ? addressFromUnsubscribeToken(c.req.query("t") ?? "", key) : null;
+  let message = "This link is not valid.";
+  if (address) {
+    await exec("UPDATE notification_emails SET enabled = 0 WHERE address = $1", [address]);
+    message = "Done. You will not get order emails any more. You can turn them back on in the Security page.";
+  }
+  return c.html(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order emails</title>
+    <body style="font-family:Arial,sans-serif;background:#f4f6fa;color:#14233f;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0">
+    <div style="background:#fff;padding:28px;border-radius:16px;max-width:380px;margin:16px;text-align:center">
+    <h2 style="margin:0 0 10px">UBQ Global Marketplace</h2><p style="margin:0 0 16px">${message}</p><a href="/" style="color:#14233f">Back to the marketplace</a></div></body>`);
+});
+
+// server/sec/notify.ts
+async function notify(n) {
+  try {
+    const inserted = await q(`INSERT INTO notifications (address, kind, title, body, ref, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING RETURNING id`, [n.address.toLowerCase(), n.kind, n.title.slice(0, 120), n.body.slice(0, 400), n.ref ?? null, Date.now()]);
+    if (inserted.length > 0)
+      await emailNotification(n.address, n.title.slice(0, 120), n.body.slice(0, 400));
+  } catch {}
+}
+var notifications = new Hono3;
+notifications.use("*", requireAuth);
+notifications.get("/", async (c) => {
+  const user = c.get("user");
+  const items = await q("SELECT id, kind, title, body, created_at, read_at FROM notifications WHERE address = $1 ORDER BY created_at DESC LIMIT 25", [user.address]);
+  const unread = items.filter((i) => i.read_at === null).length;
+  return c.json({
+    unread,
+    items: items.map((i) => ({ id: String(i.id), kind: i.kind, title: i.title, body: i.body, at: i.created_at, read: i.read_at !== null }))
+  });
+});
+notifications.post("/read", async (c) => {
+  const user = c.get("user");
+  await exec("UPDATE notifications SET read_at = $2 WHERE address = $1 AND read_at IS NULL", [user.address, Date.now()]);
+  return c.json({ ok: true });
+});
+
+// server/sec/escrow.ts
+function mapChainStatus(chain2) {
+  switch (chain2) {
+    case ORDER_STATUS.Funded:
+      return { status: "escrowed", label: "Held in escrow" };
+    case ORDER_STATUS.Disputed:
+      return { status: "disputed", label: "In dispute" };
+    case ORDER_STATUS.Released:
+      return { status: "verified", label: "Delivery confirmed, seller paid" };
+    case ORDER_STATUS.AutoReleased:
+      return { status: "verified", label: "Seller collected after the waiting period" };
+    case ORDER_STATUS.ResolvedToSeller:
+      return { status: "verified", label: "Dispute ruled for the seller" };
+    case ORDER_STATUS.ResolvedToBuyer:
+      return { status: "refunded", label: "Dispute ruled for the buyer, refunded" };
+    case ORDER_STATUS.Refunded:
+      return { status: "refunded", label: "Refunded by the seller" };
+    case ORDER_STATUS.ReclaimedAfterDisputeTimeout:
+      return { status: "refunded", label: "Buyer reclaimed the money after the dispute window" };
+    default:
+      return null;
+  }
+}
+async function syncEscrowOrder(order2, txHash) {
+  if (!marketplace.enabled || !order2.onchain_order_key)
+    return { status: order2.status, note: "Escrow is not available." };
+  const chain2 = await readOrder(order2.onchain_order_key);
+  if (!chain2 || chain2.status === ORDER_STATUS.None) {
+    return { status: order2.status, note: "We cannot see this payment on the network yet. If you already approved it, wait a moment and check again." };
+  }
+  const mapped = mapChainStatus(chain2.status);
+  if (!mapped)
+    return { status: order2.status, note: "Unknown order state." };
+  const expectedUnits = parseUnits2(order2.amount_usdc, marketplace.usdcDecimals);
+  const wrongParty = chain2.buyer !== order2.buyer || chain2.seller !== order2.seller;
+  const wrongTerms = chain2.listingHash.toLowerCase() !== (order2.content_hash ?? "").toLowerCase() || chain2.amount !== expectedUnits;
+  if (wrongParty) {
+    return { status: order2.status, note: "This onchain order does not belong to this purchase." };
+  }
+  const changed = order2.status !== mapped.status;
+  await exec(`UPDATE orders SET status = $2, chain_status = $3, funded_at = $4, final_at = $5, verify_note = $6,
+       tx_hash = COALESCE($7, tx_hash), verified_at = CASE WHEN $2 = 'verified' THEN COALESCE(verified_at, $8) ELSE verified_at END,
+       disputed_at = $9
+     WHERE id = $1`, [
+    order2.id,
+    mapped.status,
+    String(chain2.status),
+    chain2.fundedAt ? chain2.fundedAt * 1000 : null,
+    chain2.resolvedAt ? chain2.resolvedAt * 1000 : null,
+    mapped.label,
+    txHash ?? null,
+    Date.now(),
+    chain2.disputedAt ? chain2.disputedAt * 1000 : null
+  ]);
+  if (mapped.status === "escrowed" || mapped.status === "disputed") {
+    await exec("UPDATE listings SET status = 'reserved' WHERE id = $1 AND status = 'active'", [order2.listing_id]);
+  } else if (mapped.status === "verified") {
+    await exec("UPDATE listings SET status = 'sold' WHERE id = $1 AND status IN ('active','reserved')", [order2.listing_id]);
+  } else {
+    await exec(`UPDATE listings SET status = 'active' WHERE id = $1 AND status = 'reserved' AND NOT EXISTS (
+         SELECT 1 FROM orders WHERE listing_id = $1 AND id <> $2 AND status IN ('verified','escrowed','disputed','unverified'))`, [order2.listing_id, order2.id]);
+  }
+  if (changed) {
+    await audit({ actor: "system", action: `escrow.${mapped.status}`, target: order2.id, details: { chainStatus: chain2.status, txHash: txHash ?? null } });
+  }
+  if (changed)
+    await notifyTransition(order2, mapped.status);
+  if (changed && mapped.status === "disputed") {
+    await openCase({
+      kind: "dispute",
+      severity: "medium",
+      subject: order2.buyer,
+      title: `Dispute on order ${order2.id.slice(0, 8)}`,
+      summary: "A buyer or seller opened a dispute. The money stays in escrow until it is ruled on or the dispute window ends.",
+      by: "system"
+    });
+  }
+  if (chain2.status === ORDER_STATUS.ResolvedToSeller || chain2.status === ORDER_STATUS.ResolvedToBuyer) {
+    await exec(`UPDATE dispute_rulings SET confirmed_at = $2 WHERE order_id = $1 AND confirmed_at IS NULL AND lower(reason_hash) = $3`, [order2.id, Date.now(), chain2.reasonHash.toLowerCase()]);
+  }
+  if (wrongTerms && changed) {
+    await recordEvent({ address: order2.buyer, kind: "payment_mismatch", severity: "high", details: { orderId: order2.id } });
+    await openCase({
+      kind: "payment_anomaly",
+      severity: "high",
+      subject: order2.buyer,
+      title: `Escrow amount or listing differs from order ${order2.id.slice(0, 8)}`,
+      summary: "The funds are held by the contract. The amount or listing fingerprint onchain is not what the order expected.",
+      by: "system"
+    });
+  }
+  return { status: mapped.status, note: mapped.label };
+}
+async function notifyTransition(order2, next) {
+  const l = await one("SELECT title FROM listings WHERE id = $1", [order2.listing_id]);
+  const item = l?.title ?? "an item";
+  const ref = `${order2.id}:${next}`;
+  const wasDisputed = order2.status === "disputed";
+  if (next === "escrowed") {
+    await notify({ address: order2.seller, kind: "order_paid", ref, title: "New order paid", body: `A buyer paid for "${item}". The money is held safely until delivery is confirmed.` });
+    await notify({ address: order2.buyer, kind: "order_held", ref, title: "Payment held safely", body: `Your payment for "${item}" is held in escrow. Confirm delivery when it arrives.` });
+  } else if (next === "disputed") {
+    const body = `A dispute was opened on "${item}". The money stays in escrow. Add your side of the story in My Shop, Orders.`;
+    await notify({ address: order2.seller, kind: "dispute_opened", ref, title: "Dispute opened", body });
+    await notify({ address: order2.buyer, kind: "dispute_opened", ref, title: "Dispute opened", body });
+  } else if (next === "verified") {
+    const body = wasDisputed ? `The dispute on "${item}" was ruled for the seller.` : `Delivery of "${item}" is confirmed.`;
+    await notify({ address: order2.seller, kind: "payment_released", ref, title: "Money released to you", body: `${body} Withdraw your earnings in My Shop.` });
+    await notify({ address: order2.buyer, kind: "order_complete", ref, title: "Order complete", body: `${body} You can now leave a review.` });
+  } else if (next === "refunded") {
+    const body = wasDisputed ? `The dispute on "${item}" was ruled for the buyer.` : `The order for "${item}" was refunded.`;
+    await notify({ address: order2.buyer, kind: "refund_ready", ref, title: "Refund ready to withdraw", body: `${body} Withdraw it in My Shop.` });
+    await notify({ address: order2.seller, kind: "order_refunded", ref, title: "Order refunded", body });
+  }
+}
+
+// server/sec/chainRoutes.ts
+var chainApi = new Hono3;
+var fingerprintOf = (l) => ({
+  id: l.id,
+  seller: l.seller,
+  title: l.title,
+  description: l.description,
+  priceUsdc: l.price_usdc,
+  category: l.category,
+  location: l.location,
+  countryCode: l.country_code,
+  imageUrl: l.image_url
+});
+chainApi.get("/marketplace", async (c) => {
+  const timeouts2 = marketplace.enabled ? await readTimeouts().catch(() => null) : null;
+  return c.json({
+    enabled: marketplace.enabled,
+    address: marketplace.address || null,
+    chainId: marketplace.chainId,
+    explorerBase: marketplace.explorerBase,
+    releaseTimeoutSeconds: timeouts2?.release ?? null,
+    disputeTimeoutSeconds: timeouts2?.dispute ?? null
+  });
+});
+chainApi.get("/claimable", requireAuth, rateLimit("claimable", 60, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ enabled: false, claimableUsdc: "0" });
+  try {
+    return c.json({ enabled: true, claimableUsdc: await readClaimable(c.get("user").address) });
+  } catch {
+    return c.json({ enabled: true, unavailable: true, claimableUsdc: "0" });
+  }
+});
+chainApi.get("/seller/:address", rateLimit("seller-read", 120, 60000), async (c) => {
+  const a2 = addr(c.req.param("address"));
+  if (!a2)
+    return c.json({ error: "Invalid address." }, 400);
+  if (!marketplace.enabled)
+    return c.json({ enabled: false });
+  try {
+    const seller = await readSeller(a2);
+    return c.json({ enabled: true, seller });
+  } catch {
+    return c.json({ enabled: true, unavailable: true });
+  }
+});
+async function ownListing(c) {
+  const user = c.get("user");
+  return one(`SELECT * FROM listings WHERE id = $1 AND seller = $2 AND status IN ('active','review')`, [c.req.param("id"), user.address]);
+}
+chainApi.post("/listings/:id/prepare", requireAuth, rateLimit("anchor-prepare", 40, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
+  const listing = await ownListing(c);
+  if (!listing)
+    return c.json({ error: "Listing not found." }, 404);
+  const user = c.get("user");
+  const localId = listingLocalId(listing.id);
+  const contentHash = listingContentHash(fingerprintOf(listing));
+  let registered = false;
+  let alreadyAt = 0;
+  try {
+    registered = (await readSeller(user.address))?.registered ?? false;
+    alreadyAt = registered ? await anchoredAt(user.address, localId, contentHash) : 0;
+  } catch {
+    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
+  }
+  const calls = [];
+  if (!registered) {
+    calls.push({ fn: "registerSeller", args: [sellerProfileHash(user.address, user.shop_name || user.display_name || "", user.shop_bio || "")] });
+  }
+  if (!alreadyAt) {
+    calls.push({ fn: "anchorListing", args: [localId, contentHash, priceToUnits(listing.price_usdc, marketplace.usdcDecimals).toString()] });
+  }
+  return c.json({ contract: marketplace.address, chainId: marketplace.chainId, localId, contentHash, registered, alreadyAnchored: alreadyAt > 0, calls });
+});
+chainApi.post("/listings/:id/confirm", requireAuth, rateLimit("anchor-confirm", 40, 60000), async (c) => {
+  if (!marketplace.enabled)
+    return c.json({ error: "Onchain proofs are not available on this network." }, 503);
+  const listing = await ownListing(c);
+  if (!listing)
+    return c.json({ error: "Listing not found." }, 404);
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const tx = typeof body.txHash === "string" && /^0x[0-9a-fA-F]{64}$/.test(body.txHash) ? body.txHash.toLowerCase() : null;
+  const localId = listingLocalId(listing.id);
+  const contentHash = listingContentHash(fingerprintOf(listing));
+  let at = 0;
+  let price = 0n;
+  try {
+    at = await anchoredAt(user.address, localId, contentHash);
+    if (at > 0)
+      price = await anchoredPriceUnits(user.address, localId, contentHash);
+  } catch {
+    return c.json({ error: "The network is busy. Please try again in a moment." }, 502);
+  }
+  if (at === 0)
+    return c.json({ pending: true, message: "The network has not confirmed your proof yet. Try again in a few seconds." }, 202);
+  await exec(`UPDATE listings SET onchain_key = $1, onchain_hash = $2, onchain_price = $3, anchored_at = $4, anchor_tx = COALESCE($5, anchor_tx) WHERE id = $6 AND seller = $7`, [localId, contentHash, price.toString(), at * 1000, tx, listing.id, user.address]);
+  clearSellerCache(user.address);
+  await audit({ actor: user.address, action: "listing.anchored", target: listing.id, details: { hash: contentHash } }).catch(() => {
+    return;
+  });
+  return c.json({ ok: true, anchoredAt: at * 1000 });
+});
+chainApi.get("/reviews/:seller", rateLimit("reviews-read", 120, 60000), async (c) => {
+  const a2 = addr(c.req.param("seller"));
+  if (!a2)
+    return c.json({ error: "Invalid address." }, 400);
+  const rows = await q(`SELECT id, rating, body, created_at, review_hash, anchor_tx FROM goods_reviews WHERE seller = $1 AND status = 'published' ORDER BY created_at DESC LIMIT 20`, [a2]);
+  return c.json({
+    reviews: rows.map((r) => ({ id: r.id, rating: r.rating, body: r.body, at: Number(r.created_at), reviewHash: r.review_hash, tx: r.anchor_tx }))
+  });
+});
+chainApi.get("/reviews/:id/verify", rateLimit("reviews-verify", 60, 60000), async (c) => {
+  const r = await one(`SELECT order_id, seller, buyer, rating, body, review_hash FROM goods_reviews WHERE id = $1 AND status = 'published'`, [c.req.param("id")]);
+  if (!r)
+    return c.json({ error: "Review not found." }, 404);
+  const order2 = await one("SELECT onchain_order_key FROM orders WHERE id = $1", [r.order_id]);
+  const canonical = canonicalReview({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body });
+  const recomputed = reviewHash({ orderId: r.order_id, seller: r.seller, buyer: r.buyer, rating: r.rating, body: r.body });
+  const chain2 = order2?.onchain_order_key ? await readOrder(order2.onchain_order_key).catch(() => null) : null;
+  return c.json({
+    canonical,
+    recomputedHash: recomputed,
+    onchainHash: chain2?.reviewHash ?? null,
+    matches: !!chain2 && chain2.reviewHash.toLowerCase() === recomputed.toLowerCase()
+  });
+});
+
+// server/sec/payments.ts
+var TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+var TRANSFER_SELECTOR = "0xa9059cbb";
+var topicToAddress = (t) => t ? `0x${t.slice(-40)}`.toLowerCase() : "";
+function hasTransfer(logs, usdc2, from16, to2, min) {
+  return logs.some((l) => l.address.toLowerCase() === usdc2.toLowerCase() && l.topics[0]?.toLowerCase() === TRANSFER_TOPIC && topicToAddress(l.topics[1]) === from16.toLowerCase() && topicToAddress(l.topics[2]) === to2.toLowerCase() && BigInt(l.data || "0x0") >= min);
+}
+function matchesTransferInput(input, to2, min) {
+  if (!input.toLowerCase().startsWith(TRANSFER_SELECTOR) || input.length < 10 + 128)
+    return false;
+  const dest = `0x${input.slice(10 + 24, 10 + 64)}`.toLowerCase();
+  return dest === to2.toLowerCase() && BigInt(`0x${input.slice(10 + 64, 10 + 128)}`) >= min;
+}
+async function verifyUsdcPayment(p2) {
+  const usdc2 = getUsdc(p2.chainId);
+  const chain2 = requireChain(p2.chainId);
+  const rpc2 = chain2.rpcUrls[0];
+  if (!usdc2 || !rpc2)
+    return { status: "pending", note: "Payment verification is not available on this network yet." };
+  const min = parseUnits2(p2.amountUsdc, usdc2.decimals);
+  const client4 = createPublicClient({ transport: http(rpc2, { timeout: 8000 }) });
+  const hash3 = p2.txHash;
+  let receipt;
+  try {
+    receipt = await client4.getTransactionReceipt({ hash: hash3 });
+  } catch {
+    return { status: "pending", note: "The network has not confirmed this transaction yet." };
+  }
+  if (receipt.status !== "success")
+    return { status: "failed", note: "The transaction failed on the network." };
+  if (hasTransfer(receipt.logs, usdc2.address, p2.from, p2.to, min)) {
+    return { status: "verified", note: "USDC transfer confirmed on-chain." };
+  }
+  try {
+    const tx = await client4.getTransaction({ hash: hash3 });
+    if (tx.to?.toLowerCase() === usdc2.address.toLowerCase() && tx.from.toLowerCase() === p2.from.toLowerCase() && matchesTransferInput(tx.input, p2.to, min)) {
+      return { status: "verified", note: "USDC transfer confirmed on-chain." };
+    }
+  } catch {}
+  return { status: "failed", note: "The transaction does not pay the expected amount to the seller." };
+}
+
+// server/sec/payRoutes.ts
+var payments = new Hono3;
+payments.use("*", requireAuth);
+var TX = /^0x[0-9a-fA-F]{64}$/;
+function escrowMode() {
+  const v2 = (process.env.ESCROW_MODE ?? "optional").toLowerCase();
+  return v2 === "off" || v2 === "required" ? v2 : "optional";
+}
+var PENDING_TTL_MS = 30 * 60000;
+payments.post("/precheck", rateLimit("precheck", 30, 60000), async (c) => {
+  const user = c.get("user");
+  const session = c.get("session");
+  const body = await c.req.json().catch(() => ({}));
+  const listingId = str(body.listingId, 80);
+  if (!listingId)
+    return c.json({ error: "listingId is required." }, 400);
+  const l = await one("SELECT * FROM listings WHERE id = $1 AND status = 'active'", [listingId]);
+  if (!l)
+    return c.json({ error: "Listing not found." }, 404);
+  if (l.seller === user.address)
+    return c.json({ error: "You cannot buy your own listing." }, 400);
+  const seller = await one("SELECT * FROM users WHERE address = $1", [l.seller]);
+  if (!seller || seller.is_demo === 1) {
+    return c.json({ error: "This is a demo listing and cannot be bought. Sign in with a second account to test a real purchase." }, 400);
+  }
+  const restricted = await activeRestriction(user.address, "buy");
+  if (restricted) {
+    return c.json({ decision: "blocked", error: "Purchases on your account are temporarily paused. You can appeal from the Security page.", restrictionId: restricted.id }, 403);
+  }
+  if (await activeRestriction(seller.address, "sell")) {
+    return c.json({ error: "This seller is temporarily unavailable." }, 409);
+  }
+  const open = await one("SELECT * FROM orders WHERE buyer = $1 AND listing_id = $2 AND status IN ('pending_payment','escrow_pending') AND expires_at > $3 AND amount_usdc = $4 ORDER BY created_at DESC LIMIT 1", [user.address, l.id, Date.now(), l.price_usdc]);
+  if (open && open.escrow === 1 && open.content_hash === l.onchain_hash) {
+    return c.json({
+      mode: "escrow",
+      orderId: open.id,
+      decision: "allow",
+      amountUsdc: l.price_usdc,
+      chainId: DEFAULT_CHAIN_ID,
+      reused: true,
+      escrow: { contract: marketplace.address, orderIdHex: open.onchain_order_id, seller: l.seller, localId: l.onchain_key, contentHash: l.onchain_hash }
+    });
+  }
+  if (open && open.escrow !== 1) {
+    return c.json({ orderId: open.id, payTo: l.seller, amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, decision: "allow", reused: true });
+  }
+  const level = await levelFor(user.address, user.method);
+  const ev = await evaluate({
+    action: "order",
+    address: user.address,
+    level,
+    amountUsdc: Number(l.price_usdc),
+    newDevice: await isFreshDevice(user.address, session.deviceHash),
+    deviceHash: session.deviceHash,
+    sellerAddress: l.seller
+  });
+  if (ev.decision === "review") {
+    return c.json({ decision: "review", error: "This payment needs a quick manual review before it can go ahead. We opened a case and will be in touch. You can appeal from the Security page.", caseId: ev.caseId }, 403);
+  }
+  if (ev.overLimit) {
+    return c.json({
+      decision: "limit",
+      error: `This amount is above the ${ev.overLimit.kind === "single" ? "per-payment" : "daily"} limit of ${ev.overLimit.limit} USDC for your verification level. Higher limits need identity verification, which is not switched on yet.`
+    }, 403);
+  }
+  if (ev.decision === "blocked") {
+    return c.json({ decision: "blocked", error: "We could not approve this payment automatically. Please try again later or contact support." }, 403);
+  }
+  const fresh = session.createdAt > Date.now() - 10 * 60000 || session.elevatedUntil > Date.now();
+  if (ev.decision === "step_up" && !fresh) {
+    return c.json({ decision: "step_up", error: "For your safety, please sign in again to confirm this payment." }, 409);
+  }
+  const mode = escrowMode();
+  const proofCurrent = marketplace.enabled && !!l.onchain_hash && listingContentHash(fingerprintOf(l)) === l.onchain_hash;
+  if (mode === "required" && !proofCurrent) {
+    return c.json({ error: "This seller has not added an up-to-date onchain proof yet, so it cannot be bought safely." }, 409);
+  }
+  if (mode !== "off" && proofCurrent) {
+    const orderUuid = randomUUID2();
+    const onchainId = orderIdHex(orderUuid);
+    const key = orderKeyOf(user.address, l.seller, onchainId);
+    await exec(`INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at, escrow, onchain_order_id, onchain_order_key, content_hash)
+       VALUES ($1, $2, $3, $4, $5, 'escrow_pending', $6, $7, $8, 1, $9, $10, $11)`, [orderUuid, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS, onchainId, key, l.onchain_hash]);
+    return c.json({
+      mode: "escrow",
+      orderId: orderUuid,
+      decision: "allow",
+      amountUsdc: l.price_usdc,
+      chainId: DEFAULT_CHAIN_ID,
+      escrow: {
+        contract: marketplace.address,
+        orderIdHex: onchainId,
+        seller: l.seller,
+        localId: l.onchain_key,
+        contentHash: l.onchain_hash
+      }
+    });
+  }
+  const orderId = randomUUID2();
+  await exec(`INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at)
+     VALUES ($1, $2, $3, $4, $5, 'pending_payment', $6, $7, $8)`, [orderId, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS]);
+  return c.json({ orderId, payTo: l.seller, amountUsdc: l.price_usdc, chainId: DEFAULT_CHAIN_ID, decision: "allow" });
+});
+async function settleOrder(order2, txHash) {
+  if (order2.escrow === 1)
+    return syncEscrowOrder(order2, txHash);
+  if (order2.status === "verified")
+    return { status: "verified", note: order2.verify_note ?? "Payment verified." };
+  const dup = await one("SELECT id FROM orders WHERE tx_hash = $1 AND status = 'verified' AND id <> $2", [txHash, order2.id]);
+  if (dup) {
+    await recordEvent({ address: order2.buyer, kind: "duplicate_payment", severity: "high", details: { orderId: order2.id, otherOrder: dup.id } });
+    return { status: "failed", note: "This transaction was already used for another order." };
+  }
+  const result = await verifyUsdcPayment({
+    chainId: DEFAULT_CHAIN_ID,
+    txHash,
+    from: order2.buyer,
+    to: order2.seller,
+    amountUsdc: order2.amount_usdc
+  });
+  const status = result.status === "verified" ? "verified" : result.status === "failed" ? "failed" : "unverified";
+  try {
+    await exec(`UPDATE orders SET tx_hash = $2, status = $3, verify_note = $4, verified_at = $5 WHERE id = $1 AND status <> 'verified'`, [order2.id, txHash, status, result.note, status === "verified" ? Date.now() : null]);
+  } catch {
+    return { status: "failed", note: "This transaction was already used for another order." };
+  }
+  if (status === "verified") {
+    const other = await one("SELECT id FROM orders WHERE listing_id = $1 AND status = 'verified' AND id <> $2 LIMIT 1", [order2.listing_id, order2.id]);
+    if (other) {
+      await openCase({ kind: "payment_anomaly", severity: "high", subject: order2.seller, title: `Item sold twice: order ${order2.id.slice(0, 8)}`, summary: "Two buyers paid for the same item. The later buyer may need a refund from the seller.", by: "system" });
+    }
+    await exec("UPDATE listings SET status = 'sold' WHERE id = $1 AND status IN ('active','reserved')", [order2.listing_id]);
+  } else if (status === "unverified") {
+    await exec("UPDATE listings SET status = 'reserved' WHERE id = $1 AND status = 'active'", [order2.listing_id]);
+  } else {
+    await exec(`UPDATE listings SET status = 'active' WHERE id = $1 AND status = 'reserved' AND NOT EXISTS (
+         SELECT 1 FROM orders WHERE listing_id = $1 AND id <> $2 AND status IN ('unverified','verified'))`, [order2.listing_id, order2.id]);
+  }
+  if (status === "verified") {
+    await audit({ actor: "system", action: "payment.verified", target: order2.id, details: { txHash, amount: order2.amount_usdc } });
+    await notify({ address: order2.seller, kind: "payment_received", ref: `${order2.id}:paid`, title: "You were paid", body: "A buyer paid for one of your items." });
+  } else if (status === "failed") {
+    await recordEvent({ address: order2.buyer, kind: "payment_mismatch", severity: "high", details: { orderId: order2.id, txHash, note: result.note } });
+    await openCase({ kind: "payment_anomaly", severity: "high", subject: order2.buyer, title: `Payment did not match order ${order2.id.slice(0, 8)}`, summary: result.note, by: "system" });
+  }
+  return { status, note: result.note };
+}
+payments.post("/:id/confirm", rateLimit("confirm", 30, 60000), async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const txHash = typeof body.txHash === "string" && TX.test(body.txHash) ? body.txHash.toLowerCase() : null;
+  const order2 = await one("SELECT * FROM orders WHERE id = $1 AND buyer = $2", [c.req.param("id"), user.address]);
+  if (!order2)
+    return c.json({ error: "Order not found." }, 404);
+  if (order2.escrow === 1)
+    return c.json(await syncEscrowOrder(order2, txHash));
+  if (!txHash)
+    return c.json({ error: "A valid transaction hash is required." }, 400);
+  if (order2.tx_hash && order2.tx_hash.toLowerCase() !== txHash && order2.status !== "pending_payment") {
+    return c.json({ error: "This order already has a different payment attached." }, 409);
+  }
+  return c.json(await settleOrder(order2, txHash));
+});
+payments.post("/:id/recheck", rateLimit("recheck", 20, 60000), async (c) => {
+  const user = c.get("user");
+  const order2 = await one("SELECT * FROM orders WHERE id = $1 AND (buyer = $2 OR seller = $2)", [c.req.param("id"), user.address]);
+  if (!order2)
+    return c.json({ error: "Order not found." }, 404);
+  if (order2.escrow === 1)
+    return c.json(await syncEscrowOrder(order2));
+  if (!order2.tx_hash)
+    return c.json({ status: order2.status, note: "No payment has been attached yet." });
+  return c.json(await settleOrder(order2, order2.tx_hash));
+});
+payments.get("/:id/receipt", async (c) => {
+  const user = c.get("user");
+  const rows = await q(`SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id
+     WHERE o.id = $1 AND (o.buyer = $2 OR o.seller = $2)`, [c.req.param("id"), user.address]);
+  const o = rows[0];
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  return c.json({
+    receipt: {
+      orderId: o.id,
+      item: o.title,
+      amountUsdc: o.amount_usdc,
+      displayCurrency: o.display_currency,
+      status: o.status,
+      verified: o.status === "verified",
+      escrow: o.escrow === 1,
+      onchainStatus: o.chain_status,
+      note: o.verify_note,
+      buyer: o.buyer,
+      seller: o.seller,
+      txHash: o.tx_hash,
+      explorerUrl: o.tx_hash ? buildTxExplorerUrl(DEFAULT_CHAIN_ID, o.tx_hash) : null,
+      createdAt: new Date(Number(o.created_at)).toISOString(),
+      verifiedAt: o.verified_at ? new Date(Number(o.verified_at)).toISOString() : null
+    }
+  });
+});
+
+// server/sec/orderExtras.ts
+import { randomUUID as randomUUID3 } from "node:crypto";
+var orderExtras = new Hono3;
+orderExtras.use("*", requireAuth);
+var TX2 = /^0x[0-9a-fA-F]{64}$/;
+async function myEscrowOrder(id, address) {
+  return one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND (buyer = $2 OR seller = $2)", [id, address]);
+}
+orderExtras.get("/:id/dispute", async (c) => {
+  const user = c.get("user");
+  const o = await myEscrowOrder(c.req.param("id"), user.address);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  const notes = await q("SELECT id, author, body, created_at FROM dispute_notes WHERE order_id = $1 ORDER BY id ASC LIMIT 100", [o.id]);
+  const ruling = await one("SELECT outcome, reason, reason_hash, created_at, confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
+  return c.json({
+    status: o.status,
+    notes: notes.map((n) => ({
+      id: Number(n.id),
+      mine: n.author === user.address,
+      role: n.author === o.buyer ? "buyer" : "seller",
+      body: n.body,
+      at: Number(n.created_at)
+    })),
+    ruling: ruling && ruling.confirmed_at ? { outcome: ruling.outcome, reason: ruling.reason, reasonHash: ruling.reason_hash } : null
+  });
+});
+orderExtras.post("/:id/dispute/notes", rateLimit("dispute-note", 20, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const o = await myEscrowOrder(c.req.param("id"), user.address);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  if (!["escrowed", "disputed"].includes(o.status))
+    return c.json({ error: "This order is not open for a dispute." }, 409);
+  const body = await c.req.json().catch(() => ({}));
+  const text = str(body.body, 2000);
+  if (!text || text.length < 10)
+    return c.json({ error: "Please write at least a sentence about what happened." }, 400);
+  const count = await one("SELECT COUNT(*)::int AS n FROM dispute_notes WHERE order_id = $1 AND author = $2", [o.id, user.address]);
+  if ((count?.n ?? 0) >= 20)
+    return c.json({ error: "You have added the maximum number of notes." }, 429);
+  await exec("INSERT INTO dispute_notes (order_id, author, body, created_at) VALUES ($1, $2, $3, $4)", [o.id, user.address, text, Date.now()]);
+  return c.json({ ok: true }, 201);
+});
+var REVIEWABLE = new Set([ORDER_STATUS.Released, ORDER_STATUS.AutoReleased, ORDER_STATUS.ResolvedToSeller, ORDER_STATUS.ResolvedToBuyer, ORDER_STATUS.Refunded]);
+orderExtras.post("/:id/review/prepare", rateLimit("review-prepare", 10, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND buyer = $2", [c.req.param("id"), user.address]);
+  if (!o || !o.onchain_order_key)
+    return c.json({ error: "Order not found." }, 404);
+  const body = await c.req.json().catch(() => ({}));
+  const rating = Number(body.rating);
+  const text = str(body.body, 1000);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5)
+    return c.json({ error: "Choose a rating from 1 to 5." }, 400);
+  if (!text || text.length < 10)
+    return c.json({ error: "Please write at least a sentence." }, 400);
+  const chain2 = await readOrder(o.onchain_order_key);
+  if (!chain2 || !REVIEWABLE.has(chain2.status)) {
+    return c.json({ error: "This order cannot be reviewed. Reviews open once the money has reached the seller, or a refund was agreed or ruled." }, 409);
+  }
+  if (/^0x0+$/.test(chain2.reviewHash)) {} else {
+    return c.json({ error: "You have already reviewed this order." }, 409);
+  }
+  const hash3 = reviewHash({ orderId: o.id, seller: o.seller, buyer: o.buyer, rating, body: text });
+  const existing = await one("SELECT id FROM goods_reviews WHERE order_id = $1", [o.id]);
+  const id = existing?.id ?? randomUUID3();
+  if (existing) {
+    await exec("UPDATE goods_reviews SET rating = $2, body = $3, review_hash = $4, status = 'draft', created_at = $5 WHERE id = $1 AND status = 'draft'", [id, rating, text.normalize("NFC").trim(), hash3, Date.now()]);
+  } else {
+    await exec(`INSERT INTO goods_reviews (id, order_id, listing_id, seller, buyer, rating, body, review_hash, status, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'draft', $9)`, [id, o.id, o.listing_id, o.seller, o.buyer, rating, text.normalize("NFC").trim(), hash3, Date.now()]);
+  }
+  return c.json({ call: { fn: "anchorReview", args: [o.onchain_order_key, hash3, String(rating)] }, reviewHash: hash3 });
+});
+orderExtras.post("/:id/review/confirm", rateLimit("review-confirm", 20, 10 * 60000), async (c) => {
+  const user = c.get("user");
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1 AND buyer = $2", [c.req.param("id"), user.address]);
+  if (!o || !o.onchain_order_key)
+    return c.json({ error: "Order not found." }, 404);
+  const body = await c.req.json().catch(() => ({}));
+  const tx = typeof body.txHash === "string" && TX2.test(body.txHash) ? body.txHash.toLowerCase() : null;
+  const review = await one("SELECT id, rating, review_hash, status FROM goods_reviews WHERE order_id = $1", [o.id]);
+  if (!review)
+    return c.json({ error: "Prepare the review first." }, 404);
+  if (review.status === "published")
+    return c.json({ ok: true, already: true });
+  const chain2 = await readOrder(o.onchain_order_key);
+  if (!chain2 || chain2.reviewHash.toLowerCase() !== review.review_hash.toLowerCase() || chain2.rating !== review.rating) {
+    return c.json({ pending: true, note: "We cannot see the review on the network yet. Wait a moment and try again." }, 202);
+  }
+  await exec("UPDATE goods_reviews SET status = 'published', anchored_at = $2, anchor_tx = $3 WHERE id = $1", [review.id, Date.now(), tx]);
+  await notify({ address: o.seller, kind: "review_received", ref: review.id, title: "New review", body: `A buyer left a ${review.rating}-star review.` });
+  await audit({ actor: "system", action: "review.published", target: review.id, details: { orderId: o.id, rating: review.rating } });
+  return c.json({ ok: true });
+});
+orderExtras.get("/:id/review", async (c) => {
+  const user = c.get("user");
+  const o = await myEscrowOrder(c.req.param("id"), user.address);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  const r = await one("SELECT rating, body, status FROM goods_reviews WHERE order_id = $1", [o.id]);
+  return c.json({ review: r ? { rating: r.rating, body: r.body, status: r.status } : null });
+});
+
+// server/sec/userRoutes.ts
+import { randomUUID as randomUUID4 } from "node:crypto";
+var security = new Hono3;
+security.use("*", requireAuth);
+security.get("/status", async (c) => {
+  const user = c.get("user");
+  const [cfg, level] = [await getConfig(), await levelFor(user.address, user.method)];
+  const restrictions = await q(`SELECT * FROM restrictions WHERE address = $1 AND lifted_at IS NULL AND (expires_at IS NULL OR expires_at > $2) ORDER BY created_at DESC`, [user.address, Date.now()]);
+  const appeals = await q("SELECT id, restriction_id, status, decision_note, created_at FROM appeals WHERE address = $1 ORDER BY created_at DESC LIMIT 20", [user.address]);
+  const consents = await q("SELECT kind, version, at FROM consents WHERE address = $1", [user.address]);
+  return c.json({
+    level,
+    limits: cfg.limits[String(level)] ?? cfg.limits["0"],
+    verification: level >= 2 ? "provider-verified" : level === 1 ? "email verified at sign-in" : "wallet only",
+    restrictions: restrictions.map((r) => ({
+      id: r.id,
+      scope: r.scope,
+      reason: r.reason,
+      expiresAt: r.expires_at ? Number(r.expires_at) : null,
+      auto: r.auto === 1,
+      appealed: appeals.some((a2) => a2.restriction_id === r.id && a2.status === "open")
+    })),
+    appeals: appeals.map((a2) => ({ id: a2.id, restrictionId: a2.restriction_id, status: a2.status, note: a2.decision_note, createdAt: Number(a2.created_at) })),
+    consents
+  });
+});
+security.get("/sessions", async (c) => {
+  const user = c.get("user");
+  const current = c.get("session");
+  const rows = await q("SELECT token, created_at, last_seen, user_agent, expires_at FROM sessions WHERE address = $1 AND expires_at > $2 ORDER BY last_seen DESC NULLS LAST", [user.address, Date.now()]);
+  return c.json({
+    sessions: rows.map((r) => ({
+      id: r.token.slice(0, 16),
+      current: r.token === current.tokenHash,
+      device: (r.user_agent ?? "Unknown device").slice(0, 120),
+      createdAt: r.created_at ? Number(r.created_at) : null,
+      lastSeen: r.last_seen ? Number(r.last_seen) : null
+    }))
+  });
+});
+security.delete("/sessions/:id", async (c) => {
+  const user = c.get("user");
+  const id = c.req.param("id");
+  if (!/^[0-9a-f]{16}$/.test(id))
+    return c.json({ error: "Invalid session." }, 400);
+  const gone = await q("DELETE FROM sessions WHERE address = $1 AND token LIKE $2 RETURNING token", [user.address, `${id}%`]);
+  if (gone.length === 0)
+    return c.json({ error: "Session not found." }, 404);
+  await recordEvent({ address: user.address, kind: "session_revoked", severity: "info" });
+  return c.json({ ok: true });
+});
+security.post("/sessions/revoke-others", async (c) => {
+  const user = c.get("user");
+  const current = c.get("session");
+  const gone = await q("DELETE FROM sessions WHERE address = $1 AND token <> $2 RETURNING token", [user.address, current.tokenHash]);
+  await recordEvent({ address: user.address, kind: "sessions_revoked_all", severity: "info", details: { count: gone.length } });
+  return c.json({ revoked: gone.length });
+});
+security.get("/events", async (c) => {
+  const user = c.get("user");
+  const rows = await q("SELECT id, at, kind, severity FROM security_events WHERE address = $1 ORDER BY at DESC LIMIT 50", [user.address]);
+  return c.json({ events: rows.map((e) => ({ id: e.id, at: Number(e.at), kind: e.kind, severity: e.severity })) });
+});
+security.post("/appeals", rateLimit("appeal", 10, 3600000), async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const restrictionId = str(body.restrictionId, 80);
+  const message = str(body.message, 1500);
+  if (!restrictionId || !message || message.length < 20)
+    return c.json({ error: "Please explain your appeal in at least 20 characters." }, 400);
+  const r = await one("SELECT * FROM restrictions WHERE id = $1 AND address = $2 AND lifted_at IS NULL", [restrictionId, user.address]);
+  if (!r)
+    return c.json({ error: "Restriction not found." }, 404);
+  const open = await one("SELECT 1 AS x FROM appeals WHERE restriction_id = $1 AND status = $2", [restrictionId, "open"]);
+  if (open)
+    return c.json({ error: "You already have an open appeal for this restriction." }, 409);
+  const id = randomUUID4();
+  await exec("INSERT INTO appeals (id, address, restriction_id, message, created_at) VALUES ($1, $2, $3, $4, $5)", [id, user.address, restrictionId, message, Date.now()]);
+  await audit({ actor: user.address, action: "appeal.create", target: id, details: { restrictionId } });
+  return c.json({ id }, 201);
+});
+security.post("/consent", async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const kind = body.kind === "terms" || body.kind === "privacy" ? body.kind : null;
+  const version6 = str(body.version, 20);
+  if (!kind || !version6)
+    return c.json({ error: "kind and version required." }, 400);
+  await exec("INSERT INTO consents (address, kind, version, at) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING", [user.address, kind, version6, Date.now()]);
+  return c.json({ ok: true });
+});
+security.get("/export", rateLimit("export", 5, 3600000), async (c) => {
+  const user = c.get("user");
+  const [listings, orders, events, consents, devices] = await Promise.all([
+    q("SELECT id, title, description, price_usdc, category, location, status, created_at FROM listings WHERE seller = $1", [user.address]),
+    q("SELECT id, listing_id, buyer, seller, amount_usdc, status, tx_hash, created_at FROM orders WHERE buyer = $1 OR seller = $1", [user.address]),
+    q("SELECT at, kind, severity FROM security_events WHERE address = $1 ORDER BY at DESC LIMIT 500", [user.address]),
+    q("SELECT kind, version, at FROM consents WHERE address = $1", [user.address]),
+    q("SELECT first_seen, last_seen FROM user_devices WHERE address = $1", [user.address])
+  ]);
+  await audit({ actor: user.address, action: "privacy.export", target: user.address });
+  return c.json({
+    exportedAt: new Date().toISOString(),
+    profile: {
+      address: user.address,
+      signInMethod: user.method,
+      displayName: user.display_name,
+      shopName: user.shop_name,
+      shopBio: user.shop_bio,
+      countryCode: user.country_code,
+      createdAt: Number(user.created_at)
+    },
+    listings,
+    orders,
+    securityEvents: events,
+    consents,
+    devices,
+    note: "Identity documents are never stored by this app. Payment records are kept for the legal retention period."
+  });
+});
+security.post("/delete-request", rateLimit("delete-request", 3, 86400000), async (c) => {
+  const user = c.get("user");
+  const existing = await one("SELECT id FROM cases WHERE kind = 'data_deletion' AND subject = $1 AND status <> 'closed'", [user.address]);
+  if (existing)
+    return c.json({ caseId: existing.id, alreadyOpen: true });
+  const caseId = await openCase({
+    kind: "data_deletion",
+    severity: "medium",
+    subject: user.address,
+    title: "Data deletion request",
+    summary: "The account holder asked for their personal data to be deleted. Payment records are retained as required.",
+    by: user.address
+  });
+  await recordEvent({ address: user.address, kind: "data_deletion_requested", severity: "info", details: { caseId } });
+  return c.json({ caseId }, 201);
+});
+
+// server/sec/rbac.ts
+import { randomUUID as randomUUID5 } from "node:crypto";
+var PERMISSIONS = {
+  "overview.read": ["support", "compliance", "finance", "admin"],
+  "cases.read": ["support", "compliance", "admin"],
+  "cases.write": ["compliance", "admin"],
+  "users.read": ["support", "compliance", "finance", "admin"],
+  "restrictions.write": ["compliance", "admin"],
+  "appeals.review": ["compliance", "admin"],
+  "orders.read": ["finance", "compliance", "admin"],
+  "orders.recheck": ["finance", "admin"],
+  "audit.read": ["compliance", "finance", "admin"],
+  "events.read": ["support", "compliance", "admin"],
+  "incidents.manage": ["compliance", "admin"],
+  "listings.review": ["support", "compliance", "admin"],
+  "config.read": ["compliance", "admin"],
+  "config.write": ["admin"],
+  "staff.manage": ["admin"],
+  "privacy.execute": ["admin"],
+  "disputes.read": ["support", "compliance", "admin"],
+  "disputes.rule": ["admin"],
+  "reviews.moderate": ["compliance", "admin"]
+};
+var ROLES = ["support", "compliance", "finance", "admin"];
+var ELEVATION_MS = 30 * 60000;
+function bootstrapAdmins() {
+  return new Set((process.env.ADMIN_BOOTSTRAP_ADDRESSES ?? "").split(",").map((a2) => a2.trim().toLowerCase()).filter((a2) => /^0x[0-9a-f]{40}$/.test(a2)));
+}
+async function rolesFor(address) {
+  const out = new Set;
+  if (bootstrapAdmins().has(address))
+    out.add("admin");
+  const rows = await q("SELECT role FROM staff_roles WHERE address = $1", [address]);
+  for (const r of rows)
+    out.add(r.role);
+  return [...out];
+}
+var can = (roles, p2) => roles.some((r) => PERMISSIONS[p2].includes(r));
+function requireStaff(permission) {
+  return async (c, next) => {
+    const user = c.get("user");
+    const session = c.get("session");
+    const roles = await rolesFor(user.address);
+    if (!can(roles, permission)) {
+      await recordEvent({ address: user.address, kind: "staff_denied", severity: "warn", details: { permission, path: c.req.path } });
+      return c.json({ error: "You do not have permission for this." }, 403);
+    }
+    if (session.elevatedUntil < Date.now()) {
+      return c.json({ error: "Confirm your authenticator code to continue.", code: "elevation_required" }, 401);
+    }
+    c.set("roles", roles);
+    await next();
+  };
+}
+async function totpStatus(address) {
+  const r = await one("SELECT enabled FROM staff_totp WHERE address = $1", [address]);
+  return { enrolled: !!r, enabled: r?.enabled === 1 };
+}
+async function startTotpEnrollment(address) {
+  if (!encryptionConfigured())
+    throw new Error("Staff authentication is not configured on this server.");
+  const status = await totpStatus(address);
+  if (status.enabled)
+    throw new Error("An authenticator is already active. Ask an admin to reset it.");
+  const secret3 = newTotpSecret();
+  await exec(`INSERT INTO staff_totp (address, secret_enc, enabled, created_at) VALUES ($1, $2, 0, $3)
+     ON CONFLICT (address) DO UPDATE SET secret_enc = EXCLUDED.secret_enc, enabled = 0, created_at = EXCLUDED.created_at`, [address, encryptSecret(secret3), Date.now()]);
+  await audit({ actor: address, action: "staff.totp_enroll_start", target: address });
+  return { secret: secret3, uri: totpUri(address.slice(0, 10), secret3) };
+}
+async function checkTotp(address, code, opts) {
+  const r = await one("SELECT secret_enc, enabled FROM staff_totp WHERE address = $1", [address]);
+  if (!r)
+    return false;
+  if (r.enabled !== 1 && !opts?.activate)
+    return false;
+  const ok = verifyTotp(decryptSecret(r.secret_enc), code);
+  if (ok && opts?.activate && r.enabled !== 1) {
+    await exec("UPDATE staff_totp SET enabled = 1 WHERE address = $1", [address]);
+    await audit({ actor: address, action: "staff.totp_enabled", target: address });
+  }
+  return ok;
+}
+async function elevateSession(tokenHash) {
+  await exec("UPDATE sessions SET elevated_until = $2 WHERE token = $1", [tokenHash, Date.now() + ELEVATION_MS]);
+}
+async function adminCount() {
+  const rows = await q("SELECT address FROM staff_roles WHERE role = 'admin'");
+  return new Set([...rows.map((r) => r.address), ...bootstrapAdmins()]).size;
+}
+async function createRequest(action, payload, reason, by) {
+  const id = randomUUID5();
+  await exec("INSERT INTO admin_requests (id, action, payload, reason, requested_by, created_at) VALUES ($1, $2, $3, $4, $5, $6)", [id, action, JSON.stringify(payload), reason.slice(0, 500), by, Date.now()]);
+  await audit({ actor: by, action: "request.create", target: id, details: { action, reason } });
+  return id;
+}
+
+// server/sec/staffAdmin.ts
+var staffAdmin = new Hono3;
+staffAdmin.get("/audit", requireStaff("audit.read"), async (c) => {
+  const before = Number(c.req.query("before")) || undefined;
+  const rows = await listAudit(50, before);
+  return c.json({ entries: rows.map((r) => ({ id: Number(r.id), at: Number(r.at), actor: r.actor, action: r.action, target: r.target, details: r.details })) });
+});
+staffAdmin.get("/audit/verify", requireStaff("audit.read"), async (c) => {
+  return c.json(await verifyAuditLog());
+});
+function validConfig(input) {
+  if (typeof input !== "object" || input === null)
+    return null;
+  const o = input;
+  const t = { ...DEFAULT_CONFIG.thresholds, ...o.thresholds };
+  const num2 = (v2) => typeof v2 === "number" && Number.isFinite(v2) && v2 >= 0;
+  if (![t.stepUp, t.blocked, t.review].every(num2) || !(t.stepUp < t.blocked && t.blocked < t.review) || t.review > 100)
+    return null;
+  const limits = { ...DEFAULT_CONFIG.limits, ...o.limits };
+  if (!Object.values(limits).every((l) => num2(l.single) && num2(l.daily)))
+    return null;
+  const terms = Array.isArray(o.prohibitedTerms) ? o.prohibitedTerms.filter((x2) => typeof x2 === "string").map((x2) => x2.slice(0, 60)).slice(0, 200) : DEFAULT_CONFIG.prohibitedTerms;
+  return {
+    thresholds: t,
+    weights: { ...DEFAULT_CONFIG.weights, ...o.weights },
+    limits,
+    prohibitedTerms: terms,
+    retentionDays: { ...DEFAULT_CONFIG.retentionDays, ...o.retentionDays }
+  };
+}
+async function execute(action, payload, actor) {
+  switch (action) {
+    case "staff.grant": {
+      const address = addr(payload.address);
+      const role = ROLES.find((r) => r === payload.role);
+      if (!address || !role)
+        throw new Error("Invalid staff grant.");
+      await exec(`INSERT INTO staff_roles (address, role, granted_by, created_at) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (address) DO UPDATE SET role = EXCLUDED.role, granted_by = EXCLUDED.granted_by`, [address, role, actor, Date.now()]);
+      return `Granted ${role} to ${address}`;
+    }
+    case "staff.revoke": {
+      const address = addr(payload.address);
+      if (!address)
+        throw new Error("Invalid address.");
+      if (bootstrapAdmins().has(address))
+        throw new Error("Bootstrap admins are set in the server settings and cannot be revoked here.");
+      await exec("DELETE FROM staff_roles WHERE address = $1", [address]);
+      await exec("DELETE FROM staff_totp WHERE address = $1", [address]);
+      return `Revoked staff access for ${address}`;
+    }
+    case "config.update": {
+      const cfg = validConfig(payload.config);
+      if (!cfg)
+        throw new Error("Invalid configuration.");
+      await exec(`INSERT INTO security_config (key, value, updated_by, updated_at) VALUES ('risk', $1, $2, $3)
+         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_by = EXCLUDED.updated_by, updated_at = EXCLUDED.updated_at`, [JSON.stringify(cfg), actor, Date.now()]);
+      return "Security configuration updated";
+    }
+    case "restriction.indefinite": {
+      const address = addr(payload.address);
+      const scope = ["sell", "buy", "all"].includes(String(payload.scope)) ? payload.scope : null;
+      if (!address || !scope)
+        throw new Error("Invalid restriction.");
+      const id = await createRestriction({ address, scope, reason: optStr(payload.reason, 500) || "Restricted after review", by: actor, days: null, caseId: str(payload.caseId, 40) });
+      return `Restriction ${id} created`;
+    }
+    case "user.anonymize": {
+      const address = addr(payload.address);
+      if (!address)
+        throw new Error("Invalid address.");
+      const u = await one("SELECT * FROM users WHERE address = $1", [address]);
+      if (!u)
+        throw new Error("User not found.");
+      await exec("UPDATE users SET display_name = '', shop_name = '', shop_bio = '', email = NULL, circle_wallet_id = NULL, country_code = NULL WHERE address = $1", [address]);
+      await exec("DELETE FROM sessions WHERE address = $1", [address]);
+      await exec("DELETE FROM user_devices WHERE address = $1", [address]);
+      await exec("UPDATE listings SET status = 'removed' WHERE seller = $1", [address]);
+      await exec("UPDATE cases SET status = 'closed', closed_at = $2, resolution = 'Profile data anonymised on request' WHERE kind = 'data_deletion' AND subject = $1 AND status <> 'closed'", [address, Date.now()]);
+      return `Anonymised profile data for ${address}`;
+    }
+    case "totp.reset": {
+      const address = addr(payload.address);
+      if (!address)
+        throw new Error("Invalid address.");
+      await exec("DELETE FROM staff_totp WHERE address = $1", [address]);
+      return `Authenticator reset for ${address}`;
+    }
+  }
+}
+async function runSensitive(action, payload, reason, actor) {
+  if (await adminCount() <= 1) {
+    const summary = await execute(action, payload, actor);
+    await audit({ actor, action: `sensitive.${action}`, details: { payload, reason, mode: "single_admin_override" } });
+    return { executed: true, summary };
+  }
+  const requestId = await createRequest(action, payload, reason, actor);
+  return { executed: false, requestId };
+}
+staffAdmin.get("/config", requireStaff("config.read"), async (c) => c.json({ config: await getConfig(), defaults: DEFAULT_CONFIG }));
+staffAdmin.put("/config", requireStaff("config.write"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const reason = str(body.reason, 500);
+  if (!reason || reason.length < 10)
+    return c.json({ error: "Explain why this change is needed (10+ characters)." }, 400);
+  if (!validConfig(body.config))
+    return c.json({ error: "Those settings are not valid. Thresholds must rise in order and limits must be positive." }, 400);
+  const r = await runSensitive("config.update", { config: body.config }, reason, c.get("user").address);
+  return c.json(r, r.executed ? 200 : 202);
+});
+staffAdmin.get("/team", requireStaff("staff.manage"), async (c) => {
+  const rows = await q("SELECT * FROM staff_roles ORDER BY created_at DESC");
+  const totp = await q("SELECT address, enabled FROM staff_totp");
+  return c.json({
+    bootstrap: [...bootstrapAdmins()],
+    staff: rows.map((r) => ({ ...r, created_at: Number(r.created_at), totp: totp.some((t) => t.address === r.address && t.enabled === 1) }))
+  });
+});
+staffAdmin.post("/team/grant", requireStaff("staff.manage"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const address = addr(body.address);
+  const role = ROLES.find((r2) => r2 === body.role);
+  const reason = str(body.reason, 500);
+  if (!address || !role || !reason)
+    return c.json({ error: "Address, role and a reason are required." }, 400);
+  const r = await runSensitive("staff.grant", { address, role }, reason, c.get("user").address);
+  return c.json(r, r.executed ? 200 : 202);
+});
+staffAdmin.post("/team/revoke", requireStaff("staff.manage"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const address = addr(body.address);
+  const reason = str(body.reason, 500);
+  if (!address || !reason)
+    return c.json({ error: "Address and a reason are required." }, 400);
+  const r = await runSensitive("staff.revoke", { address }, reason, c.get("user").address);
+  return c.json(r, r.executed ? 200 : 202);
+});
+staffAdmin.post("/team/reset-totp", requireStaff("staff.manage"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const address = addr(body.address);
+  const reason = str(body.reason, 500);
+  if (!address || !reason)
+    return c.json({ error: "Address and a reason are required." }, 400);
+  const r = await runSensitive("totp.reset", { address }, reason, c.get("user").address);
+  return c.json(r, r.executed ? 200 : 202);
+});
+staffAdmin.post("/privacy/anonymize", requireStaff("privacy.execute"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const address = addr(body.address);
+  const reason = str(body.reason, 500);
+  if (!address || !reason)
+    return c.json({ error: "Address and a reason are required." }, 400);
+  const r = await runSensitive("user.anonymize", { address }, reason, c.get("user").address);
+  return c.json(r, r.executed ? 200 : 202);
+});
+staffAdmin.get("/requests", requireStaff("staff.manage"), async (c) => {
+  const rows = await q("SELECT * FROM admin_requests ORDER BY (status = 'pending') DESC, created_at DESC LIMIT 100");
+  return c.json({ requests: rows.map((r) => ({ ...r, created_at: Number(r.created_at) })) });
+});
+staffAdmin.post("/requests/:id/approve", requireStaff("staff.manage"), async (c) => {
+  const actor = c.get("user").address;
+  const req = await one("SELECT * FROM admin_requests WHERE id = $1 AND status = 'pending'", [c.req.param("id")]);
+  if (!req)
+    return c.json({ error: "Pending request not found." }, 404);
+  if (req.requested_by === actor)
+    return c.json({ error: "A different admin must approve this." }, 403);
+  const claimed = await q("UPDATE admin_requests SET status = 'executed', approved_by = $2, resolved_at = $3 WHERE id = $1 AND status = 'pending' RETURNING id", [req.id, actor, Date.now()]);
+  if (claimed.length === 0)
+    return c.json({ error: "Already handled." }, 409);
+  try {
+    const summary = await execute(req.action, JSON.parse(req.payload), req.requested_by);
+    await audit({ actor, action: `sensitive.${req.action}`, target: req.id, details: { requestedBy: req.requested_by, summary, mode: "two_person" } });
+    return c.json({ ok: true, summary });
+  } catch (e) {
+    await exec("UPDATE admin_requests SET status = 'rejected' WHERE id = $1", [req.id]);
+    return c.json({ error: e instanceof Error ? e.message : "Could not apply the change." }, 400);
+  }
+});
+staffAdmin.post("/requests/:id/reject", requireStaff("staff.manage"), async (c) => {
+  const actor = c.get("user").address;
+  const gone = await q("UPDATE admin_requests SET status = 'rejected', approved_by = $2, resolved_at = $3 WHERE id = $1 AND status = 'pending' RETURNING id", [c.req.param("id"), actor, Date.now()]);
+  if (gone.length === 0)
+    return c.json({ error: "Pending request not found." }, 404);
+  await audit({ actor, action: "request.reject", target: c.req.param("id") });
+  return c.json({ ok: true });
+});
+
+// server/sec/staffRoutes.ts
+var staff = new Hono3;
+staff.use("*", requireAuth);
+staff.get("/me", async (c) => {
+  const user = c.get("user");
+  const roles = await rolesFor(user.address);
+  const totp = await totpStatus(user.address);
+  return c.json({
+    roles,
+    totp,
+    configured: encryptionConfigured(),
+    elevated: c.get("session").elevatedUntil > Date.now(),
+    elevatedUntil: c.get("session").elevatedUntil
+  });
+});
+staff.post("/totp/enroll", rateLimit("totp-enroll", 5, 3600000), async (c) => {
+  const user = c.get("user");
+  if ((await rolesFor(user.address)).length === 0)
+    return c.json({ error: "Staff only." }, 403);
+  try {
+    return c.json(await startTotpEnrollment(user.address));
+  } catch (e) {
+    return c.json({ error: e instanceof Error ? e.message : "Could not start enrollment." }, 409);
+  }
+});
+async function confirmCode(user, tokenHash, body, activate) {
+  const code = str(body.code, 8);
+  if (!code)
+    return { ok: false, error: "Enter the 6-digit code." };
+  if ((await rolesFor(user.address)).length === 0)
+    return { ok: false, error: "Staff only." };
+  const ok = await checkTotp(user.address, code, { activate });
+  if (!ok) {
+    await recordEvent({ address: user.address, kind: "staff_totp_failed", severity: "warn" });
+    return { ok: false, error: "That code did not match." };
+  }
+  await elevateSession(tokenHash);
+  await audit({ actor: user.address, action: "staff.elevate" });
+  return { ok: true };
+}
+staff.post("/totp/confirm", rateLimit("totp", 10, 300000), async (c) => {
+  const r = await confirmCode(c.get("user"), c.get("session").tokenHash, await c.req.json().catch(() => ({})), true);
+  return r.ok ? c.json({ ok: true }) : c.json({ error: r.error }, 401);
+});
+staff.post("/elevate", rateLimit("totp", 10, 300000), async (c) => {
+  const r = await confirmCode(c.get("user"), c.get("session").tokenHash, await c.req.json().catch(() => ({})), false);
+  return r.ok ? c.json({ ok: true }) : c.json({ error: r.error }, 401);
+});
+staff.get("/overview", requireStaff("overview.read"), async (c) => {
+  const day = Date.now() - 86400000;
+  const [cases, events, restr, appeals, incidents, orders, review, staffCount] = await Promise.all([
+    one("SELECT COUNT(*)::int AS n FROM cases WHERE status <> 'closed'"),
+    one("SELECT COUNT(*)::int AS n FROM security_events WHERE at > $1 AND severity IN ('high','critical')", [day]),
+    one("SELECT COUNT(*)::int AS n FROM restrictions WHERE lifted_at IS NULL AND (expires_at IS NULL OR expires_at > $1)", [Date.now()]),
+    one("SELECT COUNT(*)::int AS n FROM appeals WHERE status = 'open'"),
+    one("SELECT COUNT(*)::int AS n FROM incidents WHERE status <> 'resolved'"),
+    one("SELECT COUNT(*)::int AS n FROM orders WHERE status IN ('unverified','failed')"),
+    one("SELECT COUNT(*)::int AS n FROM listings WHERE status = 'review'"),
+    adminCount()
+  ]);
+  return c.json({
+    openCases: cases?.n ?? 0,
+    highAlerts24h: events?.n ?? 0,
+    activeRestrictions: restr?.n ?? 0,
+    openAppeals: appeals?.n ?? 0,
+    openIncidents: incidents?.n ?? 0,
+    ordersNeedingAttention: orders?.n ?? 0,
+    listingsInReview: review?.n ?? 0,
+    admins: staffCount
+  });
+});
+staff.get("/cases", requireStaff("cases.read"), async (c) => {
+  const status = c.req.query("status");
+  const rows = await q(`SELECT * FROM cases WHERE ($1::text IS NULL OR status = $1) ORDER BY
+     CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END, created_at DESC LIMIT 200`, [status ?? null]);
+  return c.json({ cases: rows });
+});
+staff.get("/cases/:id", requireStaff("cases.read"), async (c) => {
+  const row = await one("SELECT * FROM cases WHERE id = $1", [c.req.param("id")]);
+  if (!row)
+    return c.json({ error: "Case not found." }, 404);
+  const notes = await q("SELECT id, author, kind, body, at FROM case_notes WHERE case_id = $1 ORDER BY at ASC", [row.id]);
+  return c.json({ case: row, notes });
+});
+staff.post("/cases", requireStaff("cases.write"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const title = str(body.title, 200);
+  const severity = ["low", "medium", "high", "critical"].includes(String(body.severity)) ? body.severity : "medium";
+  if (!title)
+    return c.json({ error: "A title is required." }, 400);
+  const id = await openCase({
+    kind: str(body.kind, 40) ?? "manual",
+    severity,
+    subject: addr(body.subject),
+    title,
+    summary: optStr(body.summary, 2000),
+    by: c.get("user").address
+  });
+  return c.json({ id }, 201);
+});
+staff.post("/cases/:id/notes", requireStaff("cases.write"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const text = str(body.body, 3000);
+  const kind = ["note", "finding", "decision", "escalation"].includes(String(body.kind)) ? String(body.kind) : "note";
+  if (!text)
+    return c.json({ error: "Write something first." }, 400);
+  const actor = c.get("user").address;
+  await exec("INSERT INTO case_notes (case_id, author, kind, body, at) VALUES ($1, $2, $3, $4, $5)", [c.req.param("id"), actor, kind, text, Date.now()]);
+  await exec("UPDATE cases SET updated_at = $2 WHERE id = $1", [c.req.param("id"), Date.now()]);
+  await audit({ actor, action: `case.${kind}`, target: c.req.param("id") });
+  return c.json({ ok: true }, 201);
+});
+staff.patch("/cases/:id", requireStaff("cases.write"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const actor = c.get("user").address;
+  const status = ["open", "investigating", "escalated", "closed"].includes(String(body.status)) ? String(body.status) : null;
+  const resolution = optStr(body.resolution, 2000);
+  if (status === "closed" && resolution.length < 10)
+    return c.json({ error: "Record the decision before closing a case." }, 400);
+  await exec(`UPDATE cases SET status = COALESCE($2, status), assignee = COALESCE($3, assignee), resolution = CASE WHEN $4 <> '' THEN $4 ELSE resolution END,
+       updated_at = $5, closed_at = CASE WHEN $2 = 'closed' THEN $5 ELSE closed_at END WHERE id = $1`, [c.req.param("id"), status, addr(body.assignee), resolution, Date.now()]);
+  await audit({ actor, action: "case.update", target: c.req.param("id"), details: { status } });
+  return c.json({ ok: true });
+});
+staff.get("/events", requireStaff("events.read"), async (c) => {
+  const rows = await q(`SELECT id, at, address, kind, severity, details FROM security_events
+     WHERE ($1::text IS NULL OR kind = $1) AND ($2::text IS NULL OR severity = $2) AND ($3::text IS NULL OR address = $3)
+     ORDER BY at DESC LIMIT 200`, [c.req.query("kind") ?? null, c.req.query("severity") ?? null, addr(c.req.query("address")) ?? null]);
+  return c.json({ events: rows.map((e) => ({ ...e, at: Number(e.at) })) });
+});
+staff.get("/users/:address", requireStaff("users.read"), async (c) => {
+  const address = addr(c.req.param("address"));
+  if (!address)
+    return c.json({ error: "Invalid address." }, 400);
+  const u = await one("SELECT * FROM users WHERE address = $1", [address]);
+  if (!u)
+    return c.json({ error: "User not found." }, 404);
+  await audit({ actor: c.get("user").address, action: "user.view", target: address });
+  const [restrictions, risk, counts, level] = await Promise.all([
+    q("SELECT * FROM restrictions WHERE address = $1 ORDER BY created_at DESC LIMIT 20", [address]),
+    q("SELECT at, action, score, decision, reasons FROM risk_assessments WHERE address = $1 ORDER BY at DESC LIMIT 20", [address]),
+    one(`SELECT (SELECT COUNT(*)::int FROM listings WHERE seller = $1) AS listings,
+              (SELECT COUNT(*)::int FROM orders WHERE buyer = $1 OR seller = $1) AS orders,
+              (SELECT COUNT(*)::int FROM user_devices WHERE address = $1) AS devices`, [address]),
+    levelFor(address, u.method)
+  ]);
+  return c.json({
+    user: { address, method: u.method, shopName: u.shop_name, countryCode: u.country_code, createdAt: Number(u.created_at), isDemo: u.is_demo === 1, level },
+    counts,
+    restrictions,
+    risk
+  });
+});
+staff.get("/restrictions", requireStaff("cases.read"), async (c) => {
+  const rows = await q(`SELECT * FROM restrictions WHERE lifted_at IS NULL AND (expires_at IS NULL OR expires_at > $1) ORDER BY created_at DESC LIMIT 200`, [Date.now()]);
+  return c.json({ restrictions: rows });
+});
+staff.post("/restrictions", requireStaff("restrictions.write"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const actor = c.get("user").address;
+  const address = addr(body.address);
+  const scope = ["sell", "buy", "all"].includes(String(body.scope)) ? body.scope : null;
+  const reason = str(body.reason, 500);
+  if (!address || !scope || !reason || reason.length < 10)
+    return c.json({ error: "Address, scope and a reason of at least 10 characters are required." }, 400);
+  if (body.indefinite === true) {
+    const id2 = await createRequest("restriction.indefinite", { address, scope, reason, caseId: str(body.caseId, 40) }, reason, actor);
+    return c.json({ requestId: id2, needsApproval: true }, 202);
+  }
+  const days = Math.min(30, Math.max(1, Number(body.days) || 7));
+  const id = await createRestriction({ address, scope, reason, by: actor, days, caseId: str(body.caseId, 40) });
+  return c.json({ id }, 201);
+});
+staff.post("/restrictions/:id/lift", requireStaff("restrictions.write"), async (c) => {
+  const actor = c.get("user").address;
+  const gone = await q("UPDATE restrictions SET lifted_at = $2, lifted_by = $3 WHERE id = $1 AND lifted_at IS NULL RETURNING id", [c.req.param("id"), Date.now(), actor]);
+  if (gone.length === 0)
+    return c.json({ error: "Restriction not found or already lifted." }, 404);
+  await audit({ actor, action: "restriction.lift", target: c.req.param("id") });
+  return c.json({ ok: true });
+});
+staff.get("/appeals", requireStaff("appeals.review"), async (c) => {
+  const rows = await q("SELECT id, address, restriction_id, message, status, created_at FROM appeals ORDER BY (status = 'open') DESC, created_at DESC LIMIT 100");
+  return c.json({ appeals: rows.map((a2) => ({ ...a2, created_at: Number(a2.created_at) })) });
+});
+staff.post("/appeals/:id/resolve", requireStaff("appeals.review"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const actor = c.get("user").address;
+  const note = str(body.note, 1000);
+  if (!note || note.length < 10)
+    return c.json({ error: "Record the reason for your decision." }, 400);
+  const accept = body.accept === true;
+  const a2 = await one("SELECT restriction_id FROM appeals WHERE id = $1 AND status = 'open'", [c.req.param("id")]);
+  if (!a2)
+    return c.json({ error: "Open appeal not found." }, 404);
+  await exec("UPDATE appeals SET status = $2, reviewed_by = $3, decision_note = $4, resolved_at = $5 WHERE id = $1", [c.req.param("id"), accept ? "accepted" : "rejected", actor, note, Date.now()]);
+  if (accept)
+    await exec("UPDATE restrictions SET lifted_at = $2, lifted_by = $3 WHERE id = $1 AND lifted_at IS NULL", [a2.restriction_id, Date.now(), actor]);
+  await audit({ actor, action: accept ? "appeal.accept" : "appeal.reject", target: c.req.param("id") });
+  return c.json({ ok: true });
+});
+staff.get("/incidents", requireStaff("incidents.manage"), async (c) => {
+  const rows = await q("SELECT * FROM incidents ORDER BY created_at DESC LIMIT 100");
+  return c.json({ incidents: rows });
+});
+staff.post("/incidents", requireStaff("incidents.manage"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const title = str(body.title, 200);
+  if (!title)
+    return c.json({ error: "A title is required." }, 400);
+  const severity = ["low", "medium", "high", "critical"].includes(String(body.severity)) ? String(body.severity) : "medium";
+  const id = `INC-${Date.now().toString(36).toUpperCase()}`;
+  await exec("INSERT INTO incidents (id, title, severity, description, created_by, created_at) VALUES ($1, $2, $3, $4, $5, $6)", [id, title, severity, optStr(body.description, 3000), c.get("user").address, Date.now()]);
+  await audit({ actor: c.get("user").address, action: "incident.open", target: id, details: { severity } });
+  return c.json({ id }, 201);
+});
+staff.get("/incidents/:id", requireStaff("incidents.manage"), async (c) => {
+  const row = await one("SELECT * FROM incidents WHERE id = $1", [c.req.param("id")]);
+  if (!row)
+    return c.json({ error: "Incident not found." }, 404);
+  const notes = await q("SELECT id, author, body, at FROM incident_notes WHERE incident_id = $1 ORDER BY at ASC", [c.req.param("id")]);
+  return c.json({ incident: row, notes });
+});
+staff.post("/incidents/:id/notes", requireStaff("incidents.manage"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const text = str(body.body, 3000);
+  if (!text)
+    return c.json({ error: "Write something first." }, 400);
+  await exec("INSERT INTO incident_notes (incident_id, author, body, at) VALUES ($1, $2, $3, $4)", [c.req.param("id"), c.get("user").address, text, Date.now()]);
+  return c.json({ ok: true }, 201);
+});
+staff.patch("/incidents/:id", requireStaff("incidents.manage"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const status = ["open", "investigating", "contained", "resolved"].includes(String(body.status)) ? String(body.status) : null;
+  if (!status)
+    return c.json({ error: "Invalid status." }, 400);
+  await exec("UPDATE incidents SET status = $2, resolved_at = CASE WHEN $2 = $3 THEN $4 ELSE resolved_at END WHERE id = $1", [c.req.param("id"), status, "resolved", Date.now()]);
+  await audit({ actor: c.get("user").address, action: "incident.update", target: c.req.param("id"), details: { status } });
+  return c.json({ ok: true });
+});
+staff.get("/orders", requireStaff("orders.read"), async (c) => {
+  const rows = await q(`SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id WHERE ($1::text IS NULL OR o.status = $1) ORDER BY o.created_at DESC LIMIT 200`, [c.req.query("status") ?? null]);
+  return c.json({ orders: rows.map((o) => ({ ...o, created_at: Number(o.created_at) })) });
+});
+staff.post("/orders/:id/recheck", requireStaff("orders.recheck"), async (c) => {
+  const o = await one("SELECT * FROM orders WHERE id = $1", [c.req.param("id")]);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  if (!o.tx_hash && o.escrow !== 1)
+    return c.json({ error: "No payment is attached to this order." }, 400);
+  await audit({ actor: c.get("user").address, action: "order.recheck", target: o.id });
+  return c.json(await settleOrder(o, o.tx_hash ?? ""));
+});
+staff.get("/listings/review", requireStaff("listings.review"), async (c) => {
+  const rows = await q(`SELECT l.*, (SELECT COUNT(*)::int FROM reports r WHERE r.listing_id = l.id) AS reports FROM listings l WHERE l.status = 'review' ORDER BY l.created_at DESC LIMIT 100`);
+  return c.json({ listings: rows });
+});
+staff.post("/listings/:id/decision", requireStaff("listings.review"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const note = str(body.note, 500);
+  if (!note || note.length < 5)
+    return c.json({ error: "Add a short reason." }, 400);
+  const next = body.approve === true ? "active" : "removed";
+  const r = await q("UPDATE listings SET status = $2 WHERE id = $1 AND status = 'review' RETURNING id", [c.req.param("id"), next]);
+  if (r.length === 0)
+    return c.json({ error: "Listing is not waiting for review." }, 404);
+  await exec("UPDATE reports SET status = 'reviewed' WHERE listing_id = $1", [c.req.param("id")]);
+  await audit({ actor: c.get("user").address, action: `listing.${next === "active" ? "approve" : "remove"}`, target: c.req.param("id"), details: { note } });
+  return c.json({ ok: true });
+});
+staff.route("/", staffAdmin);
+staff.get("/disputes", requireStaff("disputes.read"), async (c) => {
+  const rows = await q(`SELECT o.*, l.title,
+       (SELECT COUNT(*)::int FROM dispute_notes n WHERE n.order_id = o.id) AS notes,
+       (SELECT outcome FROM dispute_rulings r WHERE r.order_id = o.id AND r.confirmed_at IS NOT NULL) AS ruling
+     FROM orders o JOIN listings l ON l.id = o.listing_id
+     WHERE o.escrow = 1 AND (o.status = 'disputed' OR o.chain_status IN ('4','5') AND o.final_at > $1)
+     ORDER BY o.created_at DESC LIMIT 100`, [Date.now() - 14 * 86400000]);
+  const timeouts2 = await readTimeouts().catch(() => null);
+  return c.json({
+    adminWallet: await readAdmin().catch(() => null),
+    disputeSeconds: timeouts2?.dispute ?? null,
+    disputes: rows.map((o) => ({
+      orderId: o.id,
+      title: o.title,
+      amountUsdc: o.amount_usdc,
+      buyer: o.buyer,
+      seller: o.seller,
+      status: o.status,
+      chainStatus: o.chain_status,
+      notes: o.notes,
+      ruling: o.ruling,
+      createdAt: Number(o.created_at),
+      finalAt: o.final_at ? Number(o.final_at) : null
+    }))
+  });
+});
+staff.get("/disputes/:orderId", requireStaff("disputes.read"), async (c) => {
+  const o = await one("SELECT o.*, l.title FROM orders o JOIN listings l ON l.id = o.listing_id WHERE o.id = $1 AND o.escrow = 1", [c.req.param("orderId")]);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  await audit({ actor: c.get("user").address, action: "dispute.view", target: o.id });
+  const notes = await q("SELECT id, author, body, created_at FROM dispute_notes WHERE order_id = $1 ORDER BY id ASC", [o.id]);
+  const ruling = await one("SELECT outcome, reason, reason_hash, decided_by, created_at, confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
+  return c.json({
+    order: { id: o.id, title: o.title, amountUsdc: o.amount_usdc, buyer: o.buyer, seller: o.seller, status: o.status, chainStatus: o.chain_status },
+    notes: notes.map((n) => ({ role: n.author === o.buyer ? "buyer" : "seller", body: n.body, at: Number(n.created_at) })),
+    ruling,
+    adminWallet: await readAdmin().catch(() => null)
+  });
+});
+staff.post("/disputes/:orderId/prepare", requireStaff("disputes.rule"), rateLimit("dispute-prepare", 30, 60000), async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => ({}));
+  const outcome = body.outcome === "seller" || body.outcome === "buyer" ? body.outcome : null;
+  const reason = str(body.reason, 2000);
+  if (!outcome)
+    return c.json({ error: "Choose who the money goes to." }, 400);
+  if (!reason || reason.length < 20)
+    return c.json({ error: "Write the reasoning in at least a couple of sentences. The buyer and seller can read it." }, 400);
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1", [c.req.param("orderId")]);
+  if (!o || !o.onchain_order_key)
+    return c.json({ error: "Order not found." }, 404);
+  const synced = await syncEscrowOrder(o);
+  if (synced.status !== "disputed")
+    return c.json({ error: "This order is not in dispute." }, 409);
+  const hash3 = rulingHash({ orderId: o.id, outcome, reason, decidedBy: user.address });
+  await exec(`INSERT INTO dispute_rulings (order_id, outcome, reason, reason_hash, decided_by, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     ON CONFLICT (order_id) DO UPDATE SET outcome = EXCLUDED.outcome, reason = EXCLUDED.reason, reason_hash = EXCLUDED.reason_hash,
+       decided_by = EXCLUDED.decided_by, created_at = EXCLUDED.created_at WHERE dispute_rulings.confirmed_at IS NULL`, [o.id, outcome, reason.normalize("NFC").trim(), hash3, user.address, Date.now()]);
+  await audit({ actor: user.address, action: "dispute.ruling_prepared", target: o.id, details: { outcome, reasonHash: hash3 } });
+  return c.json({
+    adminWallet: await readAdmin().catch(() => null),
+    reasonHash: hash3,
+    call: { fn: "resolveDispute", args: [o.onchain_order_key, outcome === "seller" ? "true" : "false", hash3] }
+  });
+});
+staff.post("/disputes/:orderId/confirm", requireStaff("disputes.rule"), rateLimit("dispute-confirm", 30, 60000), async (c) => {
+  const o = await one("SELECT * FROM orders WHERE id = $1 AND escrow = 1", [c.req.param("orderId")]);
+  if (!o)
+    return c.json({ error: "Order not found." }, 404);
+  const result = await syncEscrowOrder(o);
+  const ruling = await one("SELECT confirmed_at FROM dispute_rulings WHERE order_id = $1", [o.id]);
+  if (ruling?.confirmed_at) {
+    await audit({ actor: c.get("user").address, action: "dispute.ruling_confirmed", target: o.id, details: { status: result.status } });
+  }
+  return c.json({ ...result, confirmed: !!ruling?.confirmed_at });
+});
+staff.get("/reviews", requireStaff("reviews.moderate"), async (c) => {
+  const rows = await q(`SELECT id, seller, rating, body, status, created_at FROM goods_reviews WHERE status IN ('published','hidden') ORDER BY created_at DESC LIMIT 100`);
+  return c.json({ reviews: rows.map((r) => ({ ...r, created_at: Number(r.created_at) })) });
+});
+staff.post("/reviews/:id/hide", requireStaff("reviews.moderate"), async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const reason = str(body.reason, 500);
+  if (!reason || reason.length < 10)
+    return c.json({ error: "Say why, so there is a record." }, 400);
+  const r = await q("UPDATE goods_reviews SET status = 'hidden', hidden_reason = $2 WHERE id = $1 AND status = 'published' RETURNING id", [c.req.param("id"), reason]);
+  if (r.length === 0)
+    return c.json({ error: "Review not found." }, 404);
+  await audit({ actor: c.get("user").address, action: "review.hide", target: c.req.param("id"), details: { reason } });
+  return c.json({ ok: true });
 });
 
 // server/sec/images.ts
@@ -63019,6 +63218,8 @@ api.route("/payments", payments);
 api.route("/orders", orderExtras);
 api.route("/chain", chainApi);
 api.route("/notifications", notifications);
+api.route("/notify-email", notifyEmail);
+api.route("/unsubscribe", unsubscribe);
 api.route("/security", security);
 api.route("/staff", staff);
 var app = new Hono3;
