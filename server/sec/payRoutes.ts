@@ -7,6 +7,7 @@ import { requireAuth, rateLimit, str, type AuthEnv } from '../auth'
 import { exec, one, q, type ListingRow, type OrderRow, type UserRow } from '../db'
 import { DEFAULT_CHAIN_ID } from '../wallet'
 import { audit } from './audit'
+import { notify } from './notify'
 import { syncEscrowOrder } from './escrow'
 import { marketplace } from './marketplaceChain'
 import { fingerprintOf } from './chainRoutes'
@@ -175,6 +176,7 @@ export async function settleOrder(order: OrderRow, txHash: string): Promise<{ st
   }
   if (status === 'verified') {
     await audit({ actor: 'system', action: 'payment.verified', target: order.id, details: { txHash, amount: order.amount_usdc } })
+    await notify({ address: order.seller, kind: 'payment_received', ref: `${order.id}:paid`, title: 'You were paid', body: 'A buyer paid for one of your items.' })
   } else if (status === 'failed') {
     await recordEvent({ address: order.buyer, kind: 'payment_mismatch', severity: 'high', details: { orderId: order.id, txHash, note: result.note } })
     await openCase({ kind: 'payment_anomaly', severity: 'high', subject: order.buyer, title: `Payment did not match order ${order.id.slice(0, 8)}`, summary: result.note, by: 'system' })

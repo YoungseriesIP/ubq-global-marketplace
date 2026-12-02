@@ -6,6 +6,7 @@ import { exec, one, type OrderRow } from '../db'
 import { audit } from './audit'
 import { marketplace, ORDER_STATUS as S, readOrder } from './marketplaceChain'
 import { openCase, recordEvent } from './risk'
+import { notify } from './notify'
 
 export interface SyncResult { status: string; note: string }
 
@@ -73,6 +74,7 @@ export async function syncEscrowOrder(order: OrderRow, txHash?: string | null): 
   if (changed) {
     await audit({ actor: 'system', action: `escrow.${mapped.status}`, target: order.id, details: { chainStatus: chain.status, txHash: txHash ?? null } })
   }
+  if (changed) await notifyTransition(order, mapped.status)
   if (changed && mapped.status === 'disputed') {
     await openCase({
       kind: 'dispute', severity: 'medium', subject: order.buyer,
@@ -103,4 +105,27 @@ export async function syncEscrowOrder(order: OrderRow, txHash?: string | null): 
 /** Decide which check an order needs: contract state for escrow orders, token transfer for direct ones. */
 export async function loadOrder(id: string): Promise<OrderRow | null> {
   return one<OrderRow>('SELECT * FROM orders WHERE id = $1', [id])
+}
+
+async function notifyTransition(order: OrderRow, next: OrderRow['status']): Promise<void> {
+  const l = await one<{ title: string }>('SELECT title FROM listings WHERE id = $1', [order.listing_id])
+  const item = l?.title ?? 'an item'
+  const ref = `${order.id}:${next}`
+  const wasDisputed = order.status === 'disputed'
+  if (next === 'escrowed') {
+    await notify({ address: order.seller, kind: 'order_paid', ref, title: 'New order paid', body: `A buyer paid for "${item}". The money is held safely until delivery is confirmed.` })
+    await notify({ address: order.buyer, kind: 'order_held', ref, title: 'Payment held safely', body: `Your payment for "${item}" is held in escrow. Confirm delivery when it arrives.` })
+  } else if (next === 'disputed') {
+    const body = `A dispute was opened on "${item}". The money stays in escrow. Add your side of the story in My Shop, Orders.`
+    await notify({ address: order.seller, kind: 'dispute_opened', ref, title: 'Dispute opened', body })
+    await notify({ address: order.buyer, kind: 'dispute_opened', ref, title: 'Dispute opened', body })
+  } else if (next === 'verified') {
+    const body = wasDisputed ? `The dispute on "${item}" was ruled for the seller.` : `Delivery of "${item}" is confirmed.`
+    await notify({ address: order.seller, kind: 'payment_released', ref, title: 'Money released to you', body: `${body} Withdraw your earnings in My Shop.` })
+    await notify({ address: order.buyer, kind: 'order_complete', ref, title: 'Order complete', body: `${body} You can now leave a review.` })
+  } else if (next === 'refunded') {
+    const body = wasDisputed ? `The dispute on "${item}" was ruled for the buyer.` : `The order for "${item}" was refunded.`
+    await notify({ address: order.buyer, kind: 'refund_ready', ref, title: 'Refund ready to withdraw', body: `${body} Withdraw it in My Shop.` })
+    await notify({ address: order.seller, kind: 'order_refunded', ref, title: 'Order refunded', body })
+  }
 }

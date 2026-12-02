@@ -18,9 +18,10 @@ interface CreateListingModalProps {
   onClose: () => void
   onCreated: (listing: Listing) => void
   onChanged?: () => void
+  onEdited?: (listing: Listing) => void
 }
 
-export function CreateListingModal({ listing, onClose, onCreated, onChanged }: CreateListingModalProps) {
+export function CreateListingModal({ listing, onClose, onCreated, onChanged, onEdited }: CreateListingModalProps) {
   const { user, openSignIn } = useAuth()
   const address = user?.address
 
@@ -86,6 +87,7 @@ export function CreateListingModal({ listing, onClose, onCreated, onChanged }: C
       onChanged?.()
       if (editing) {
         toast.success(res.held ? 'Saved. The new wording needs a quick review.' : 'Your changes are saved')
+        if (!res.held) onEdited?.(toListing(res.listing))
         onClose()
         return
       }

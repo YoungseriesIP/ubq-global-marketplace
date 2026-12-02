@@ -5,7 +5,8 @@
     "contracts/**",
     "node_modules",
     "api/index.js",
-    "dist/**"
+    "dist/**",
+    "tests/marketplace-integration.fork.ts"
   ],
   "plugins": [
     "typescript",

@@ -130,3 +130,10 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - Code: `server/sec/orderExtras.ts`, `escrow.ts`, staff routes in `staffRoutes.ts`; UI `DisputeModal`, `ReviewModal`, `SellerReviews`, `src/security/StaffDisputes.tsx`.
 - Tests: `bun run tests/dispute-live.ts` (45 checks on a fork of the real contract).
 - Still open: independent audit, two-person admin approval, legal review, identity checks, mainnet.
+
+## Update: verification, proof nudges and notifications
+
+- The marketplace contract is **verified on the Arc Testnet explorer** (source readable next to the contract).
+- New listings now open the onchain-proof window straight away. Editing a listing that had a proof offers to update it. The marketplace has an "Only listings with onchain proof" toggle.
+- In-app notifications (bell in the top bar): order paid, payment held, dispute opened, money released, refund ready, new review. Table `notifications`, routes `/api/notifications`, code `server/sec/notify.ts`, hooks in `escrow.ts`, `payRoutes.ts`, `orderExtras.ts`. Email notifications are not built: the app does not store emails.
+- Integration check record: 52 fork checks on the deployed contract (`tests/marketplace-integration.fork.ts`).

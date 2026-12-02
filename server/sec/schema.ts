@@ -265,6 +265,11 @@ export const SEC_SCHEMA: string[] = [
   )`,
   'CREATE INDEX IF NOT EXISTS idx_goods_reviews_seller ON goods_reviews (seller, status, created_at)',
   'ALTER TABLE orders ADD COLUMN IF NOT EXISTS disputed_at DOUBLE PRECISION',
+  `CREATE TABLE IF NOT EXISTS notifications (
+     id BIGSERIAL PRIMARY KEY, address TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL,
+     body TEXT NOT NULL, ref TEXT, created_at DOUBLE PRECISION NOT NULL, read_at DOUBLE PRECISION)`,
+  'CREATE INDEX IF NOT EXISTS idx_notifications_address ON notifications (address, created_at DESC)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS uq_notifications_ref ON notifications (address, kind, ref) WHERE ref IS NOT NULL',
   // One-time shelf clean-up: items already paid for should not stay on sale.
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`,
 ]

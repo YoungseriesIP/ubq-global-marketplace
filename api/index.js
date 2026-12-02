@@ -47329,6 +47329,11 @@ var SEC_SCHEMA = [
   )`,
   "CREATE INDEX IF NOT EXISTS idx_goods_reviews_seller ON goods_reviews (seller, status, created_at)",
   "ALTER TABLE orders ADD COLUMN IF NOT EXISTS disputed_at DOUBLE PRECISION",
+  `CREATE TABLE IF NOT EXISTS notifications (
+     id BIGSERIAL PRIMARY KEY, address TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL,
+     body TEXT NOT NULL, ref TEXT, created_at DOUBLE PRECISION NOT NULL, read_at DOUBLE PRECISION)`,
+  "CREATE INDEX IF NOT EXISTS idx_notifications_address ON notifications (address, created_at DESC)",
+  "CREATE UNIQUE INDEX IF NOT EXISTS uq_notifications_ref ON notifications (address, kind, ref) WHERE ref IS NOT NULL",
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`
 ];
 
@@ -47411,7 +47416,7 @@ async function batch(stmts) {
   await c.transaction(stmts.map(([text, params]) => c.query(text, params ?? [])));
 }
 var readyPromise = null;
-var SCHEMA_VERSION = 9;
+var SCHEMA_VERSION = 10;
 async function init() {
   const current = await rawQuery("SELECT value FROM security_config WHERE key = 'schema_version'").catch(() => []);
   if (current[0]?.value === String(SCHEMA_VERSION))
@@ -48891,6 +48896,30 @@ wallet.post("/latest-tx", async (c) => {
 // server/sec/payRoutes.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
 
+// server/sec/notify.ts
+async function notify(n) {
+  try {
+    await exec(`INSERT INTO notifications (address, kind, title, body, ref, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`, [n.address.toLowerCase(), n.kind, n.title.slice(0, 120), n.body.slice(0, 400), n.ref ?? null, Date.now()]);
+  } catch {}
+}
+var notifications = new Hono3;
+notifications.use("*", requireAuth);
+notifications.get("/", async (c) => {
+  const user = c.get("user");
+  const items = await q("SELECT id, kind, title, body, created_at, read_at FROM notifications WHERE address = $1 ORDER BY created_at DESC LIMIT 25", [user.address]);
+  const unread = items.filter((i) => i.read_at === null).length;
+  return c.json({
+    unread,
+    items: items.map((i) => ({ id: String(i.id), kind: i.kind, title: i.title, body: i.body, at: i.created_at, read: i.read_at !== null }))
+  });
+});
+notifications.post("/read", async (c) => {
+  const user = c.get("user");
+  await exec("UPDATE notifications SET read_at = $2 WHERE address = $1 AND read_at IS NULL", [user.address, Date.now()]);
+  return c.json({ ok: true });
+});
+
 // server/sec/escrow.ts
 function mapChainStatus(chain2) {
   switch (chain2) {
@@ -48956,6 +48985,8 @@ async function syncEscrowOrder(order2, txHash) {
   if (changed) {
     await audit({ actor: "system", action: `escrow.${mapped.status}`, target: order2.id, details: { chainStatus: chain2.status, txHash: txHash ?? null } });
   }
+  if (changed)
+    await notifyTransition(order2, mapped.status);
   if (changed && mapped.status === "disputed") {
     await openCase({
       kind: "dispute",
@@ -48981,6 +49012,28 @@ async function syncEscrowOrder(order2, txHash) {
     });
   }
   return { status: mapped.status, note: mapped.label };
+}
+async function notifyTransition(order2, next) {
+  const l = await one("SELECT title FROM listings WHERE id = $1", [order2.listing_id]);
+  const item = l?.title ?? "an item";
+  const ref = `${order2.id}:${next}`;
+  const wasDisputed = order2.status === "disputed";
+  if (next === "escrowed") {
+    await notify({ address: order2.seller, kind: "order_paid", ref, title: "New order paid", body: `A buyer paid for "${item}". The money is held safely until delivery is confirmed.` });
+    await notify({ address: order2.buyer, kind: "order_held", ref, title: "Payment held safely", body: `Your payment for "${item}" is held in escrow. Confirm delivery when it arrives.` });
+  } else if (next === "disputed") {
+    const body = `A dispute was opened on "${item}". The money stays in escrow. Add your side of the story in My Shop, Orders.`;
+    await notify({ address: order2.seller, kind: "dispute_opened", ref, title: "Dispute opened", body });
+    await notify({ address: order2.buyer, kind: "dispute_opened", ref, title: "Dispute opened", body });
+  } else if (next === "verified") {
+    const body = wasDisputed ? `The dispute on "${item}" was ruled for the seller.` : `Delivery of "${item}" is confirmed.`;
+    await notify({ address: order2.seller, kind: "payment_released", ref, title: "Money released to you", body: `${body} Withdraw your earnings in My Shop.` });
+    await notify({ address: order2.buyer, kind: "order_complete", ref, title: "Order complete", body: `${body} You can now leave a review.` });
+  } else if (next === "refunded") {
+    const body = wasDisputed ? `The dispute on "${item}" was ruled for the buyer.` : `The order for "${item}" was refunded.`;
+    await notify({ address: order2.buyer, kind: "refund_ready", ref, title: "Refund ready to withdraw", body: `${body} Withdraw it in My Shop.` });
+    await notify({ address: order2.seller, kind: "order_refunded", ref, title: "Order refunded", body });
+  }
 }
 
 // server/sec/chainRoutes.ts
@@ -49296,6 +49349,7 @@ async function settleOrder(order2, txHash) {
   }
   if (status === "verified") {
     await audit({ actor: "system", action: "payment.verified", target: order2.id, details: { txHash, amount: order2.amount_usdc } });
+    await notify({ address: order2.seller, kind: "payment_received", ref: `${order2.id}:paid`, title: "You were paid", body: "A buyer paid for one of your items." });
   } else if (status === "failed") {
     await recordEvent({ address: order2.buyer, kind: "payment_mismatch", severity: "high", details: { orderId: order2.id, txHash, note: result.note } });
     await openCase({ kind: "payment_anomaly", severity: "high", subject: order2.buyer, title: `Payment did not match order ${order2.id.slice(0, 8)}`, summary: result.note, by: "system" });
@@ -49449,6 +49503,7 @@ orderExtras.post("/:id/review/confirm", rateLimit("review-confirm", 20, 10 * 600
     return c.json({ pending: true, note: "We cannot see the review on the network yet. Wait a moment and try again." }, 202);
   }
   await exec("UPDATE goods_reviews SET status = 'published', anchored_at = $2, anchor_tx = $3 WHERE id = $1", [review.id, Date.now(), tx]);
+  await notify({ address: o.seller, kind: "review_received", ref: review.id, title: "New review", body: `A buyer left a ${review.rating}-star review.` });
   await audit({ actor: "system", action: "review.published", target: review.id, details: { orderId: o.id, rating: review.rating } });
   return c.json({ ok: true });
 });
@@ -59314,18 +59369,18 @@ class SMTPConnection extends EventEmitter2 {
       throw new Error("ret: " + JSON.stringify(ret));
     }
     const envid = (params.envid || params.id || "").toString() || null;
-    let notify = params.notify || null;
-    if (notify) {
-      if (typeof notify === "string") {
-        notify = notify.split(",");
+    let notify2 = params.notify || null;
+    if (notify2) {
+      if (typeof notify2 === "string") {
+        notify2 = notify2.split(",");
       }
-      notify = notify.map((n) => n.trim().toUpperCase());
+      notify2 = notify2.map((n) => n.trim().toUpperCase());
       const validNotify = ["NEVER", "SUCCESS", "FAILURE", "DELAY"];
-      const invalidNotify = notify.filter((n) => !validNotify.includes(n));
-      if (invalidNotify.length || notify.length > 1 && notify.includes("NEVER")) {
-        throw new Error("notify: " + JSON.stringify(notify.join(",")));
+      const invalidNotify = notify2.filter((n) => !validNotify.includes(n));
+      if (invalidNotify.length || notify2.length > 1 && notify2.includes("NEVER")) {
+        throw new Error("notify: " + JSON.stringify(notify2.join(",")));
       }
-      notify = notify.join(",");
+      notify2 = notify2.join(",");
     }
     let orcpt = (params.recipient || params.orcpt || "").toString() || null;
     if (orcpt && orcpt.indexOf(";") < 0) {
@@ -59334,7 +59389,7 @@ class SMTPConnection extends EventEmitter2 {
     return {
       ret,
       envid,
-      notify,
+      notify: notify2,
       orcpt
     };
   }
@@ -62963,6 +63018,7 @@ api.route("/email", emailAuth);
 api.route("/payments", payments);
 api.route("/orders", orderExtras);
 api.route("/chain", chainApi);
+api.route("/notifications", notifications);
 api.route("/security", security);
 api.route("/staff", staff);
 var app = new Hono3;

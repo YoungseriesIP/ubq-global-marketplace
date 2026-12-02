@@ -35,7 +35,7 @@ const ADMIN_WALLETS: string[] = ((import.meta.env.VITE_ADMIN_ADDRESSES as string
   .filter(Boolean)
 
 export default function App() {
-  const { user } = useAuth()
+  const { user, config } = useAuth()
   const address = user?.address
   const providersStore  = useProviders()
   const kycStore        = useKyc()
@@ -62,6 +62,7 @@ export default function App() {
   const [editTarget, setEditTarget] = useState<Listing | null>(null)
   const [anchorTarget, setAnchorTarget] = useState<Listing | null>(null)
   const [buyTarget, setBuyTarget] = useState<Listing | null>(null)
+  const [proofOnly, setProofOnly] = useState(false)
   const [listings, setListings]   = useState<Listing[]>([])
   const [listingsLoading, setListingsLoading] = useState(true)
   const [listingsError, setListingsError] = useState('')
@@ -85,9 +86,14 @@ export default function App() {
         !countryFilter.country ||
         !l.countryCode ||
         l.countryCode === countryFilter.country
-      return matchesCategory && matchesQuery && matchesCountry
+      const matchesProof = !proofOnly || (!!l.proof?.anchored && l.proof.current)
+      return matchesCategory && matchesQuery && matchesCountry && matchesProof
     })
-  }, [listings, query, activeCategory, countryFilter.country])
+  }, [listings, query, activeCategory, countryFilter.country, proofOnly])
+  const proofCount = useMemo(
+    () => listings.filter((l) => l.proof?.anchored && l.proof.current).length,
+    [listings],
+  )
 
   // Shared listings from every seller, loaded from the API
   const [reloadKey, setReloadKey] = useState(0)
@@ -118,6 +124,15 @@ export default function App() {
   function handleCreated(listing: Listing) {
     setListings((prev) => [listing, ...prev])
     toast.success('Your item is live')
+    // Offer the onchain proof right away, so every new listing can carry one.
+    if (config?.marketplace?.enabled) setAnchorTarget(listing)
+  }
+
+  function handleEdited(listing: Listing) {
+    // A changed listing no longer matches its old proof, so offer to update it.
+    if (config?.marketplace?.enabled && listing.proof?.anchored && !listing.proof.current) {
+      setAnchorTarget(listing)
+    }
   }
 
   async function handleRemove(id: string) {
@@ -184,6 +199,24 @@ export default function App() {
                 body="Try adjusting your search, category or country filter."
               />
             ) : (
+              <>
+              {(proofCount > 0 || proofOnly) && (
+                <div className="px-4 pb-3 flex">
+                  <button
+                    type="button"
+                    onClick={() => setProofOnly((v) => !v)}
+                    aria-pressed={proofOnly}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border"
+                    style={{
+                      background: proofOnly ? 'var(--ink)' : 'var(--surface-strong)',
+                      color: proofOnly ? '#fff' : 'var(--ink)',
+                      borderColor: 'var(--border)',
+                    }}
+                  >
+                    {proofOnly ? 'Showing only listings with onchain proof' : `Only listings with onchain proof (${proofCount})`}
+                  </button>
+                </div>
+              )}
               <div className="px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredListings.map((listing) => (
                   <ListingCard
@@ -198,6 +231,7 @@ export default function App() {
                   />
                 ))}
               </div>
+              </>
             )}
 
             {/* Trust strip */}
@@ -224,6 +258,7 @@ export default function App() {
           onClose={() => { setShowCreate(false); setEditTarget(null) }}
           onCreated={handleCreated}
           onChanged={() => setReloadKey((k) => k + 1)}
+          onEdited={handleEdited}
         />
       )}
       {anchorTarget && (

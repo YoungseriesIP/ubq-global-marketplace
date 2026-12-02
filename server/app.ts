@@ -16,6 +16,7 @@ import { orderExtras } from './sec/orderExtras'
 import { security } from './sec/userRoutes'
 import { staff } from './sec/staffRoutes'
 import { emailAuth, emailLoginReady } from './sec/emailAuth'
+import { notifications } from './sec/notify'
 import { chainApi, fingerprintOf } from './sec/chainRoutes'
 import { marketplace } from './sec/marketplaceChain'
 import { listingContentHash } from './sec/proofs'
@@ -443,6 +444,7 @@ api.route('/email', emailAuth as unknown as Hono<AuthEnv>)
 api.route('/payments', payments)
 api.route('/orders', orderExtras)
 api.route('/chain', chainApi)
+api.route('/notifications', notifications)
 api.route('/security', security)
 api.route('/staff', staff as unknown as Hono<AuthEnv>)
 

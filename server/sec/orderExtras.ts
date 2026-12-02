@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto'
 import { Hono } from 'hono'
 import { requireAuth, rateLimit, str, type AuthEnv } from '../auth'
 import { exec, one, q, type OrderRow } from '../db'
+import { notify } from './notify'
 import { audit } from './audit'
 import { ORDER_STATUS as S, readOrder } from './marketplaceChain'
 import { reviewHash as hashReview } from './proofs'
@@ -110,6 +111,7 @@ orderExtras.post('/:id/review/confirm', rateLimit('review-confirm', 20, 10 * 60_
     return c.json({ pending: true, note: 'We cannot see the review on the network yet. Wait a moment and try again.' }, 202)
   }
   await exec("UPDATE goods_reviews SET status = 'published', anchored_at = $2, anchor_tx = $3 WHERE id = $1", [review.id, Date.now(), tx])
+  await notify({ address: o.seller, kind: 'review_received', ref: review.id, title: 'New review', body: `A buyer left a ${review.rating}-star review.` })
   await audit({ actor: 'system', action: 'review.published', target: review.id, details: { orderId: o.id, rating: review.rating } })
   return c.json({ ok: true })
 })
