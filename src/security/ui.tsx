@@ -50,7 +50,7 @@ export function Pill({ text, tone = 'neutral' }: { text: string; tone?: 'neutral
   const t = {
     neutral: ['var(--surface-muted)', 'var(--muted)'],
     good: ['rgba(26,128,71,0.12)', 'var(--success)'],
-    warn: ['rgba(245,158,11,0.14)', '#92400e'],
+    warn: ['rgba(245,158,11,0.14)', 'var(--warn-ink)'],
     bad: ['rgba(186,43,76,0.1)', 'var(--danger)'],
   }[tone]
   return <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold" style={{ background: t[0], color: t[1] }}>{text}</span>

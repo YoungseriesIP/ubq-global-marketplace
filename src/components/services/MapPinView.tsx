@@ -195,7 +195,7 @@ export function MapPinView({ providers, userLat, userLng, onView }: MapPinViewPr
       {/* Legend */}
       <div
         className="absolute bottom-2 left-2 text-xs px-2 py-1 rounded-lg"
-        style={{ background: 'rgba(255,255,255,0.85)', color: 'var(--muted)' }}
+        style={{ background: 'var(--surface-strong)', color: 'var(--muted)' }}
       >
         {pinned.length} provider{pinned.length !== 1 ? 's' : ''} on map
       </div>

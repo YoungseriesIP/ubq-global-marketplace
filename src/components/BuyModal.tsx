@@ -180,7 +180,7 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
           ) : status === 'pending' ? (
             <div className="flex flex-col items-center gap-4 py-4">
               <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: 'rgba(245,158,11,0.12)' }}>
-                <Loader size={30} className={checking ? 'animate-spin' : ''} style={{ color: '#b45309' }} />
+                <Loader size={30} className={checking ? 'animate-spin' : ''} style={{ color: 'var(--warn-ink)' }} />
               </div>
               <div className="text-center">
                 <p className="font-bold text-base" style={{ color: 'var(--ink)' }}>Waiting for the network</p>
@@ -259,7 +259,7 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
                 <div className="mt-2"><SellerBadge address={listing.sellerAddress} compact /></div>
                 <div className="mt-3"><SellerReviews address={listing.sellerAddress} /></div>
                 {listing.proof?.anchored && (
-                  <p className="text-[11px] mt-2" style={{ color: listing.proof.current ? 'var(--success)' : '#92400e' }}>
+                  <p className="text-[11px] mt-2" style={{ color: listing.proof.current ? 'var(--success)' : 'var(--warn-ink)' }}>
                     {listing.proof.current ? 'The seller recorded this exact listing and price onchain.' : 'The seller changed this listing after recording its proof.'}
                     {listing.proof.tx && (
                       <> <a href={buildTxExplorerUrl(listing.chainId, listing.proof.tx)} target="_blank" rel="noopener noreferrer" className="underline">View proof</a></>
@@ -293,8 +293,8 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
 
               {listing.isDemo && (
                 <div className="rounded-xl px-4 py-3 flex items-start gap-2" style={{ background: 'rgba(245,158,11,0.10)' }}>
-                  <AlertCircle size={15} className="mt-0.5 shrink-0" style={{ color: '#b45309' }} />
-                  <p className="text-sm" style={{ color: '#92400e' }}>
+                  <AlertCircle size={15} className="mt-0.5 shrink-0" style={{ color: 'var(--warn-ink)' }} />
+                  <p className="text-sm" style={{ color: 'var(--warn-ink)' }}>
                     This is a demo listing with no real seller, so it can&apos;t be bought. Try a listing from a real shop.
                   </p>
                 </div>

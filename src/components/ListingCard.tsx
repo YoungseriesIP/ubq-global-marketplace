@@ -65,7 +65,7 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
         {/* Chain badge */}
         <span
           className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-xs font-semibold"
-          style={{ background: 'rgba(255,255,255,0.9)', color: 'var(--ink-2)' }}
+          style={{ background: 'var(--surface-strong)', color: 'var(--ink-2)' }}
         >
           {listing.chain}
         </span>
@@ -97,7 +97,7 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
             className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full mb-2"
             style={listing.proof.current
               ? { background: 'rgba(26,128,71,0.12)', color: 'var(--success)' }
-              : { background: 'rgba(245,158,11,0.14)', color: '#92400e' }}
+              : { background: 'rgba(245,158,11,0.14)', color: 'var(--warn-ink)' }}
           >
             {listing.proof.current ? <ShieldCheck size={11} /> : <ShieldAlert size={11} />}
             {listing.proof.current ? 'Proof onchain' : 'Edited since proof'}
@@ -142,14 +142,14 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
                 className="px-3 py-1.5 rounded-lg text-xs font-bold"
                 style={listing.status === 'sold'
                   ? { background: 'rgba(26,128,71,0.12)', color: 'var(--success)' }
-                  : { background: 'rgba(245,158,11,0.14)', color: '#92400e' }}
+                  : { background: 'rgba(245,158,11,0.14)', color: 'var(--warn-ink)' }}
               >
                 {listing.status === 'sold' ? 'Sold' : 'Payment pending'}
               </span>
             ) : (
               <div className="flex items-center gap-2">
                 {listing.status === 'review' && (
-                  <span className="text-xs font-semibold" style={{ color: '#92400e' }}>Under review</span>
+                  <span className="text-xs font-semibold" style={{ color: 'var(--warn-ink)' }}>Under review</span>
                 )}
                 {listing.status !== 'review' && !listing.proof?.current && onAnchor && (
                   <button

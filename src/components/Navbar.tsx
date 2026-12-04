@@ -1,3 +1,4 @@
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { Globe, Package, ShieldCheck, LogIn } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext'
 import { AccountMenu } from '@/auth/AccountMenu'
@@ -123,6 +124,7 @@ export function Navbar({ onSell, view, setView, isAdmin, onAdmin }: NavbarProps)
             </button>
           )}
           <CurrencyPicker />
+          <ThemeToggle />
           {user && <NotificationsBell onOpenShop={() => setView('my-listings')} />}
           {user ? (
             <AccountMenu chainId={config?.chainId ?? 5042002} onOpenShop={() => setView('my-listings')} onOpenDashboard={() => setView('dashboard')} onOpenSecurity={() => setView('security')} onOpenStaff={() => setView('staff')} />

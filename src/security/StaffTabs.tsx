@@ -40,7 +40,7 @@ export function OverviewTab({ onLocked, goto }: TabProps & { goto: (t: string) =
         ))}
       </div>
       {data && data.admins < 2 && (
-        <p className="text-xs mt-4" style={{ color: '#92400e' }}>
+        <p className="text-xs mt-4" style={{ color: 'var(--warn-ink)' }}>
           Only one admin exists, so sensitive changes apply immediately (and are logged). Add a second admin to require two-person approval.
         </p>
       )}

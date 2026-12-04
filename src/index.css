@@ -19,7 +19,45 @@
   --focus: #85b1ed;
   --success: #1a8047;
   --danger: #ba2b4c;
+  --warn-ink: #92400e;
+  --info-ink: #1d4ed8;
+  --danger-ink: #9f1239;
 }
+
+/* Dark theme. The same tokens, darker values. Switched by data-theme on <html>. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-gradient: linear-gradient(180deg, #0b1220 0%, #0d1625 55%, #101a2b 100%);
+  --surface: rgba(22, 32, 50, 0.78);
+  --surface-strong: rgba(24, 36, 56, 0.94);
+  --surface-muted: #1a2538;
+  --ink: #e8eef6;
+  --ink-2: #c3cfdd;
+  --muted: #9aa8bb;
+  --subtle: #8190a5;
+  --border: rgba(180, 200, 225, 0.18);
+  --border-strong: rgba(180, 200, 225, 0.45);
+  --accent: #2f78c4;
+  --accent-hover: #6ab0ff;
+  --focus: #5b9bea;
+  --success: #3ecf8e;
+  --danger: #ff7a90;
+  --warn-ink: #fbbf24;
+  --info-ink: #8ab4ff;
+  --danger-ink: #ff8aa0;
+}
+
+/* Solid fills that carry white text keep a strong colour in the dark theme. */
+html[data-theme='dark'] [style*='background: var(--success)'],
+html[data-theme='dark'] [style*='background-color: var(--success)'] { background: #1a8047 !important; color: #ffffff !important; }
+html[data-theme='dark'] [style*='background: var(--danger)'],
+html[data-theme='dark'] [style*='background-color: var(--danger)'] { background: #ba2b4c !important; color: #ffffff !important; }
+html[data-theme='dark'] [style*='background: var(--ink)'],
+html[data-theme='dark'] [style*='background-color: var(--ink)'] { background: #2f78c4 !important; color: #ffffff !important; }
+html[data-theme='dark'] .hover\:bg-gray-100:hover { background: var(--surface-muted) !important; }
+html[data-theme='dark'] img { filter: brightness(0.92); }
+html[data-theme='dark'] ::placeholder { color: var(--subtle); }
 
 * {
   box-sizing: border-box;

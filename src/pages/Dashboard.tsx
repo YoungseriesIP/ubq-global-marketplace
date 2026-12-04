@@ -7,6 +7,7 @@ import { CURRENCY_OPTIONS, useCurrency } from '@/lib/currency'
 import { COUNTRY_LIST } from '@/services/useCountryFilter'
 import { StatusPill } from '@/components/ShopPage'
 import { OrderDetail } from '@/components/OrderDetail'
+import { useTheme, type ThemePreference } from '@/lib/theme'
 import { SignInInfo } from '@/components/SignInInfo'
 import { Btn, Card } from '@/security/ui'
 
@@ -54,6 +55,7 @@ interface Props {
 export function Dashboard({ onBack, onPrefsSaved, onOpenSecurity, onOrderChanged }: Props) {
   const { user, config, openSignIn } = useAuth()
   const { localText, setCurrency } = useCurrency()
+  const theme = useTheme()
   const chainId = config?.chainId ?? 5042002
   const [summary, setSummary] = useState<Summary | null>(null)
   const [orders, setOrders] = useState<ApiOrder[]>([])
@@ -210,6 +212,14 @@ export function Dashboard({ onBack, onPrefsSaved, onOpenSecurity, onOrderChanged
               <select className={`${field} mt-1`} style={fieldStyle} value={prefs.category ?? ''} onChange={(e) => setPrefs({ ...prefs, category: e.target.value || null })}>
                 <option value="">All categories</option>
                 {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
+            <label className="block text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+              Appearance on this device
+              <select className={`${field} mt-1`} style={fieldStyle} value={theme.preference} onChange={(e) => theme.setPreference(e.target.value as ThemePreference)}>
+                <option value="system">Match my device</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
               </select>
             </label>
             <fieldset>

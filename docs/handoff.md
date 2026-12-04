@@ -157,3 +157,9 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - Included in the data export, cleared by the profile anonymise action, and described in the Privacy Notice.
 - Accounts that signed in before this change show the email after their next emailed-code sign-in.
 - Tests: `bun run tests/signin-email-live.ts` (9 checks) and `server/sec/signinEmail.test.ts` (6).
+
+## Update: dark mode
+
+- Light and dark colour tokens live in `src/index.css` (`html[data-theme='dark']`). A small script in `index.html` picks the saved or device theme before paint. `src/lib/theme.ts` holds the shared choice (Match my device / Light / Dark, kept in this browser as `ubq_theme`). The top-bar button is `src/components/ThemeToggle.tsx`; the dashboard preferences also have an Appearance setting.
+- Warning, info and error text colours use tokens (`--warn-ink`, `--info-ink`, `--danger-ink`) instead of fixed hex values.
+- Tests: `server/sec/theme.test.ts` checks the choice rules and the reading contrast (WCAG AA 4.5:1) of the dark colours straight from the stylesheet.

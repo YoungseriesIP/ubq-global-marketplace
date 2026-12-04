@@ -204,7 +204,7 @@ export function ProviderProfilePage({
             <button
               onClick={handleShare}
               className="w-9 h-9 flex items-center justify-center rounded-full transition-all"
-              style={{ background: 'rgba(255,255,255,0.90)', color: 'var(--ink)' }}
+              style={{ background: 'var(--surface-strong)', color: 'var(--ink)' }}
             >
               {shareCopied ? <Check size={16} style={{ color: 'var(--success)' }} /> : <Share2 size={15} />}
             </button>
@@ -463,7 +463,7 @@ export function ProviderProfilePage({
               <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--subtle)' }}>Visa Types</p>
               <div className="flex flex-wrap gap-2">
                 {provider.visaAgentExtras.visaTypes.map((v) => (
-                  <span key={v} className="px-2.5 py-1 rounded-full text-xs font-medium" style={{ background: 'rgba(29,78,216,0.08)', color: '#1d4ed8' }}>{v}</span>
+                  <span key={v} className="px-2.5 py-1 rounded-full text-xs font-medium" style={{ background: 'rgba(29,78,216,0.08)', color: 'var(--info-ink)' }}>{v}</span>
                 ))}
               </div>
             </div>

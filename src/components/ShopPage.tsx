@@ -27,12 +27,12 @@ const inputStyle = { background: 'var(--surface-muted)', color: 'var(--ink)', bo
 
 export const STATUS_LABEL: Record<ApiOrder['status'], { text: string; bg: string; fg: string }> = {
   verified: { text: 'Confirmed on the network', bg: 'rgba(26,128,71,0.12)', fg: 'var(--success)' },
-  unverified: { text: 'Awaiting confirmation', bg: 'rgba(245,158,11,0.14)', fg: '#92400e' },
+  unverified: { text: 'Awaiting confirmation', bg: 'rgba(245,158,11,0.14)', fg: 'var(--warn-ink)' },
   pending_payment: { text: 'Not paid yet', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
   failed: { text: 'Payment did not match', bg: 'rgba(186,43,76,0.1)', fg: 'var(--danger)' },
   escrow_pending: { text: 'Waiting for payment', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
   escrowed: { text: 'Held in escrow', bg: 'rgba(16,97,166,0.12)', fg: 'var(--accent-hover)' },
-  disputed: { text: 'In dispute', bg: 'rgba(245,158,11,0.14)', fg: '#92400e' },
+  disputed: { text: 'In dispute', bg: 'rgba(245,158,11,0.14)', fg: 'var(--warn-ink)' },
   refunded: { text: 'Refunded', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
 }
 

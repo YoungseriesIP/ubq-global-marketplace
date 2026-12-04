@@ -32,7 +32,7 @@ const BADGE_CONFIG: Record<
   credentials: {
     label: 'Credentials Reviewed',
     bg: 'rgba(29, 78, 216, 0.10)',
-    color: '#1d4ed8',
+    color: 'var(--info-ink)',
     Icon: Star,
   },
 }

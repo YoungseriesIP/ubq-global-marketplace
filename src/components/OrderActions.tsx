@@ -106,7 +106,7 @@ export function OrderActions({ order, chainId, releaseSeconds, disputeSeconds, o
         </button>
       )}
       {order.status === 'disputed' && (
-        <button onClick={() => setDispute(true)} className={base} style={{ background: 'rgba(245,158,11,0.14)', color: '#92400e' }}>
+        <button onClick={() => setDispute(true)} className={base} style={{ background: 'rgba(245,158,11,0.14)', color: 'var(--warn-ink)' }}>
           View dispute
         </button>
       )}
