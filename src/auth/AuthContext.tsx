@@ -148,7 +148,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   // ── Finish a Circle login: open an app session, create the wallet if needed ─
-  const finishCircleLogin = useCallback(async (c: CircleCreds) => {
+  const finishCircleLogin = useCallback(async (c: CircleCreds, extra?: { emailTicket?: string; via?: 'google' }) => {
     try {
       sessionStorage.setItem(CREDS_KEY, JSON.stringify(c))
       credsRef.current = c
@@ -156,7 +156,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setFlow({ step: 'creating-wallet', message: 'Setting up your wallet…' })
 
       type SessionRes = { token?: string; needsWallet?: boolean }
-      let s = await api<SessionRes>('/wallet/session', { body: { userToken: c.userToken, deviceId: getDeviceId() }, auth: false })
+      let s = await api<SessionRes>('/wallet/session', { body: { userToken: c.userToken, deviceId: getDeviceId(), ...extra }, auth: false })
 
       if (s.needsWallet) {
         const init = await api<{ challengeId?: string; alreadyInitialized?: boolean }>('/wallet/initialize', {
@@ -165,7 +165,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (init.challengeId) await executeChallenge(init.challengeId)
         for (let i = 0; i < 20 && !s.token; i += 1) {
           await sleep(2000)
-          s = await api<SessionRes>('/wallet/session', { body: { userToken: c.userToken, deviceId: getDeviceId() }, auth: false })
+          s = await api<SessionRes>('/wallet/session', { body: { userToken: c.userToken, deviceId: getDeviceId(), ...extra }, auth: false })
         }
       }
       if (!s.token) throw new Error('Your wallet is still being created. Please try again in a moment.')
@@ -188,7 +188,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return
       }
       const r = res as { userToken?: string; encryptionKey?: string }
-      if (r.userToken && r.encryptionKey) void finishCircleLogin({ userToken: r.userToken, encryptionKey: r.encryptionKey })
+      if (r.userToken && r.encryptionKey) {
+        const viaGoogle = localStorage.getItem(SOCIAL_KEY) ? { via: 'google' as const } : undefined
+        void finishCircleLogin({ userToken: r.userToken, encryptionKey: r.encryptionKey }, viaGoogle)
+      }
     }
   }, [finishCircleLogin])
 
@@ -227,8 +230,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const submitEmailCode = useCallback(async (email: string, code: string) => {
     try {
       setFlow({ step: 'checking-code', message: 'Checking your code…' })
-      const r = await api<{ userToken: string; encryptionKey: string }>('/email/verify', { body: { email, code }, auth: false })
-      await finishCircleLogin({ userToken: r.userToken, encryptionKey: r.encryptionKey })
+      const r = await api<{ userToken: string; encryptionKey: string; emailTicket?: string }>('/email/verify', { body: { email, code }, auth: false })
+      await finishCircleLogin({ userToken: r.userToken, encryptionKey: r.encryptionKey }, { emailTicket: r.emailTicket })
     } catch (e) {
       setFlow({ step: 'enter-code', message: 'Enter the 6-digit code from your email.', error: errText(e) })
     }

@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { Hono } from 'hono'
 import { requireAuth, rateLimit, str, type AuthEnv } from '../auth'
 import { exec, one, q } from '../db'
+import { storedSignInEmail } from './signinEmail'
 import { audit } from './audit'
 import { getConfig, levelFor, openCase, recordEvent, type RestrictionRow } from './risk'
 
@@ -120,7 +121,7 @@ security.get('/export', rateLimit('export', 5, 3_600_000), async (c) => {
   return c.json({
     exportedAt: new Date().toISOString(),
     profile: {
-      address: user.address, signInMethod: user.method, displayName: user.display_name, shopName: user.shop_name,
+      address: user.address, signInMethod: user.method, signInEmail: storedSignInEmail(user.sign_in_email_enc), displayName: user.display_name, shopName: user.shop_name,
       shopBio: user.shop_bio, countryCode: user.country_code, createdAt: Number(user.created_at),
     },
     listings, orders, securityEvents: events, consents, devices,

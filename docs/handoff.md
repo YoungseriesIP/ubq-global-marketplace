@@ -150,3 +150,10 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - **My dashboard** (account menu): totals for buying and selling, full order history with filters and search, and an order detail window with a timeline and a receipt (copy, print, explorer links, contract link). Escrow actions (confirm delivery, dispute, refund, review) work inside the detail window.
 - **Preferences** saved on the server (`user_prefs`): price currency, country, starting category, and which email groups (orders, disputes, refunds, reviews) to receive. Applied automatically at sign-in (`src/components/PrefsSync.tsx`); email groups are enforced in `notifyEmail.ts`. The bell always shows everything.
 - Code: `server/sec/dashboard.ts` (routes `/api/me/dashboard`, `/api/me/prefs`), `src/pages/Dashboard.tsx`, `src/components/OrderDetail.tsx`. Tests: `bun run tests/dashboard-live.ts` (13 checks) and `server/sec/dashboard.test.ts`.
+
+## Update: sign-in email shown to its owner
+
+- After a correct emailed code, the server returns a short-lived signed ticket (`server/sec/signinEmail.ts`). `/wallet/session` stores the verified email, encrypted, on the user row (`sign_in_email_enc`, `login_kind`). `/me` returns it to the owner only. Shown in the account menu, the dashboard and the Security page (`src/components/SignInInfo.tsx`). Google users see "Signed in with Google" (their email is held by Google and Circle). Wallet users see no email.
+- Included in the data export, cleared by the profile anonymise action, and described in the Privacy Notice.
+- Accounts that signed in before this change show the email after their next emailed-code sign-in.
+- Tests: `bun run tests/signin-email-live.ts` (9 checks) and `server/sec/signinEmail.test.ts` (6).

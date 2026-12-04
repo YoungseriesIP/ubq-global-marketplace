@@ -1,3 +1,4 @@
+import { SignInInfo } from '@/components/SignInInfo'
 import { useCallback, useEffect, useState } from 'react'
 import { ArrowLeft, Download, LogOut, MonitorSmartphone, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
@@ -117,6 +118,8 @@ export function SecurityPage({ onBack }: { onBack: () => void }) {
       <h1 className="display font-bold text-2xl flex items-center gap-2" style={{ color: 'var(--ink)' }}>
         <ShieldCheck size={22} style={{ color: 'var(--accent)' }} /> Security
       </h1>
+
+      <Card title="How you sign in"><SignInInfo user={user} /></Card>
 
       {status && (
         <Card title="Your verification and limits">

@@ -1730,11 +1730,11 @@ var init_abi = __esm(() => {
     }
   };
   AbiItemAmbiguityError = class AbiItemAmbiguityError extends BaseError3 {
-    constructor(x, y) {
+    constructor(x2, y2) {
       super("Found ambiguous types in overloaded ABI items.", {
         metaMessages: [
-          `\`${x.type}\` in \`${formatAbiItem2(x.abiItem)}\`, and`,
-          `\`${y.type}\` in \`${formatAbiItem2(y.abiItem)}\``,
+          `\`${x2.type}\` in \`${formatAbiItem2(x2.abiItem)}\`, and`,
+          `\`${y2.type}\` in \`${formatAbiItem2(y2.abiItem)}\``,
           "",
           "These types encode differently and cannot be distinguished at runtime.",
           "Remove one of the ambiguous items in the ABI."
@@ -2179,12 +2179,12 @@ function split(lst, le = false) {
   let Ah = new Uint32Array(len);
   let Al = new Uint32Array(len);
   for (let i = 0;i < len; i++) {
-    const { h, l } = fromBig(lst[i], le);
-    [Ah[i], Al[i]] = [h, l];
+    const { h: h2, l } = fromBig(lst[i], le);
+    [Ah[i], Al[i]] = [h2, l];
   }
   return [Ah, Al];
 }
-var U32_MASK64, _32n, rotlSH = (h, l, s) => h << s | l >>> 32 - s, rotlSL = (h, l, s) => l << s | h >>> 32 - s, rotlBH = (h, l, s) => l << s - 32 | h >>> 64 - s, rotlBL = (h, l, s) => h << s - 32 | l >>> 64 - s;
+var U32_MASK64, _32n, rotlSH = (h2, l, s) => h2 << s | l >>> 32 - s, rotlSL = (h2, l, s) => l << s | h2 >>> 32 - s, rotlBH = (h2, l, s) => l << s - 32 | h2 >>> 64 - s, rotlBL = (h2, l, s) => h2 << s - 32 | l >>> 64 - s;
 var init__u64 = __esm(() => {
   U32_MASK64 = /* @__PURE__ */ BigInt(2 ** 32 - 1);
   _32n = /* @__PURE__ */ BigInt(32);
@@ -2198,24 +2198,24 @@ var init_cryptoNode = __esm(() => {
 });
 
 // node_modules/@noble/hashes/esm/utils.js
-function isBytes(a) {
-  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
+function isBytes(a2) {
+  return a2 instanceof Uint8Array || ArrayBuffer.isView(a2) && a2.constructor.name === "Uint8Array";
 }
 function anumber(n) {
   if (!Number.isSafeInteger(n) || n < 0)
     throw new Error("positive integer expected, got " + n);
 }
-function abytes(b, ...lengths) {
-  if (!isBytes(b))
+function abytes(b2, ...lengths) {
+  if (!isBytes(b2))
     throw new Error("Uint8Array expected");
-  if (lengths.length > 0 && !lengths.includes(b.length))
-    throw new Error("Uint8Array expected of length " + lengths + ", got length=" + b.length);
+  if (lengths.length > 0 && !lengths.includes(b2.length))
+    throw new Error("Uint8Array expected of length " + lengths + ", got length=" + b2.length);
 }
-function ahash(h) {
-  if (typeof h !== "function" || typeof h.create !== "function")
+function ahash(h2) {
+  if (typeof h2 !== "function" || typeof h2.create !== "function")
     throw new Error("Hash should be wrapped by utils.createHasher");
-  anumber(h.outputLen);
-  anumber(h.blockLen);
+  anumber(h2.outputLen);
+  anumber(h2.blockLen);
 }
 function aexists(instance, checkFinished = true) {
   if (instance.destroyed)
@@ -2267,15 +2267,15 @@ function toBytes2(data) {
 function concatBytes(...arrays) {
   let sum = 0;
   for (let i = 0;i < arrays.length; i++) {
-    const a = arrays[i];
-    abytes(a);
-    sum += a.length;
+    const a2 = arrays[i];
+    abytes(a2);
+    sum += a2.length;
   }
   const res = new Uint8Array(sum);
   for (let i = 0, pad2 = 0;i < arrays.length; i++) {
-    const a = arrays[i];
-    res.set(a, pad2);
-    pad2 += a.length;
+    const a2 = arrays[i];
+    res.set(a2, pad2);
+    pad2 += a2.length;
   }
   return res;
 }
@@ -2290,7 +2290,7 @@ function createHasher(hashCons) {
   hashC.create = () => hashCons();
   return hashC;
 }
-function randomBytes(bytesLength = 32) {
+function randomBytes2(bytesLength = 32) {
   if (crypto2 && typeof crypto2.getRandomValues === "function") {
     return crypto2.getRandomValues(new Uint8Array(bytesLength));
   }
@@ -2311,18 +2311,18 @@ var init_utils2 = __esm(() => {
 function keccakP(s, rounds = 24) {
   const B = new Uint32Array(5 * 2);
   for (let round = 24 - rounds;round < 24; round++) {
-    for (let x = 0;x < 10; x++)
-      B[x] = s[x] ^ s[x + 10] ^ s[x + 20] ^ s[x + 30] ^ s[x + 40];
-    for (let x = 0;x < 10; x += 2) {
-      const idx1 = (x + 8) % 10;
-      const idx0 = (x + 2) % 10;
+    for (let x2 = 0;x2 < 10; x2++)
+      B[x2] = s[x2] ^ s[x2 + 10] ^ s[x2 + 20] ^ s[x2 + 30] ^ s[x2 + 40];
+    for (let x2 = 0;x2 < 10; x2 += 2) {
+      const idx1 = (x2 + 8) % 10;
+      const idx0 = (x2 + 2) % 10;
       const B0 = B[idx0];
       const B1 = B[idx0 + 1];
       const Th = rotlH(B0, B1, 1) ^ B[idx1];
       const Tl = rotlL(B0, B1, 1) ^ B[idx1 + 1];
-      for (let y = 0;y < 50; y += 10) {
-        s[x + y] ^= Th;
-        s[x + y + 1] ^= Tl;
+      for (let y2 = 0;y2 < 50; y2 += 10) {
+        s[x2 + y2] ^= Th;
+        s[x2 + y2 + 1] ^= Tl;
       }
     }
     let curH = s[2];
@@ -2337,18 +2337,18 @@ function keccakP(s, rounds = 24) {
       s[PI] = Th;
       s[PI + 1] = Tl;
     }
-    for (let y = 0;y < 50; y += 10) {
-      for (let x = 0;x < 10; x++)
-        B[x] = s[y + x];
-      for (let x = 0;x < 10; x++)
-        s[y + x] ^= ~B[(x + 2) % 10] & B[(x + 4) % 10];
+    for (let y2 = 0;y2 < 50; y2 += 10) {
+      for (let x2 = 0;x2 < 10; x2++)
+        B[x2] = s[y2 + x2];
+      for (let x2 = 0;x2 < 10; x2++)
+        s[y2 + x2] ^= ~B[(x2 + 2) % 10] & B[(x2 + 4) % 10];
     }
     s[0] ^= SHA3_IOTA_H[round];
     s[1] ^= SHA3_IOTA_L[round];
   }
   clean(B);
 }
-var _0n, _1n, _2n, _7n, _256n, _0x71n, SHA3_PI, SHA3_ROTL, _SHA3_IOTA, IOTAS, SHA3_IOTA_H, SHA3_IOTA_L, rotlH = (h, l, s) => s > 32 ? rotlBH(h, l, s) : rotlSH(h, l, s), rotlL = (h, l, s) => s > 32 ? rotlBL(h, l, s) : rotlSL(h, l, s), Keccak, gen = (suffix, blockLen, outputLen) => createHasher(() => new Keccak(blockLen, suffix, outputLen)), keccak_256;
+var _0n, _1n, _2n, _7n, _256n, _0x71n, SHA3_PI, SHA3_ROTL, _SHA3_IOTA, IOTAS, SHA3_IOTA_H, SHA3_IOTA_L, rotlH = (h2, l, s) => s > 32 ? rotlBH(h2, l, s) : rotlSH(h2, l, s), rotlL = (h2, l, s) => s > 32 ? rotlBL(h2, l, s) : rotlSL(h2, l, s), Keccak, gen = (suffix, blockLen, outputLen) => createHasher(() => new Keccak(blockLen, suffix, outputLen)), keccak_256;
 var init_sha3 = __esm(() => {
   init__u64();
   init_utils2();
@@ -2361,9 +2361,9 @@ var init_sha3 = __esm(() => {
   SHA3_PI = [];
   SHA3_ROTL = [];
   _SHA3_IOTA = [];
-  for (let round = 0, R = _1n, x = 1, y = 0;round < 24; round++) {
-    [x, y] = [y, (2 * x + 3 * y) % 5];
-    SHA3_PI.push(2 * (5 * y + x));
+  for (let round = 0, R = _1n, x2 = 1, y2 = 0;round < 24; round++) {
+    [x2, y2] = [y2, (2 * x2 + 3 * y2) % 5];
+    SHA3_PI.push(2 * (5 * y2 + x2));
     SHA3_ROTL.push((round + 1) * (round + 2) / 2 % 64);
     let t = _0n;
     for (let j = 0;j < 7; j++) {
@@ -2471,19 +2471,19 @@ var init_sha3 = __esm(() => {
       this.destroyed = true;
       clean(this.state);
     }
-    _cloneInto(to) {
+    _cloneInto(to2) {
       const { blockLen, suffix, outputLen, rounds, enableXOF } = this;
-      to || (to = new Keccak(blockLen, suffix, outputLen, enableXOF, rounds));
-      to.state32.set(this.state32);
-      to.pos = this.pos;
-      to.posOut = this.posOut;
-      to.finished = this.finished;
-      to.rounds = rounds;
-      to.suffix = suffix;
-      to.outputLen = outputLen;
-      to.enableXOF = enableXOF;
-      to.destroyed = this.destroyed;
-      return to;
+      to2 || (to2 = new Keccak(blockLen, suffix, outputLen, enableXOF, rounds));
+      to2.state32.set(this.state32);
+      to2.pos = this.pos;
+      to2.posOut = this.posOut;
+      to2.finished = this.finished;
+      to2.rounds = rounds;
+      to2.suffix = suffix;
+      to2.outputLen = outputLen;
+      to2.enableXOF = enableXOF;
+      to2.destroyed = this.destroyed;
+      return to2;
     }
   };
   keccak_256 = /* @__PURE__ */ (() => gen(1, 136, 256 / 8))();
@@ -2491,9 +2491,9 @@ var init_sha3 = __esm(() => {
 
 // node_modules/viem/_esm/utils/hash/keccak256.js
 function keccak256(value, to_) {
-  const to = to_ || "hex";
+  const to2 = to_ || "hex";
   const bytes = keccak_256(isHex(value, { strict: false }) ? toBytes(value) : value);
-  if (to === "bytes")
+  if (to2 === "bytes")
     return bytes;
   return toHex(bytes);
 }
@@ -2517,18 +2517,18 @@ var init_lru = __esm(() => {
       });
       this.maxSize = size3;
     }
-    get(key) {
-      const value = super.get(key);
-      if (super.has(key)) {
-        super.delete(key);
-        super.set(key, value);
+    get(key2) {
+      const value = super.get(key2);
+      if (super.has(key2)) {
+        super.delete(key2);
+        super.set(key2, value);
       }
       return value;
     }
-    set(key, value) {
-      if (super.has(key))
-        super.delete(key);
-      super.set(key, value);
+    set(key2, value) {
+      if (super.has(key2))
+        super.delete(key2);
+      super.set(key2, value);
       if (this.maxSize && this.size > this.maxSize) {
         const firstKey = super.keys().next().value;
         if (firstKey !== undefined)
@@ -2898,7 +2898,7 @@ function concatBytes2(values) {
   return result;
 }
 function concatHex(values) {
-  return `0x${values.reduce((acc, x) => acc + x.replace("0x", ""), "")}`;
+  return `0x${values.reduce((acc, x2) => acc + x2.replace("0x", ""), "")}`;
 }
 
 // node_modules/viem/_esm/utils/regex.js
@@ -3526,7 +3526,7 @@ function isArgOfType(arg, abiParameter) {
       if (/^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/.test(abiParameterType))
         return argType === "string" || arg instanceof Uint8Array;
       if (/[a-z]+[1-9]{0,3}(\[[0-9]{0,}\])+$/.test(abiParameterType)) {
-        return Array.isArray(arg) && arg.every((x) => isArgOfType(x, {
+        return Array.isArray(arg) && arg.every((x2) => isArgOfType(x2, {
           ...abiParameter,
           type: abiParameterType.replace(/(\[[0-9]{0,}\])$/, "")
         }));
@@ -3732,7 +3732,7 @@ function decodeErrorResult(parameters) {
   if (signature === "0x")
     throw new AbiDecodingZeroDataError({ cause });
   const abi_ = [...abi || [], solidityError, solidityPanic];
-  const abiItem = abi_.find((x) => x.type === "error" && signature === toFunctionSelector(formatAbiItem2(x)));
+  const abiItem = abi_.find((x2) => x2.type === "error" && signature === toFunctionSelector(formatAbiItem2(x2)));
   if (!abiItem)
     throw new AbiErrorSignatureNotFoundError(signature, {
       docsPath: "/docs/contract/decodeErrorResult",
@@ -3754,9 +3754,9 @@ var init_decodeErrorResult = __esm(() => {
 });
 
 // node_modules/viem/_esm/utils/stringify.js
-var stringify = (value, replacer, space) => JSON.stringify(value, (key, value_) => {
+var stringify = (value, replacer, space) => JSON.stringify(value, (key2, value_) => {
   const value2 = typeof value_ === "bigint" ? value_.toString() : value_;
-  return typeof replacer === "function" ? replacer(key, value2) : value2;
+  return typeof replacer === "function" ? replacer(key2, value2) : value2;
 }, space);
 
 // node_modules/viem/_esm/utils/abi/formatAbiItemWithArgs.js
@@ -3946,13 +3946,13 @@ var init_stateOverride = __esm(() => {
 
 // node_modules/viem/_esm/errors/transaction.js
 function prettyPrint(args) {
-  const entries = Object.entries(args).map(([key, value]) => {
+  const entries = Object.entries(args).map(([key2, value]) => {
     if (value === undefined || value === false)
       return null;
-    return [key, value];
+    return [key2, value];
   }).filter(Boolean);
-  const maxLength = entries.reduce((acc, [key]) => Math.max(acc, key.length), 0);
-  return entries.map(([key, value]) => `  ${`${key}:`.padEnd(maxLength + 1)}  ${value}`).join(`
+  const maxLength = entries.reduce((acc, [key2]) => Math.max(acc, key2.length), 0);
+  return entries.map(([key2, value]) => `  ${`${key2}:`.padEnd(maxLength + 1)}  ${value}`).join(`
 `);
 }
 var FeePayerNonceMismatchError, InvalidSerializableTransactionError, TransactionExecutionError, TransactionNotFoundError, TransactionReceiptNotFoundError, TransactionReceiptRevertedError, WaitForTransactionReceiptTimeoutError;
@@ -3993,11 +3993,11 @@ var init_transaction = __esm(() => {
     }
   };
   TransactionExecutionError = class TransactionExecutionError extends BaseError3 {
-    constructor(cause, { account, docsPath: docsPath3, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to, value }) {
+    constructor(cause, { account, docsPath: docsPath3, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to: to2, value }) {
       const prettyArgs = prettyPrint({
         chain: chain && `${chain?.name} (id: ${chain?.id})`,
         from: account?.address,
-        to,
+        to: to2,
         value: typeof value !== "undefined" && `${formatEther2(value)} ${chain?.nativeCurrency?.symbol || "ETH"}`,
         data,
         gas,
@@ -4117,11 +4117,11 @@ var init_contract = __esm(() => {
   init_stateOverride();
   init_transaction();
   CallExecutionError = class CallExecutionError extends BaseError3 {
-    constructor(cause, { account: account_, docsPath: docsPath3, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to, value, stateOverride }) {
+    constructor(cause, { account: account_, docsPath: docsPath3, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to: to2, value, stateOverride }) {
       const account = account_ ? parseAccount(account_) : undefined;
       let prettyArgs = prettyPrint({
         from: account?.address,
-        to,
+        to: to2,
         value: typeof value !== "undefined" && `${formatEther2(value)} ${chain?.nativeCurrency?.symbol || "ETH"}`,
         data,
         gas,
@@ -4360,7 +4360,7 @@ ${prettyStateOverride(stateOverride)}`;
 function decodeFunctionData(parameters) {
   const { abi, data } = parameters;
   const signature = slice(data, 0, 4);
-  const description = abi.find((x) => x.type === "function" && signature === toFunctionSelector(formatAbiItem2(x)));
+  const description = abi.find((x2) => x2.type === "function" && signature === toFunctionSelector(formatAbiItem2(x2)));
   if (!description)
     throw new AbiFunctionSignatureNotFoundError(signature, {
       docsPath: "/docs/contract/decodeFunctionData"
@@ -5051,8 +5051,8 @@ var init_rpc = __esm(() => {
 });
 
 // node_modules/ox/node_modules/@noble/curves/esm/abstract/utils.js
-function isBytes2(a) {
-  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
+function isBytes2(a2) {
+  return a2 instanceof Uint8Array || ArrayBuffer.isView(a2) && a2.constructor.name === "Uint8Array";
 }
 function abytes2(item) {
   if (!isBytes2(item))
@@ -5100,14 +5100,14 @@ function hexToBytes2(hex) {
   if (hl % 2)
     throw new Error("hex string expected, got unpadded hex of length " + hl);
   const array = new Uint8Array(al);
-  for (let ai = 0, hi = 0;ai < al; ai++, hi += 2) {
-    const n1 = asciiToBase16(hex.charCodeAt(hi));
-    const n2 = asciiToBase16(hex.charCodeAt(hi + 1));
+  for (let ai2 = 0, hi2 = 0;ai2 < al; ai2++, hi2 += 2) {
+    const n1 = asciiToBase16(hex.charCodeAt(hi2));
+    const n2 = asciiToBase16(hex.charCodeAt(hi2 + 1));
     if (n1 === undefined || n2 === undefined) {
-      const char = hex[hi] + hex[hi + 1];
-      throw new Error('hex string expected, got non-hex character "' + char + '" at index ' + hi);
+      const char = hex[hi2] + hex[hi2 + 1];
+      throw new Error('hex string expected, got non-hex character "' + char + '" at index ' + hi2);
     }
-    array[ai] = n1 * 16 + n2;
+    array[ai2] = n1 * 16 + n2;
   }
   return array;
 }
@@ -5145,15 +5145,15 @@ function ensureBytes(title, hex, expectedLength) {
 function concatBytes3(...arrays) {
   let sum = 0;
   for (let i = 0;i < arrays.length; i++) {
-    const a = arrays[i];
-    abytes2(a);
-    sum += a.length;
+    const a2 = arrays[i];
+    abytes2(a2);
+    sum += a2.length;
   }
   const res = new Uint8Array(sum);
   for (let i = 0, pad2 = 0;i < arrays.length; i++) {
-    const a = arrays[i];
-    res.set(a, pad2);
-    pad2 += a.length;
+    const a2 = arrays[i];
+    res.set(a2, pad2);
+    pad2 += a2.length;
   }
   return res;
 }
@@ -5177,22 +5177,22 @@ function createHmacDrbg(hashLen, qByteLen, hmacFn) {
     throw new Error("qByteLen must be a number");
   if (typeof hmacFn !== "function")
     throw new Error("hmacFn must be a function");
-  let v = u8n(hashLen);
+  let v2 = u8n(hashLen);
   let k = u8n(hashLen);
   let i = 0;
   const reset = () => {
-    v.fill(1);
+    v2.fill(1);
     k.fill(0);
     i = 0;
   };
-  const h = (...b) => hmacFn(k, v, ...b);
+  const h2 = (...b2) => hmacFn(k, v2, ...b2);
   const reseed = (seed = u8n(0)) => {
-    k = h(u8fr([0]), seed);
-    v = h();
+    k = h2(u8fr([0]), seed);
+    v2 = h2();
     if (seed.length === 0)
       return;
-    k = h(u8fr([1]), seed);
-    v = h();
+    k = h2(u8fr([1]), seed);
+    v2 = h2();
   };
   const gen2 = () => {
     if (i++ >= 1000)
@@ -5200,10 +5200,10 @@ function createHmacDrbg(hashLen, qByteLen, hmacFn) {
     let len = 0;
     const out = [];
     while (len < qByteLen) {
-      v = h();
-      const sl = v.slice();
+      v2 = h2();
+      const sl = v2.slice();
       out.push(sl);
-      len += v.length;
+      len += v2.length;
     }
     return concatBytes3(...out);
   };
@@ -5326,7 +5326,7 @@ var init_Errors = __esm(() => {
           docsPath5 ? `See: ${docs}` : undefined,
           showVersion ? `Version: ${version4}` : undefined
         ] : []
-      ].filter((x) => typeof x === "string").join(`
+      ].filter((x2) => typeof x2 === "string").join(`
 `);
       super(message, options.cause ? { cause: options.cause } : undefined);
       Object.defineProperty(this, "details", {
@@ -5549,9 +5549,9 @@ var init_hex = __esm(() => {
 
 // node_modules/ox/_esm/core/Json.js
 function stringify2(value, replacer, space) {
-  return JSON.stringify(value, (key, value2) => {
+  return JSON.stringify(value, (key2, value2) => {
     if (typeof replacer === "function")
-      return replacer(key, value2);
+      return replacer(key2, value2);
     if (typeof value2 === "bigint")
       return value2.toString() + bigIntSuffix;
     return value2;
@@ -5761,7 +5761,7 @@ function assert2(value, options = {}) {
     throw new InvalidHexValueError(value);
 }
 function concat2(...values) {
-  return `0x${values.reduce((acc, x) => acc + x.replace("0x", ""), "")}`;
+  return `0x${values.reduce((acc, x2) => acc + x2.replace("0x", ""), "")}`;
 }
 function from3(value) {
   if (value instanceof Uint8Array)
@@ -6008,7 +6008,7 @@ function encodeDeployData(parameters) {
   const { abi, args, bytecode } = parameters;
   if (!args || args.length === 0)
     return bytecode;
-  const description = abi.find((x) => ("type" in x) && x.type === "constructor");
+  const description = abi.find((x2) => ("type" in x2) && x2.type === "constructor");
   if (!description)
     throw new AbiConstructorNotFoundError({ docsPath: docsPath5 });
   if (!("inputs" in description))
@@ -6025,12 +6025,12 @@ var init_encodeDeployData = __esm(() => {
 });
 
 // node_modules/viem/_esm/utils/address/isAddressEqual.js
-function isAddressEqual(a, b) {
-  if (!isAddress(a, { strict: false }))
-    throw new InvalidAddressError({ address: a });
-  if (!isAddress(b, { strict: false }))
-    throw new InvalidAddressError({ address: b });
-  return a.toLowerCase() === b.toLowerCase();
+function isAddressEqual(a2, b2) {
+  if (!isAddress(a2, { strict: false }))
+    throw new InvalidAddressError({ address: a2 });
+  if (!isAddress(b2, { strict: false }))
+    throw new InvalidAddressError({ address: b2 });
+  return a2.toLowerCase() === b2.toLowerCase();
 }
 var init_isAddressEqual = __esm(() => {
   init_address();
@@ -6319,11 +6319,11 @@ function extract(value_, { format: format2 }) {
   const value = {};
   function extract_(formatted2) {
     const keys = Object.keys(formatted2);
-    for (const key of keys) {
-      if (key in value_)
-        value[key] = value_[key];
-      if (formatted2[key] && typeof formatted2[key] === "object" && !Array.isArray(formatted2[key]))
-        extract_(formatted2[key]);
+    for (const key2 of keys) {
+      if (key2 in value_)
+        value[key2] = value_[key2];
+      if (formatted2[key2] && typeof formatted2[key2] === "object" && !Array.isArray(formatted2[key2]))
+        extract_(formatted2[key2]);
     }
   }
   const formatted = format2(value_ || {});
@@ -6342,7 +6342,7 @@ function formatTransactionRequest(request, _) {
     rpcRequest.blobVersionedHashes = request.blobVersionedHashes;
   if (typeof request.blobs !== "undefined") {
     if (typeof request.blobs[0] !== "string")
-      rpcRequest.blobs = request.blobs.map((x) => bytesToHex(x));
+      rpcRequest.blobs = request.blobs.map((x2) => bytesToHex(x2));
     else
       rpcRequest.blobs = request.blobs;
   }
@@ -6412,7 +6412,7 @@ function withResolvers() {
 
 // node_modules/viem/_esm/utils/promise/createBatchScheduler.js
 function createBatchScheduler({ fn, id, shouldSplitBatch, wait = 0, sort }) {
-  const exec = async () => {
+  const exec2 = async () => {
     const scheduler = getScheduler();
     flush();
     const args = scheduler.map(({ args: args2 }) => args2);
@@ -6442,14 +6442,14 @@ function createBatchScheduler({ fn, id, shouldSplitBatch, wait = 0, sort }) {
       const { promise, resolve, reject } = withResolvers();
       const split2 = shouldSplitBatch?.([...getBatchedArgs(), args]);
       if (split2)
-        exec();
+        exec2();
       const hasActiveScheduler = getScheduler().length > 0;
       if (hasActiveScheduler) {
         setScheduler({ args, resolve, reject });
         return promise;
       }
       setScheduler({ args, resolve, reject });
-      setTimeout(exec, wait);
+      setTimeout(exec2, wait);
       return promise;
     }
   };
@@ -6622,12 +6622,12 @@ var init_number = __esm(() => {
 
 // node_modules/viem/_esm/utils/transaction/assertRequest.js
 function assertRequest(args) {
-  const { account: account_, maxFeePerGas, maxPriorityFeePerGas, to } = args;
+  const { account: account_, maxFeePerGas, maxPriorityFeePerGas, to: to2 } = args;
   const account = account_ ? parseAccount(account_) : undefined;
   if (account && !isAddress(account.address))
     throw new InvalidAddressError({ address: account.address });
-  if (to && !isAddress(to))
-    throw new InvalidAddressError({ address: to });
+  if (to2 && !isAddress(to2))
+    throw new InvalidAddressError({ address: to2 });
   if (maxFeePerGas && maxFeePerGas > maxUint256)
     throw new FeeCapTooHighError({ maxFeePerGas });
   if (maxPriorityFeePerGas && maxFeePerGas && maxPriorityFeePerGas > maxFeePerGas)
@@ -6677,10 +6677,10 @@ var init_ccip = __esm(() => {
     }
   };
   OffchainLookupSenderMismatchError = class OffchainLookupSenderMismatchError extends BaseError3 {
-    constructor({ sender, to }) {
+    constructor({ sender, to: to2 }) {
       super("Reverted sender address does not match target contract address (`to`).", {
         metaMessages: [
-          `Contract address: ${to}`,
+          `Contract address: ${to2}`,
           `OffchainLookup sender address: ${sender}`
         ],
         name: "OffchainLookupSenderMismatchError"
@@ -6697,22 +6697,22 @@ __export(exports_ccip, {
   offchainLookup: () => offchainLookup,
   ccipRequest: () => ccipRequest
 });
-async function offchainLookup(client, { blockNumber, blockTag, data, requestOptions, to }) {
+async function offchainLookup(client2, { blockNumber, blockTag, data, requestOptions, to: to2 }) {
   const { args } = decodeErrorResult({
     data,
     abi: [offchainLookupAbiItem]
   });
   const [sender, urls, callData, callbackSelector, extraData] = args;
-  const { ccipRead } = client;
+  const { ccipRead } = client2;
   const ccipRequest_ = ccipRead && typeof ccipRead?.request === "function" ? ccipRead.request : ccipRequest;
   try {
-    if (!isAddressEqual(to, sender))
-      throw new OffchainLookupSenderMismatchError({ sender, to });
+    if (!isAddressEqual(to2, sender))
+      throw new OffchainLookupSenderMismatchError({ sender, to: to2 });
     const result = urls.includes(localBatchGatewayUrl) ? await localBatchGatewayRequest({
       data: callData,
       ccipRequest: (parameters) => ccipRequest_({ ...parameters, requestOptions })
     }) : await ccipRequest_({ data: callData, requestOptions, sender, urls });
-    const { data: data_ } = await call(client, {
+    const { data: data_ } = await call(client2, {
       blockNumber,
       blockTag,
       data: concat([
@@ -6720,7 +6720,7 @@ async function offchainLookup(client, { blockNumber, blockTag, data, requestOpti
         encodeAbiParameters([{ type: "bytes" }, { type: "bytes" }], [result, extraData])
       ]),
       requestOptions,
-      to
+      to: to2
     });
     return data_;
   } catch (err) {
@@ -6830,15 +6830,15 @@ var init_ccip2 = __esm(() => {
 });
 
 // node_modules/viem/_esm/actions/public/call.js
-async function call(client, args) {
-  const { account: account_ = client.account, authorizationList, batch = Boolean(client.batch?.multicall), blockHash, blockNumber, blockTag = client.experimental_blockTag ?? "latest", requireCanonical, accessList, blobs, blockOverrides, code, data: data_, factory, factoryData, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, nonce, requestOptions, to, value, stateOverride, ...rest } = args;
+async function call(client2, args) {
+  const { account: account_ = client2.account, authorizationList, batch: batch2 = Boolean(client2.batch?.multicall), blockHash, blockNumber, blockTag = client2.experimental_blockTag ?? "latest", requireCanonical, accessList, blobs, blockOverrides, code, data: data_, factory, factoryData, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, nonce, requestOptions, to: to2, value, stateOverride, ...rest } = args;
   const account = account_ ? parseAccount(account_) : undefined;
   if (code && (factory || factoryData))
     throw new BaseError3("Cannot provide both `code` & `factory`/`factoryData` as parameters.");
-  if (code && to)
+  if (code && to2)
     throw new BaseError3("Cannot provide both `code` & `to` as parameters.");
   const deploylessCallViaBytecode = code && data_;
-  const deploylessCallViaFactory = factory && factoryData && to && data_;
+  const deploylessCallViaFactory = factory && factoryData && to2 && data_;
   const deploylessCall = deploylessCallViaBytecode || deploylessCallViaFactory;
   const data = (() => {
     if (deploylessCallViaBytecode)
@@ -6851,7 +6851,7 @@ async function call(client, args) {
         data: data_,
         factory,
         factoryData,
-        to
+        to: to2
       });
     return data_;
   })();
@@ -6865,7 +6865,7 @@ async function call(client, args) {
     });
     const rpcBlockOverrides = blockOverrides ? toRpc2(blockOverrides) : undefined;
     const rpcStateOverride = serializeStateOverride(stateOverride);
-    const chainFormat = client.chain?.formatters?.transactionRequest?.format;
+    const chainFormat = client2.chain?.formatters?.transactionRequest?.format;
     const format2 = chainFormat || formatTransactionRequest;
     const request = format2({
       ...extract(rest, { format: chainFormat }),
@@ -6880,18 +6880,18 @@ async function call(client, args) {
       maxFeePerGas,
       maxPriorityFeePerGas,
       nonce,
-      to: deploylessCall ? undefined : to,
+      to: deploylessCall ? undefined : to2,
       value
     }, "call");
-    if (batch && shouldPerformMulticall({ request }) && !rpcBlockOverrides && blockHash === undefined) {
+    if (batch2 && shouldPerformMulticall({ request }) && !rpcBlockOverrides && blockHash === undefined) {
       try {
-        const { deployless = false } = typeof client.batch?.multicall === "object" ? client.batch.multicall : {};
-        const multicallAddress = getMulticallAddress(client, {
+        const { deployless = false } = typeof client2.batch?.multicall === "object" ? client2.batch.multicall : {};
+        const multicallAddress = getMulticallAddress(client2, {
           blockNumber,
           deployless
         });
         if (!multicallAddress || !hasStateOverrideForAddress(rpcStateOverride, multicallAddress))
-          return await scheduleMulticall(client, {
+          return await scheduleMulticall(client2, {
             ...request,
             blockHash,
             blockNumber,
@@ -6919,7 +6919,7 @@ async function call(client, args) {
         return [...base, {}, rpcBlockOverrides];
       return base;
     })();
-    const response = await client.request({
+    const response = await client2.request({
       method: "eth_call",
       params
     }, requestOptions);
@@ -6933,28 +6933,28 @@ async function call(client, args) {
       throw err;
     const data2 = getRevertErrorData(err);
     const { offchainLookup: offchainLookup2, offchainLookupSignature: offchainLookupSignature2 } = await Promise.resolve().then(() => (init_ccip2(), exports_ccip));
-    if (client.ccipRead !== false && data2?.slice(0, 10) === offchainLookupSignature2 && to)
+    if (client2.ccipRead !== false && data2?.slice(0, 10) === offchainLookupSignature2 && to2)
       return {
-        data: await offchainLookup2(client, { data: data2, requestOptions, to })
+        data: await offchainLookup2(client2, { data: data2, requestOptions, to: to2 })
       };
     if (deploylessCall && data2?.slice(0, 10) === "0x101bb98d")
       throw new CounterfactualDeploymentFailedError({ factory });
     throw getCallError(err, {
       ...args,
       account,
-      chain: client.chain
+      chain: client2.chain
     });
   }
 }
 function shouldPerformMulticall({ request }) {
-  const { data, to, ...request_ } = request;
+  const { data, to: to2, ...request_ } = request;
   if (!data)
     return false;
   if (data.startsWith(aggregate3Signature))
     return false;
-  if (!to)
+  if (!to2)
     return false;
-  if (Object.values(request_).filter((x) => typeof x !== "undefined").length > 0)
+  if (Object.values(request_).filter((x2) => typeof x2 !== "undefined").length > 0)
     return false;
   return true;
 }
@@ -6968,10 +6968,10 @@ function getRequestOptionsId(requestOptions) {
   requestOptionsIds.set(requestOptions, nextId);
   return nextId;
 }
-async function scheduleMulticall(client, args) {
-  const { batchSize = 1024, deployless = false, wait = 0 } = typeof client.batch?.multicall === "object" ? client.batch.multicall : {};
-  const { blockHash, blockNumber, blockTag = client.experimental_blockTag ?? "latest", requireCanonical, data, multicallAddress: multicallAddress_, requestOptions, rpcStateOverride, to } = args;
-  const multicallAddress = multicallAddress_ !== undefined ? multicallAddress_ : getMulticallAddress(client, {
+async function scheduleMulticall(client2, args) {
+  const { batchSize = 1024, deployless = false, wait = 0 } = typeof client2.batch?.multicall === "object" ? client2.batch.multicall : {};
+  const { blockHash, blockNumber, blockTag = client2.experimental_blockTag ?? "latest", requireCanonical, data, multicallAddress: multicallAddress_, requestOptions, rpcStateOverride, to: to2 } = args;
+  const multicallAddress = multicallAddress_ !== undefined ? multicallAddress_ : getMulticallAddress(client2, {
     blockNumber,
     deployless
   });
@@ -6984,7 +6984,7 @@ async function scheduleMulticall(client, args) {
   const blockId = typeof block === "string" ? block : JSON.stringify(block);
   const stateOverrideKey = rpcStateOverride ? `.${JSON.stringify(rpcStateOverride)}` : "";
   const { schedule } = createBatchScheduler({
-    id: `${client.uid}.${blockId}.${getRequestOptionsId(requestOptions)}${stateOverrideKey}`,
+    id: `${client2.uid}.${blockId}.${getRequestOptionsId(requestOptions)}${stateOverrideKey}`,
     wait,
     shouldSplitBatch(args2) {
       const size5 = args2.reduce((size6, { data: data2 }) => size6 + (data2.length - 2), 0);
@@ -7009,7 +7009,7 @@ async function scheduleMulticall(client, args) {
           })
         } : { to: multicallAddress, data: calldata }
       };
-      const data2 = await client.request({
+      const data2 = await client2.request({
         method: "eth_call",
         params: rpcStateOverride ? [multicallRequest, block, rpcStateOverride] : [multicallRequest, block]
       }, requestOptions);
@@ -7021,21 +7021,21 @@ async function scheduleMulticall(client, args) {
       });
     }
   });
-  const [{ returnData, success }] = await schedule({ data, to });
+  const [{ returnData, success }] = await schedule({ data, to: to2 });
   if (!success)
     throw new RawContractError({ data: returnData });
   if (returnData === "0x")
     return { data: undefined };
   return { data: returnData };
 }
-function getMulticallAddress(client, parameters) {
+function getMulticallAddress(client2, parameters) {
   const { blockNumber, deployless } = parameters;
   if (deployless)
     return null;
-  if (client.chain)
+  if (client2.chain)
     return getChainContractAddress({
       blockNumber,
-      chain: client.chain,
+      chain: client2.chain,
       contract: "multicall3"
     });
   throw new ClientChainNotConfiguredError;
@@ -7054,11 +7054,11 @@ function toDeploylessCallViaBytecodeData(parameters) {
   });
 }
 function toDeploylessCallViaFactoryData(parameters) {
-  const { data, factory, factoryData, to } = parameters;
+  const { data, factory, factoryData, to: to2 } = parameters;
   return encodeDeployData({
     abi: parseAbi(["constructor(address, bytes, address, bytes)"]),
     bytecode: deploylessCallViaFactoryBytecode,
-    args: [to, data, factory, factoryData]
+    args: [to2, data, factory, factoryData]
   });
 }
 function getRevertErrorData(err) {
@@ -7097,16 +7097,16 @@ function setBigUint64(view, byteOffset, value, isLE2) {
   const _u32_max = BigInt(4294967295);
   const wh = Number(value >> _32n2 & _u32_max);
   const wl = Number(value & _u32_max);
-  const h = isLE2 ? 4 : 0;
+  const h2 = isLE2 ? 4 : 0;
   const l = isLE2 ? 0 : 4;
-  view.setUint32(byteOffset + h, wh, isLE2);
+  view.setUint32(byteOffset + h2, wh, isLE2);
   view.setUint32(byteOffset + l, wl, isLE2);
 }
-function Chi(a, b, c) {
-  return a & b ^ ~a & c;
+function Chi(a2, b2, c) {
+  return a2 & b2 ^ ~a2 & c;
 }
-function Maj(a, b, c) {
-  return a & b ^ a & c ^ b & c;
+function Maj(a2, b2, c) {
+  return a2 & b2 ^ a2 & c ^ b2 & c;
 }
 var HashMD, SHA256_IV;
 var init__md = __esm(() => {
@@ -7185,17 +7185,17 @@ var init__md = __esm(() => {
       this.destroy();
       return res;
     }
-    _cloneInto(to) {
-      to || (to = new this.constructor);
-      to.set(...this.get());
+    _cloneInto(to2) {
+      to2 || (to2 = new this.constructor);
+      to2.set(...this.get());
       const { blockLen, buffer: buffer2, length, finished, destroyed, pos } = this;
-      to.destroyed = destroyed;
-      to.finished = finished;
-      to.length = length;
-      to.pos = pos;
+      to2.destroyed = destroyed;
+      to2.finished = finished;
+      to2.length = length;
+      to2.pos = pos;
       if (length % blockLen)
-        to.buffer.set(buffer2);
-      return to;
+        to2.buffer.set(buffer2);
+      return to2;
     }
     clone() {
       return this._cloneInto();
@@ -7298,15 +7298,15 @@ var init_sha2 = __esm(() => {
       this.H = SHA256_IV[7] | 0;
     }
     get() {
-      const { A, B, C, D, E, F, G, H } = this;
-      return [A, B, C, D, E, F, G, H];
+      const { A: A2, B, C, D, E: E2, F, G, H } = this;
+      return [A2, B, C, D, E2, F, G, H];
     }
-    set(A, B, C, D, E, F, G, H) {
-      this.A = A | 0;
+    set(A2, B, C, D, E2, F, G, H) {
+      this.A = A2 | 0;
       this.B = B | 0;
       this.C = C | 0;
       this.D = D | 0;
-      this.E = E | 0;
+      this.E = E2 | 0;
       this.F = F | 0;
       this.G = G | 0;
       this.H = H | 0;
@@ -7321,30 +7321,30 @@ var init_sha2 = __esm(() => {
         const s1 = rotr(W2, 17) ^ rotr(W2, 19) ^ W2 >>> 10;
         SHA256_W[i] = s1 + SHA256_W[i - 7] + s0 + SHA256_W[i - 16] | 0;
       }
-      let { A, B, C, D, E, F, G, H } = this;
+      let { A: A2, B, C, D, E: E2, F, G, H } = this;
       for (let i = 0;i < 64; i++) {
-        const sigma1 = rotr(E, 6) ^ rotr(E, 11) ^ rotr(E, 25);
-        const T1 = H + sigma1 + Chi(E, F, G) + SHA256_K[i] + SHA256_W[i] | 0;
-        const sigma0 = rotr(A, 2) ^ rotr(A, 13) ^ rotr(A, 22);
-        const T2 = sigma0 + Maj(A, B, C) | 0;
+        const sigma1 = rotr(E2, 6) ^ rotr(E2, 11) ^ rotr(E2, 25);
+        const T1 = H + sigma1 + Chi(E2, F, G) + SHA256_K[i] + SHA256_W[i] | 0;
+        const sigma0 = rotr(A2, 2) ^ rotr(A2, 13) ^ rotr(A2, 22);
+        const T2 = sigma0 + Maj(A2, B, C) | 0;
         H = G;
         G = F;
-        F = E;
-        E = D + T1 | 0;
+        F = E2;
+        E2 = D + T1 | 0;
         D = C;
         C = B;
-        B = A;
-        A = T1 + T2 | 0;
+        B = A2;
+        A2 = T1 + T2 | 0;
       }
-      A = A + this.A | 0;
+      A2 = A2 + this.A | 0;
       B = B + this.B | 0;
       C = C + this.C | 0;
       D = D + this.D | 0;
-      E = E + this.E | 0;
+      E2 = E2 + this.E | 0;
       F = F + this.F | 0;
       G = G + this.G | 0;
       H = H + this.H | 0;
-      this.set(A, B, C, D, E, F, G, H);
+      this.set(A2, B, C, D, E2, F, G, H);
     }
     roundClean() {
       clean(SHA256_W);
@@ -7358,7 +7358,7 @@ var init_sha2 = __esm(() => {
 });
 
 // node_modules/@noble/hashes/esm/hmac.js
-var HMAC, hmac = (hash2, key, message) => new HMAC(hash2, key).update(message).digest();
+var HMAC, hmac = (hash2, key2, message) => new HMAC(hash2, key2).update(message).digest();
 var init_hmac = __esm(() => {
   init_utils2();
   HMAC = class HMAC extends Hash {
@@ -7367,7 +7367,7 @@ var init_hmac = __esm(() => {
       this.finished = false;
       this.destroyed = false;
       ahash(hash2);
-      const key = toBytes2(_key);
+      const key2 = toBytes2(_key);
       this.iHash = hash2.create();
       if (typeof this.iHash.update !== "function")
         throw new Error("Expected instance of class which extends utils.Hash");
@@ -7375,7 +7375,7 @@ var init_hmac = __esm(() => {
       this.outputLen = this.iHash.outputLen;
       const blockLen = this.blockLen;
       const pad4 = new Uint8Array(blockLen);
-      pad4.set(key.length > blockLen ? hash2.create().update(key).digest() : key);
+      pad4.set(key2.length > blockLen ? hash2.create().update(key2).digest() : key2);
       for (let i = 0;i < pad4.length; i++)
         pad4[i] ^= 54;
       this.iHash.update(pad4);
@@ -7404,17 +7404,17 @@ var init_hmac = __esm(() => {
       this.digestInto(out);
       return out;
     }
-    _cloneInto(to) {
-      to || (to = Object.create(Object.getPrototypeOf(this), {}));
+    _cloneInto(to2) {
+      to2 || (to2 = Object.create(Object.getPrototypeOf(this), {}));
       const { oHash, iHash, finished, destroyed, blockLen, outputLen } = this;
-      to = to;
-      to.finished = finished;
-      to.destroyed = destroyed;
-      to.blockLen = blockLen;
-      to.outputLen = outputLen;
-      to.oHash = oHash._cloneInto(to.oHash);
-      to.iHash = iHash._cloneInto(to.iHash);
-      return to;
+      to2 = to2;
+      to2.finished = finished;
+      to2.destroyed = destroyed;
+      to2.blockLen = blockLen;
+      to2.outputLen = outputLen;
+      to2.oHash = oHash._cloneInto(to2.oHash);
+      to2.iHash = iHash._cloneInto(to2.iHash);
+      return to2;
     }
     clone() {
       return this._cloneInto();
@@ -7425,12 +7425,12 @@ var init_hmac = __esm(() => {
       this.iHash.destroy();
     }
   };
-  hmac.create = (hash2, key) => new HMAC(hash2, key);
+  hmac.create = (hash2, key2) => new HMAC(hash2, key2);
 });
 
 // node_modules/viem/node_modules/@noble/curves/esm/abstract/utils.js
-function isBytes3(a) {
-  return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
+function isBytes3(a2) {
+  return a2 instanceof Uint8Array || ArrayBuffer.isView(a2) && a2.constructor.name === "Uint8Array";
 }
 function abytes3(item) {
   if (!isBytes3(item))
@@ -7478,14 +7478,14 @@ function hexToBytes3(hex) {
   if (hl % 2)
     throw new Error("hex string expected, got unpadded hex of length " + hl);
   const array = new Uint8Array(al);
-  for (let ai = 0, hi = 0;ai < al; ai++, hi += 2) {
-    const n1 = asciiToBase162(hex.charCodeAt(hi));
-    const n2 = asciiToBase162(hex.charCodeAt(hi + 1));
+  for (let ai2 = 0, hi2 = 0;ai2 < al; ai2++, hi2 += 2) {
+    const n1 = asciiToBase162(hex.charCodeAt(hi2));
+    const n2 = asciiToBase162(hex.charCodeAt(hi2 + 1));
     if (n1 === undefined || n2 === undefined) {
-      const char = hex[hi] + hex[hi + 1];
-      throw new Error('hex string expected, got non-hex character "' + char + '" at index ' + hi);
+      const char = hex[hi2] + hex[hi2 + 1];
+      throw new Error('hex string expected, got non-hex character "' + char + '" at index ' + hi2);
     }
-    array[ai] = n1 * 16 + n2;
+    array[ai2] = n1 * 16 + n2;
   }
   return array;
 }
@@ -7523,15 +7523,15 @@ function ensureBytes2(title, hex, expectedLength) {
 function concatBytes4(...arrays) {
   let sum = 0;
   for (let i = 0;i < arrays.length; i++) {
-    const a = arrays[i];
-    abytes3(a);
-    sum += a.length;
+    const a2 = arrays[i];
+    abytes3(a2);
+    sum += a2.length;
   }
   const res = new Uint8Array(sum);
   for (let i = 0, pad4 = 0;i < arrays.length; i++) {
-    const a = arrays[i];
-    res.set(a, pad4);
-    pad4 += a.length;
+    const a2 = arrays[i];
+    res.set(a2, pad4);
+    pad4 += a2.length;
   }
   return res;
 }
@@ -7560,22 +7560,22 @@ function createHmacDrbg2(hashLen, qByteLen, hmacFn) {
     throw new Error("qByteLen must be a number");
   if (typeof hmacFn !== "function")
     throw new Error("hmacFn must be a function");
-  let v = u8n2(hashLen);
+  let v2 = u8n2(hashLen);
   let k = u8n2(hashLen);
   let i = 0;
   const reset = () => {
-    v.fill(1);
+    v2.fill(1);
     k.fill(0);
     i = 0;
   };
-  const h = (...b) => hmacFn(k, v, ...b);
+  const h2 = (...b2) => hmacFn(k, v2, ...b2);
   const reseed = (seed = u8n2(0)) => {
-    k = h(u8fr2([0]), seed);
-    v = h();
+    k = h2(u8fr2([0]), seed);
+    v2 = h2();
     if (seed.length === 0)
       return;
-    k = h(u8fr2([1]), seed);
-    v = h();
+    k = h2(u8fr2([1]), seed);
+    v2 = h2();
   };
   const gen2 = () => {
     if (i++ >= 1000)
@@ -7583,10 +7583,10 @@ function createHmacDrbg2(hashLen, qByteLen, hmacFn) {
     let len = 0;
     const out = [];
     while (len < qByteLen) {
-      v = h();
-      const sl = v.slice();
+      v2 = h2();
+      const sl = v2.slice();
       out.push(sl);
-      len += v.length;
+      len += v2.length;
     }
     return concatBytes4(...out);
   };
@@ -7652,12 +7652,12 @@ var init_utils4 = __esm(() => {
 });
 
 // node_modules/viem/node_modules/@noble/curves/esm/abstract/modular.js
-function mod(a, b) {
-  const result = a % b;
-  return result >= _0n4 ? result : b + result;
+function mod(a2, b2) {
+  const result = a2 % b2;
+  return result >= _0n4 ? result : b2 + result;
 }
-function pow2(x, power, modulo) {
-  let res = x;
+function pow2(x2, power, modulo) {
+  let res = x2;
   while (power-- > _0n4) {
     res *= res;
     res %= modulo;
@@ -7669,20 +7669,20 @@ function invert(number, modulo) {
     throw new Error("invert: expected non-zero number");
   if (modulo <= _0n4)
     throw new Error("invert: expected positive modulus, got " + modulo);
-  let a = mod(number, modulo);
-  let b = modulo;
-  let x = _0n4, y = _1n4, u = _1n4, v = _0n4;
-  while (a !== _0n4) {
-    const q = b / a;
-    const r = b % a;
-    const m = x - u * q;
-    const n = y - v * q;
-    b = a, a = r, x = u, y = v, u = m, v = n;
+  let a2 = mod(number, modulo);
+  let b2 = modulo;
+  let x2 = _0n4, y2 = _1n4, u = _1n4, v2 = _0n4;
+  while (a2 !== _0n4) {
+    const q2 = b2 / a2;
+    const r = b2 % a2;
+    const m = x2 - u * q2;
+    const n = y2 - v2 * q2;
+    b2 = a2, a2 = r, x2 = u, y2 = v2, u = m, v2 = n;
   }
-  const gcd = b;
+  const gcd = b2;
   if (gcd !== _1n4)
     throw new Error("invert: does not exist");
-  return mod(x, modulo);
+  return mod(x2, modulo);
 }
 function sqrt3mod4(Fp, n) {
   const p1div4 = (Fp.ORDER + _1n4) / _4n;
@@ -7694,9 +7694,9 @@ function sqrt3mod4(Fp, n) {
 function sqrt5mod8(Fp, n) {
   const p5div8 = (Fp.ORDER - _5n) / _8n;
   const n2 = Fp.mul(n, _2n2);
-  const v = Fp.pow(n2, p5div8);
-  const nv = Fp.mul(n, v);
-  const i = Fp.mul(Fp.mul(nv, _2n2), v);
+  const v2 = Fp.pow(n2, p5div8);
+  const nv = Fp.mul(n, v2);
+  const i = Fp.mul(Fp.mul(nv, _2n2), v2);
   const root = Fp.mul(nv, Fp.sub(i, Fp.ONE));
   if (!Fp.eql(Fp.sqr(root), n))
     throw new Error("Cannot find square root");
@@ -7726,7 +7726,7 @@ function tonelliShanks(P) {
       return n;
     if (FpLegendre(Fp, n) !== 1)
       throw new Error("Cannot find square root");
-    let M = S;
+    let M2 = S;
     let c = Fp.mul(Fp.ONE, cc);
     let t = Fp.pow(n, Q);
     let R = Fp.pow(n, Q1div2);
@@ -7738,15 +7738,15 @@ function tonelliShanks(P) {
       while (!Fp.eql(t_tmp, Fp.ONE)) {
         i++;
         t_tmp = Fp.sqr(t_tmp);
-        if (i === M)
+        if (i === M2)
           throw new Error("Cannot find square root");
       }
-      const exponent = _1n4 << BigInt(M - i - 1);
-      const b = Fp.pow(c, exponent);
-      M = i;
-      c = Fp.sqr(b);
+      const exponent = _1n4 << BigInt(M2 - i - 1);
+      const b2 = Fp.pow(c, exponent);
+      M2 = i;
+      c = Fp.sqr(b2);
       t = Fp.mul(t, c);
-      R = Fp.mul(R, b);
+      R = Fp.mul(R, b2);
     }
     return R;
   };
@@ -7778,15 +7778,15 @@ function FpPow(Fp, num, power) {
     return Fp.ONE;
   if (power === _1n4)
     return num;
-  let p = Fp.ONE;
+  let p2 = Fp.ONE;
   let d = num;
   while (power > _0n4) {
     if (power & _1n4)
-      p = Fp.mul(p, d);
+      p2 = Fp.mul(p2, d);
     d = Fp.sqr(d);
     power >>= _1n4;
   }
-  return p;
+  return p2;
 }
 function FpInvertBatch(Fp, nums, passZero = false) {
   const inverted = new Array(nums.length).fill(passZero ? Fp.ZERO : undefined);
@@ -7870,7 +7870,7 @@ function Field(ORDER, bitLen3, isLE2 = false, redef = {}) {
       return isLE2 ? bytesToNumberLE2(bytes) : bytesToNumberBE2(bytes);
     },
     invertBatch: (lst) => FpInvertBatch(f, lst),
-    cmov: (a, b, c) => c ? b : a
+    cmov: (a2, b2, c) => c ? b2 : a2
   });
   return Object.freeze(f);
 }
@@ -7884,13 +7884,13 @@ function getMinHashLength(fieldOrder) {
   const length = getFieldBytesLength(fieldOrder);
   return length + Math.ceil(length / 2);
 }
-function mapHashToField(key, fieldOrder, isLE2 = false) {
-  const len = key.length;
+function mapHashToField(key2, fieldOrder, isLE2 = false) {
+  const len = key2.length;
   const fieldLen = getFieldBytesLength(fieldOrder);
   const minLen = getMinHashLength(fieldOrder);
   if (len < 16 || len < minLen || len > 1024)
     throw new Error("expected " + minLen + "-1024 bytes of input, got " + len);
-  const num = isLE2 ? bytesToNumberLE2(key) : bytesToNumberBE2(key);
+  const num = isLE2 ? bytesToNumberLE2(key2) : bytesToNumberBE2(key2);
   const reduced = mod(num, fieldOrder - _1n4) + _1n4;
   return isLE2 ? numberToBytesLE2(reduced, fieldLen) : numberToBytesBE2(reduced, fieldLen);
 }
@@ -7964,8 +7964,8 @@ function calcOffsets(n, window2, wOpts) {
 function validateMSMPoints(points, c) {
   if (!Array.isArray(points))
     throw new Error("array expected");
-  points.forEach((p, i) => {
-    if (!(p instanceof c))
+  points.forEach((p2, i) => {
+    if (!(p2 instanceof c))
       throw new Error("invalid point at index " + i);
   });
 }
@@ -7986,53 +7986,53 @@ function wNAF(c, bits) {
     hasPrecomputes(elm) {
       return getW(elm) !== 1;
     },
-    unsafeLadder(elm, n, p = c.ZERO) {
+    unsafeLadder(elm, n, p2 = c.ZERO) {
       let d = elm;
       while (n > _0n5) {
         if (n & _1n5)
-          p = p.add(d);
+          p2 = p2.add(d);
         d = d.double();
         n >>= _1n5;
       }
-      return p;
+      return p2;
     },
     precomputeWindow(elm, W) {
       const { windows, windowSize } = calcWOpts(W, bits);
       const points = [];
-      let p = elm;
-      let base = p;
+      let p2 = elm;
+      let base = p2;
       for (let window2 = 0;window2 < windows; window2++) {
-        base = p;
+        base = p2;
         points.push(base);
         for (let i = 1;i < windowSize; i++) {
-          base = base.add(p);
+          base = base.add(p2);
           points.push(base);
         }
-        p = base.double();
+        p2 = base.double();
       }
       return points;
     },
     wNAF(W, precomputes, n) {
-      let p = c.ZERO;
+      let p2 = c.ZERO;
       let f = c.BASE;
-      const wo = calcWOpts(W, bits);
-      for (let window2 = 0;window2 < wo.windows; window2++) {
-        const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets(n, window2, wo);
+      const wo2 = calcWOpts(W, bits);
+      for (let window2 = 0;window2 < wo2.windows; window2++) {
+        const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets(n, window2, wo2);
         n = nextN;
         if (isZero) {
           f = f.add(constTimeNegate(isNegF, precomputes[offsetF]));
         } else {
-          p = p.add(constTimeNegate(isNeg, precomputes[offset]));
+          p2 = p2.add(constTimeNegate(isNeg, precomputes[offset]));
         }
       }
-      return { p, f };
+      return { p: p2, f };
     },
     wNAFUnsafe(W, precomputes, n, acc = c.ZERO) {
-      const wo = calcWOpts(W, bits);
-      for (let window2 = 0;window2 < wo.windows; window2++) {
+      const wo2 = calcWOpts(W, bits);
+      for (let window2 = 0;window2 < wo2.windows; window2++) {
         if (n === _0n5)
           break;
-        const { nextN, offset, isZero, isNeg } = calcOffsets(n, window2, wo);
+        const { nextN, offset, isZero, isNeg } = calcOffsets(n, window2, wo2);
         n = nextN;
         if (isZero) {
           continue;
@@ -8157,9 +8157,9 @@ function validatePointOpts(curve) {
     toBytes: "function",
     wrapPrivateKey: "boolean"
   });
-  const { endo, Fp, a } = opts;
+  const { endo, Fp, a: a2 } = opts;
   if (endo) {
-    if (!Fp.eql(a, Fp.ZERO)) {
+    if (!Fp.eql(a2, Fp.ZERO)) {
       throw new Error("invalid endo: CURVE.a must be 0");
     }
     if (typeof endo !== "object" || typeof endo.beta !== "bigint" || typeof endo.splitScalar !== "function") {
@@ -8176,24 +8176,24 @@ function weierstrassPoints(opts) {
   const { Fp } = CURVE;
   const Fn = Field(CURVE.n, CURVE.nBitLength);
   const toBytes3 = CURVE.toBytes || ((_c, point, _isCompressed) => {
-    const a = point.toAffine();
-    return concatBytes4(Uint8Array.from([4]), Fp.toBytes(a.x), Fp.toBytes(a.y));
+    const a2 = point.toAffine();
+    return concatBytes4(Uint8Array.from([4]), Fp.toBytes(a2.x), Fp.toBytes(a2.y));
   });
   const fromBytes2 = CURVE.fromBytes || ((bytes) => {
     const tail = bytes.subarray(1);
-    const x = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
-    const y = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
-    return { x, y };
+    const x2 = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
+    const y2 = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
+    return { x: x2, y: y2 };
   });
-  function weierstrassEquation(x) {
-    const { a, b } = CURVE;
-    const x2 = Fp.sqr(x);
-    const x3 = Fp.mul(x2, x);
-    return Fp.add(Fp.add(x3, Fp.mul(x, a)), b);
+  function weierstrassEquation(x2) {
+    const { a: a2, b: b2 } = CURVE;
+    const x22 = Fp.sqr(x2);
+    const x3 = Fp.mul(x22, x2);
+    return Fp.add(Fp.add(x3, Fp.mul(x2, a2)), b2);
   }
-  function isValidXY(x, y) {
-    const left = Fp.sqr(y);
-    const right = weierstrassEquation(x);
+  function isValidXY(x2, y2) {
+    const left = Fp.sqr(y2);
+    const right = weierstrassEquation(x2);
     return Fp.eql(left, right);
   }
   if (!isValidXY(CURVE.Gx, CURVE.Gy))
@@ -8205,39 +8205,39 @@ function weierstrassPoints(opts) {
   function isWithinCurveOrder(num) {
     return inRange2(num, _1n6, CURVE.n);
   }
-  function normPrivateKeyToScalar(key) {
-    const { allowedPrivateKeyLengths: lengths, nByteLength, wrapPrivateKey, n: N } = CURVE;
-    if (lengths && typeof key !== "bigint") {
-      if (isBytes3(key))
-        key = bytesToHex3(key);
-      if (typeof key !== "string" || !lengths.includes(key.length))
+  function normPrivateKeyToScalar(key2) {
+    const { allowedPrivateKeyLengths: lengths, nByteLength, wrapPrivateKey, n: N2 } = CURVE;
+    if (lengths && typeof key2 !== "bigint") {
+      if (isBytes3(key2))
+        key2 = bytesToHex3(key2);
+      if (typeof key2 !== "string" || !lengths.includes(key2.length))
         throw new Error("invalid private key");
-      key = key.padStart(nByteLength * 2, "0");
+      key2 = key2.padStart(nByteLength * 2, "0");
     }
     let num;
     try {
-      num = typeof key === "bigint" ? key : bytesToNumberBE2(ensureBytes2("private key", key, nByteLength));
+      num = typeof key2 === "bigint" ? key2 : bytesToNumberBE2(ensureBytes2("private key", key2, nByteLength));
     } catch (error) {
-      throw new Error("invalid private key, expected hex or " + nByteLength + " bytes, got " + typeof key);
+      throw new Error("invalid private key, expected hex or " + nByteLength + " bytes, got " + typeof key2);
     }
     if (wrapPrivateKey)
-      num = mod(num, N);
-    aInRange2("private key", num, _1n6, N);
+      num = mod(num, N2);
+    aInRange2("private key", num, _1n6, N2);
     return num;
   }
   function aprjpoint(other) {
     if (!(other instanceof Point))
       throw new Error("ProjectivePoint expected");
   }
-  const toAffineMemo = memoized2((p, iz) => {
-    const { px: x, py: y, pz: z } = p;
+  const toAffineMemo = memoized2((p2, iz) => {
+    const { px: x2, py: y2, pz: z } = p2;
     if (Fp.eql(z, Fp.ONE))
-      return { x, y };
-    const is0 = p.is0();
+      return { x: x2, y: y2 };
+    const is0 = p2.is0();
     if (iz == null)
       iz = is0 ? Fp.ONE : Fp.inv(z);
-    const ax = Fp.mul(x, iz);
-    const ay = Fp.mul(y, iz);
+    const ax = Fp.mul(x2, iz);
+    const ay = Fp.mul(y2, iz);
     const zz = Fp.mul(z, iz);
     if (is0)
       return { x: Fp.ZERO, y: Fp.ZERO };
@@ -8245,18 +8245,18 @@ function weierstrassPoints(opts) {
       throw new Error("invZ was invalid");
     return { x: ax, y: ay };
   });
-  const assertValidMemo = memoized2((p) => {
-    if (p.is0()) {
-      if (CURVE.allowInfinityPoint && !Fp.is0(p.py))
+  const assertValidMemo = memoized2((p2) => {
+    if (p2.is0()) {
+      if (CURVE.allowInfinityPoint && !Fp.is0(p2.py))
         return;
       throw new Error("bad point: ZERO");
     }
-    const { x, y } = p.toAffine();
-    if (!Fp.isValid(x) || !Fp.isValid(y))
+    const { x: x2, y: y2 } = p2.toAffine();
+    if (!Fp.isValid(x2) || !Fp.isValid(y2))
       throw new Error("bad point: x or y not FE");
-    if (!isValidXY(x, y))
+    if (!isValidXY(x2, y2))
       throw new Error("bad point: equation left != right");
-    if (!p.isTorsionFree())
+    if (!p2.isTorsionFree())
       throw new Error("bad point: not in prime-order subgroup");
     return true;
   });
@@ -8274,16 +8274,16 @@ function weierstrassPoints(opts) {
       this.pz = pz;
       Object.freeze(this);
     }
-    static fromAffine(p) {
-      const { x, y } = p || {};
-      if (!p || !Fp.isValid(x) || !Fp.isValid(y))
+    static fromAffine(p2) {
+      const { x: x2, y: y2 } = p2 || {};
+      if (!p2 || !Fp.isValid(x2) || !Fp.isValid(y2))
         throw new Error("invalid affine point");
-      if (p instanceof Point)
+      if (p2 instanceof Point)
         throw new Error("projective point not allowed");
       const is0 = (i) => Fp.eql(i, Fp.ZERO);
-      if (is0(x) && is0(y))
+      if (is0(x2) && is0(y2))
         return Point.ZERO;
-      return new Point(x, y, Fp.ONE);
+      return new Point(x2, y2, Fp.ONE);
     }
     get x() {
       return this.toAffine().x;
@@ -8292,8 +8292,8 @@ function weierstrassPoints(opts) {
       return this.toAffine().y;
     }
     static normalizeZ(points) {
-      const toInv = FpInvertBatch(Fp, points.map((p) => p.pz));
-      return points.map((p, i) => p.toAffine(toInv[i])).map(Point.fromAffine);
+      const toInv = FpInvertBatch(Fp, points.map((p2) => p2.pz));
+      return points.map((p2, i) => p2.toAffine(toInv[i])).map(Point.fromAffine);
     }
     static fromHex(hex) {
       const P = Point.fromAffine(fromBytes2(ensureBytes2("pointHex", hex)));
@@ -8313,9 +8313,9 @@ function weierstrassPoints(opts) {
       assertValidMemo(this);
     }
     hasEvenY() {
-      const { y } = this.toAffine();
+      const { y: y2 } = this.toAffine();
       if (Fp.isOdd)
-        return !Fp.isOdd(y);
+        return !Fp.isOdd(y2);
       throw new Error("Field doesn't support isOdd");
     }
     equals(other) {
@@ -8330,8 +8330,8 @@ function weierstrassPoints(opts) {
       return new Point(this.px, Fp.neg(this.py), this.pz);
     }
     double() {
-      const { a, b } = CURVE;
-      const b3 = Fp.mul(b, _3n2);
+      const { a: a2, b: b2 } = CURVE;
+      const b3 = Fp.mul(b2, _3n2);
       const { px: X1, py: Y1, pz: Z1 } = this;
       let { ZERO: X3, ZERO: Y3, ZERO: Z3 } = Fp;
       let t0 = Fp.mul(X1, X1);
@@ -8341,7 +8341,7 @@ function weierstrassPoints(opts) {
       t3 = Fp.add(t3, t3);
       Z3 = Fp.mul(X1, Z1);
       Z3 = Fp.add(Z3, Z3);
-      X3 = Fp.mul(a, Z3);
+      X3 = Fp.mul(a2, Z3);
       Y3 = Fp.mul(b3, t2);
       Y3 = Fp.add(X3, Y3);
       X3 = Fp.sub(t1, Y3);
@@ -8349,9 +8349,9 @@ function weierstrassPoints(opts) {
       Y3 = Fp.mul(X3, Y3);
       X3 = Fp.mul(t3, X3);
       Z3 = Fp.mul(b3, Z3);
-      t2 = Fp.mul(a, t2);
+      t2 = Fp.mul(a2, t2);
       t3 = Fp.sub(t0, t2);
-      t3 = Fp.mul(a, t3);
+      t3 = Fp.mul(a2, t3);
       t3 = Fp.add(t3, Z3);
       Z3 = Fp.add(t0, t0);
       t0 = Fp.add(Z3, t0);
@@ -8372,7 +8372,7 @@ function weierstrassPoints(opts) {
       const { px: X1, py: Y1, pz: Z1 } = this;
       const { px: X2, py: Y2, pz: Z2 } = other;
       let { ZERO: X3, ZERO: Y3, ZERO: Z3 } = Fp;
-      const a = CURVE.a;
+      const a2 = CURVE.a;
       const b3 = Fp.mul(CURVE.b, _3n2);
       let t0 = Fp.mul(X1, X2);
       let t1 = Fp.mul(Y1, Y2);
@@ -8392,7 +8392,7 @@ function weierstrassPoints(opts) {
       t5 = Fp.mul(t5, X3);
       X3 = Fp.add(t1, t2);
       t5 = Fp.sub(t5, X3);
-      Z3 = Fp.mul(a, t4);
+      Z3 = Fp.mul(a2, t4);
       X3 = Fp.mul(b3, t2);
       Z3 = Fp.add(X3, Z3);
       X3 = Fp.sub(t1, Z3);
@@ -8400,11 +8400,11 @@ function weierstrassPoints(opts) {
       Y3 = Fp.mul(X3, Z3);
       t1 = Fp.add(t0, t0);
       t1 = Fp.add(t1, t0);
-      t2 = Fp.mul(a, t2);
+      t2 = Fp.mul(a2, t2);
       t4 = Fp.mul(b3, t4);
       t1 = Fp.add(t1, t2);
       t2 = Fp.sub(t0, t2);
-      t2 = Fp.mul(a, t2);
+      t2 = Fp.mul(a2, t2);
       t4 = Fp.add(t4, t2);
       t0 = Fp.mul(t1, t4);
       Y3 = Fp.add(Y3, t0);
@@ -8426,8 +8426,8 @@ function weierstrassPoints(opts) {
       return wnaf.wNAFCached(this, n, Point.normalizeZ);
     }
     multiplyUnsafe(sc) {
-      const { endo: endo2, n: N } = CURVE;
-      aInRange2("scalar", sc, _0n6, N);
+      const { endo: endo2, n: N2 } = CURVE;
+      aInRange2("scalar", sc, _0n6, N2);
       const I = Point.ZERO;
       if (sc === _0n6)
         return I;
@@ -8456,8 +8456,8 @@ function weierstrassPoints(opts) {
       return k1p.add(k2p);
     }
     multiply(scalar) {
-      const { endo: endo2, n: N } = CURVE;
-      aInRange2("scalar", scalar, _1n6, N);
+      const { endo: endo2, n: N2 } = CURVE;
+      aInRange2("scalar", scalar, _1n6, N2);
       let point, fake;
       if (endo2) {
         const { k1neg, k1, k2neg, k2 } = endo2.splitScalar(scalar);
@@ -8469,16 +8469,16 @@ function weierstrassPoints(opts) {
         point = k1p.add(k2p);
         fake = f1p.add(f2p);
       } else {
-        const { p, f } = this.wNAF(scalar);
-        point = p;
+        const { p: p2, f } = this.wNAF(scalar);
+        point = p2;
         fake = f;
       }
       return Point.normalizeZ([point, fake])[0];
     }
-    multiplyAndAddUnsafe(Q, a, b) {
+    multiplyAndAddUnsafe(Q, a2, b2) {
       const G = Point.BASE;
-      const mul = (P, a2) => a2 === _0n6 || a2 === _1n6 || !P.equals(G) ? P.multiplyUnsafe(a2) : P.multiply(a2);
-      const sum = mul(this, a).add(mul(Q, b));
+      const mul = (P, a3) => a3 === _0n6 || a3 === _1n6 || !P.equals(G) ? P.multiplyUnsafe(a3) : P.multiply(a3);
+      const sum = mul(this, a2).add(mul(Q, b2));
       return sum.is0() ? undefined : sum;
     }
     toAffine(iz) {
@@ -8540,23 +8540,23 @@ function weierstrass(curveDef) {
   const { Fp, n: CURVE_ORDER, nByteLength, nBitLength } = CURVE;
   const compressedLen = Fp.BYTES + 1;
   const uncompressedLen = 2 * Fp.BYTES + 1;
-  function modN(a) {
-    return mod(a, CURVE_ORDER);
+  function modN(a2) {
+    return mod(a2, CURVE_ORDER);
   }
-  function invN(a) {
-    return invert(a, CURVE_ORDER);
+  function invN(a2) {
+    return invert(a2, CURVE_ORDER);
   }
   const { ProjectivePoint: Point, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints({
     ...CURVE,
     toBytes(_c, point, isCompressed) {
-      const a = point.toAffine();
-      const x = Fp.toBytes(a.x);
+      const a2 = point.toAffine();
+      const x2 = Fp.toBytes(a2.x);
       const cat = concatBytes4;
       abool2("isCompressed", isCompressed);
       if (isCompressed) {
-        return cat(Uint8Array.from([point.hasEvenY() ? 2 : 3]), x);
+        return cat(Uint8Array.from([point.hasEvenY() ? 2 : 3]), x2);
       } else {
-        return cat(Uint8Array.from([4]), x, Fp.toBytes(a.y));
+        return cat(Uint8Array.from([4]), x2, Fp.toBytes(a2.y));
       }
     },
     fromBytes(bytes) {
@@ -8564,26 +8564,26 @@ function weierstrass(curveDef) {
       const head = bytes[0];
       const tail = bytes.subarray(1);
       if (len === compressedLen && (head === 2 || head === 3)) {
-        const x = bytesToNumberBE2(tail);
-        if (!inRange2(x, _1n6, Fp.ORDER))
+        const x2 = bytesToNumberBE2(tail);
+        if (!inRange2(x2, _1n6, Fp.ORDER))
           throw new Error("Point is not on curve");
-        const y2 = weierstrassEquation(x);
-        let y;
+        const y2 = weierstrassEquation(x2);
+        let y3;
         try {
-          y = Fp.sqrt(y2);
+          y3 = Fp.sqrt(y2);
         } catch (sqrtError) {
           const suffix = sqrtError instanceof Error ? ": " + sqrtError.message : "";
           throw new Error("Point is not on curve" + suffix);
         }
-        const isYOdd = (y & _1n6) === _1n6;
+        const isYOdd = (y3 & _1n6) === _1n6;
         const isHeadOdd = (head & 1) === 1;
         if (isHeadOdd !== isYOdd)
-          y = Fp.neg(y);
-        return { x, y };
+          y3 = Fp.neg(y3);
+        return { x: x2, y: y3 };
       } else if (len === uncompressedLen && head === 4) {
-        const x = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
-        const y = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
-        return { x, y };
+        const x2 = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
+        const y2 = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
+        return { x: x2, y: y2 };
       } else {
         const cl = compressedLen;
         const ul = uncompressedLen;
@@ -8598,7 +8598,7 @@ function weierstrass(curveDef) {
   function normalizeS(s) {
     return isBiggerThanHalfOrder(s) ? modN(-s) : s;
   }
-  const slcNum = (b, from4, to) => bytesToNumberBE2(b.slice(from4, to));
+  const slcNum = (b2, from4, to2) => bytesToNumberBE2(b2.slice(from4, to2));
 
   class Signature {
     constructor(r, s, recovery) {
@@ -8625,7 +8625,7 @@ function weierstrass(curveDef) {
     }
     recoverPublicKey(msgHash) {
       const { r, s, recovery: rec } = this;
-      const h = bits2int_modN(ensureBytes2("msgHash", msgHash));
+      const h2 = bits2int_modN(ensureBytes2("msgHash", msgHash));
       if (rec == null || ![0, 1, 2, 3].includes(rec))
         throw new Error("recovery id invalid");
       const radj = rec === 2 || rec === 3 ? r + CURVE.n : r;
@@ -8634,7 +8634,7 @@ function weierstrass(curveDef) {
       const prefix = (rec & 1) === 0 ? "02" : "03";
       const R = Point.fromHex(prefix + numToSizedHex(radj, Fp.BYTES));
       const ir = invN(radj);
-      const u1 = modN(-h * ir);
+      const u1 = modN(-h2 * ir);
       const u2 = modN(s * ir);
       const Q = Point.BASE.multiplyAndAddUnsafe(R, u1, u2);
       if (!Q)
@@ -8706,8 +8706,8 @@ function weierstrass(curveDef) {
       throw new Error("first arg must be private key");
     if (isProbPub(publicB) === false)
       throw new Error("second arg must be public key");
-    const b = Point.fromHex(publicB);
-    return b.multiply(normPrivateKeyToScalar(privateA)).toRawBytes(isCompressed);
+    const b2 = Point.fromHex(publicB);
+    return b2.multiply(normPrivateKeyToScalar(privateA)).toRawBytes(isCompressed);
   }
   const bits2int = CURVE.bits2int || function(bytes) {
     if (bytes.length > 8192)
@@ -8727,7 +8727,7 @@ function weierstrass(curveDef) {
   function prepSig(msgHash, privateKey, opts = defaultSigOpts) {
     if (["recovered", "canonical"].some((k) => (k in opts)))
       throw new Error("sign() legacy options not supported");
-    const { hash: hash2, randomBytes: randomBytes2 } = CURVE;
+    const { hash: hash2, randomBytes: randomBytes3 } = CURVE;
     let { lowS, prehash, extraEntropy: ent } = opts;
     if (lowS == null)
       lowS = true;
@@ -8739,7 +8739,7 @@ function weierstrass(curveDef) {
     const d = normPrivateKeyToScalar(privateKey);
     const seedArgs = [int2octets(d), int2octets(h1int)];
     if (ent != null && ent !== false) {
-      const e = ent === true ? randomBytes2(Fp.BYTES) : ent;
+      const e = ent === true ? randomBytes3(Fp.BYTES) : ent;
       seedArgs.push(ensureBytes2("extraEntropy", e));
     }
     const seed = concatBytes4(...seedArgs);
@@ -8749,14 +8749,14 @@ function weierstrass(curveDef) {
       if (!isWithinCurveOrder(k))
         return;
       const ik = invN(k);
-      const q = Point.BASE.multiply(k).toAffine();
-      const r = modN(q.x);
+      const q2 = Point.BASE.multiply(k).toAffine();
+      const r = modN(q2.x);
       if (r === _0n6)
         return;
       const s = modN(ik * modN(m + r * d));
       if (s === _0n6)
         return;
-      let recovery = (q.x === r ? 0 : 2) | Number(q.y & _1n6);
+      let recovery = (q2.x === r ? 0 : 2) | Number(q2.y & _1n6);
       let normS = s;
       if (lowS && isBiggerThanHalfOrder(s)) {
         normS = normalizeS(s);
@@ -8768,7 +8768,7 @@ function weierstrass(curveDef) {
   }
   const defaultSigOpts = { lowS: CURVE.lowS, prehash: false };
   const defaultVerOpts = { lowS: CURVE.lowS, prehash: false };
-  function sign(msgHash, privKey, opts = defaultSigOpts) {
+  function sign2(msgHash, privKey, opts = defaultSigOpts) {
     const { seed, k2sig } = prepSig(msgHash, privKey, opts);
     const C = CURVE;
     const drbg = createHmacDrbg2(C.hash.outputLen, C.nByteLength, C.hmac);
@@ -8816,21 +8816,21 @@ function weierstrass(curveDef) {
     if (prehash)
       msgHash = CURVE.hash(msgHash);
     const { r, s } = _sig;
-    const h = bits2int_modN(msgHash);
+    const h2 = bits2int_modN(msgHash);
     const is = invN(s);
-    const u1 = modN(h * is);
+    const u1 = modN(h2 * is);
     const u2 = modN(r * is);
     const R = Point.BASE.multiplyAndAddUnsafe(P, u1, u2)?.toAffine();
     if (!R)
       return false;
-    const v = modN(R.x);
-    return v === r;
+    const v2 = modN(R.x);
+    return v2 === r;
   }
   return {
     CURVE,
     getPublicKey,
     getSharedSecret,
-    sign,
+    sign: sign2,
     verify,
     ProjectivePoint: Point,
     Signature,
@@ -8838,28 +8838,28 @@ function weierstrass(curveDef) {
   };
 }
 function SWUFpSqrtRatio(Fp, Z) {
-  const q = Fp.ORDER;
+  const q2 = Fp.ORDER;
   let l = _0n6;
-  for (let o = q - _1n6;o % _2n3 === _0n6; o /= _2n3)
+  for (let o = q2 - _1n6;o % _2n3 === _0n6; o /= _2n3)
     l += _1n6;
   const c1 = l;
   const _2n_pow_c1_1 = _2n3 << c1 - _1n6 - _1n6;
   const _2n_pow_c1 = _2n_pow_c1_1 * _2n3;
-  const c2 = (q - _1n6) / _2n_pow_c1;
+  const c2 = (q2 - _1n6) / _2n_pow_c1;
   const c3 = (c2 - _1n6) / _2n3;
   const c4 = _2n_pow_c1 - _1n6;
   const c5 = _2n_pow_c1_1;
   const c6 = Fp.pow(Z, c2);
   const c7 = Fp.pow(Z, (c2 + _1n6) / _2n3);
-  let sqrtRatio = (u, v) => {
+  let sqrtRatio = (u, v2) => {
     let tv1 = c6;
-    let tv2 = Fp.pow(v, c4);
+    let tv2 = Fp.pow(v2, c4);
     let tv3 = Fp.sqr(tv2);
-    tv3 = Fp.mul(tv3, v);
+    tv3 = Fp.mul(tv3, v2);
     let tv5 = Fp.mul(u, tv3);
     tv5 = Fp.pow(tv5, c3);
     tv5 = Fp.mul(tv5, tv2);
-    tv2 = Fp.mul(tv5, v);
+    tv2 = Fp.mul(tv5, v2);
     tv3 = Fp.mul(tv5, u);
     let tv4 = Fp.mul(tv3, tv2);
     tv5 = Fp.pow(tv4, c5);
@@ -8884,17 +8884,17 @@ function SWUFpSqrtRatio(Fp, Z) {
   if (Fp.ORDER % _4n2 === _3n2) {
     const c12 = (Fp.ORDER - _3n2) / _4n2;
     const c22 = Fp.sqrt(Fp.neg(Z));
-    sqrtRatio = (u, v) => {
-      let tv1 = Fp.sqr(v);
-      const tv2 = Fp.mul(u, v);
+    sqrtRatio = (u, v2) => {
+      let tv1 = Fp.sqr(v2);
+      const tv2 = Fp.mul(u, v2);
       tv1 = Fp.mul(tv1, tv2);
       let y1 = Fp.pow(tv1, c12);
       y1 = Fp.mul(y1, tv2);
       const y2 = Fp.mul(y1, c22);
-      const tv3 = Fp.mul(Fp.sqr(y1), v);
+      const tv3 = Fp.mul(Fp.sqr(y1), v2);
       const isQR = Fp.eql(tv3, u);
-      let y = Fp.cmov(y2, y1, isQR);
-      return { isValid: isQR, value: y };
+      let y3 = Fp.cmov(y2, y1, isQR);
+      return { isValid: isQR, value: y3 };
     };
   }
   return sqrtRatio;
@@ -8907,7 +8907,7 @@ function mapToCurveSimpleSWU(Fp, opts) {
   if (!Fp.isOdd)
     throw new Error("Fp.isOdd is not implemented!");
   return (u) => {
-    let tv1, tv2, tv3, tv4, tv5, tv6, x, y;
+    let tv1, tv2, tv3, tv4, tv5, tv6, x2, y2;
     tv1 = Fp.sqr(u);
     tv1 = Fp.mul(tv1, opts.Z);
     tv2 = Fp.sqr(tv1);
@@ -8924,17 +8924,17 @@ function mapToCurveSimpleSWU(Fp, opts) {
     tv6 = Fp.mul(tv6, tv4);
     tv5 = Fp.mul(tv6, opts.B);
     tv2 = Fp.add(tv2, tv5);
-    x = Fp.mul(tv1, tv3);
+    x2 = Fp.mul(tv1, tv3);
     const { isValid, value } = sqrtRatio(tv2, tv6);
-    y = Fp.mul(tv1, u);
-    y = Fp.mul(y, value);
-    x = Fp.cmov(x, tv3, isValid);
-    y = Fp.cmov(y, value, isValid);
-    const e1 = Fp.isOdd(u) === Fp.isOdd(y);
-    y = Fp.cmov(Fp.neg(y), y, e1);
+    y2 = Fp.mul(tv1, u);
+    y2 = Fp.mul(y2, value);
+    x2 = Fp.cmov(x2, tv3, isValid);
+    y2 = Fp.cmov(y2, value, isValid);
+    const e1 = Fp.isOdd(u) === Fp.isOdd(y2);
+    y2 = Fp.cmov(Fp.neg(y2), y2, e1);
     const tv4_inv = FpInvertBatch(Fp, [tv4], true)[0];
-    x = Fp.mul(x, tv4_inv);
-    return { x, y };
+    x2 = Fp.mul(x2, tv4_inv);
+    return { x: x2, y: y2 };
   };
 }
 var DERErr, DER, _0n6, _1n6, _2n3, _3n2, _4n2;
@@ -8952,26 +8952,26 @@ var init_weierstrass = __esm(() => {
     Err: DERErr,
     _tlv: {
       encode: (tag, data) => {
-        const { Err: E } = DER;
+        const { Err: E2 } = DER;
         if (tag < 0 || tag > 256)
-          throw new E("tlv.encode: wrong tag");
+          throw new E2("tlv.encode: wrong tag");
         if (data.length & 1)
-          throw new E("tlv.encode: unpadded data");
+          throw new E2("tlv.encode: unpadded data");
         const dataLen = data.length / 2;
         const len = numberToHexUnpadded2(dataLen);
         if (len.length / 2 & 128)
-          throw new E("tlv.encode: long form length too big");
+          throw new E2("tlv.encode: long form length too big");
         const lenLen = dataLen > 127 ? numberToHexUnpadded2(len.length / 2 | 128) : "";
         const t = numberToHexUnpadded2(tag);
         return t + lenLen + len + data;
       },
       decode(tag, data) {
-        const { Err: E } = DER;
+        const { Err: E2 } = DER;
         let pos = 0;
         if (tag < 0 || tag > 256)
-          throw new E("tlv.encode: wrong tag");
+          throw new E2("tlv.encode: wrong tag");
         if (data.length < 2 || data[pos++] !== tag)
-          throw new E("tlv.decode: wrong tlv");
+          throw new E2("tlv.decode: wrong tlv");
         const first = data[pos++];
         const isLong = !!(first & 128);
         let length = 0;
@@ -8980,57 +8980,57 @@ var init_weierstrass = __esm(() => {
         else {
           const lenLen = first & 127;
           if (!lenLen)
-            throw new E("tlv.decode(long): indefinite length not supported");
+            throw new E2("tlv.decode(long): indefinite length not supported");
           if (lenLen > 4)
-            throw new E("tlv.decode(long): byte length is too big");
+            throw new E2("tlv.decode(long): byte length is too big");
           const lengthBytes = data.subarray(pos, pos + lenLen);
           if (lengthBytes.length !== lenLen)
-            throw new E("tlv.decode: length bytes not complete");
+            throw new E2("tlv.decode: length bytes not complete");
           if (lengthBytes[0] === 0)
-            throw new E("tlv.decode(long): zero leftmost byte");
-          for (const b of lengthBytes)
-            length = length << 8 | b;
+            throw new E2("tlv.decode(long): zero leftmost byte");
+          for (const b2 of lengthBytes)
+            length = length << 8 | b2;
           pos += lenLen;
           if (length < 128)
-            throw new E("tlv.decode(long): not minimal encoding");
+            throw new E2("tlv.decode(long): not minimal encoding");
         }
-        const v = data.subarray(pos, pos + length);
-        if (v.length !== length)
-          throw new E("tlv.decode: wrong value length");
-        return { v, l: data.subarray(pos + length) };
+        const v2 = data.subarray(pos, pos + length);
+        if (v2.length !== length)
+          throw new E2("tlv.decode: wrong value length");
+        return { v: v2, l: data.subarray(pos + length) };
       }
     },
     _int: {
       encode(num) {
-        const { Err: E } = DER;
+        const { Err: E2 } = DER;
         if (num < _0n6)
-          throw new E("integer: negative integers are not allowed");
+          throw new E2("integer: negative integers are not allowed");
         let hex = numberToHexUnpadded2(num);
         if (Number.parseInt(hex[0], 16) & 8)
           hex = "00" + hex;
         if (hex.length & 1)
-          throw new E("unexpected DER parsing assertion: unpadded hex");
+          throw new E2("unexpected DER parsing assertion: unpadded hex");
         return hex;
       },
       decode(data) {
-        const { Err: E } = DER;
+        const { Err: E2 } = DER;
         if (data[0] & 128)
-          throw new E("invalid signature integer: negative");
+          throw new E2("invalid signature integer: negative");
         if (data[0] === 0 && !(data[1] & 128))
-          throw new E("invalid signature integer: unnecessary leading zero");
+          throw new E2("invalid signature integer: unnecessary leading zero");
         return bytesToNumberBE2(data);
       }
     },
     toSig(hex) {
-      const { Err: E, _int: int, _tlv: tlv } = DER;
+      const { Err: E2, _int: int, _tlv: tlv } = DER;
       const data = ensureBytes2("signature", hex);
       const { v: seqBytes, l: seqLeftBytes } = tlv.decode(48, data);
       if (seqLeftBytes.length)
-        throw new E("invalid signature: left bytes after parsing");
+        throw new E2("invalid signature: left bytes after parsing");
       const { v: rBytes, l: rLeftBytes } = tlv.decode(2, seqBytes);
       const { v: sBytes, l: sLeftBytes } = tlv.decode(2, rLeftBytes);
       if (sLeftBytes.length)
-        throw new E("invalid signature: left bytes after parsing");
+        throw new E2("invalid signature: left bytes after parsing");
       return { r: int.decode(rBytes), s: int.decode(sBytes) };
     },
     hexFromSig(sig) {
@@ -9052,8 +9052,8 @@ var init_weierstrass = __esm(() => {
 function getHash(hash2) {
   return {
     hash: hash2,
-    hmac: (key, ...msgs) => hmac(hash2, key, concatBytes(...msgs)),
-    randomBytes
+    hmac: (key2, ...msgs) => hmac(hash2, key2, concatBytes(...msgs)),
+    randomBytes: randomBytes2
   };
 }
 function createCurve(curveDef, defHash) {
@@ -9080,10 +9080,10 @@ function i2osp(value, length) {
   }
   return new Uint8Array(res);
 }
-function strxor(a, b) {
-  const arr = new Uint8Array(a.length);
-  for (let i = 0;i < a.length; i++) {
-    arr[i] = a[i] ^ b[i];
+function strxor(a2, b2) {
+  const arr = new Uint8Array(a2.length);
+  for (let i = 0;i < a2.length; i++) {
+    arr[i] = a2[i] ^ b2[i];
   }
   return arr;
 }
@@ -9104,14 +9104,14 @@ function expand_message_xmd(msg, DST, lenInBytes, H) {
   const DST_prime = concatBytes4(DST, i2osp(DST.length, 1));
   const Z_pad = i2osp(0, r_in_bytes);
   const l_i_b_str = i2osp(lenInBytes, 2);
-  const b = new Array(ell);
+  const b2 = new Array(ell);
   const b_0 = H(concatBytes4(Z_pad, msg, l_i_b_str, i2osp(0, 1), DST_prime));
-  b[0] = H(concatBytes4(b_0, i2osp(1, 1), DST_prime));
+  b2[0] = H(concatBytes4(b_0, i2osp(1, 1), DST_prime));
   for (let i = 1;i <= ell; i++) {
-    const args = [strxor(b_0, b[i - 1]), i2osp(i + 1, 1), DST_prime];
-    b[i] = H(concatBytes4(...args));
+    const args = [strxor(b_0, b2[i - 1]), i2osp(i + 1, 1), DST_prime];
+    b2[i] = H(concatBytes4(...args));
   }
-  const pseudo_random_bytes = concatBytes4(...b);
+  const pseudo_random_bytes = concatBytes4(...b2);
   return pseudo_random_bytes.slice(0, lenInBytes);
 }
 function expand_message_xof(msg, DST, lenInBytes, k, H) {
@@ -9134,11 +9134,11 @@ function hash_to_field(msg, count, options) {
     k: "isSafeInteger",
     hash: "hash"
   });
-  const { p, k, m, hash: hash2, expand, DST: _DST } = options;
+  const { p: p2, k, m, hash: hash2, expand, DST: _DST } = options;
   abytes3(msg);
   anum(count);
   const DST = typeof _DST === "string" ? utf8ToBytes2(_DST) : _DST;
-  const log2p = p.toString(2).length;
+  const log2p = p2.toString(2).length;
   const L = Math.ceil((log2p + k) / 8);
   const len_in_bytes = count * m * L;
   let prb;
@@ -9157,7 +9157,7 @@ function hash_to_field(msg, count, options) {
     for (let j = 0;j < m; j++) {
       const elm_offset = L * (j + i * m);
       const tv = prb.subarray(elm_offset, elm_offset + L);
-      e[j] = mod(os2ip(tv), p);
+      e[j] = mod(os2ip(tv), p2);
     }
     u[i] = e;
   }
@@ -9165,12 +9165,12 @@ function hash_to_field(msg, count, options) {
 }
 function isogenyMap(field, map) {
   const coeff = map.map((i) => Array.from(i).reverse());
-  return (x, y) => {
-    const [xn, xd, yn, yd] = coeff.map((val) => val.reduce((acc, i) => field.add(field.mul(acc, x), i)));
+  return (x2, y2) => {
+    const [xn, xd, yn, yd] = coeff.map((val) => val.reduce((acc, i) => field.add(field.mul(acc, x2), i)));
     const [xd_inv, yd_inv] = FpInvertBatch(field, [xd, yd], true);
-    x = field.mul(xn, xd_inv);
-    y = field.mul(y, field.mul(yn, yd_inv));
-    return { x, y };
+    x2 = field.mul(xn, xd_inv);
+    y2 = field.mul(y2, field.mul(yn, yd_inv));
+    return { x: x2, y: y2 };
   };
 }
 function createHasher2(Point, mapToCurve, defaults) {
@@ -9224,12 +9224,12 @@ __export(exports_secp256k1, {
   hashToCurve: () => hashToCurve,
   encodeToCurve: () => encodeToCurve
 });
-function sqrtMod(y) {
+function sqrtMod(y2) {
   const P = secp256k1P;
   const _3n3 = BigInt(3), _6n = BigInt(6), _11n = BigInt(11), _22n = BigInt(22);
   const _23n = BigInt(23), _44n = BigInt(44), _88n = BigInt(88);
-  const b2 = y * y * y % P;
-  const b3 = b2 * b2 * y % P;
+  const b2 = y2 * y2 * y2 % P;
+  const b3 = b2 * b2 * y2 % P;
   const b6 = pow2(b3, _3n3, P) * b3 % P;
   const b9 = pow2(b6, _3n3, P) * b3 % P;
   const b11 = pow2(b9, _2n4, P) * b2 % P;
@@ -9242,7 +9242,7 @@ function sqrtMod(y) {
   const t1 = pow2(b223, _23n, P) * b22 % P;
   const t2 = pow2(t1, _6n, P) * b2 % P;
   const root = pow2(t2, _2n4, P);
-  if (!Fpk1.eql(Fpk1.sqr(root), y))
+  if (!Fpk1.eql(Fpk1.sqr(root), y2))
     throw new Error("Cannot find square root");
   return root;
 }
@@ -9257,20 +9257,20 @@ function taggedHash(tag, ...messages) {
 }
 function schnorrGetExtPubKey(priv) {
   let d_ = secp256k1.utils.normPrivateKeyToScalar(priv);
-  let p = Point.fromPrivateKey(d_);
-  const scalar = p.hasEvenY() ? d_ : modN(-d_);
-  return { scalar, bytes: pointToBytes(p) };
+  let p2 = Point.fromPrivateKey(d_);
+  const scalar = p2.hasEvenY() ? d_ : modN(-d_);
+  return { scalar, bytes: pointToBytes(p2) };
 }
-function lift_x(x) {
-  aInRange2("x", x, _1n7, secp256k1P);
-  const xx = modP(x * x);
-  const c = modP(xx * x + BigInt(7));
-  let y = sqrtMod(c);
-  if (y % _2n4 !== _0n7)
-    y = modP(-y);
-  const p = new Point(x, y, _1n7);
-  p.assertValidity();
-  return p;
+function lift_x(x2) {
+  aInRange2("x", x2, _1n7, secp256k1P);
+  const xx = modP(x2 * x2);
+  const c = modP(xx * x2 + BigInt(7));
+  let y2 = sqrtMod(c);
+  if (y2 % _2n4 !== _0n7)
+    y2 = modP(-y2);
+  const p2 = new Point(x2, y2, _1n7);
+  p2.assertValidity();
+  return p2;
 }
 function challenge(...args) {
   return modN(num(taggedHash("BIP0340/challenge", ...args)));
@@ -9278,11 +9278,11 @@ function challenge(...args) {
 function schnorrGetPublicKey(privateKey) {
   return schnorrGetExtPubKey(privateKey).bytes;
 }
-function schnorrSign(message, privateKey, auxRand = randomBytes(32)) {
+function schnorrSign(message, privateKey, auxRand = randomBytes2(32)) {
   const m = ensureBytes2("message", message);
   const { bytes: px, scalar: d } = schnorrGetExtPubKey(privateKey);
-  const a = ensureBytes2("auxRand", auxRand, 32);
-  const t = numTo32b(d ^ num(taggedHash("BIP0340/aux", a)));
+  const a2 = ensureBytes2("auxRand", auxRand, 32);
+  const t = numTo32b(d ^ num(taggedHash("BIP0340/aux", a2)));
   const rand = taggedHash("BIP0340/nonce", t, px, m);
   const k_ = modN(num(rand));
   if (k_ === _0n7)
@@ -9317,7 +9317,7 @@ function schnorrVerify(signature, message, publicKey) {
     return false;
   }
 }
-var secp256k1P, secp256k1N, _0n7, _1n7, _2n4, divNearest = (a, b) => (a + b / _2n4) / b, Fpk1, secp256k1, TAGGED_HASH_PREFIXES, pointToBytes = (point) => point.toRawBytes(true).slice(1), numTo32b = (n) => numberToBytesBE2(n, 32), modP = (x) => mod(x, secp256k1P), modN = (x) => mod(x, secp256k1N), Point, GmulAdd = (Q, a, b) => Point.BASE.multiplyAndAddUnsafe(Q, a, b), num, schnorr, isoMap, mapSWU, secp256k1_hasher, hashToCurve, encodeToCurve;
+var secp256k1P, secp256k1N, _0n7, _1n7, _2n4, divNearest = (a2, b2) => (a2 + b2 / _2n4) / b2, Fpk1, secp256k1, TAGGED_HASH_PREFIXES, pointToBytes = (point) => point.toRawBytes(true).slice(1), numTo32b = (n) => numberToBytesBE2(n, 32), modP = (x2) => mod(x2, secp256k1P), modN = (x2) => mod(x2, secp256k1N), Point, GmulAdd = (Q, a2, b2) => Point.BASE.multiplyAndAddUnsafe(Q, a2, b2), num, schnorr, isoMap, mapSWU, secp256k1_hasher, hashToCurve, encodeToCurve;
 var init_secp256k1 = __esm(() => {
   init_sha2();
   init_utils2();
@@ -9416,8 +9416,8 @@ var init_secp256k1 = __esm(() => {
     Z: Fpk1.create(BigInt("-11"))
   }))();
   secp256k1_hasher = /* @__PURE__ */ (() => createHasher2(secp256k1.ProjectivePoint, (scalars) => {
-    const { x, y } = mapSWU(Fpk1.create(scalars[0]));
-    return isoMap(x, y);
+    const { x: x2, y: y2 } = mapSWU(Fpk1.create(scalars[0]));
+    return isoMap(x2, y2);
   }, {
     DST: "secp256k1_XMD:SHA-256_SSWU_RO_",
     encodeDST: "secp256k1_XMD:SHA-256_SSWU_NU_",
@@ -18346,9 +18346,9 @@ var require_abort = __commonJS((exports, module) => {
     Object.keys(state.jobs).forEach(clean2.bind(state));
     state.jobs = {};
   }
-  function clean2(key) {
-    if (typeof this.jobs[key] == "function") {
-      this.jobs[key]();
+  function clean2(key2) {
+    if (typeof this.jobs[key2] == "function") {
+      this.jobs[key2]();
     }
   }
 });
@@ -18359,26 +18359,26 @@ var require_iterate = __commonJS((exports, module) => {
   var abort = require_abort();
   module.exports = iterate;
   function iterate(list, iterator, state, callback) {
-    var key = state["keyedList"] ? state["keyedList"][state.index] : state.index;
-    state.jobs[key] = runJob(iterator, key, list[key], function(error, output) {
-      if (!(key in state.jobs)) {
+    var key2 = state["keyedList"] ? state["keyedList"][state.index] : state.index;
+    state.jobs[key2] = runJob(iterator, key2, list[key2], function(error, output) {
+      if (!(key2 in state.jobs)) {
         return;
       }
-      delete state.jobs[key];
+      delete state.jobs[key2];
       if (error) {
         abort(state);
       } else {
-        state.results[key] = output;
+        state.results[key2] = output;
       }
       callback(error, state.results);
     });
   }
-  function runJob(iterator, key, item, callback) {
+  function runJob(iterator, key2, item, callback) {
     var aborter;
     if (iterator.length == 2) {
       aborter = iterator(item, async(callback));
     } else {
-      aborter = iterator(item, key, async(callback));
+      aborter = iterator(item, key2, async(callback));
     }
     return aborter;
   }
@@ -18574,7 +18574,7 @@ var require_isNaN = __commonJS((exports, module) => {
 // node_modules/math-intrinsics/sign.js
 var require_sign = __commonJS((exports, module) => {
   var $isNaN = require_isNaN();
-  module.exports = function sign(number) {
+  module.exports = function sign2(number) {
     if ($isNaN(number) || number === 0) {
       return number;
     }
@@ -18866,7 +18866,7 @@ var require_get_intrinsic = __commonJS((exports, module) => {
   var min = require_min();
   var pow = require_pow();
   var round = require_round();
-  var sign = require_sign();
+  var sign2 = require_sign();
   var $Function = Function;
   var getEvalledConstructor = function(expressionSyntax) {
     try {
@@ -18978,7 +18978,7 @@ var require_get_intrinsic = __commonJS((exports, module) => {
     "%Math.min%": min,
     "%Math.pow%": pow,
     "%Math.round%": round,
-    "%Math.sign%": sign,
+    "%Math.sign%": sign2,
     "%Reflect.getPrototypeOf%": $ReflectGPO
   };
   if (getProto) {
@@ -19661,8 +19661,8 @@ var require_common = __commonJS((exports, module) => {
     createDebug.enabled = enabled;
     createDebug.humanize = require_ms();
     createDebug.destroy = destroy;
-    Object.keys(env).forEach((key) => {
-      createDebug[key] = env[key];
+    Object.keys(env).forEach((key2) => {
+      createDebug[key2] = env[key2];
     });
     createDebug.names = [];
     createDebug.skips = [];
@@ -20043,7 +20043,7 @@ var require_supports_color = __commonJS((exports, module) => {
       return 1;
     }
     if ("CI" in env) {
-      if (["TRAVIS", "CIRCLECI", "APPVEYOR", "GITLAB_CI"].some((sign) => (sign in env)) || env.CI_NAME === "codeship") {
+      if (["TRAVIS", "CIRCLECI", "APPVEYOR", "GITLAB_CI"].some((sign2) => (sign2 in env)) || env.CI_NAME === "codeship") {
         return 1;
       }
       return min;
@@ -20183,13 +20183,13 @@ var require_node = __commonJS((exports, module) => {
       ];
     }
   } catch (error) {}
-  exports.inspectOpts = Object.keys(process.env).filter((key) => {
-    return /^debug_/i.test(key);
-  }).reduce((obj, key) => {
-    const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
+  exports.inspectOpts = Object.keys(process.env).filter((key2) => {
+    return /^debug_/i.test(key2);
+  }).reduce((obj, key2) => {
+    const prop = key2.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
       return k.toUpperCase();
     });
-    let val = process.env[key];
+    let val = process.env[key2];
     if (/^(yes|on|true|enabled)$/i.test(val)) {
       val = true;
     } else if (/^(no|off|false|disabled)$/i.test(val)) {
@@ -20671,10 +20671,10 @@ var require_agent = __commonJS((exports) => {
   }
   function omit(obj, ...keys) {
     const ret = {};
-    let key;
-    for (key in obj) {
-      if (!keys.includes(key)) {
-        ret[key] = obj[key];
+    let key2;
+    for (key2 in obj) {
+      if (!keys.includes(key2)) {
+        ret[key2] = obj[key2];
       }
     }
     return ret;
@@ -21123,8 +21123,8 @@ var require_follow_redirects = __commonJS((exports, module) => {
   }
   function spreadUrlObject(urlObject, target) {
     var spread = target || {};
-    for (var key of preservedUrlFields) {
-      spread[key] = urlObject[key];
+    for (var key2 of preservedUrlFields) {
+      spread[key2] = urlObject[key2];
     }
     if (spread.hostname.startsWith("[")) {
       spread.hostname = spread.hostname.slice(1, -1);
@@ -21421,24 +21421,24 @@ var require_axios = __commonJS((exports, module) => {
       }
       const keys = allOwnKeys ? Object.getOwnPropertyNames(obj) : Object.keys(obj);
       const len = keys.length;
-      let key;
+      let key2;
       for (i = 0;i < len; i++) {
-        key = keys[i];
-        fn.call(null, obj[key], key, obj);
+        key2 = keys[i];
+        fn.call(null, obj[key2], key2, obj);
       }
     }
   }
-  function findKey(obj, key) {
+  function findKey(obj, key2) {
     if (isBuffer(obj)) {
       return null;
     }
-    key = key.toLowerCase();
+    key2 = key2.toLowerCase();
     const keys = Object.keys(obj);
     let i = keys.length;
     let _key;
     while (i-- > 0) {
       _key = keys[i];
-      if (key === _key.toLowerCase()) {
+      if (key2 === _key.toLowerCase()) {
         return _key;
       }
     }
@@ -21456,11 +21456,11 @@ var require_axios = __commonJS((exports, module) => {
       skipUndefined
     } = isContextDefined(this) && this || {};
     const result = {};
-    const assignValue = (val, key) => {
-      if (key === "__proto__" || key === "constructor" || key === "prototype") {
+    const assignValue = (val, key2) => {
+      if (key2 === "__proto__" || key2 === "constructor" || key2 === "prototype") {
         return;
       }
-      const targetKey = caseless && typeof key === "string" && findKey(result, key) || key;
+      const targetKey = caseless && typeof key2 === "string" && findKey(result, key2) || key2;
       const existing = hasOwnProperty(result, targetKey) ? result[targetKey] : undefined;
       if (isPlainObject2(existing) && isPlainObject2(val)) {
         result[targetKey] = merge(existing, val);
@@ -21494,9 +21494,9 @@ var require_axios = __commonJS((exports, module) => {
   var extend = (a2, b2, thisArg, {
     allOwnKeys
   } = {}) => {
-    forEach(b2, (val, key) => {
+    forEach(b2, (val, key2) => {
       if (thisArg && isFunction$1(val)) {
-        Object.defineProperty(a2, key, {
+        Object.defineProperty(a2, key2, {
           __proto__: null,
           value: bind(val, thisArg),
           writable: true,
@@ -21504,7 +21504,7 @@ var require_axios = __commonJS((exports, module) => {
           configurable: true
         });
       } else {
-        Object.defineProperty(a2, key, {
+        Object.defineProperty(a2, key2, {
           __proto__: null,
           value: val,
           writable: true,
@@ -21684,9 +21684,9 @@ var require_axios = __commonJS((exports, module) => {
             }
           } else {
             target = isArray(source) ? [] : {};
-            forEach(source, (value, key) => {
+            forEach(source, (value, key2) => {
               const reducedValue = visit(value);
-              !isUndefined(reducedValue) && (target[key] = reducedValue);
+              !isUndefined(reducedValue) && (target[key2] = reducedValue);
             });
           }
           visited.delete(source);
@@ -21789,26 +21789,26 @@ var require_axios = __commonJS((exports, module) => {
   var ignoreDuplicateOf = utils$1.toObjectSet(["age", "authorization", "content-length", "content-type", "etag", "expires", "from", "host", "if-modified-since", "if-unmodified-since", "last-modified", "location", "max-forwards", "proxy-authorization", "referer", "retry-after", "user-agent"]);
   var parseHeaders = (rawHeaders) => {
     const parsed = {};
-    let key;
+    let key2;
     let val;
     let i;
     rawHeaders && rawHeaders.split(`
 `).forEach(function parser(line) {
       i = line.indexOf(":");
-      key = line.substring(0, i).trim().toLowerCase();
+      key2 = line.substring(0, i).trim().toLowerCase();
       val = line.substring(i + 1).trim();
-      const hasKey = utils$1.hasOwnProp(parsed, key);
-      if (!key || hasKey && utils$1.hasOwnProp(ignoreDuplicateOf, key)) {
+      const hasKey = utils$1.hasOwnProp(parsed, key2);
+      if (!key2 || hasKey && utils$1.hasOwnProp(ignoreDuplicateOf, key2)) {
         return;
       }
-      if (key === "set-cookie") {
+      if (key2 === "set-cookie") {
         if (hasKey) {
-          parsed[key].push(val);
+          parsed[key2].push(val);
         } else {
-          parsed[key] = [val];
+          parsed[key2] = [val];
         }
       } else {
-        parsed[key] = hasKey ? parsed[key] + ", " + val : val;
+        parsed[key2] = hasKey ? parsed[key2] + ", " + val : val;
       }
     });
     return parsed;
@@ -21998,9 +21998,9 @@ var require_axios = __commonJS((exports, module) => {
         if (!lHeader) {
           return;
         }
-        const key = utils$1.findKey(self2, lHeader);
-        if (!key || self2[key] === undefined || _rewrite === true || _rewrite === undefined && self2[key] !== false) {
-          self2[key || _header] = normalizeValue(_value);
+        const key2 = utils$1.findKey(self2, lHeader);
+        if (!key2 || self2[key2] === undefined || _rewrite === true || _rewrite === undefined && self2[key2] !== false) {
+          self2[key2 || _header] = normalizeValue(_value);
         }
       }
       const setHeaders = (headers, _rewrite) => utils$1.forEach(headers, (_value, _header) => setHeader(_value, _header, _rewrite));
@@ -22009,17 +22009,17 @@ var require_axios = __commonJS((exports, module) => {
       } else if (utils$1.isString(header) && (header = header.trim()) && !isValidHeaderName(header)) {
         setHeaders(parseHeaders(header), valueOrRewrite);
       } else if (utils$1.isObject(header) && utils$1.isSafeIterable(header)) {
-        let obj = Object.create(null), dest, key;
+        let obj = Object.create(null), dest, key2;
         for (const entry of header) {
           if (!utils$1.isArray(entry)) {
             throw new TypeError("Object iterator must return a key-value pair");
           }
-          key = entry[0];
-          if (utils$1.hasOwnProp(obj, key)) {
-            dest = obj[key];
-            obj[key] = utils$1.isArray(dest) ? [...dest, entry[1]] : [dest, entry[1]];
+          key2 = entry[0];
+          if (utils$1.hasOwnProp(obj, key2)) {
+            dest = obj[key2];
+            obj[key2] = utils$1.isArray(dest) ? [...dest, entry[1]] : [dest, entry[1]];
           } else {
-            obj[key] = entry[1];
+            obj[key2] = entry[1];
           }
         }
         setHeaders(obj, valueOrRewrite);
@@ -22031,9 +22031,9 @@ var require_axios = __commonJS((exports, module) => {
     get(header, parser) {
       header = normalizeHeader(header);
       if (header) {
-        const key = utils$1.findKey(this, header);
-        if (key) {
-          const value = this[key];
+        const key2 = utils$1.findKey(this, header);
+        if (key2) {
+          const value = this[key2];
           if (!parser) {
             return value;
           }
@@ -22041,7 +22041,7 @@ var require_axios = __commonJS((exports, module) => {
             return parseTokens(value);
           }
           if (utils$1.isFunction(parser)) {
-            return parser.call(this, value, key);
+            return parser.call(this, value, key2);
           }
           if (utils$1.isRegExp(parser)) {
             return parser.exec(value);
@@ -22053,8 +22053,8 @@ var require_axios = __commonJS((exports, module) => {
     has(header, matcher) {
       header = normalizeHeader(header);
       if (header) {
-        const key = utils$1.findKey(this, header);
-        return !!(key && this[key] !== undefined && (!matcher || matchHeaderValue(this, this[key], key, matcher)));
+        const key2 = utils$1.findKey(this, header);
+        return !!(key2 && this[key2] !== undefined && (!matcher || matchHeaderValue(this, this[key2], key2, matcher)));
       }
       return false;
     }
@@ -22064,9 +22064,9 @@ var require_axios = __commonJS((exports, module) => {
       function deleteHeader(_header) {
         _header = normalizeHeader(_header);
         if (_header) {
-          const key = utils$1.findKey(self2, _header);
-          if (key && (!matcher || matchHeaderValue(self2, self2[key], key, matcher))) {
-            delete self2[key];
+          const key2 = utils$1.findKey(self2, _header);
+          if (key2 && (!matcher || matchHeaderValue(self2, self2[key2], key2, matcher))) {
+            delete self2[key2];
             deleted = true;
           }
         }
@@ -22083,9 +22083,9 @@ var require_axios = __commonJS((exports, module) => {
       let i = keys.length;
       let deleted = false;
       while (i--) {
-        const key = keys[i];
-        if (!matcher || matchHeaderValue(this, this[key], key, matcher, true)) {
-          delete this[key];
+        const key2 = keys[i];
+        if (!matcher || matchHeaderValue(this, this[key2], key2, matcher, true)) {
+          delete this[key2];
           deleted = true;
         }
       }
@@ -22095,9 +22095,9 @@ var require_axios = __commonJS((exports, module) => {
       const self2 = this;
       const headers = {};
       utils$1.forEach(this, (value, header) => {
-        const key = utils$1.findKey(headers, header);
-        if (key) {
-          self2[key] = normalizeValue(value);
+        const key2 = utils$1.findKey(headers, header);
+        if (key2) {
+          self2[key2] = normalizeValue(value);
           delete self2[header];
           return;
         }
@@ -22165,8 +22165,8 @@ var require_axios = __commonJS((exports, module) => {
   AxiosHeaders.accessor(["Content-Type", "Content-Length", "Accept", "Accept-Encoding", "User-Agent", "Authorization"]);
   utils$1.reduceDescriptors(AxiosHeaders.prototype, ({
     value
-  }, key) => {
-    let mapped = key[0].toUpperCase() + key.slice(1);
+  }, key2) => {
+    let mapped = key2[0].toUpperCase() + key2.slice(1);
     return {
       get: () => value,
       set(headerValue) {
@@ -22218,10 +22218,10 @@ var require_axios = __commonJS((exports, module) => {
           return source;
         }
         result = Object.create(null);
-        for (const [key, value] of Object.entries(source)) {
-          const reducedValue = lowerKeys.has(key.toLowerCase()) ? REDACTED : visit(value);
+        for (const [key2, value] of Object.entries(source)) {
+          const reducedValue = lowerKeys.has(key2.toLowerCase()) ? REDACTED : visit(value);
           if (!utils$1.isUndefined(reducedValue)) {
-            result[key] = reducedValue;
+            result[key2] = reducedValue;
           }
         }
       }
@@ -22333,13 +22333,13 @@ var require_axios = __commonJS((exports, module) => {
   function isVisitable(thing) {
     return utils$1.isPlainObject(thing) || utils$1.isArray(thing);
   }
-  function removeBrackets(key) {
-    return utils$1.endsWith(key, "[]") ? key.slice(0, -2) : key;
+  function removeBrackets(key2) {
+    return utils$1.endsWith(key2, "[]") ? key2.slice(0, -2) : key2;
   }
-  function renderKey(path2, key, dots) {
+  function renderKey(path2, key2, dots) {
     if (!path2)
-      return key;
-    return path2.concat(key).map(function each(token, i) {
+      return key2;
+    return path2.concat(key2).map(function each(token, i) {
       token = removeBrackets(token);
       return !dots && i ? "[" + token + "]" : token;
     }).join(dots ? "." : "");
@@ -22415,20 +22415,20 @@ var require_axios = __commonJS((exports, module) => {
         return currentValue;
       });
     }
-    function defaultVisitor(value, key, path2) {
+    function defaultVisitor(value, key2, path2) {
       let arr = value;
       if (utils$1.isReactNative(formData) && utils$1.isReactNativeBlob(value)) {
-        formData.append(renderKey(path2, key, dots), convertValue(value));
+        formData.append(renderKey(path2, key2, dots), convertValue(value));
         return false;
       }
       if (value && !path2 && typeof value === "object") {
-        if (utils$1.endsWith(key, "{}")) {
-          key = metaTokens ? key : key.slice(0, -2);
+        if (utils$1.endsWith(key2, "{}")) {
+          key2 = metaTokens ? key2 : key2.slice(0, -2);
           value = stringifyWithDepthLimit(value, 1);
-        } else if (utils$1.isArray(value) && isFlatArray(value) || (utils$1.isFileList(value) || utils$1.endsWith(key, "[]")) && (arr = utils$1.toArray(value))) {
-          key = removeBrackets(key);
+        } else if (utils$1.isArray(value) && isFlatArray(value) || (utils$1.isFileList(value) || utils$1.endsWith(key2, "[]")) && (arr = utils$1.toArray(value))) {
+          key2 = removeBrackets(key2);
           arr.forEach(function each(el, index2) {
-            !(utils$1.isUndefined(el) || el === null) && formData.append(indexes === true ? renderKey([key], index2, dots) : indexes === null ? key : key + "[]", convertValue(el));
+            !(utils$1.isUndefined(el) || el === null) && formData.append(indexes === true ? renderKey([key2], index2, dots) : indexes === null ? key2 : key2 + "[]", convertValue(el));
           });
           return false;
         }
@@ -22436,7 +22436,7 @@ var require_axios = __commonJS((exports, module) => {
       if (isVisitable(value)) {
         return true;
       }
-      formData.append(renderKey(path2, key, dots), convertValue(value));
+      formData.append(renderKey(path2, key2, dots), convertValue(value));
       return false;
     }
     const exposedHelpers = Object.assign(predicates, {
@@ -22452,10 +22452,10 @@ var require_axios = __commonJS((exports, module) => {
         throw new Error("Circular reference detected in " + path2.join("."));
       }
       stack.push(value);
-      utils$1.forEach(value, function each(el, key) {
-        const result = !(utils$1.isUndefined(el) || el === null) && visitor.call(formData, el, utils$1.isString(key) ? key.trim() : key, path2, exposedHelpers);
+      utils$1.forEach(value, function each(el, key2) {
+        const result = !(utils$1.isUndefined(el) || el === null) && visitor.call(formData, el, utils$1.isString(key2) ? key2.trim() : key2, path2, exposedHelpers);
         if (result === true) {
-          build(el, path2 ? path2.concat(key) : [key], depth + 1);
+          build(el, path2 ? path2.concat(key2) : [key2], depth + 1);
         }
       });
       stack.pop();
@@ -22686,9 +22686,9 @@ var require_axios = __commonJS((exports, module) => {
   };
   function toURLEncodedForm(data, options) {
     return toFormData(data, new platform.classes.URLSearchParams, {
-      visitor: function(value, key, path2, helpers) {
+      visitor: function(value, key2, path2, helpers) {
         if (platform.isNode && utils$1.isBuffer(value)) {
-          this.append(key, value.toString("base64"));
+          this.append(key2, value.toString("base64"));
           return false;
         }
         return helpers.defaultVisitor.apply(this, arguments);
@@ -22717,10 +22717,10 @@ var require_axios = __commonJS((exports, module) => {
     const keys = Object.keys(arr);
     let i;
     const len = keys.length;
-    let key;
+    let key2;
     for (i = 0;i < len; i++) {
-      key = keys[i];
-      obj[key] = arr[key];
+      key2 = keys[i];
+      obj[key2] = arr[key2];
     }
     return obj;
   }
@@ -22760,7 +22760,7 @@ var require_axios = __commonJS((exports, module) => {
     return null;
   }
   var methodList = Object.freeze(["get", "delete", "head", "options", "post", "put", "patch", "purge", "link", "unlink", "query"]);
-  var own = (obj, key) => obj != null && utils$1.hasOwnProp(obj, key) ? obj[key] : undefined;
+  var own = (obj, key2) => obj != null && utils$1.hasOwnProp(obj, key2) ? obj[key2] : undefined;
   function stringifySafely(rawValue, parser, encoder5) {
     if (utils$1.isString(rawValue)) {
       try {
@@ -23019,8 +23019,8 @@ var require_axios = __commonJS((exports, module) => {
       return !hostname.endsWith(parsedProxyHostname);
     });
   }
-  function getEnv(key) {
-    return process.env[key.toLowerCase()] || process.env[key.toUpperCase()] || "";
+  function getEnv(key2) {
+    return process.env[key2.toLowerCase()] || process.env[key2.toUpperCase()] || "";
   }
   var VERSION = "1.20.0";
   function parseProtocol(url2) {
@@ -23069,9 +23069,9 @@ var require_axios = __commonJS((exports, module) => {
       headers.set(formHeaders);
       return;
     }
-    Object.entries(formHeaders || {}).forEach(([key, val]) => {
-      if (FORM_DATA_CONTENT_HEADERS.includes(key.toLowerCase())) {
-        headers.set(key, val);
+    Object.entries(formHeaders || {}).forEach(([key2, val]) => {
+      if (FORM_DATA_CONTENT_HEADERS.includes(key2.toLowerCase())) {
+        headers.set(key2, val);
       }
     });
   }
@@ -24001,9 +24001,9 @@ var require_axios = __commonJS((exports, module) => {
     return isHttps.test(options.protocol) ? configHttpsAgent || https.globalAgent : configHttpAgent || http2.globalAgent;
   }
   function getTunnelingAgent(agentOptions, userHttpsAgent) {
-    const key = agentOptions.protocol + "//" + agentOptions.hostname + ":" + (agentOptions.port || "") + "#" + (agentOptions.auth || "");
+    const key2 = agentOptions.protocol + "//" + agentOptions.hostname + ":" + (agentOptions.port || "") + "#" + (agentOptions.auth || "");
     const cache = userHttpsAgent ? tunnelingAgentCacheUser.get(userHttpsAgent) || tunnelingAgentCacheUser.set(userHttpsAgent, new Map).get(userHttpsAgent) : tunnelingAgentCache;
-    let agent = cache.get(key);
+    let agent = cache.get(key2);
     if (agent)
       return agent;
     const merged = userHttpsAgent && userHttpsAgent.options ? {
@@ -24024,7 +24024,7 @@ var require_axios = __commonJS((exports, module) => {
       };
     }
     agent[kAxiosInstalledTunnel] = true;
-    cache.set(key, agent);
+    cache.set(key2, agent);
     return agent;
   }
   var supportedProtocols = platform.protocols.map((protocol) => {
@@ -24102,7 +24102,7 @@ var require_axios = __commonJS((exports, module) => {
     }
     if (proxy) {
       const isProxyURL = proxy instanceof URL;
-      const readProxyField = (key) => isProxyURL || utils$1.hasOwnProp(proxy, key) ? proxy[key] : undefined;
+      const readProxyField = (key2) => isProxyURL || utils$1.hasOwnProp(proxy, key2) ? proxy[key2] : undefined;
       const proxyUsername = readProxyField("username");
       const proxyPassword = readProxyField("password");
       let proxyAuth = utils$1.hasOwnProp(proxy, "auth") ? proxy.auth : undefined;
@@ -24276,7 +24276,7 @@ var require_axios = __commonJS((exports, module) => {
   };
   var httpAdapter = isHttpAdapterSupported && function httpAdapter2(config) {
     return wrapAsync(async function dispatchHttpRequest(resolve, reject, onDone) {
-      const own2 = (key) => utils$1.getSafeProp(config, key);
+      const own2 = (key2) => utils$1.getSafeProp(config, key2);
       const transitional = own2("transitional") || transitionalDefaults;
       let data = own2("data");
       let lookup = own2("lookup");
@@ -25013,7 +25013,7 @@ var require_axios = __commonJS((exports, module) => {
   var encodeUTF8$1 = (str2) => encodeURIComponent(str2).replace(/%([0-9A-F]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
   function resolveConfig(config) {
     const newConfig = mergeConfig({}, config);
-    const own2 = (key) => utils$1.hasOwnProp(newConfig, key) ? newConfig[key] : undefined;
+    const own2 = (key2) => utils$1.hasOwnProp(newConfig, key2) ? newConfig[key2] : undefined;
     const data = own2("data");
     let withXSRFToken = own2("withXSRFToken");
     const xsrfHeaderName = own2("xsrfHeaderName");
@@ -25163,8 +25163,8 @@ var require_axios = __commonJS((exports, module) => {
       };
       requestData === undefined && requestHeaders.setContentType(null);
       if ("setRequestHeader" in request) {
-        utils$1.forEach(toByteStringHeaderObject(requestHeaders), function setRequestHeader(val, key) {
-          request.setRequestHeader(key, val);
+        utils$1.forEach(toByteStringHeaderObject(requestHeaders), function setRequestHeader(val, key2) {
+          request.setRequestHeader(key2, val);
         });
       }
       if (!utils$1.isUndefined(_config.withCredentials)) {
@@ -25480,7 +25480,7 @@ var require_axios = __commonJS((exports, module) => {
       } = resolveConfig(config);
       const hasMaxContentLength = utils$1.isNumber(maxContentLength) && maxContentLength > -1;
       const hasMaxBodyLength = utils$1.isNumber(maxBodyLength) && maxBodyLength > -1;
-      const own2 = (key) => utils$1.hasOwnProp(config, key) ? config[key] : undefined;
+      const own2 = (key2) => utils$1.hasOwnProp(config, key2) ? config[key2] : undefined;
       let _fetch = envFetch || fetch;
       responseType = responseType ? (responseType + "").toLowerCase() : "text";
       let composedSignal = composeSignals([signal, cancelToken && cancelToken.toAbortSignal()], timeout);
@@ -25595,9 +25595,9 @@ var require_axios = __commonJS((exports, module) => {
           credentials: isCredentialsSupported ? withCredentials : undefined
         });
         if (isRequestSupported) {
-          utils$1.forEach(DEFAULT_REQUEST_OPTIONS, (value, key) => {
-            if (resolvedOptions[key] === undefined) {
-              resolvedOptions[key] = value;
+          utils$1.forEach(DEFAULT_REQUEST_OPTIONS, (value, key2) => {
+            if (resolvedOptions[key2] === undefined) {
+              resolvedOptions[key2] = value;
             }
           });
           if (resolvedOptions.signal === undefined) {
@@ -26252,9 +26252,9 @@ var require_axios = __commonJS((exports, module) => {
     SslHandshakeFailed: 525,
     InvalidSslCertificate: 526
   };
-  Object.entries(HttpStatusCode).forEach(([key, value]) => {
+  Object.entries(HttpStatusCode).forEach(([key2, value]) => {
     if (HttpStatusCode[value] === undefined) {
-      HttpStatusCode[value] = key;
+      HttpStatusCode[value] = key2;
     }
   });
   function createInstance(defaultConfig) {
@@ -30385,11649 +30385,9 @@ var upgradeWebSocket = defineWebSocketHelper(async (c, events, options) => {
   return new Response;
 });
 
-// node_modules/hono/dist/request/constants.js
-var GET_MATCH_RESULT = Symbol();
+// server/sec/signinEmail.ts
+import { createHmac as createHmac2 } from "node:crypto";
 
-// node_modules/hono/dist/utils/buffer.js
-var bufferToFormData = (arrayBuffer, contentType2) => {
-  return new Response(arrayBuffer, { headers: { "Content-Type": contentType2.replace(/^[^;]+/, (mediaType) => mediaType.toLowerCase()) } }).formData();
-};
-
-// node_modules/hono/dist/utils/body.js
-var MAX_NESTED_OBJECTS = 1e4;
-var isRawRequest = (request) => ("headers" in request);
-var parseBody = async (request, options = Object.create(null)) => {
-  const { all = false, dot = false } = options;
-  const mediaType = (isRawRequest(request) ? request.headers : request.raw.headers).get("Content-Type")?.split(";")[0].trim().toLowerCase();
-  if (mediaType === "multipart/form-data" || mediaType === "application/x-www-form-urlencoded")
-    return parseFormData(request, {
-      all,
-      dot
-    });
-  return {};
-};
-async function parseFormData(request, options) {
-  if (!isRawRequest(request) && request.bodyCache.formData)
-    return convertFormDataToBodyData(await request.bodyCache.formData, options);
-  const headers = isRawRequest(request) ? request.headers : request.raw.headers;
-  const arrayBuffer = await request.arrayBuffer();
-  const formDataPromise = bufferToFormData(arrayBuffer, headers.get("Content-Type") || "");
-  if (!isRawRequest(request))
-    request.bodyCache.formData = formDataPromise;
-  const formData = await formDataPromise;
-  if (formData)
-    return convertFormDataToBodyData(formData, options);
-  return {};
-}
-function convertFormDataToBodyData(formData, options) {
-  const form = Object.create(null);
-  const nestingState = { count: 0 };
-  formData.forEach((value, key) => {
-    if (!(options.all || key.endsWith("[]")))
-      form[key] = value;
-    else
-      handleParsingAllValues(form, key, value);
-  });
-  if (options.dot)
-    Object.entries(form).forEach(([key, value]) => {
-      if (key.includes(".")) {
-        handleParsingNestedValues(form, key, value, nestingState);
-        delete form[key];
-      }
-    });
-  return form;
-}
-var handleParsingAllValues = (form, key, value) => {
-  if (form[key] !== undefined) {
-    if (Array.isArray(form[key]))
-      form[key].push(value);
-    else
-      form[key] = [form[key], value];
-  } else if (!key.endsWith("[]"))
-    form[key] = value;
-  else
-    form[key] = [value];
-};
-var handleParsingNestedValues = (form, key, value, state) => {
-  if (/(?:^|\.)__proto__\./.test(key))
-    return;
-  let nestedForm = form;
-  const keys = key.split(".", 34);
-  if (keys.length > 33)
-    throwNestingLimitExceeded();
-  keys.forEach((key2, index) => {
-    if (index === keys.length - 1)
-      nestedForm[key2] = value;
-    else {
-      if (!nestedForm[key2] || typeof nestedForm[key2] !== "object" || Array.isArray(nestedForm[key2]) || nestedForm[key2] instanceof File) {
-        if (state.count++ >= MAX_NESTED_OBJECTS)
-          throwNestingLimitExceeded();
-        nestedForm[key2] = Object.create(null);
-      }
-      nestedForm = nestedForm[key2];
-    }
-  });
-};
-var throwNestingLimitExceeded = () => {
-  throw new Error("Nesting limit exceeded");
-};
-
-// node_modules/hono/dist/utils/url.js
-var splitPath = (path) => {
-  const paths = path.split("/");
-  if (paths[0] === "")
-    paths.shift();
-  return paths;
-};
-var splitRoutingPath = (routePath) => {
-  const { groups, path } = extractGroupsFromPath(routePath);
-  const paths = splitPath(path);
-  return replaceGroupMarks(paths, groups);
-};
-var extractGroupsFromPath = (path) => {
-  const groups = [];
-  path = path.replace(/\{[^}]+\}/g, (match, index) => {
-    const mark = `@${index}`;
-    groups.push([mark, match]);
-    return mark;
-  });
-  return {
-    groups,
-    path
-  };
-};
-var replaceGroupMarks = (paths, groups) => {
-  for (let i = groups.length - 1;i >= 0; i--) {
-    const [mark] = groups[i];
-    for (let j = paths.length - 1;j >= 0; j--)
-      if (paths[j].includes(mark)) {
-        paths[j] = paths[j].replace(mark, groups[i][1]);
-        break;
-      }
-  }
-  return paths;
-};
-var patternCache = {};
-var getPattern = (label, next) => {
-  if (label === "*")
-    return "*";
-  const match = label.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
-  if (match) {
-    const cacheKey2 = `${label}#${next}`;
-    if (!patternCache[cacheKey2]) {
-      if (match[2])
-        patternCache[cacheKey2] = next && next[0] !== ":" && next[0] !== "*" ? [
-          cacheKey2,
-          match[1],
-          new RegExp(`^${match[2]}(?=/${next})`)
-        ] : [
-          label,
-          match[1],
-          new RegExp(`^${match[2]}$`)
-        ];
-      else
-        patternCache[cacheKey2] = [
-          label,
-          match[1],
-          true
-        ];
-    }
-    return patternCache[cacheKey2];
-  }
-  return null;
-};
-var tryDecode = (str, decoder) => {
-  try {
-    return decoder(str);
-  } catch {
-    return str.replace(/(?:%[0-9A-Fa-f]{2})+/g, (match) => {
-      try {
-        return decoder(match);
-      } catch {
-        return match;
-      }
-    });
-  }
-};
-var tryDecodeURI = (str) => tryDecode(str, decodeURI);
-var getPath = (request) => {
-  const url = request.url;
-  const start = url.indexOf("/", url.indexOf(":") + 4);
-  let i = start;
-  for (;i < url.length; i++) {
-    const charCode = url.charCodeAt(i);
-    if (charCode === 37) {
-      const queryIndex = url.indexOf("?", i);
-      const hashIndex = url.indexOf("#", i);
-      const end = queryIndex === -1 ? hashIndex === -1 ? undefined : hashIndex : hashIndex === -1 ? queryIndex : Math.min(queryIndex, hashIndex);
-      const path = url.slice(start, end);
-      return tryDecodeURI(path.includes("%25") ? path.replace(/%25/g, "%2525") : path);
-    } else if (charCode === 63 || charCode === 35)
-      break;
-  }
-  return url.slice(start, i);
-};
-var getPathNoStrict = (request) => {
-  const result = getPath(request);
-  return result.length > 1 && result.at(-1) === "/" ? result.slice(0, -1) : result;
-};
-var stripPathPrefix = (rawPath, decodedPath, prefixLength) => {
-  if (rawPath.at(-1) === "/" && decodedPath.at(-1) !== "/")
-    rawPath = rawPath.slice(0, -1);
-  let index = 0;
-  for (let i = decodedPath.indexOf("/");i !== -1 && i < prefixLength; i = decodedPath.indexOf("/", i + 1)) {
-    index = rawPath.indexOf("/", index + 1);
-    if (index === -1)
-      return "/";
-  }
-  return rawPath.slice(index) || "/";
-};
-var mergePath = (base, sub, ...rest) => {
-  if (rest.length)
-    sub = mergePath(sub, ...rest);
-  return `${base?.[0] === "/" ? "" : "/"}${base}${sub === "/" ? "" : `${base?.at(-1) === "/" ? "" : "/"}${sub?.[0] === "/" ? sub.slice(1) : sub}`}`;
-};
-var checkOptionalParameter = (path) => {
-  if (path.charCodeAt(path.length - 1) !== 63 || !path.includes(":"))
-    return null;
-  const segments = path.split("/");
-  const results = [];
-  let basePath = "";
-  segments.forEach((segment) => {
-    if (segment !== "" && !/\:/.test(segment))
-      basePath += "/" + segment;
-    else if (/\:/.test(segment)) {
-      if (segment.charCodeAt(segment.length - 1) === 63) {
-        if (results.length === 0 && basePath === "")
-          results.push("/");
-        else
-          results.push(basePath);
-        const optionalSegment = segment.slice(0, -1);
-        basePath += "/" + optionalSegment;
-        results.push(basePath);
-      } else
-        basePath += "/" + segment;
-    }
-  });
-  return results.filter((v, i, a) => a.indexOf(v) === i);
-};
-var tryDecodeURIComponent = (str) => str.indexOf("%") !== -1 ? tryDecode(str, decodeURIComponent_) : str;
-var _decodeURI = (value) => {
-  if (value.indexOf("+") !== -1)
-    value = value.replace(/\+/g, " ");
-  return tryDecodeURIComponent(value);
-};
-var _getQueryParam = (url, key, multiple) => {
-  const hashIndex = url.indexOf("#", 8);
-  if (hashIndex !== -1)
-    url = url.slice(0, hashIndex);
-  let encoded;
-  if (!multiple && key && !/[%+&=]/.test(key)) {
-    const queryIndex = url.indexOf("?", 8);
-    let keyIndex2 = queryIndex;
-    if (keyIndex2 === -1)
-      return;
-    if (!url.startsWith(key, keyIndex2 + 1))
-      keyIndex2 = url.indexOf(`&${key}`, keyIndex2 + 1);
-    while (keyIndex2 !== -1) {
-      const trailingKeyCode = url.charCodeAt(keyIndex2 + key.length + 1);
-      if (trailingKeyCode === 61 || trailingKeyCode === 38 || isNaN(trailingKeyCode)) {
-        if (keyIndex2 > queryIndex && /(?:^|&)[^=&]*[%+]/.test(url.slice(queryIndex + 1, keyIndex2)))
-          break;
-        if (trailingKeyCode === 61) {
-          const valueIndex = keyIndex2 + key.length + 2;
-          const endIndex = url.indexOf("&", valueIndex);
-          return _decodeURI(url.slice(valueIndex, endIndex === -1 ? undefined : endIndex));
-        }
-        return "";
-      }
-      keyIndex2 = url.indexOf(`&${key}`, keyIndex2 + 1);
-    }
-    encoded = /[%+]/.test(url);
-    if (!encoded)
-      return;
-  }
-  const results = Object.create(null);
-  encoded ??= /[%+]/.test(url);
-  let keyIndex = url.indexOf("?", 8);
-  while (keyIndex !== -1) {
-    const nextKeyIndex = url.indexOf("&", keyIndex + 1);
-    let valueIndex = url.indexOf("=", keyIndex);
-    if (valueIndex > nextKeyIndex && nextKeyIndex !== -1)
-      valueIndex = -1;
-    let name = url.slice(keyIndex + 1, valueIndex === -1 ? nextKeyIndex === -1 ? undefined : nextKeyIndex : valueIndex);
-    if (encoded)
-      name = _decodeURI(name);
-    keyIndex = nextKeyIndex;
-    if (name === "")
-      continue;
-    let value;
-    if (valueIndex === -1)
-      value = "";
-    else {
-      value = url.slice(valueIndex + 1, nextKeyIndex === -1 ? undefined : nextKeyIndex);
-      if (encoded)
-        value = _decodeURI(value);
-    }
-    if (multiple) {
-      if (!(results[name] && Array.isArray(results[name])))
-        results[name] = [];
-      results[name].push(value);
-    } else
-      results[name] ??= value;
-  }
-  return key ? results[key] : results;
-};
-var getQueryParam = _getQueryParam;
-var getQueryParams = (url, key) => {
-  return _getQueryParam(url, key, true);
-};
-var decodeURIComponent_ = decodeURIComponent;
-
-// node_modules/hono/dist/request.js
-var HonoRequest = class {
-  raw;
-  #validatedData;
-  #matchResult;
-  routeIndex = 0;
-  path;
-  bodyCache = {};
-  constructor(request, path = "/", matchResult = [[]]) {
-    this.raw = request;
-    this.path = path;
-    this.#matchResult = matchResult;
-  }
-  param(key) {
-    return key ? this.#getDecodedParam(key) : this.#getAllDecodedParams();
-  }
-  #getDecodedParam(key) {
-    const paramKey = this.#matchResult[0][this.routeIndex]?.[1][key];
-    const param = this.#getParamValue(paramKey);
-    return param && tryDecodeURIComponent(param);
-  }
-  #getAllDecodedParams() {
-    const decoded = {};
-    const keys = Object.keys(this.#matchResult[0][this.routeIndex]?.[1] ?? {});
-    for (const key of keys) {
-      const value = this.#getParamValue(this.#matchResult[0][this.routeIndex][1][key]);
-      if (value !== undefined)
-        decoded[key] = tryDecodeURIComponent(value);
-    }
-    return decoded;
-  }
-  #getParamValue(paramKey) {
-    return this.#matchResult[1] ? this.#matchResult[1][paramKey] : paramKey;
-  }
-  query(key) {
-    return getQueryParam(this.url, key);
-  }
-  queries(key) {
-    return getQueryParams(this.url, key);
-  }
-  header(name) {
-    if (name)
-      return this.raw.headers.get(name) ?? undefined;
-    const headerData = Object.create(null);
-    this.raw.headers.forEach((value, key) => {
-      headerData[key] = value;
-    });
-    return headerData;
-  }
-  async parseBody(options) {
-    return parseBody(this, options);
-  }
-  #cachedBody = (key) => {
-    const { bodyCache, raw } = this;
-    const cachedBody = bodyCache[key];
-    if (cachedBody)
-      return cachedBody;
-    for (const anyCachedKey in bodyCache)
-      return bodyCache[anyCachedKey].then((body) => {
-        if (anyCachedKey === "json")
-          body = JSON.stringify(body);
-        const contentType2 = anyCachedKey === "formData" ? undefined : raw.headers.get("content-type");
-        return new Response(body, { headers: contentType2 ? { "Content-Type": contentType2 } : undefined })[key]();
-      });
-    return bodyCache[key] = raw[key]();
-  };
-  json() {
-    return this.#cachedBody("text").then((text) => JSON.parse(text));
-  }
-  text() {
-    return this.#cachedBody("text");
-  }
-  arrayBuffer() {
-    return this.#cachedBody("arrayBuffer");
-  }
-  bytes() {
-    return this.#cachedBody("arrayBuffer").then((buffer) => new Uint8Array(buffer));
-  }
-  blob() {
-    return this.#cachedBody("blob");
-  }
-  formData() {
-    return this.#cachedBody("formData");
-  }
-  addValidatedData(target, data) {
-    (this.#validatedData ??= {})[target] = data;
-  }
-  valid(target) {
-    return this.#validatedData?.[target];
-  }
-  get url() {
-    return this.raw.url;
-  }
-  get method() {
-    return this.raw.method;
-  }
-  get [GET_MATCH_RESULT]() {
-    return this.#matchResult;
-  }
-  get matchedRoutes() {
-    return this.#matchResult[0].map(([[, route]]) => route);
-  }
-  get routePath() {
-    return this.#matchResult[0].map(([[, route]]) => route)[this.routeIndex].path;
-  }
-};
-
-// node_modules/hono/dist/utils/html.js
-var HtmlEscapedCallbackPhase = {
-  Stringify: 1,
-  BeforeStream: 2,
-  Stream: 3
-};
-var raw = (value, callbacks) => {
-  const escapedString = new String(value);
-  escapedString.isEscaped = true;
-  escapedString.callbacks = callbacks;
-  return escapedString;
-};
-var resolveCallback = async (str, phase, preserveCallbacks, context, buffer) => {
-  if (typeof str === "object" && !(str instanceof String)) {
-    if (!(str instanceof Promise))
-      str = str.toString();
-    if (str instanceof Promise)
-      str = await str;
-  }
-  const callbacks = str.callbacks;
-  if (!callbacks?.length)
-    return Promise.resolve(str);
-  if (buffer)
-    buffer[0] += str;
-  else
-    buffer = [str];
-  const resStr = Promise.all(callbacks.map((c) => c({
-    phase,
-    buffer,
-    context
-  }))).then((res) => Promise.all(res.filter(Boolean).map((str2) => resolveCallback(str2, phase, false, context, buffer))).then(() => buffer[0]));
-  if (preserveCallbacks)
-    return raw(await resStr, callbacks);
-  else
-    return resStr;
-};
-
-// node_modules/hono/dist/context.js
-var TEXT_PLAIN = "text/plain; charset=UTF-8";
-var setDefaultContentType = (contentType2, headers) => {
-  return {
-    "Content-Type": contentType2,
-    ...headers
-  };
-};
-var createResponseInstance = (body, init) => new Response(body, init);
-var Context = class {
-  #rawRequest;
-  #req;
-  env = {};
-  #var;
-  finalized = false;
-  error;
-  #status;
-  #executionCtx;
-  #res;
-  #layout;
-  #renderer;
-  #notFoundHandler;
-  #preparedHeaders;
-  #matchResult;
-  #path;
-  constructor(req, options) {
-    this.#rawRequest = req;
-    if (options) {
-      this.#executionCtx = options.executionCtx;
-      this.env = options.env;
-      this.#notFoundHandler = options.notFoundHandler;
-      this.#path = options.path;
-      this.#matchResult = options.matchResult;
-    }
-  }
-  get req() {
-    this.#req ??= new HonoRequest(this.#rawRequest, this.#path, this.#matchResult);
-    return this.#req;
-  }
-  get event() {
-    if (this.#executionCtx && "respondWith" in this.#executionCtx)
-      return this.#executionCtx;
-    else
-      throw Error("This context has no FetchEvent");
-  }
-  get executionCtx() {
-    if (this.#executionCtx)
-      return this.#executionCtx;
-    else
-      throw Error("This context has no ExecutionContext");
-  }
-  get res() {
-    return this.#res ||= createResponseInstance(null, { headers: this.#preparedHeaders ??= new Headers });
-  }
-  set res(_res) {
-    if (this.#res && _res) {
-      _res = createResponseInstance(_res.body, _res);
-      for (const [k, v] of this.#res.headers.entries()) {
-        if (k === "content-type")
-          continue;
-        if (k === "set-cookie") {
-          const cookies = this.#res.headers.getSetCookie();
-          _res.headers.delete("set-cookie");
-          for (const cookie of cookies)
-            _res.headers.append("set-cookie", cookie);
-        } else
-          _res.headers.set(k, v);
-      }
-    }
-    this.#res = _res;
-    this.finalized = true;
-  }
-  render = (...args) => {
-    this.#renderer ??= (content) => this.html(content);
-    return this.#renderer(...args);
-  };
-  setLayout = (layout) => this.#layout = layout;
-  getLayout = () => this.#layout;
-  setRenderer = (renderer) => {
-    this.#renderer = renderer;
-  };
-  header = (name, value, options) => {
-    if (this.finalized && !this.#res.bodyUsed)
-      this.#res = createResponseInstance(this.#res.body, this.#res);
-    const headers = this.#res ? this.#res.headers : this.#preparedHeaders ??= new Headers;
-    if (value === undefined)
-      headers.delete(name);
-    else if (options?.append)
-      headers.append(name, value);
-    else
-      headers.set(name, value);
-  };
-  status = (status) => {
-    this.#status = status;
-  };
-  set = (key, value) => {
-    this.#var ??= /* @__PURE__ */ new Map;
-    this.#var.set(key, value);
-  };
-  get = (key) => {
-    return this.#var ? this.#var.get(key) : undefined;
-  };
-  get var() {
-    if (!this.#var)
-      return {};
-    return Object.fromEntries(this.#var);
-  }
-  #newResponse(data, arg, headers) {
-    let responseHeaders = this.#res ? new Headers(this.#res.headers) : this.#preparedHeaders;
-    if (typeof arg === "object" && arg.headers) {
-      responseHeaders ??= new Headers;
-      for (const [key, value] of new Headers(arg.headers))
-        if (key === "set-cookie")
-          responseHeaders.append(key, value);
-        else
-          responseHeaders.set(key, value);
-    }
-    if (headers) {
-      if (!responseHeaders) {
-        let count = 0;
-        for (const k in headers)
-          if (++count > 1 || typeof headers[k] !== "string") {
-            responseHeaders = new Headers;
-            break;
-          }
-      }
-      if (responseHeaders)
-        for (const k in headers) {
-          const v = headers[k];
-          if (typeof v === "string")
-            responseHeaders.set(k, v);
-          else {
-            responseHeaders.delete(k);
-            for (const v2 of v)
-              responseHeaders.append(k, v2);
-          }
-        }
-    }
-    const status = typeof arg === "number" ? arg : arg?.status ?? this.#status;
-    return createResponseInstance(data, {
-      status,
-      headers: responseHeaders ?? headers
-    });
-  }
-  newResponse = (...args) => this.#newResponse(...args);
-  body = (data, arg, headers) => this.#newResponse(data, arg, headers);
-  text = (text, arg, headers) => {
-    return !this.#preparedHeaders && !this.#status && !arg && !headers && !this.finalized ? new Response(text) : this.#newResponse(text, arg, setDefaultContentType(TEXT_PLAIN, headers));
-  };
-  json = (object, arg, headers) => {
-    return this.#newResponse(JSON.stringify(object), arg, setDefaultContentType("application/json", headers));
-  };
-  html = (html, arg, headers) => {
-    const res = (html2) => this.#newResponse(html2, arg, setDefaultContentType("text/html; charset=UTF-8", headers));
-    return typeof html === "object" ? resolveCallback(html, HtmlEscapedCallbackPhase.Stringify, false, {}).then(res) : res(html);
-  };
-  redirect = (location, status) => {
-    const locationString = String(location);
-    this.header("Location", !/[^\x00-\xFF]/.test(locationString) ? locationString : encodeURI(locationString));
-    return this.newResponse(null, status ?? 302);
-  };
-  notFound = () => {
-    this.#notFoundHandler ??= () => createResponseInstance();
-    return this.#notFoundHandler(this);
-  };
-};
-
-// node_modules/hono/dist/compose.js
-var compose = (middleware, onError, onNotFound) => {
-  return (context, next) => {
-    let index = -1;
-    return dispatch(0);
-    async function dispatch(i) {
-      if (i <= index)
-        throw new Error("next() called multiple times");
-      index = i;
-      let res;
-      let isError = false;
-      let handler;
-      if (middleware[i]) {
-        handler = middleware[i][0][0];
-        context.req.routeIndex = i;
-      } else
-        handler = i === middleware.length && next || undefined;
-      if (handler)
-        try {
-          res = await handler(context, () => dispatch(i + 1));
-        } catch (err) {
-          if (err instanceof Error && onError) {
-            context.error = err;
-            res = await onError(err, context);
-            isError = true;
-          } else
-            throw err;
-        }
-      else if (context.finalized === false && onNotFound)
-        res = await onNotFound(context);
-      if (res && (context.finalized === false || isError))
-        context.res = res;
-      return context;
-    }
-  };
-};
-
-// node_modules/hono/dist/router.js
-var METHODS = [
-  "get",
-  "post",
-  "put",
-  "delete",
-  "options",
-  "patch",
-  "query"
-];
-var MESSAGE_MATCHER_IS_ALREADY_BUILT = "Can not add a route since the matcher is already built.";
-var UnsupportedPathError = class extends Error {
-};
-
-// node_modules/hono/dist/utils/constants.js
-var COMPOSED_HANDLER = "__COMPOSED_HANDLER";
-
-// node_modules/hono/dist/utils/mount.js
-var getPathPrefixLength = (c, pathPrefix, routePath) => {
-  if (!/[:*]/.test(pathPrefix))
-    return pathPrefix.length;
-  const path = c.req.path;
-  const matchResult = c.req[GET_MATCH_RESULT];
-  const paramNames = /* @__PURE__ */ new Set;
-  let length = 0;
-  for (const part of splitRoutingPath(pathPrefix)) {
-    const pattern = getPattern(part);
-    if (pattern && pattern !== "*") {
-      const name = pattern[1];
-      if (paramNames.has(name))
-        throw new Error(`mount(): Duplicate path parameter "${name}" in "${routePath}".`);
-      paramNames.add(name);
-    }
-    if (pattern && pattern !== "*" && pattern[2] !== true) {
-      const value = matchResult.length === 2 ? matchResult[1][matchResult[0][c.req.routeIndex][1][pattern[1]]] : matchResult[0][c.req.routeIndex][1][pattern[1]];
-      length += value.length + 1;
-    } else if (pattern || part.endsWith("*")) {
-      const end = path.indexOf("/", length + 1);
-      length = end === -1 ? path.length : end;
-    } else
-      length += part.length + 1;
-  }
-  return length;
-};
-var createMountedRequest = (c, pathPrefix, routePath) => {
-  if (/[^/]\*$/.test(routePath))
-    throw new Error(`mount(): Wildcard must follow "/" in "${routePath}".`);
-  const url = new URL(c.req.raw.url);
-  url.pathname = stripPathPrefix(url.pathname, c.req.path, getPathPrefixLength(c, pathPrefix, routePath));
-  return new Request(url, c.req.raw);
-};
-
-// node_modules/hono/dist/hono-base.js
-var notFoundHandler = (c) => {
-  return c.text("404 Not Found", 404);
-};
-var errorHandler = (err, c) => {
-  if ("getResponse" in err) {
-    const res = err.getResponse();
-    return c.newResponse(res.body, res);
-  }
-  console.error(err);
-  return c.text("Internal Server Error", 500);
-};
-var Hono = class Hono2 {
-  get;
-  post;
-  put;
-  delete;
-  options;
-  patch;
-  query;
-  all;
-  on;
-  use;
-  router;
-  getPath;
-  _basePath = "/";
-  #path = "/";
-  routes = [];
-  constructor(options = {}) {
-    [...METHODS, "all"].forEach((method) => {
-      this[method] = (args1, ...args) => {
-        const methodName = method.toUpperCase();
-        if (typeof args1 === "string")
-          this.#path = args1;
-        else
-          this.#addRoute(methodName, this.#path, args1);
-        args.forEach((handler) => {
-          this.#addRoute(methodName, this.#path, handler);
-        });
-        return this;
-      };
-    });
-    this.on = (method, path, ...handlers) => {
-      for (const p of [path].flat()) {
-        this.#path = p;
-        for (const m of [method].flat()) {
-          const methodName = m.toUpperCase();
-          for (const handler of handlers)
-            this.#addRoute(methodName, this.#path, handler);
-        }
-      }
-      return this;
-    };
-    this.use = (arg1, ...handlers) => {
-      if (typeof arg1 === "string")
-        this.#path = arg1;
-      else {
-        this.#path = "*";
-        handlers.unshift(arg1);
-      }
-      handlers.forEach((handler) => {
-        this.#addRoute("ALL", this.#path, handler);
-      });
-      return this;
-    };
-    const { strict, ...optionsWithoutStrict } = options;
-    Object.assign(this, optionsWithoutStrict);
-    this.getPath = strict ?? true ? options.getPath ?? getPath : getPathNoStrict;
-  }
-  #clone() {
-    const clone = new Hono2({
-      router: this.router,
-      getPath: this.getPath
-    });
-    clone.errorHandler = this.errorHandler;
-    clone.#notFoundHandler = this.#notFoundHandler;
-    clone.routes = this.routes;
-    return clone;
-  }
-  #notFoundHandler = notFoundHandler;
-  errorHandler = errorHandler;
-  route(path, app) {
-    const subApp = this.basePath(path);
-    app.routes.map((r) => {
-      let handler;
-      if (app.errorHandler === errorHandler)
-        handler = r.handler;
-      else {
-        handler = async (c, next) => (await compose([], app.errorHandler)(c, () => r.handler(c, next))).res;
-        handler[COMPOSED_HANDLER] = r.handler;
-      }
-      subApp.#addRoute(r.method, r.path, handler, r.basePath);
-    });
-    return this;
-  }
-  basePath(path) {
-    const subApp = this.#clone();
-    subApp._basePath = mergePath(this._basePath, path);
-    return subApp;
-  }
-  onError = (handler) => {
-    this.errorHandler = handler;
-    return this;
-  };
-  notFound = (handler) => {
-    this.#notFoundHandler = handler;
-    return this;
-  };
-  mount(path, applicationHandler, options) {
-    let replaceRequest;
-    let optionHandler;
-    if (options) {
-      if (typeof options === "function")
-        optionHandler = options;
-      else {
-        optionHandler = options.optionHandler;
-        if (options.replaceRequest === false)
-          replaceRequest = (request) => request;
-        else
-          replaceRequest = options.replaceRequest;
-      }
-    }
-    const getOptions = optionHandler ? (c) => {
-      const options2 = optionHandler(c);
-      return Array.isArray(options2) ? options2 : [options2];
-    } : (c) => {
-      let executionContext = undefined;
-      try {
-        executionContext = c.executionCtx;
-      } catch {}
-      return [c.env, executionContext];
-    };
-    const mergedPath = mergePath(this._basePath, path);
-    const defaultReplaceRequest = (c) => createMountedRequest(c, mergedPath.replace(/\/$/, ""), mergePath(mergedPath, "*"));
-    const handler = async (c, next) => {
-      const res = await applicationHandler(replaceRequest ? replaceRequest(c.req.raw) : defaultReplaceRequest(c), ...getOptions(c));
-      if (res)
-        return res;
-      await next();
-    };
-    this.#addRoute("ALL", mergePath(path, "*"), handler);
-    return this;
-  }
-  #addRoute(method, path, handler, baseRoutePath) {
-    path = mergePath(this._basePath, path);
-    const r = {
-      basePath: baseRoutePath !== undefined ? mergePath(this._basePath, baseRoutePath) : this._basePath,
-      path,
-      method,
-      handler
-    };
-    this.router.add(method, path, [handler, r]);
-    this.routes.push(r);
-  }
-  #handleError(err, c) {
-    if (err instanceof Error)
-      return this.errorHandler(err, c);
-    throw err;
-  }
-  #dispatch(request, executionCtx, env, method) {
-    if (method === "HEAD")
-      return (async () => new Response(null, await this.#dispatch(request, executionCtx, env, "GET")))();
-    const path = this.getPath(request, { env });
-    const matchResult = this.router.match(method, path);
-    const c = new Context(request, {
-      path,
-      matchResult,
-      env,
-      executionCtx,
-      notFoundHandler: this.#notFoundHandler
-    });
-    if (matchResult[0].length === 1) {
-      let res;
-      try {
-        res = matchResult[0][0][0][0](c, async () => {
-          c.res = await this.#notFoundHandler(c);
-        });
-      } catch (err) {
-        return this.#handleError(err, c);
-      }
-      return res instanceof Promise ? res.then((resolved) => resolved || (c.finalized ? c.res : this.#notFoundHandler(c))).catch((err) => this.#handleError(err, c)) : res ?? this.#notFoundHandler(c);
-    }
-    const composed = compose(matchResult[0], this.errorHandler, this.#notFoundHandler);
-    return (async () => {
-      try {
-        const context = await composed(c);
-        if (!context.finalized)
-          throw new Error("Context is not finalized. Did you forget to return a Response object or `await next()`?");
-        return context.res;
-      } catch (err) {
-        return this.#handleError(err, c);
-      }
-    })();
-  }
-  fetch = (request, ...rest) => {
-    return this.#dispatch(request, rest[1], rest[0], request.method);
-  };
-  request = (input, requestInit, Env, executionCtx) => {
-    if (input instanceof Request)
-      return this.fetch(requestInit ? new Request(input, requestInit) : input, Env, executionCtx);
-    input = input.toString();
-    return this.fetch(new Request(/^https?:\/\//.test(input) ? input : `http://localhost${mergePath("/", input)}`, requestInit), Env, executionCtx);
-  };
-  fire = () => {
-    addEventListener("fetch", (event) => {
-      event.respondWith(this.#dispatch(event.request, event, undefined, event.request.method));
-    });
-  };
-};
-
-// node_modules/hono/dist/router/utils.js
-var createNullObject = () => Object.create(null);
-
-// node_modules/hono/dist/router/reg-exp-router/matcher.js
-var emptyParam = [];
-function match(method, path) {
-  const matchers = this.buildAllMatchers();
-  const match2 = (method2, path2) => {
-    const matcher = matchers[method2] || matchers["ALL"];
-    const staticMatch = matcher[2][path2];
-    if (staticMatch)
-      return staticMatch;
-    const match3 = path2.match(matcher[0]);
-    if (!match3)
-      return [[], emptyParam];
-    const index = match3.indexOf("", 1);
-    return [matcher[1][index], match3];
-  };
-  this.match = match2;
-  return match2(method, path);
-}
-
-// node_modules/hono/dist/router/reg-exp-router/node.js
-var LABEL_REG_EXP_STR = "[^/]+";
-var ONLY_WILDCARD_REG_EXP_STR = "[^]*";
-var TAIL_WILDCARD_REG_EXP_STR = "(?:|/[^]*)";
-var PATH_ERROR = Symbol();
-var regExpMetaChars = /* @__PURE__ */ new Set(".\\+*[^]$()");
-function compareKey(a, b) {
-  if (a.length === 1)
-    return b.length === 1 ? a < b ? -1 : 1 : -1;
-  if (b.length === 1)
-    return 1;
-  if (a === "[^]*" || a === "(?:|/[^]*)")
-    return b === "[^]*" ? -1 : 1;
-  else if (b === "[^]*" || b === "(?:|/[^]*)")
-    return -1;
-  if (a === "[^/]+")
-    return 1;
-  else if (b === "[^/]+")
-    return -1;
-  return a.length === b.length ? a < b ? -1 : 1 : b.length - a.length;
-}
-var Node = class Node2 {
-  #index;
-  #varIndex;
-  #children = createNullObject();
-  insert(tokens, index, paramMap, context, keys) {
-    let node = this;
-    for (let i = 0, len = tokens.length;i < len; i++) {
-      const token = tokens[i];
-      const pattern = token.length === 1 ? token === "*" ? i === len - 1 ? [
-        "",
-        "",
-        ONLY_WILDCARD_REG_EXP_STR
-      ] : [
-        "",
-        "",
-        LABEL_REG_EXP_STR
-      ] : null : token === "/*" ? [
-        "",
-        "",
-        TAIL_WILDCARD_REG_EXP_STR
-      ] : token.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
-      let nextNode;
-      if (pattern) {
-        const name = pattern[1];
-        let regexpStr = pattern[2] || "[^/]+";
-        if (name && pattern[2]) {
-          if (new RegExp(regexpStr).test(""))
-            throw PATH_ERROR;
-          regexpStr = regexpStr.replace(/^\((?!\?:)(?=[^)]+\)$)/, "(?:");
-          if (/\((?!\?:)/.test(regexpStr))
-            throw PATH_ERROR;
-          if (regexpStr.length === 1 && regExpMetaChars.has(regexpStr))
-            throw PATH_ERROR;
-        }
-        keys.push(regexpStr);
-        nextNode = node.#children[regexpStr];
-        if (!nextNode) {
-          if (regexpStr !== "[^]*" && regexpStr !== "(?:|/[^]*)") {
-            for (const k in node.#children)
-              if ((regexpStr.length > 1 || k.length > 1) && k !== "[^]*" && k !== "(?:|/[^]*)")
-                throw PATH_ERROR;
-          }
-          nextNode = node.#children[regexpStr] = new Node2;
-        }
-        if (name !== "") {
-          nextNode.#varIndex ??= context.varIndex++;
-          paramMap.push([name, nextNode.#varIndex]);
-        }
-      } else {
-        keys.push(token);
-        nextNode = node.#children[token];
-        if (!nextNode) {
-          for (const k in node.#children)
-            if (k.length > 1 && k !== "[^]*" && k !== "(?:|/[^]*)")
-              throw PATH_ERROR;
-          nextNode = node.#children[token] = new Node2;
-        }
-      }
-      node = nextNode;
-    }
-    if (node.#index !== undefined)
-      throw PATH_ERROR;
-    node.#index = index;
-  }
-  buildRegExpStr() {
-    const strList = Object.keys(this.#children).sort(compareKey).map((k) => {
-      const c = this.#children[k];
-      const childStr = c.buildRegExpStr();
-      return childStr === "" ? "" : (typeof c.#varIndex === "number" ? `(${k})@${c.#varIndex}` : regExpMetaChars.has(k) ? `\\${k}` : k) + childStr;
-    }).filter(Boolean);
-    if (typeof this.#index === "number" && this.#index !== -1)
-      strList.unshift(`#${this.#index}`);
-    if (strList.length === 0)
-      return "";
-    if (strList.length === 1)
-      return strList[0];
-    return "(?:" + strList.join("|") + ")";
-  }
-};
-
-// node_modules/hono/dist/router/reg-exp-router/trie.js
-var Trie = class {
-  #context = { varIndex: 0 };
-  #root = new Node;
-  #index = 0;
-  paths = createNullObject();
-  insert(path, isStatic) {
-    const keys = [];
-    if (isStatic) {
-      this.#root.insert(path.split(""), -1, [], this.#context, keys);
-      this.paths[path] = [
-        -1,
-        [],
-        keys
-      ];
-      return;
-    }
-    const paramAssoc = [];
-    const groups = [];
-    let markedPath = path;
-    for (let i = 0;; ) {
-      let replaced = false;
-      markedPath = markedPath.replace(/\{(?:\{[\d,]+\}|[^}])+\}/g, (m) => {
-        const mark = `@\\${i}`;
-        groups[i] = [mark, m];
-        i++;
-        replaced = true;
-        return mark;
-      });
-      if (!replaced)
-        break;
-    }
-    const tokens = markedPath.match(/(?::[^\/]+)|(?:\/\*$)|./gs) || [];
-    for (let i = groups.length - 1;i >= 0; i--) {
-      const [mark] = groups[i];
-      for (let j = tokens.length - 1;j >= 0; j--)
-        if (tokens[j].indexOf(mark) !== -1) {
-          tokens[j] = tokens[j].replace(mark, groups[i][1]);
-          break;
-        }
-    }
-    this.#root.insert(tokens, this.#index, paramAssoc, this.#context, keys);
-    this.paths[path] = [
-      this.#index++,
-      paramAssoc,
-      keys
-    ];
-  }
-  buildRegExp() {
-    let regexp = this.#root.buildRegExpStr();
-    if (regexp === "")
-      return [
-        /^$/,
-        [],
-        []
-      ];
-    let captureIndex = 0;
-    const indexReplacementMap = [];
-    const paramReplacementMap = [];
-    regexp = regexp.replace(/#(\d+)|@(\d+)|\.\*\$/g, (_, handlerIndex, paramIndex) => {
-      if (handlerIndex !== undefined) {
-        indexReplacementMap[++captureIndex] = Number(handlerIndex);
-        return "$()";
-      }
-      if (paramIndex !== undefined) {
-        paramReplacementMap[Number(paramIndex)] = ++captureIndex;
-        return "";
-      }
-      return "";
-    });
-    return [
-      new RegExp(`^${regexp}`),
-      indexReplacementMap,
-      paramReplacementMap
-    ];
-  }
-};
-
-// node_modules/hono/dist/router/reg-exp-router/router.js
-function endsWithWildcard(keys) {
-  const tail = keys[keys.length - 1];
-  return tail === "[^]*" || tail === "(?:|/[^]*)";
-}
-function covers(wildcard, target) {
-  const last = wildcard.length - 1;
-  for (let i = 0;i < last; i++)
-    if (wildcard[i] !== target[i])
-      return false;
-  return wildcard[last] === "[^]*" || target.length === last || target[last] === "/";
-}
-var RegExpRouter = class {
-  name = "RegExpRouter";
-  #handlers;
-  #tries;
-  constructor() {
-    this.#handlers = { ["ALL"]: [] };
-    this.#tries = { ["ALL"]: new Trie };
-  }
-  #insertPath(method, path) {
-    try {
-      this.#tries[method].insert(path, !/\*|\/:/.test(path));
-    } catch (e) {
-      throw e === PATH_ERROR ? new UnsupportedPathError(path) : e;
-    }
-  }
-  add(method, path, handler) {
-    const handlers = this.#handlers;
-    if (!handlers)
-      throw new Error(MESSAGE_MATCHER_IS_ALREADY_BUILT);
-    const tries = this.#tries;
-    if (!handlers[method]) {
-      tries[method] = new Trie;
-      handlers[method] = [...handlers["ALL"]];
-      for (const p in tries["ALL"].paths)
-        this.#insertPath(method, p);
-    }
-    if (path === "/*")
-      path = "*";
-    const methods = method === "ALL" ? Object.keys(handlers) : [method];
-    const paths = checkOptionalParameter(path) || [path];
-    for (const path2 of paths)
-      for (const m of methods) {
-        if (!tries[m].paths[path2])
-          this.#insertPath(m, path2);
-        handlers[m].push([handler, path2]);
-      }
-  }
-  match = match;
-  buildAllMatchers() {
-    const matchers = createNullObject();
-    for (const method of Object.keys(this.#handlers))
-      matchers[method] = this.#buildMatcher(method);
-    this.#handlers = this.#tries = undefined;
-    return matchers;
-  }
-  #buildMatcher(method) {
-    const handlers = this.#handlers[method];
-    const trie = this.#tries[method];
-    const staticMap = createNullObject();
-    const handlerData = [];
-    const [regexp, indexReplacementMap, paramReplacementMap] = trie.buildRegExp();
-    const own = createNullObject();
-    const entries = handlers.map(([h, p], i) => {
-      (own[p] ??= []).push(i);
-      return [h, trie.paths[p][1].reduceRight((map, [key, varIndex]) => {
-        map[key] = paramReplacementMap[varIndex];
-        return map;
-      }, createNullObject())];
-    });
-    const wildcards = Object.keys(own).filter((p) => endsWithWildcard(trie.paths[p][2]));
-    for (const path in trie.paths) {
-      const [index, , keys] = trie.paths[path];
-      const indexes = [...own[path]];
-      for (const p of wildcards)
-        if (p !== path && covers(trie.paths[p][2], keys))
-          indexes.push(...own[p]);
-      const data = indexes.sort((a, b) => a - b).map((i) => entries[i]);
-      if (index === -1) {
-        const last = Math.max(-1, ...data.flatMap(([, map]) => Object.values(map)));
-        staticMap[path] = [data, last === -1 ? emptyParam : path.match(regexp).slice(0, last + 1)];
-      } else
-        handlerData[index] = data;
-    }
-    return [
-      regexp,
-      indexReplacementMap.map((i) => handlerData[i]),
-      staticMap
-    ];
-  }
-};
-
-// node_modules/hono/dist/router/smart-router/router.js
-var SmartRouter = class {
-  name = "SmartRouter";
-  #routers = [];
-  #routes = [];
-  constructor(init) {
-    this.#routers = init.routers;
-  }
-  add(method, path, handler) {
-    if (!this.#routes)
-      throw new Error(MESSAGE_MATCHER_IS_ALREADY_BUILT);
-    this.#routes.push([
-      method,
-      path,
-      handler
-    ]);
-  }
-  match(method, path) {
-    if (!this.#routes)
-      throw new Error("Fatal error");
-    const routers = this.#routers;
-    const routes = this.#routes;
-    const len = routers.length;
-    let i = 0;
-    let res;
-    for (;i < len; i++) {
-      const router = routers[i];
-      try {
-        for (let i2 = 0, len2 = routes.length;i2 < len2; i2++)
-          router.add(...routes[i2]);
-        res = router.match(method, path);
-      } catch (e) {
-        if (e instanceof UnsupportedPathError)
-          continue;
-        throw e;
-      }
-      this.match = router.match.bind(router);
-      this.#routers = [router];
-      this.#routes = undefined;
-      break;
-    }
-    if (i === len)
-      throw new Error("Fatal error");
-    this.name = `SmartRouter + ${this.activeRouter.name}`;
-    return res;
-  }
-  get activeRouter() {
-    if (this.#routes || this.#routers.length !== 1)
-      throw new Error("No active router has been determined yet.");
-    return this.#routers[0];
-  }
-};
-
-// node_modules/hono/dist/router/trie-router/node.js
-var emptyParams = createNullObject();
-var order = 0;
-var Node3 = class Node4 {
-  #methods = [];
-  #children = createNullObject();
-  #patterns = [];
-  #pattern;
-  #params = emptyParams;
-  insert(method, path, handler) {
-    let curNode = this;
-    const parts = splitRoutingPath(path);
-    const possibleKeys = /* @__PURE__ */ new Set;
-    let i = 0;
-    for (const p of parts) {
-      const nextP = parts[++i];
-      const pattern = getPattern(p, nextP) || (nextP === undefined && p && p.indexOf("*") === p.length - 1 ? p : null);
-      const isParam = Array.isArray(pattern);
-      const key = isParam ? pattern[0] : pattern || p;
-      const child = curNode.#children[key] ||= new Node4;
-      if (pattern && !child.#pattern) {
-        child.#pattern = pattern;
-        curNode.#patterns.push(child);
-      }
-      curNode = child;
-      if (isParam)
-        possibleKeys.add(pattern[1]);
-    }
-    curNode.#methods.push({ [method]: {
-      handler,
-      possibleKeys: [...possibleKeys],
-      score: ++order
-    } });
-  }
-  #pushHandlerSets(handlerSets, node, method, nodeParams, params) {
-    for (let i = 0, len = node.#methods.length;i < len; i++) {
-      const m = node.#methods[i];
-      const handlerSet = m[method] || m["ALL"];
-      if (handlerSet) {
-        handlerSet.params = createNullObject();
-        handlerSets.push(handlerSet);
-        for (let i2 = 0, len2 = handlerSet.possibleKeys.length;i2 < len2; i2++) {
-          const key = handlerSet.possibleKeys[i2];
-          handlerSet.params[key] = params?.[key] && !i2 ? params[key] : nodeParams[key] ?? params?.[key];
-        }
-      }
-    }
-  }
-  search(method, path) {
-    const handlerSets = [];
-    this.#params = emptyParams;
-    let curNodes = [this];
-    const parts = splitPath(path);
-    const curNodesQueue = [];
-    const len = parts.length;
-    let partOffsets = null;
-    for (let i = 0;i < len; i++) {
-      const part = parts[i];
-      const isLast = i === len - 1;
-      const tempNodes = [];
-      for (let j = 0, len2 = curNodes.length;j < len2; j++) {
-        const node = curNodes[j];
-        const nextNode = node.#children[part];
-        if (nextNode) {
-          nextNode.#params = node.#params;
-          if (isLast) {
-            if (nextNode.#children["*"])
-              this.#pushHandlerSets(handlerSets, nextNode.#children["*"], method, node.#params);
-            this.#pushHandlerSets(handlerSets, nextNode, method, node.#params);
-          } else
-            tempNodes.push(nextNode);
-        }
-        for (const child of node.#patterns) {
-          const pattern = child.#pattern;
-          const params = node.#params === emptyParams ? {} : { ...node.#params };
-          if (typeof pattern === "string") {
-            if (pattern === "*" || part.startsWith(pattern.slice(0, -1))) {
-              this.#pushHandlerSets(handlerSets, child, method, node.#params);
-              if (pattern === "*") {
-                child.#params = params;
-                tempNodes.push(child);
-              }
-            }
-            continue;
-          }
-          const [, name, matcher] = pattern;
-          if (!part && matcher === true)
-            continue;
-          if (matcher !== true) {
-            if (!partOffsets) {
-              partOffsets = [];
-              let offset = path[0] === "/" ? 1 : 0;
-              for (let p = 0;p < len; p++) {
-                partOffsets[p] = offset;
-                offset += parts[p].length + 1;
-              }
-            }
-            const restPathString = path.slice(partOffsets[i]);
-            const m = matcher.exec(restPathString);
-            if (m) {
-              if (!Object.hasOwn(params, name))
-                params[name] = m[0];
-              this.#pushHandlerSets(handlerSets, child, method, node.#params, params);
-              if (m[0].length === restPathString.length && child.#children["*"])
-                this.#pushHandlerSets(handlerSets, child.#children["*"], method, node.#params, params);
-              for (const _ in child.#children) {
-                child.#params = params;
-                const componentCount = m[0].match(/\//g)?.length ?? 0;
-                (curNodesQueue[componentCount] ||= []).push(child);
-                break;
-              }
-              continue;
-            }
-          }
-          if (matcher === true || matcher.test(part)) {
-            if (!Object.hasOwn(params, name))
-              params[name] = part;
-            if (isLast) {
-              this.#pushHandlerSets(handlerSets, child, method, params, node.#params);
-              if (child.#children["*"])
-                this.#pushHandlerSets(handlerSets, child.#children["*"], method, params, node.#params);
-            } else {
-              child.#params = params;
-              tempNodes.push(child);
-            }
-          }
-        }
-      }
-      const shifted = curNodesQueue.shift();
-      curNodes = shifted ? tempNodes.concat(shifted) : tempNodes;
-    }
-    if (handlerSets[1])
-      handlerSets.sort((a, b) => {
-        return a.score - b.score;
-      });
-    return [handlerSets.map(({ handler, params }) => [handler, params])];
-  }
-};
-
-// node_modules/hono/dist/router/trie-router/router.js
-var TrieRouter = class {
-  name = "TrieRouter";
-  #node = new Node3;
-  add(method, path, handler) {
-    for (const result of checkOptionalParameter(path) || [path])
-      this.#node.insert(method, result, handler);
-  }
-  match(method, path) {
-    return this.#node.search(method, path);
-  }
-};
-
-// node_modules/hono/dist/hono.js
-var Hono3 = class extends Hono {
-  constructor(options = {}) {
-    super(options);
-    this.router = options.router ?? new SmartRouter({ routers: [new RegExpRouter, new TrieRouter] });
-  }
-};
-
-// server/app.ts
-import { randomBytes as randomBytes4, randomUUID as randomUUID6 } from "node:crypto";
-
-// node_modules/viem/_esm/index.js
-init_exports();
-// node_modules/viem/_esm/utils/uid.js
-var size = 256;
-var index = size;
-var buffer;
-function uid(length = 11) {
-  if (!buffer || index + length > size * 2) {
-    buffer = "";
-    index = 0;
-    for (let i = 0;i < size; i++) {
-      buffer += (256 + Math.random() * 256 | 0).toString(16).substring(1);
-    }
-  }
-  return buffer.substring(index, index++ + length);
-}
-
-// node_modules/viem/_esm/clients/createClient.js
-function createClient(parameters) {
-  const { batch, chain, ccipRead, dataSuffix, key = "base", name = "Base Client", tokens, type = "base" } = parameters;
-  const experimental_blockTag = parameters.experimental_blockTag ?? (typeof chain?.experimental_preconfirmationTime === "number" ? "pending" : undefined);
-  const blockTime = chain?.blockTime ?? 12000;
-  const defaultPollingInterval = Math.min(Math.max(Math.floor(blockTime / 2), 500), 4000);
-  const pollingInterval = parameters.pollingInterval ?? defaultPollingInterval;
-  const cacheTime = parameters.cacheTime ?? pollingInterval;
-  const account = parameters.account ? parseAccount(parameters.account) : undefined;
-  const { config, request, value } = parameters.transport({
-    account,
-    chain,
-    pollingInterval
-  });
-  const transport = { ...config, ...value };
-  const client = {
-    account,
-    batch,
-    cacheTime,
-    ccipRead,
-    chain,
-    dataSuffix,
-    key,
-    name,
-    pollingInterval,
-    request,
-    tokens,
-    transport,
-    type,
-    uid: uid(),
-    ...experimental_blockTag ? { experimental_blockTag } : {}
-  };
-  function extend(base) {
-    return (extendFn) => {
-      const extended = extendFn(base);
-      for (const key2 in client)
-        delete extended[key2];
-      const combined = { ...base, ...extended };
-      for (const key2 in extended) {
-        const a = base[key2];
-        const b = extended[key2];
-        if (isPlainObject(a) && isPlainObject(b))
-          combined[key2] = { ...a, ...b };
-      }
-      return Object.assign(combined, { extend: extend(combined) });
-    };
-  }
-  return Object.assign(client, { extend: extend(client) });
-}
-function isPlainObject(value) {
-  if (typeof value !== "object" || value === null)
-    return false;
-  const prototype = Object.getPrototypeOf(value);
-  return prototype === Object.prototype || prototype === null;
-}
-function bindActionDecorators(client, action) {
-  const wrapped = (parameters = {}) => action(client, parameters);
-  for (const key of [
-    "call",
-    "calls",
-    "callWithPeriod",
-    "estimateGas",
-    "prepare",
-    "prepareRecipient",
-    "predict",
-    "simulate"
-  ])
-    if (Object.hasOwn(action, key)) {
-      const helper = action[key];
-      wrapped[key] = (args = {}) => {
-        if (helper.length === 1)
-          return helper(args);
-        return helper(client, args);
-      };
-    }
-  for (const key of ["extractEvent", "extractEvents"])
-    if (Object.hasOwn(action, key))
-      wrapped[key] = action[key];
-  return wrapped;
-}
-
-// node_modules/viem/_esm/actions/ens/getEnsAddress.js
-init_abis();
-init_decodeFunctionResult();
-init_encodeFunctionData();
-init_getAddress();
-init_getChainContractAddress();
-init_size();
-init_toHex();
-
-// node_modules/viem/_esm/utils/ens/errors.js
-init_base();
-init_contract();
-function isNullUniversalResolverError(err) {
-  if (!(err instanceof BaseError3))
-    return false;
-  const cause = err.walk((e) => e instanceof ContractFunctionRevertedError);
-  if (!(cause instanceof ContractFunctionRevertedError))
-    return false;
-  if (cause.data?.errorName === "HttpError")
-    return true;
-  if (cause.data?.errorName === "ResolverError")
-    return true;
-  if (cause.data?.errorName === "ResolverNotContract")
-    return true;
-  if (cause.data?.errorName === "ResolverNotFound")
-    return true;
-  if (cause.data?.errorName === "ReverseAddressMismatch")
-    return true;
-  if (cause.data?.errorName === "UnsupportedResolverProfile")
-    return true;
-  return false;
-}
-
-// node_modules/viem/_esm/actions/ens/getEnsAddress.js
-init_localBatchGatewayRequest();
-
-// node_modules/viem/_esm/utils/ens/namehash.js
-init_toBytes();
-init_toHex();
-init_keccak256();
-
-// node_modules/viem/_esm/utils/ens/encodedLabelToLabelhash.js
-function encodedLabelToLabelhash(label) {
-  if (label.length !== 66)
-    return null;
-  if (label.indexOf("[") !== 0)
-    return null;
-  if (label.indexOf("]") !== 65)
-    return null;
-  const hash2 = `0x${label.slice(1, 65)}`;
-  if (!isHex(hash2))
-    return null;
-  return hash2;
-}
-
-// node_modules/viem/_esm/utils/ens/namehash.js
-function namehash(name) {
-  let result = new Uint8Array(32).fill(0);
-  if (!name)
-    return bytesToHex(result);
-  const labels = name.split(".");
-  for (let i = labels.length - 1;i >= 0; i -= 1) {
-    const hashFromEncodedLabel = encodedLabelToLabelhash(labels[i]);
-    const hashed = hashFromEncodedLabel ? toBytes(hashFromEncodedLabel) : keccak256(stringToBytes(labels[i]), "bytes");
-    result = keccak256(concat([result, hashed]), "bytes");
-  }
-  return bytesToHex(result);
-}
-
-// node_modules/viem/_esm/utils/ens/packetToBytes.js
-init_toBytes();
-
-// node_modules/viem/_esm/utils/ens/encodeLabelhash.js
-function encodeLabelhash(hash2) {
-  return `[${hash2.slice(2)}]`;
-}
-
-// node_modules/viem/_esm/utils/ens/labelhash.js
-init_toBytes();
-init_toHex();
-init_keccak256();
-function labelhash(label) {
-  const result = new Uint8Array(32).fill(0);
-  if (!label)
-    return bytesToHex(result);
-  return encodedLabelToLabelhash(label) || keccak256(stringToBytes(label));
-}
-
-// node_modules/viem/_esm/utils/ens/packetToBytes.js
-function packetToBytes(packet) {
-  const value = packet.replace(/^\.|\.$/gm, "");
-  if (value.length === 0)
-    return new Uint8Array(1);
-  const bytes = new Uint8Array(stringToBytes(value).byteLength + 2);
-  let offset = 0;
-  const list = value.split(".");
-  for (let i = 0;i < list.length; i++) {
-    let encoded = stringToBytes(list[i]);
-    if (encoded.byteLength > 255)
-      encoded = stringToBytes(encodeLabelhash(labelhash(list[i])));
-    bytes[offset] = encoded.length;
-    bytes.set(encoded, offset + 1);
-    offset += encoded.length + 1;
-  }
-  if (bytes.byteLength !== offset + 1)
-    return bytes.slice(0, offset + 1);
-  return bytes;
-}
-
-// node_modules/viem/_esm/utils/getAction.js
-function getAction(client, actionFn, name) {
-  const action_implicit = client[actionFn.name];
-  if (typeof action_implicit === "function")
-    return action_implicit;
-  const action_explicit = client[name];
-  if (typeof action_explicit === "function")
-    return action_explicit;
-  return (params) => actionFn(client, params);
-}
-
-// node_modules/viem/_esm/actions/public/readContract.js
-init_decodeFunctionResult();
-init_encodeFunctionData();
-
-// node_modules/viem/_esm/utils/errors/getContractError.js
-init_abi();
-init_base();
-init_contract();
-init_request();
-init_rpc();
-var EXECUTION_REVERTED_ERROR_CODE = 3;
-function getContractError(err, { abi, address, args, docsPath: docsPath5, functionName, sender }) {
-  const error = err instanceof RawContractError ? err : err instanceof BaseError3 ? err.walk((err2) => typeof err2 === "object" && err2 !== null && ("data" in err2)) || err.walk() : {};
-  const { code, data, details, message, shortMessage } = error;
-  const cause = (() => {
-    if (err instanceof AbiDecodingZeroDataError)
-      return new ContractFunctionZeroDataError({ functionName, cause: err });
-    if ([EXECUTION_REVERTED_ERROR_CODE, InternalRpcError.code].includes(code) && (data || details || message || shortMessage) || code === InvalidInputRpcError.code && details === "execution reverted" && data) {
-      return new ContractFunctionRevertedError({
-        abi,
-        data: typeof data === "object" ? data.data : data,
-        functionName,
-        message: error instanceof RpcRequestError ? details : shortMessage ?? message,
-        cause: err
-      });
-    }
-    return err;
-  })();
-  return new ContractFunctionExecutionError(cause, {
-    abi,
-    args,
-    contractAddress: address,
-    docsPath: docsPath5,
-    functionName,
-    sender
-  });
-}
-
-// node_modules/viem/_esm/actions/public/readContract.js
-init_call();
-async function readContract(client, parameters) {
-  const { abi, address, args, functionName, ...rest } = parameters;
-  const calldata = encodeFunctionData({
-    abi,
-    args,
-    functionName
-  });
-  try {
-    const { data } = await getAction(client, call, "call")({
-      ...rest,
-      data: calldata,
-      to: address
-    });
-    return decodeFunctionResult({
-      abi,
-      args,
-      functionName,
-      data: data || "0x"
-    });
-  } catch (error) {
-    throw getContractError(error, {
-      abi,
-      address,
-      args,
-      docsPath: "/docs/contract/readContract",
-      functionName
-    });
-  }
-}
-
-// node_modules/viem/_esm/actions/ens/getEnsAddress.js
-async function getEnsAddress(client, parameters) {
-  const { blockNumber, blockTag, coinType, name, gatewayUrls, strict } = parameters;
-  const { chain } = client;
-  const universalResolverAddress = (() => {
-    if (parameters.universalResolverAddress)
-      return parameters.universalResolverAddress;
-    if (!chain)
-      throw new Error("client chain not configured. universalResolverAddress is required.");
-    return getChainContractAddress({
-      blockNumber,
-      chain,
-      contract: "ensUniversalResolver"
-    });
-  })();
-  const tlds = chain?.ensTlds;
-  if (tlds && !tlds.some((tld) => name.endsWith(tld)))
-    return null;
-  const args = (() => {
-    if (coinType != null)
-      return [namehash(name), BigInt(coinType)];
-    return [namehash(name)];
-  })();
-  try {
-    const functionData = encodeFunctionData({
-      abi: addressResolverAbi,
-      functionName: "addr",
-      args
-    });
-    const readContractParameters = {
-      address: universalResolverAddress,
-      abi: universalResolverResolveAbi,
-      functionName: "resolveWithGateways",
-      args: [
-        toHex(packetToBytes(name)),
-        functionData,
-        gatewayUrls ?? [localBatchGatewayUrl]
-      ],
-      blockNumber,
-      blockTag
-    };
-    const readContractAction = getAction(client, readContract, "readContract");
-    const res = await readContractAction(readContractParameters);
-    if (res[0] === "0x")
-      return null;
-    const address = decodeAddress2({ coinType, data: res[0], args });
-    if (address === "0x")
-      return null;
-    if (trim(address) === "0x00")
-      return null;
-    return address;
-  } catch (err) {
-    if (strict)
-      throw err;
-    if (isNullUniversalResolverError(err))
-      return null;
-    throw err;
-  }
-}
-function decodeAddress2({ coinType, data, args }) {
-  try {
-    return decodeFunctionResult({
-      abi: addressResolverAbi,
-      args,
-      functionName: "addr",
-      data
-    });
-  } catch (err) {
-    if (coinType == null)
-      throw err;
-    const address = trim(data);
-    if (size2(address) === 20)
-      return getAddress(address);
-    throw err;
-  }
-}
-
-// node_modules/viem/_esm/errors/ens.js
-init_base();
-
-class EnsAvatarInvalidMetadataError extends BaseError3 {
-  constructor({ data }) {
-    super("Unable to extract image from metadata. The metadata may be malformed or invalid.", {
-      metaMessages: [
-        "- Metadata must be a JSON object with at least an `image`, `image_url` or `image_data` property.",
-        "",
-        `Provided data: ${JSON.stringify(data)}`
-      ],
-      name: "EnsAvatarInvalidMetadataError"
-    });
-  }
-}
-
-class EnsAvatarInvalidNftUriError extends BaseError3 {
-  constructor({ reason }) {
-    super(`ENS NFT avatar URI is invalid. ${reason}`, {
-      name: "EnsAvatarInvalidNftUriError"
-    });
-  }
-}
-
-class EnsAvatarUriResolutionError extends BaseError3 {
-  constructor({ uri }) {
-    super(`Unable to resolve ENS avatar URI "${uri}". The URI may be malformed, invalid, or does not respond with a valid image.`, { name: "EnsAvatarUriResolutionError" });
-  }
-}
-
-class EnsAvatarUnsupportedNamespaceError extends BaseError3 {
-  constructor({ namespace }) {
-    super(`ENS NFT avatar namespace "${namespace}" is not supported. Must be "erc721" or "erc1155".`, { name: "EnsAvatarUnsupportedNamespaceError" });
-  }
-}
-
-// node_modules/viem/_esm/utils/ens/avatar/utils.js
-var networkRegex = /(?<protocol>https?:\/\/[^/]*|ipfs:\/|ipns:\/|ar:\/)?(?<root>\/)?(?<subpath>ipfs\/|ipns\/)?(?<target>[\w\-.]+)(?<subtarget>\/.*)?/;
-var ipfsHashRegex = /^(Qm[1-9A-HJ-NP-Za-km-z]{44,}|b[A-Za-z2-7]{58,}|B[A-Z2-7]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|F[0-9A-F]{50,})(\/(?<target>[\w\-.]+))?(?<subtarget>\/.*)?$/;
-var base64Regex = /^data:([a-zA-Z\-/+]*);base64,([^"].*)/;
-var dataURIRegex = /^data:([a-zA-Z\-/+]*)?(;[a-zA-Z0-9].*?)?(,)/;
-async function isImageUri(uri) {
-  try {
-    const res = await fetch(uri, { method: "HEAD" });
-    if (res.status === 200) {
-      const contentType2 = res.headers.get("content-type");
-      return contentType2?.startsWith("image/");
-    }
-    return false;
-  } catch (error) {
-    if (typeof error === "object" && typeof error.response !== "undefined") {
-      return false;
-    }
-    if (!Object.hasOwn(globalThis, "Image"))
-      return false;
-    return new Promise((resolve) => {
-      const img = new Image;
-      img.onload = () => {
-        resolve(true);
-      };
-      img.onerror = () => {
-        resolve(false);
-      };
-      img.src = uri;
-    });
-  }
-}
-function getGateway(custom, defaultGateway) {
-  if (!custom)
-    return defaultGateway;
-  if (custom.endsWith("/"))
-    return custom.slice(0, -1);
-  return custom;
-}
-function resolveAvatarUri({ uri, gatewayUrls }) {
-  const isEncoded = base64Regex.test(uri);
-  if (isEncoded)
-    return { uri, isOnChain: true, isEncoded };
-  const ipfsGateway = getGateway(gatewayUrls?.ipfs, "https://ipfs.io");
-  const arweaveGateway = getGateway(gatewayUrls?.arweave, "https://arweave.net");
-  const networkRegexMatch = uri.match(networkRegex);
-  const { protocol, subpath, target, subtarget = "" } = networkRegexMatch?.groups || {};
-  const isIPNS = protocol === "ipns:/" || subpath === "ipns/";
-  const isIPFS = protocol === "ipfs:/" || subpath === "ipfs/" || ipfsHashRegex.test(uri);
-  if (uri.startsWith("http") && !isIPNS && !isIPFS) {
-    let replacedUri = uri;
-    if (gatewayUrls?.arweave)
-      replacedUri = uri.replace(/https:\/\/arweave.net/g, gatewayUrls?.arweave);
-    return { uri: replacedUri, isOnChain: false, isEncoded: false };
-  }
-  if ((isIPNS || isIPFS) && target) {
-    return {
-      uri: `${ipfsGateway}/${isIPNS ? "ipns" : "ipfs"}/${target}${subtarget}`,
-      isOnChain: false,
-      isEncoded: false
-    };
-  }
-  if (protocol === "ar:/" && target) {
-    return {
-      uri: `${arweaveGateway}/${target}${subtarget || ""}`,
-      isOnChain: false,
-      isEncoded: false
-    };
-  }
-  let parsedUri = uri.replace(dataURIRegex, "");
-  if (parsedUri.startsWith("<svg")) {
-    parsedUri = `data:image/svg+xml;base64,${btoa(parsedUri)}`;
-  }
-  if (parsedUri.startsWith("data:") || parsedUri.startsWith("{")) {
-    return {
-      uri: parsedUri,
-      isOnChain: true,
-      isEncoded: false
-    };
-  }
-  throw new EnsAvatarUriResolutionError({ uri });
-}
-function getJsonImage(data) {
-  if (typeof data !== "object" || !("image" in data) && !("image_url" in data) && !("image_data" in data)) {
-    throw new EnsAvatarInvalidMetadataError({ data });
-  }
-  return data.image || data.image_url || data.image_data;
-}
-async function getMetadataAvatarUri({ gatewayUrls, uri }) {
-  try {
-    const res = await fetch(uri).then((res2) => res2.json());
-    const image = await parseAvatarUri({
-      gatewayUrls,
-      uri: getJsonImage(res)
-    });
-    return image;
-  } catch {
-    throw new EnsAvatarUriResolutionError({ uri });
-  }
-}
-async function parseAvatarUri({ gatewayUrls, uri }) {
-  const { uri: resolvedURI, isOnChain } = resolveAvatarUri({ uri, gatewayUrls });
-  if (isOnChain)
-    return resolvedURI;
-  const isImage = await isImageUri(resolvedURI);
-  if (isImage)
-    return resolvedURI;
-  throw new EnsAvatarUriResolutionError({ uri });
-}
-function parseNftUri(uri_) {
-  let uri = uri_;
-  if (uri.startsWith("did:nft:")) {
-    uri = uri.replace("did:nft:", "").replace(/_/g, "/");
-  }
-  const [reference, asset_namespace, tokenID] = uri.split("/");
-  const [eip_namespace, chainID] = reference.split(":");
-  const [erc_namespace, contractAddress] = asset_namespace.split(":");
-  if (!eip_namespace || eip_namespace.toLowerCase() !== "eip155")
-    throw new EnsAvatarInvalidNftUriError({ reason: "Only EIP-155 supported" });
-  if (!chainID)
-    throw new EnsAvatarInvalidNftUriError({ reason: "Chain ID not found" });
-  if (!contractAddress)
-    throw new EnsAvatarInvalidNftUriError({
-      reason: "Contract address not found"
-    });
-  if (!tokenID)
-    throw new EnsAvatarInvalidNftUriError({ reason: "Token ID not found" });
-  if (!erc_namespace)
-    throw new EnsAvatarInvalidNftUriError({ reason: "ERC namespace not found" });
-  return {
-    chainID: Number.parseInt(chainID, 10),
-    namespace: erc_namespace.toLowerCase(),
-    contractAddress,
-    tokenID
-  };
-}
-async function getNftTokenUri(client, { nft }) {
-  if (nft.namespace === "erc721") {
-    return readContract(client, {
-      address: nft.contractAddress,
-      abi: [
-        {
-          name: "tokenURI",
-          type: "function",
-          stateMutability: "view",
-          inputs: [{ name: "tokenId", type: "uint256" }],
-          outputs: [{ name: "", type: "string" }]
-        }
-      ],
-      functionName: "tokenURI",
-      args: [BigInt(nft.tokenID)]
-    });
-  }
-  if (nft.namespace === "erc1155") {
-    return readContract(client, {
-      address: nft.contractAddress,
-      abi: [
-        {
-          name: "uri",
-          type: "function",
-          stateMutability: "view",
-          inputs: [{ name: "_id", type: "uint256" }],
-          outputs: [{ name: "", type: "string" }]
-        }
-      ],
-      functionName: "uri",
-      args: [BigInt(nft.tokenID)]
-    });
-  }
-  throw new EnsAvatarUnsupportedNamespaceError({ namespace: nft.namespace });
-}
-
-// node_modules/viem/_esm/utils/ens/avatar/parseAvatarRecord.js
-async function parseAvatarRecord(client, { gatewayUrls, record }) {
-  if (/eip155:/i.test(record))
-    return parseNftAvatarUri(client, { gatewayUrls, record });
-  return parseAvatarUri({ uri: record, gatewayUrls });
-}
-async function parseNftAvatarUri(client, { gatewayUrls, record }) {
-  const nft = parseNftUri(record);
-  const nftUri = await getNftTokenUri(client, { nft });
-  const { uri: resolvedNftUri, isOnChain, isEncoded } = resolveAvatarUri({ uri: nftUri, gatewayUrls });
-  if (isOnChain && (resolvedNftUri.includes("data:application/json;base64,") || resolvedNftUri.startsWith("{"))) {
-    const encodedJson = isEncoded ? atob(resolvedNftUri.replace("data:application/json;base64,", "")) : resolvedNftUri;
-    const decoded = JSON.parse(encodedJson);
-    return parseAvatarUri({ uri: getJsonImage(decoded), gatewayUrls });
-  }
-  let uriTokenId = nft.tokenID;
-  if (nft.namespace === "erc1155")
-    uriTokenId = uriTokenId.replace("0x", "").padStart(64, "0");
-  return getMetadataAvatarUri({
-    gatewayUrls,
-    uri: resolvedNftUri.replace(/(?:0x)?{id}/, uriTokenId)
-  });
-}
-
-// node_modules/viem/_esm/actions/ens/getEnsText.js
-init_abis();
-init_decodeFunctionResult();
-init_encodeFunctionData();
-init_getChainContractAddress();
-init_toHex();
-init_localBatchGatewayRequest();
-async function getEnsText(client, parameters) {
-  const { blockNumber, blockTag, key, name, gatewayUrls, strict } = parameters;
-  const { chain } = client;
-  const universalResolverAddress = (() => {
-    if (parameters.universalResolverAddress)
-      return parameters.universalResolverAddress;
-    if (!chain)
-      throw new Error("client chain not configured. universalResolverAddress is required.");
-    return getChainContractAddress({
-      blockNumber,
-      chain,
-      contract: "ensUniversalResolver"
-    });
-  })();
-  const tlds = chain?.ensTlds;
-  if (tlds && !tlds.some((tld) => name.endsWith(tld)))
-    return null;
-  try {
-    const readContractParameters = {
-      address: universalResolverAddress,
-      abi: universalResolverResolveAbi,
-      args: [
-        toHex(packetToBytes(name)),
-        encodeFunctionData({
-          abi: textResolverAbi,
-          functionName: "text",
-          args: [namehash(name), key]
-        }),
-        gatewayUrls ?? [localBatchGatewayUrl]
-      ],
-      functionName: "resolveWithGateways",
-      blockNumber,
-      blockTag
-    };
-    const readContractAction = getAction(client, readContract, "readContract");
-    const res = await readContractAction(readContractParameters);
-    if (res[0] === "0x")
-      return null;
-    const record = decodeFunctionResult({
-      abi: textResolverAbi,
-      functionName: "text",
-      data: res[0]
-    });
-    return record === "" ? null : record;
-  } catch (err) {
-    if (strict)
-      throw err;
-    if (isNullUniversalResolverError(err))
-      return null;
-    throw err;
-  }
-}
-
-// node_modules/viem/_esm/actions/ens/getEnsAvatar.js
-async function getEnsAvatar(client, { blockNumber, blockTag, assetGatewayUrls, name, gatewayUrls, strict, universalResolverAddress }) {
-  const record = await getAction(client, getEnsText, "getEnsText")({
-    blockNumber,
-    blockTag,
-    key: "avatar",
-    name,
-    universalResolverAddress,
-    gatewayUrls,
-    strict
-  });
-  if (!record)
-    return null;
-  try {
-    return await parseAvatarRecord(client, {
-      record,
-      gatewayUrls: assetGatewayUrls
-    });
-  } catch {
-    return null;
-  }
-}
-
-// node_modules/viem/_esm/actions/ens/getEnsName.js
-init_abis();
-init_getChainContractAddress();
-init_localBatchGatewayRequest();
-async function getEnsName(client, parameters) {
-  const { address, blockNumber, blockTag, coinType = 60n, gatewayUrls, strict } = parameters;
-  const { chain } = client;
-  const universalResolverAddress = (() => {
-    if (parameters.universalResolverAddress)
-      return parameters.universalResolverAddress;
-    if (!chain)
-      throw new Error("client chain not configured. universalResolverAddress is required.");
-    return getChainContractAddress({
-      blockNumber,
-      chain,
-      contract: "ensUniversalResolver"
-    });
-  })();
-  try {
-    const readContractParameters = {
-      address: universalResolverAddress,
-      abi: universalResolverReverseAbi,
-      args: [address, coinType, gatewayUrls ?? [localBatchGatewayUrl]],
-      functionName: "reverseWithGateways",
-      blockNumber,
-      blockTag
-    };
-    const readContractAction = getAction(client, readContract, "readContract");
-    const [name] = await readContractAction(readContractParameters);
-    return name || null;
-  } catch (err) {
-    if (strict)
-      throw err;
-    if (isNullUniversalResolverError(err))
-      return null;
-    throw err;
-  }
-}
-
-// node_modules/viem/_esm/actions/ens/getEnsResolver.js
-init_getChainContractAddress();
-init_toHex();
-async function getEnsResolver(client, parameters) {
-  const { blockNumber, blockTag, name } = parameters;
-  const { chain } = client;
-  const universalResolverAddress = (() => {
-    if (parameters.universalResolverAddress)
-      return parameters.universalResolverAddress;
-    if (!chain)
-      throw new Error("client chain not configured. universalResolverAddress is required.");
-    return getChainContractAddress({
-      blockNumber,
-      chain,
-      contract: "ensUniversalResolver"
-    });
-  })();
-  const tlds = chain?.ensTlds;
-  if (tlds && !tlds.some((tld) => name.endsWith(tld)))
-    throw new Error(`${name} is not a valid ENS TLD (${tlds?.join(", ")}) for chain "${chain.name}" (id: ${chain.id}).`);
-  const [resolverAddress] = await getAction(client, readContract, "readContract")({
-    address: universalResolverAddress,
-    abi: [
-      {
-        inputs: [{ type: "bytes" }],
-        name: "findResolver",
-        outputs: [
-          { type: "address" },
-          { type: "bytes32" },
-          { type: "uint256" }
-        ],
-        stateMutability: "view",
-        type: "function"
-      }
-    ],
-    functionName: "findResolver",
-    args: [toHex(packetToBytes(name))],
-    blockNumber,
-    blockTag
-  });
-  return resolverAddress;
-}
-
-// node_modules/viem/_esm/clients/decorators/public.js
-init_call();
-
-// node_modules/viem/_esm/actions/public/createAccessList.js
-init_base();
-init_toHex();
-init_getCallError();
-init_transactionRequest();
-init_assertRequest();
-async function createAccessList(client, args) {
-  const { account: account_ = client.account, blockNumber, blockTag = "latest", blobs, data, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, to, value, ...rest } = args;
-  const account = account_ ? parseAccount(account_) : undefined;
-  try {
-    assertRequest(args);
-    const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
-    const block = blockNumberHex || blockTag;
-    const chainFormat = client.chain?.formatters?.transactionRequest?.format;
-    const format2 = chainFormat || formatTransactionRequest;
-    const request = format2({
-      ...extract(rest, { format: chainFormat }),
-      account,
-      blobs,
-      data,
-      gas,
-      gasPrice,
-      maxFeePerBlobGas,
-      maxFeePerGas,
-      maxPriorityFeePerGas,
-      to,
-      value
-    }, "createAccessList");
-    const response = await client.request({
-      method: "eth_createAccessList",
-      params: [request, block]
-    });
-    if (response.error)
-      throw new BaseError3(response.error, { details: response.error });
-    return {
-      accessList: response.accessList,
-      gasUsed: BigInt(response.gasUsed)
-    };
-  } catch (err) {
-    throw getCallError(err, {
-      ...args,
-      account,
-      chain: client.chain
-    });
-  }
-}
-
-// node_modules/viem/_esm/utils/filters/createFilterRequestScope.js
-function createFilterRequestScope(client, { method }) {
-  const requestMap = {};
-  if (client.transport.type === "fallback")
-    client.transport.onResponse?.(({ method: method_, response: id, status, transport }) => {
-      if (status === "success" && method === method_)
-        requestMap[id] = transport.request;
-    });
-  return (id) => requestMap[id] || client.request;
-}
-
-// node_modules/viem/_esm/actions/public/createBlockFilter.js
-async function createBlockFilter(client) {
-  const getRequest = createFilterRequestScope(client, {
-    method: "eth_newBlockFilter"
-  });
-  const id = await client.request({
-    method: "eth_newBlockFilter"
-  });
-  return { id, request: getRequest(id), type: "block" };
-}
-
-// node_modules/viem/_esm/utils/abi/encodeEventTopics.js
-init_abi();
-
-// node_modules/viem/_esm/errors/log.js
-init_base();
-
-class FilterTypeNotSupportedError extends BaseError3 {
-  constructor(type) {
-    super(`Filter type "${type}" is not supported.`, {
-      name: "FilterTypeNotSupportedError"
-    });
-  }
-}
-
-// node_modules/viem/_esm/utils/abi/encodeEventTopics.js
-init_toBytes();
-init_keccak256();
-init_toEventSelector();
-init_encodeAbiParameters();
-init_formatAbiItem2();
-init_getAbiItem();
-var docsPath6 = "/docs/contract/encodeEventTopics";
-function encodeEventTopics(parameters) {
-  const { abi, eventName, args } = parameters;
-  let abiItem = abi[0];
-  if (eventName) {
-    const item = getAbiItem({ abi, name: eventName });
-    if (!item)
-      throw new AbiEventNotFoundError(eventName, { docsPath: docsPath6 });
-    abiItem = item;
-  }
-  if (abiItem.type !== "event")
-    throw new AbiEventNotFoundError(undefined, { docsPath: docsPath6 });
-  let topics = [];
-  if (args && "inputs" in abiItem) {
-    const indexedInputs = abiItem.inputs?.filter((param) => ("indexed" in param) && param.indexed);
-    const args_ = Array.isArray(args) ? args : Object.values(args).length > 0 ? indexedInputs?.map((x) => args[x.name]) ?? [] : [];
-    if (args_.length > 0) {
-      topics = indexedInputs?.map((param, i) => {
-        if (Array.isArray(args_[i]))
-          return args_[i].map((_, j) => encodeArg({ param, value: args_[i][j] }));
-        return typeof args_[i] !== "undefined" && args_[i] !== null ? encodeArg({ param, value: args_[i] }) : null;
-      }) ?? [];
-    }
-  }
-  if (abiItem.anonymous)
-    return topics;
-  const definition = formatAbiItem2(abiItem);
-  const signature = toEventSelector(definition);
-  return [signature, ...topics];
-}
-function encodeArg({ param, value }) {
-  if (param.type === "string" || param.type === "bytes")
-    return keccak256(toBytes(value));
-  if (param.type === "tuple" || param.type.match(/^(.*)\[(\d+)?\]$/))
-    throw new FilterTypeNotSupportedError(param.type);
-  return encodeAbiParameters([param], [value]);
-}
-
-// node_modules/viem/_esm/actions/public/createContractEventFilter.js
-init_toHex();
-async function createContractEventFilter(client, parameters) {
-  const { address, abi, args, eventName, fromBlock, strict, toBlock } = parameters;
-  const getRequest = createFilterRequestScope(client, {
-    method: "eth_newFilter"
-  });
-  const topics = eventName ? encodeEventTopics({
-    abi,
-    args,
-    eventName
-  }) : undefined;
-  const id = await client.request({
-    method: "eth_newFilter",
-    params: [
-      {
-        address,
-        fromBlock: typeof fromBlock === "bigint" ? numberToHex(fromBlock) : fromBlock,
-        toBlock: typeof toBlock === "bigint" ? numberToHex(toBlock) : toBlock,
-        topics
-      }
-    ]
-  });
-  return {
-    abi,
-    args,
-    eventName,
-    id,
-    request: getRequest(id),
-    strict: Boolean(strict),
-    type: "event"
-  };
-}
-
-// node_modules/viem/_esm/actions/public/createEventFilter.js
-init_toHex();
-async function createEventFilter(client, { address, args, event, events: events_, fromBlock, strict, toBlock } = {}) {
-  const events = events_ ?? (event ? [event] : undefined);
-  const getRequest = createFilterRequestScope(client, {
-    method: "eth_newFilter"
-  });
-  let topics = [];
-  if (events) {
-    const encoded = events.flatMap((event2) => encodeEventTopics({
-      abi: [event2],
-      eventName: event2.name,
-      args
-    }));
-    topics = [encoded];
-    if (event)
-      topics = topics[0];
-  }
-  const id = await client.request({
-    method: "eth_newFilter",
-    params: [
-      {
-        address,
-        fromBlock: typeof fromBlock === "bigint" ? numberToHex(fromBlock) : fromBlock,
-        toBlock: typeof toBlock === "bigint" ? numberToHex(toBlock) : toBlock,
-        ...topics.length ? { topics } : {}
-      }
-    ]
-  });
-  return {
-    abi: events,
-    args,
-    eventName: event ? event.name : undefined,
-    fromBlock,
-    id,
-    request: getRequest(id),
-    strict: Boolean(strict),
-    toBlock,
-    type: "event"
-  };
-}
-
-// node_modules/viem/_esm/actions/public/createPendingTransactionFilter.js
-async function createPendingTransactionFilter(client) {
-  const getRequest = createFilterRequestScope(client, {
-    method: "eth_newPendingTransactionFilter"
-  });
-  const id = await client.request({
-    method: "eth_newPendingTransactionFilter"
-  });
-  return { id, request: getRequest(id), type: "transaction" };
-}
-
-// node_modules/viem/_esm/actions/public/estimateContractGas.js
-init_encodeFunctionData();
-
-// node_modules/viem/_esm/actions/public/estimateGas.js
-init_base();
-
-// node_modules/viem/_esm/accounts/utils/publicKeyToAddress.js
-init_getAddress();
-init_keccak256();
-function publicKeyToAddress(publicKey) {
-  const address = keccak256(`0x${publicKey.substring(4)}`).substring(26);
-  return checksumAddress(`0x${address}`);
-}
-
-// node_modules/viem/_esm/utils/signature/recoverPublicKey.js
-init_size();
-init_fromHex();
-init_toHex();
-async function recoverPublicKey({ hash: hash2, signature }) {
-  const hashHex = isHex(hash2) ? hash2 : toHex(hash2);
-  const { secp256k1: secp256k12 } = await Promise.resolve().then(() => (init_secp256k1(), exports_secp256k1));
-  const signature_ = (() => {
-    if (typeof signature === "object" && "r" in signature && "s" in signature) {
-      const { r, s, v, yParity } = signature;
-      const yParityOrV2 = Number(yParity ?? v);
-      const recoveryBit2 = toRecoveryBit(yParityOrV2);
-      return new secp256k12.Signature(hexToBigInt(r), hexToBigInt(s)).addRecoveryBit(recoveryBit2);
-    }
-    const signatureHex = isHex(signature) ? signature : toHex(signature);
-    if (size2(signatureHex) !== 65)
-      throw new Error("invalid signature length");
-    const yParityOrV = hexToNumber(`0x${signatureHex.slice(130)}`);
-    const recoveryBit = toRecoveryBit(yParityOrV);
-    return secp256k12.Signature.fromCompact(signatureHex.substring(2, 130)).addRecoveryBit(recoveryBit);
-  })();
-  const publicKey = signature_.recoverPublicKey(hashHex.substring(2)).toHex(false);
-  return `0x${publicKey}`;
-}
-function toRecoveryBit(yParityOrV) {
-  if (yParityOrV === 0 || yParityOrV === 1)
-    return yParityOrV;
-  if (yParityOrV === 27)
-    return 0;
-  if (yParityOrV === 28)
-    return 1;
-  throw new Error("Invalid yParityOrV value");
-}
-
-// node_modules/viem/_esm/utils/signature/recoverAddress.js
-async function recoverAddress({ hash: hash2, signature }) {
-  return publicKeyToAddress(await recoverPublicKey({ hash: hash2, signature }));
-}
-
-// node_modules/viem/_esm/utils/authorization/hashAuthorization.js
-init_toBytes();
-init_toHex();
-
-// node_modules/viem/_esm/utils/encoding/toRlp.js
-init_base();
-init_cursor2();
-init_toBytes();
-init_toHex();
-function toRlp(bytes, to = "hex") {
-  const encodable = getEncodable(bytes);
-  const cursor = createCursor(new Uint8Array(encodable.length));
-  encodable.encode(cursor);
-  if (to === "hex")
-    return bytesToHex(cursor.bytes);
-  return cursor.bytes;
-}
-function getEncodable(bytes) {
-  if (Array.isArray(bytes))
-    return getEncodableList(bytes.map((x) => getEncodable(x)));
-  return getEncodableBytes(bytes);
-}
-function getEncodableList(list) {
-  const bodyLength = list.reduce((acc, x) => acc + x.length, 0);
-  const sizeOfBodyLength = getSizeOfLength(bodyLength);
-  const length = (() => {
-    if (bodyLength <= 55)
-      return 1 + bodyLength;
-    return 1 + sizeOfBodyLength + bodyLength;
-  })();
-  return {
-    length,
-    encode(cursor) {
-      if (bodyLength <= 55) {
-        cursor.pushByte(192 + bodyLength);
-      } else {
-        cursor.pushByte(192 + 55 + sizeOfBodyLength);
-        if (sizeOfBodyLength === 1)
-          cursor.pushUint8(bodyLength);
-        else if (sizeOfBodyLength === 2)
-          cursor.pushUint16(bodyLength);
-        else if (sizeOfBodyLength === 3)
-          cursor.pushUint24(bodyLength);
-        else
-          cursor.pushUint32(bodyLength);
-      }
-      for (const { encode } of list) {
-        encode(cursor);
-      }
-    }
-  };
-}
-function getEncodableBytes(bytesOrHex) {
-  const bytes = typeof bytesOrHex === "string" ? hexToBytes(bytesOrHex) : bytesOrHex;
-  const sizeOfBytesLength = getSizeOfLength(bytes.length);
-  const length = (() => {
-    if (bytes.length === 1 && bytes[0] < 128)
-      return 1;
-    if (bytes.length <= 55)
-      return 1 + bytes.length;
-    return 1 + sizeOfBytesLength + bytes.length;
-  })();
-  return {
-    length,
-    encode(cursor) {
-      if (bytes.length === 1 && bytes[0] < 128) {
-        cursor.pushBytes(bytes);
-      } else if (bytes.length <= 55) {
-        cursor.pushByte(128 + bytes.length);
-        cursor.pushBytes(bytes);
-      } else {
-        cursor.pushByte(128 + 55 + sizeOfBytesLength);
-        if (sizeOfBytesLength === 1)
-          cursor.pushUint8(bytes.length);
-        else if (sizeOfBytesLength === 2)
-          cursor.pushUint16(bytes.length);
-        else if (sizeOfBytesLength === 3)
-          cursor.pushUint24(bytes.length);
-        else
-          cursor.pushUint32(bytes.length);
-        cursor.pushBytes(bytes);
-      }
-    }
-  };
-}
-function getSizeOfLength(length) {
-  if (length < 2 ** 8)
-    return 1;
-  if (length < 2 ** 16)
-    return 2;
-  if (length < 2 ** 24)
-    return 3;
-  if (length < 2 ** 32)
-    return 4;
-  throw new BaseError3("Length is too large.");
-}
-
-// node_modules/viem/_esm/utils/authorization/hashAuthorization.js
-init_keccak256();
-function hashAuthorization(parameters) {
-  const { chainId, nonce, to } = parameters;
-  const address = parameters.contractAddress ?? parameters.address;
-  const hash2 = keccak256(concatHex([
-    "0x05",
-    toRlp([
-      chainId ? numberToHex(chainId) : "0x",
-      address,
-      nonce ? numberToHex(nonce) : "0x"
-    ])
-  ]));
-  if (to === "bytes")
-    return hexToBytes(hash2);
-  return hash2;
-}
-
-// node_modules/viem/_esm/utils/authorization/recoverAuthorizationAddress.js
-async function recoverAuthorizationAddress(parameters) {
-  const { authorization, signature } = parameters;
-  return recoverAddress({
-    hash: hashAuthorization(authorization),
-    signature: signature ?? authorization
-  });
-}
-
-// node_modules/viem/_esm/actions/public/estimateGas.js
-init_toHex();
-
-// node_modules/viem/_esm/errors/estimateGas.js
-init_formatEther();
-init_formatGwei();
-init_base();
-init_transaction();
-
-class EstimateGasExecutionError extends BaseError3 {
-  constructor(cause, { account, docsPath: docsPath7, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to, value }) {
-    const prettyArgs = prettyPrint({
-      from: account?.address,
-      to,
-      value: typeof value !== "undefined" && `${formatEther2(value)} ${chain?.nativeCurrency?.symbol || "ETH"}`,
-      data,
-      gas,
-      gasPrice: typeof gasPrice !== "undefined" && `${formatGwei2(gasPrice)} gwei`,
-      maxFeePerGas: typeof maxFeePerGas !== "undefined" && `${formatGwei2(maxFeePerGas)} gwei`,
-      maxPriorityFeePerGas: typeof maxPriorityFeePerGas !== "undefined" && `${formatGwei2(maxPriorityFeePerGas)} gwei`,
-      nonce
-    });
-    super(cause.shortMessage, {
-      cause,
-      docsPath: docsPath7,
-      metaMessages: [
-        ...cause.metaMessages ? [...cause.metaMessages, " "] : [],
-        "Estimate Gas Arguments:",
-        prettyArgs
-      ].filter(Boolean),
-      name: "EstimateGasExecutionError"
-    });
-    Object.defineProperty(this, "cause", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: undefined
-    });
-    this.cause = cause;
-  }
-}
-
-// node_modules/viem/_esm/utils/errors/getEstimateGasError.js
-init_node();
-init_getNodeError();
-function getEstimateGasError(err, { docsPath: docsPath7, ...args }) {
-  const cause = (() => {
-    const cause2 = getNodeError(err, args);
-    if (cause2 instanceof UnknownNodeError)
-      return err;
-    return cause2;
-  })();
-  return new EstimateGasExecutionError(cause, {
-    docsPath: docsPath7,
-    ...args
-  });
-}
-
-// node_modules/viem/_esm/actions/public/estimateGas.js
-init_transactionRequest();
-init_stateOverride2();
-init_assertRequest();
-// node_modules/viem/_esm/errors/fee.js
-init_formatGwei();
-init_base();
-
-class BaseFeeScalarError extends BaseError3 {
-  constructor() {
-    super("`baseFeeMultiplier` must be greater than 1.", {
-      name: "BaseFeeScalarError"
-    });
-  }
-}
-
-class Eip1559FeesNotSupportedError extends BaseError3 {
-  constructor() {
-    super("Chain does not support EIP-1559 fees.", {
-      name: "Eip1559FeesNotSupportedError"
-    });
-  }
-}
-
-class MaxFeePerGasTooLowError extends BaseError3 {
-  constructor({ maxPriorityFeePerGas }) {
-    super(`\`maxFeePerGas\` cannot be less than the \`maxPriorityFeePerGas\` (${formatGwei2(maxPriorityFeePerGas)} gwei).`, { name: "MaxFeePerGasTooLowError" });
-  }
-}
-
-// node_modules/viem/_esm/actions/public/estimateMaxPriorityFeePerGas.js
-init_fromHex();
-
-// node_modules/viem/_esm/errors/block.js
-init_base();
-
-class BlockNotFoundError extends BaseError3 {
-  constructor({ blockHash, blockNumber }) {
-    let identifier = "Block";
-    if (blockHash)
-      identifier = `Block at hash "${blockHash}"`;
-    if (blockNumber)
-      identifier = `Block at number "${blockNumber}"`;
-    super(`${identifier} could not be found.`, { name: "BlockNotFoundError" });
-  }
-}
-
-// node_modules/viem/_esm/actions/public/getBlock.js
-init_toHex();
-
-// node_modules/viem/_esm/utils/formatters/transaction.js
-init_fromHex();
-var transactionType = {
-  "0x0": "legacy",
-  "0x1": "eip2930",
-  "0x2": "eip1559",
-  "0x3": "eip4844",
-  "0x4": "eip7702"
-};
-function formatTransaction(transaction, _) {
-  const transaction_ = {
-    ...transaction,
-    blockHash: transaction.blockHash ? transaction.blockHash : null,
-    blockNumber: transaction.blockNumber ? BigInt(transaction.blockNumber) : null,
-    ...transaction.blockTimestamp != null && {
-      blockTimestamp: BigInt(transaction.blockTimestamp)
-    },
-    chainId: transaction.chainId ? hexToNumber(transaction.chainId) : undefined,
-    gas: transaction.gas ? BigInt(transaction.gas) : undefined,
-    gasPrice: transaction.gasPrice ? BigInt(transaction.gasPrice) : undefined,
-    maxFeePerBlobGas: transaction.maxFeePerBlobGas ? BigInt(transaction.maxFeePerBlobGas) : undefined,
-    maxFeePerGas: transaction.maxFeePerGas ? BigInt(transaction.maxFeePerGas) : undefined,
-    maxPriorityFeePerGas: transaction.maxPriorityFeePerGas ? BigInt(transaction.maxPriorityFeePerGas) : undefined,
-    nonce: transaction.nonce ? hexToNumber(transaction.nonce) : undefined,
-    to: transaction.to ? transaction.to : null,
-    transactionIndex: transaction.transactionIndex ? Number(transaction.transactionIndex) : null,
-    type: transaction.type ? transactionType[transaction.type] : undefined,
-    typeHex: transaction.type ? transaction.type : undefined,
-    value: transaction.value ? BigInt(transaction.value) : undefined,
-    v: transaction.v ? BigInt(transaction.v) : undefined
-  };
-  if (transaction.authorizationList)
-    transaction_.authorizationList = formatAuthorizationList2(transaction.authorizationList);
-  transaction_.yParity = (() => {
-    if (transaction.yParity)
-      return Number(transaction.yParity);
-    if (typeof transaction_.v === "bigint") {
-      if (transaction_.v === 0n || transaction_.v === 27n)
-        return 0;
-      if (transaction_.v === 1n || transaction_.v === 28n)
-        return 1;
-      if (transaction_.v >= 35n)
-        return transaction_.v % 2n === 0n ? 1 : 0;
-    }
-    return;
-  })();
-  if (transaction_.type === "legacy") {
-    delete transaction_.accessList;
-    delete transaction_.maxFeePerBlobGas;
-    delete transaction_.maxFeePerGas;
-    delete transaction_.maxPriorityFeePerGas;
-    delete transaction_.yParity;
-  }
-  if (transaction_.type === "eip2930") {
-    delete transaction_.maxFeePerBlobGas;
-    delete transaction_.maxFeePerGas;
-    delete transaction_.maxPriorityFeePerGas;
-  }
-  if (transaction_.type === "eip1559")
-    delete transaction_.maxFeePerBlobGas;
-  return transaction_;
-}
-function formatAuthorizationList2(authorizationList) {
-  return authorizationList.map((authorization) => ({
-    address: authorization.address,
-    chainId: Number(authorization.chainId),
-    nonce: Number(authorization.nonce),
-    r: authorization.r,
-    s: authorization.s,
-    yParity: Number(authorization.yParity)
-  }));
-}
-
-// node_modules/viem/_esm/utils/formatters/block.js
-function formatBlock(block, _) {
-  const transactions = (block.transactions ?? []).map((transaction) => {
-    if (typeof transaction === "string")
-      return transaction;
-    return formatTransaction(transaction);
-  });
-  return {
-    ...block,
-    baseFeePerGas: block.baseFeePerGas ? BigInt(block.baseFeePerGas) : null,
-    blobGasUsed: block.blobGasUsed ? BigInt(block.blobGasUsed) : undefined,
-    difficulty: block.difficulty ? BigInt(block.difficulty) : undefined,
-    excessBlobGas: block.excessBlobGas ? BigInt(block.excessBlobGas) : undefined,
-    gasLimit: block.gasLimit ? BigInt(block.gasLimit) : undefined,
-    gasUsed: block.gasUsed ? BigInt(block.gasUsed) : undefined,
-    hash: block.hash ? block.hash : null,
-    logsBloom: block.logsBloom ? block.logsBloom : null,
-    nonce: block.nonce ? block.nonce : null,
-    number: block.number ? BigInt(block.number) : null,
-    size: block.size ? BigInt(block.size) : undefined,
-    timestamp: block.timestamp ? BigInt(block.timestamp) : undefined,
-    transactions,
-    totalDifficulty: block.totalDifficulty ? BigInt(block.totalDifficulty) : null
-  };
-}
-
-// node_modules/viem/_esm/actions/public/getBlock.js
-async function getBlock(client, { blockHash, blockNumber, blockTag = client.experimental_blockTag ?? "latest", includeTransactions: includeTransactions_ } = {}) {
-  const includeTransactions = includeTransactions_ ?? false;
-  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
-  let block = null;
-  if (blockHash) {
-    block = await client.request({
-      method: "eth_getBlockByHash",
-      params: [blockHash, includeTransactions]
-    }, { dedupe: true });
-  } else {
-    block = await client.request({
-      method: "eth_getBlockByNumber",
-      params: [blockNumberHex || blockTag, includeTransactions]
-    }, { dedupe: Boolean(blockNumberHex) });
-  }
-  if (!block)
-    throw new BlockNotFoundError({ blockHash, blockNumber });
-  const format2 = client.chain?.formatters?.block?.format || formatBlock;
-  return format2(block, "getBlock");
-}
-
-// node_modules/viem/_esm/actions/public/getGasPrice.js
-async function getGasPrice(client) {
-  const gasPrice = await client.request({
-    method: "eth_gasPrice"
-  });
-  return BigInt(gasPrice);
-}
-
-// node_modules/viem/_esm/actions/public/estimateMaxPriorityFeePerGas.js
-async function estimateMaxPriorityFeePerGas(client, args) {
-  return internal_estimateMaxPriorityFeePerGas(client, args);
-}
-async function internal_estimateMaxPriorityFeePerGas(client, args) {
-  const { block: block_, chain = client.chain, request } = args || {};
-  try {
-    const maxPriorityFeePerGas = chain?.fees?.maxPriorityFeePerGas ?? chain?.fees?.defaultPriorityFee;
-    if (typeof maxPriorityFeePerGas === "function") {
-      const block = block_ || await getAction(client, getBlock, "getBlock")({});
-      const maxPriorityFeePerGas_ = await maxPriorityFeePerGas({
-        block,
-        client,
-        request
-      });
-      if (maxPriorityFeePerGas_ === null)
-        throw new Error;
-      return maxPriorityFeePerGas_;
-    }
-    if (typeof maxPriorityFeePerGas !== "undefined")
-      return maxPriorityFeePerGas;
-    const maxPriorityFeePerGasHex = await client.request({
-      method: "eth_maxPriorityFeePerGas"
-    });
-    return hexToBigInt(maxPriorityFeePerGasHex);
-  } catch {
-    const [block, gasPrice] = await Promise.all([
-      block_ ? Promise.resolve(block_) : getAction(client, getBlock, "getBlock")({}),
-      getAction(client, getGasPrice, "getGasPrice")({})
-    ]);
-    if (typeof block.baseFeePerGas !== "bigint")
-      throw new Eip1559FeesNotSupportedError;
-    const maxPriorityFeePerGas = gasPrice - block.baseFeePerGas;
-    if (maxPriorityFeePerGas < 0n)
-      return 0n;
-    return maxPriorityFeePerGas;
-  }
-}
-
-// node_modules/viem/_esm/actions/public/estimateFeesPerGas.js
-async function estimateFeesPerGas(client, args) {
-  return internal_estimateFeesPerGas(client, args);
-}
-async function internal_estimateFeesPerGas(client, args) {
-  const { block: block_, chain = client.chain, request, type = "eip1559" } = args || {};
-  const baseFeeMultiplier = await (async () => {
-    if (typeof chain?.fees?.baseFeeMultiplier === "function")
-      return chain.fees.baseFeeMultiplier({
-        block: block_,
-        client,
-        request
-      });
-    return chain?.fees?.baseFeeMultiplier ?? 1.2;
-  })();
-  if (baseFeeMultiplier < 1)
-    throw new BaseFeeScalarError;
-  const decimals = baseFeeMultiplier.toString().split(".")[1]?.length ?? 0;
-  const denominator = 10 ** decimals;
-  const multiply = (base) => base * BigInt(Math.round(baseFeeMultiplier * denominator)) / BigInt(denominator);
-  const block = block_ ? block_ : await getAction(client, getBlock, "getBlock")({});
-  if (typeof chain?.fees?.estimateFeesPerGas === "function") {
-    const fees = await chain.fees.estimateFeesPerGas({
-      block: block_,
-      client,
-      multiply,
-      request,
-      type
-    });
-    if (fees !== null)
-      return fees;
-  }
-  if (type === "eip1559") {
-    if (typeof block.baseFeePerGas !== "bigint")
-      throw new Eip1559FeesNotSupportedError;
-    const maxPriorityFeePerGas = typeof request?.maxPriorityFeePerGas === "bigint" ? request.maxPriorityFeePerGas : await internal_estimateMaxPriorityFeePerGas(client, {
-      block,
-      chain,
-      request
-    });
-    const baseFeePerGas = multiply(block.baseFeePerGas);
-    const maxFeePerGas = request?.maxFeePerGas ?? baseFeePerGas + maxPriorityFeePerGas;
-    return {
-      maxFeePerGas,
-      maxPriorityFeePerGas
-    };
-  }
-  const gasPrice = request?.gasPrice ?? multiply(await getAction(client, getGasPrice, "getGasPrice")({}));
-  return {
-    gasPrice
-  };
-}
-
-// node_modules/viem/_esm/actions/public/getTransactionCount.js
-init_formatBlockParameter();
-init_fromHex();
-async function getTransactionCount(client, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical }) {
-  const block = formatBlockParameter({
-    blockHash,
-    blockNumber,
-    blockTag,
-    requireCanonical
-  });
-  const count = await client.request({
-    method: "eth_getTransactionCount",
-    params: [address, block]
-  }, {
-    dedupe: typeof blockNumber === "bigint" || blockHash !== undefined
-  });
-  return hexToNumber(count);
-}
-
-// node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js
-init_transaction();
-
-// node_modules/viem/_esm/utils/blob/blobsToCommitments.js
-init_toBytes();
-init_toHex();
-function blobsToCommitments(parameters) {
-  const { kzg } = parameters;
-  const to = parameters.to ?? (typeof parameters.blobs[0] === "string" ? "hex" : "bytes");
-  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x) => hexToBytes(x)) : parameters.blobs;
-  const commitments = [];
-  for (const blob of blobs)
-    commitments.push(Uint8Array.from(kzg.blobToKzgCommitment(blob)));
-  return to === "bytes" ? commitments : commitments.map((x) => bytesToHex(x));
-}
-
-// node_modules/viem/_esm/utils/blob/blobsToProofs.js
-init_toBytes();
-init_toHex();
-function blobsToProofs(parameters) {
-  const { kzg } = parameters;
-  const to = parameters.to ?? (typeof parameters.blobs[0] === "string" ? "hex" : "bytes");
-  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x) => hexToBytes(x)) : parameters.blobs;
-  const commitments = typeof parameters.commitments[0] === "string" ? parameters.commitments.map((x) => hexToBytes(x)) : parameters.commitments;
-  const proofs = [];
-  for (let i = 0;i < blobs.length; i++) {
-    const blob = blobs[i];
-    const commitment = commitments[i];
-    proofs.push(Uint8Array.from(kzg.computeBlobKzgProof(blob, commitment)));
-  }
-  return to === "bytes" ? proofs : proofs.map((x) => bytesToHex(x));
-}
-
-// node_modules/viem/_esm/utils/blob/commitmentToVersionedHash.js
-init_toHex();
-
-// node_modules/@noble/hashes/esm/sha256.js
-init_sha2();
-var sha2563 = sha2562;
-
-// node_modules/viem/_esm/utils/hash/sha256.js
-init_toBytes();
-init_toHex();
-function sha2564(value, to_) {
-  const to = to_ || "hex";
-  const bytes = sha2563(isHex(value, { strict: false }) ? toBytes(value) : value);
-  if (to === "bytes")
-    return bytes;
-  return toHex(bytes);
-}
-
-// node_modules/viem/_esm/utils/blob/commitmentToVersionedHash.js
-function commitmentToVersionedHash(parameters) {
-  const { commitment, version: version4 = 1 } = parameters;
-  const to = parameters.to ?? (typeof commitment === "string" ? "hex" : "bytes");
-  const versionedHash = sha2564(commitment, "bytes");
-  versionedHash.set([version4], 0);
-  return to === "bytes" ? versionedHash : bytesToHex(versionedHash);
-}
-
-// node_modules/viem/_esm/utils/blob/commitmentsToVersionedHashes.js
-function commitmentsToVersionedHashes(parameters) {
-  const { commitments, version: version4 } = parameters;
-  const to = parameters.to ?? (typeof commitments[0] === "string" ? "hex" : "bytes");
-  const hashes = [];
-  for (const commitment of commitments) {
-    hashes.push(commitmentToVersionedHash({
-      commitment,
-      to,
-      version: version4
-    }));
-  }
-  return hashes;
-}
-
-// node_modules/viem/_esm/constants/blob.js
-var blobsPerTransaction = 6;
-var bytesPerFieldElement = 32;
-var fieldElementsPerBlob = 4096;
-var bytesPerBlob = bytesPerFieldElement * fieldElementsPerBlob;
-var maxBytesPerTransaction = bytesPerBlob * blobsPerTransaction - 1 - 1 * fieldElementsPerBlob * blobsPerTransaction;
-
-// node_modules/viem/_esm/errors/blob.js
-init_base();
-
-class BlobSizeTooLargeError extends BaseError3 {
-  constructor({ maxSize, size: size5 }) {
-    super("Blob size is too large.", {
-      metaMessages: [`Max: ${maxSize} bytes`, `Given: ${size5} bytes`],
-      name: "BlobSizeTooLargeError"
-    });
-  }
-}
-
-class EmptyBlobError extends BaseError3 {
-  constructor() {
-    super("Blob data must not be empty.", { name: "EmptyBlobError" });
-  }
-}
-
-// node_modules/viem/_esm/utils/blob/toBlobs.js
-init_cursor2();
-init_size();
-init_toBytes();
-init_toHex();
-function toBlobs(parameters) {
-  const to = parameters.to ?? (typeof parameters.data === "string" ? "hex" : "bytes");
-  const data = typeof parameters.data === "string" ? hexToBytes(parameters.data) : parameters.data;
-  const size_ = size2(data);
-  if (!size_)
-    throw new EmptyBlobError;
-  if (size_ > maxBytesPerTransaction)
-    throw new BlobSizeTooLargeError({
-      maxSize: maxBytesPerTransaction,
-      size: size_
-    });
-  const blobs = [];
-  let active = true;
-  let position = 0;
-  while (active) {
-    const blob = createCursor(new Uint8Array(bytesPerBlob));
-    let size5 = 0;
-    while (size5 < fieldElementsPerBlob) {
-      const bytes = data.slice(position, position + (bytesPerFieldElement - 1));
-      blob.pushByte(0);
-      blob.pushBytes(bytes);
-      if (bytes.length < 31) {
-        blob.pushByte(128);
-        active = false;
-        break;
-      }
-      size5++;
-      position += 31;
-    }
-    blobs.push(blob);
-  }
-  return to === "bytes" ? blobs.map((x) => x.bytes) : blobs.map((x) => bytesToHex(x.bytes));
-}
-
-// node_modules/viem/_esm/utils/blob/toBlobSidecars.js
-function toBlobSidecars(parameters) {
-  const { data, kzg, to } = parameters;
-  const blobs = parameters.blobs ?? toBlobs({ data, to });
-  const commitments = parameters.commitments ?? blobsToCommitments({ blobs, kzg, to });
-  const proofs = parameters.proofs ?? blobsToProofs({ blobs, commitments, kzg, to });
-  const sidecars = [];
-  for (let i = 0;i < blobs.length; i++)
-    sidecars.push({
-      blob: blobs[i],
-      commitment: commitments[i],
-      proof: proofs[i]
-    });
-  return sidecars;
-}
-
-// node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js
-init_lru();
-init_assertRequest();
-
-// node_modules/viem/_esm/utils/transaction/getTransactionType.js
-init_transaction();
-function getTransactionType(transaction) {
-  if (transaction.type)
-    return transaction.type;
-  if (typeof transaction.authorizationList !== "undefined")
-    return "eip7702";
-  if (typeof transaction.blobs !== "undefined" || typeof transaction.blobVersionedHashes !== "undefined" || typeof transaction.maxFeePerBlobGas !== "undefined" || typeof transaction.sidecars !== "undefined")
-    return "eip4844";
-  if (typeof transaction.maxFeePerGas !== "undefined" || typeof transaction.maxPriorityFeePerGas !== "undefined") {
-    return "eip1559";
-  }
-  if (typeof transaction.gasPrice !== "undefined") {
-    if (typeof transaction.accessList !== "undefined")
-      return "eip2930";
-    return "legacy";
-  }
-  throw new InvalidSerializableTransactionError({ transaction });
-}
-// node_modules/viem/_esm/actions/public/fillTransaction.js
-init_transaction();
-
-// node_modules/viem/_esm/utils/errors/getTransactionError.js
-init_node();
-init_transaction();
-init_getNodeError();
-function getTransactionError(err, { docsPath: docsPath7, ...args }) {
-  const cause = (() => {
-    const cause2 = getNodeError(err, args);
-    if (cause2 instanceof UnknownNodeError)
-      return err;
-    return cause2;
-  })();
-  return new TransactionExecutionError(cause, {
-    docsPath: docsPath7,
-    ...args
-  });
-}
-// node_modules/viem/_esm/actions/public/fillTransaction.js
-init_transactionRequest();
-init_assertRequest();
-
-// node_modules/viem/_esm/actions/public/getChainId.js
-init_fromHex();
-async function getChainId(client) {
-  const chainIdHex = await client.request({
-    method: "eth_chainId"
-  }, { dedupe: true });
-  return hexToNumber(chainIdHex);
-}
-
-// node_modules/viem/_esm/actions/public/fillTransaction.js
-async function fillTransaction(client, parameters) {
-  const { account = client.account, accessList, authorizationList, chain = client.chain, blobVersionedHashes, blobs, data, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, nonce: nonce_, nonceManager, to, type, value, ...rest } = parameters;
-  const nonce = await (async () => {
-    if (!account)
-      return nonce_;
-    if (!nonceManager)
-      return nonce_;
-    if (typeof nonce_ !== "undefined")
-      return nonce_;
-    const account_ = parseAccount(account);
-    const chainId = chain ? chain.id : await getAction(client, getChainId, "getChainId")({});
-    return await nonceManager.consume({
-      address: account_.address,
-      chainId,
-      client
-    });
-  })();
-  assertRequest(parameters);
-  const chainFormat = chain?.formatters?.transactionRequest?.format;
-  const format2 = chainFormat || formatTransactionRequest;
-  const request = format2({
-    ...extract(rest, { format: chainFormat }),
-    account: account ? parseAccount(account) : undefined,
-    accessList,
-    authorizationList,
-    blobs,
-    blobVersionedHashes,
-    data,
-    gas,
-    gasPrice,
-    maxFeePerBlobGas,
-    maxFeePerGas,
-    maxPriorityFeePerGas,
-    nonce,
-    to,
-    type,
-    value
-  }, "fillTransaction");
-  try {
-    const response = await client.request({
-      method: "eth_fillTransaction",
-      params: [request]
-    });
-    const format3 = chain?.formatters?.transaction?.format || formatTransaction;
-    const transaction = format3(response.tx);
-    delete transaction.blockHash;
-    delete transaction.blockNumber;
-    delete transaction.r;
-    delete transaction.s;
-    delete transaction.transactionIndex;
-    delete transaction.v;
-    delete transaction.yParity;
-    transaction.data = transaction.input;
-    const hasFeePayerSignature = typeof transaction.feePayerSignature !== "undefined" && transaction.feePayerSignature !== null;
-    if (hasFeePayerSignature && typeof nonce !== "undefined" && transaction.nonce !== nonce)
-      throw new FeePayerNonceMismatchError({
-        filledNonce: transaction.nonce,
-        requestedNonce: nonce
-      });
-    if (!hasFeePayerSignature) {
-      if (transaction.gas)
-        transaction.gas = parameters.gas ?? transaction.gas;
-      if (transaction.gasPrice)
-        transaction.gasPrice = parameters.gasPrice ?? transaction.gasPrice;
-      if (transaction.maxFeePerBlobGas)
-        transaction.maxFeePerBlobGas = parameters.maxFeePerBlobGas ?? transaction.maxFeePerBlobGas;
-      if (transaction.maxFeePerGas)
-        transaction.maxFeePerGas = parameters.maxFeePerGas ?? transaction.maxFeePerGas;
-      if (transaction.maxPriorityFeePerGas)
-        transaction.maxPriorityFeePerGas = parameters.maxPriorityFeePerGas ?? transaction.maxPriorityFeePerGas;
-      if (typeof transaction.nonce !== "undefined")
-        transaction.nonce = parameters.nonce ?? transaction.nonce;
-      const feeMultiplier = await (async () => {
-        if (typeof chain?.fees?.baseFeeMultiplier === "function") {
-          const block = await getAction(client, getBlock, "getBlock")({});
-          return chain.fees.baseFeeMultiplier({
-            block,
-            client,
-            request: parameters
-          });
-        }
-        return chain?.fees?.baseFeeMultiplier ?? 1.2;
-      })();
-      if (feeMultiplier < 1)
-        throw new BaseFeeScalarError;
-      const decimals = feeMultiplier.toString().split(".")[1]?.length ?? 0;
-      const denominator = 10 ** decimals;
-      const multiplyFee = (base) => base * BigInt(Math.round(feeMultiplier * denominator)) / BigInt(denominator);
-      if (transaction.maxFeePerGas && !parameters.maxFeePerGas)
-        transaction.maxFeePerGas = multiplyFee(transaction.maxFeePerGas);
-      if (transaction.gasPrice && !parameters.gasPrice)
-        transaction.gasPrice = multiplyFee(transaction.gasPrice);
-    }
-    return {
-      raw: response.raw,
-      transaction: {
-        from: request.from,
-        ...transaction
-      },
-      ...response.capabilities ? { capabilities: response.capabilities } : {}
-    };
-  } catch (err) {
-    throw getTransactionError(err, {
-      ...parameters,
-      chain: client.chain
-    });
-  }
-}
-
-// node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js
-var defaultParameters = [
-  "blobVersionedHashes",
-  "chainId",
-  "fees",
-  "gas",
-  "nonce",
-  "type"
-];
-var eip1559NetworkCache = /* @__PURE__ */ new Map;
-var supportsFillTransaction = /* @__PURE__ */ new LruMap(128);
-async function prepareTransactionRequest(client, args) {
-  let request = args;
-  request.account ??= client.account;
-  request.parameters ??= defaultParameters;
-  const { account: account_, chain = client.chain, nonceManager, parameters } = request;
-  const prepareTransactionRequest2 = (() => {
-    if (typeof chain?.prepareTransactionRequest === "function")
-      return {
-        fn: chain.prepareTransactionRequest,
-        runAt: ["beforeFillTransaction"]
-      };
-    if (Array.isArray(chain?.prepareTransactionRequest))
-      return {
-        fn: chain.prepareTransactionRequest[0],
-        runAt: chain.prepareTransactionRequest[1].runAt
-      };
-    return;
-  })();
-  let chainId;
-  async function getChainId2() {
-    if (chainId)
-      return chainId;
-    if (typeof request.chainId !== "undefined")
-      return request.chainId;
-    if (chain)
-      return chain.id;
-    const chainId_ = await getAction(client, getChainId, "getChainId")({});
-    chainId = chainId_;
-    return chainId;
-  }
-  let account = account_ ? parseAccount(account_) : account_;
-  let nonce = request.nonce;
-  if (prepareTransactionRequest2?.fn && prepareTransactionRequest2.runAt?.includes("beforeFillTransaction")) {
-    request = await prepareTransactionRequest2.fn({ ...request, chain }, {
-      client,
-      phase: "beforeFillTransaction"
-    });
-    nonce ??= request.nonce;
-    const sender = request.account ?? request.from;
-    account = sender ? parseAccount(sender) : undefined;
-  }
-  if (parameters.includes("nonce") && typeof nonce === "undefined" && account && nonceManager) {
-    const chainId2 = await getChainId2();
-    nonce = await nonceManager.consume({
-      address: account.address,
-      chainId: chainId2,
-      client
-    });
-  }
-  const attemptFill = (() => {
-    if ((parameters.includes("blobVersionedHashes") || parameters.includes("sidecars")) && request.kzg && request.blobs)
-      return false;
-    if (parameters.length > 0 && "feePayer" in request && request.feePayer && !(("feePayerSignature" in request) && request.feePayerSignature))
-      return true;
-    if (supportsFillTransaction.get(client.uid) === false)
-      return false;
-    const shouldAttempt = ["fees", "gas"].some((parameter) => parameters.includes(parameter));
-    if (!shouldAttempt)
-      return false;
-    if (parameters.includes("chainId") && typeof request.chainId !== "number")
-      return true;
-    if (parameters.includes("nonce") && typeof nonce !== "number")
-      return true;
-    if (parameters.includes("fees") && typeof request.gasPrice !== "bigint" && (typeof request.maxFeePerGas !== "bigint" || typeof request.maxPriorityFeePerGas !== "bigint"))
-      return true;
-    if (parameters.includes("gas") && typeof request.gas !== "bigint")
-      return true;
-    return false;
-  })();
-  const fillResult = attemptFill ? await getAction(client, fillTransaction, "fillTransaction")({ ...request, nonce }).then((result) => {
-    const { chainId: chainId2, from: from4, gas: gas2, gasPrice, nonce: nonce2, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, type: type2, ...rest } = result.transaction;
-    const feeToken = "feeToken" in rest ? rest.feeToken : undefined;
-    const hasFilledFeePayerSignature = "feePayerSignature" in rest && rest.feePayerSignature !== null && typeof rest.feePayerSignature !== "undefined";
-    const shouldUseFilledFeeToken = typeof feeToken !== "undefined" && feeToken !== null && (!("feeToken" in request) || hasFilledFeePayerSignature);
-    supportsFillTransaction.set(client.uid, true);
-    return {
-      ...request,
-      ...from4 ? { from: from4 } : {},
-      ...type2 && !request.type ? { type: type2 } : {},
-      ...typeof chainId2 !== "undefined" ? { chainId: chainId2 } : {},
-      ...typeof gas2 !== "undefined" ? { gas: gas2 } : {},
-      ...typeof gasPrice !== "undefined" ? { gasPrice } : {},
-      ...typeof nonce2 !== "undefined" ? { nonce: nonce2 } : {},
-      ...typeof maxFeePerBlobGas !== "undefined" && request.type !== "legacy" && request.type !== "eip2930" ? { maxFeePerBlobGas } : {},
-      ...typeof maxFeePerGas !== "undefined" && request.type !== "legacy" && request.type !== "eip2930" ? { maxFeePerGas } : {},
-      ...typeof maxPriorityFeePerGas !== "undefined" && request.type !== "legacy" && request.type !== "eip2930" ? { maxPriorityFeePerGas } : {},
-      ..."nonceKey" in rest && typeof rest.nonceKey !== "undefined" ? { nonceKey: rest.nonceKey } : {},
-      ..."keyAuthorization" in rest && typeof rest.keyAuthorization !== "undefined" && rest.keyAuthorization !== null && !("keyAuthorization" in request) ? { keyAuthorization: rest.keyAuthorization } : {},
-      ..."feePayerSignature" in rest && typeof rest.feePayerSignature !== "undefined" && rest.feePayerSignature !== null ? { feePayerSignature: rest.feePayerSignature } : {},
-      ...shouldUseFilledFeeToken ? { feeToken } : {},
-      ...result.capabilities ? { _capabilities: result.capabilities } : {}
-    };
-  }).catch((e) => {
-    const error = e;
-    if (error.name !== "TransactionExecutionError")
-      return request;
-    const nonceMismatch = error.walk?.((error2) => error2 instanceof FeePayerNonceMismatchError);
-    if (nonceMismatch)
-      throw e;
-    const executionReverted = error.walk?.((e2) => {
-      const error2 = e2;
-      return error2.name === "ExecutionRevertedError";
-    });
-    if (executionReverted)
-      throw e;
-    const unsupported = error.walk?.((e2) => {
-      const error2 = e2;
-      return error2.name === "MethodNotFoundRpcError" || error2.name === "MethodNotSupportedRpcError" || error2.message?.includes("eth_fillTransaction is not available");
-    });
-    if (unsupported)
-      supportsFillTransaction.set(client.uid, false);
-    return request;
-  }) : request;
-  nonce ??= fillResult.nonce;
-  request = {
-    ...fillResult,
-    ...account ? { from: account?.address } : {},
-    ...typeof nonce !== "undefined" ? { nonce } : {}
-  };
-  const { blobs, gas, kzg, type } = request;
-  if (prepareTransactionRequest2?.fn && prepareTransactionRequest2.runAt?.includes("beforeFillParameters")) {
-    request = await prepareTransactionRequest2.fn({ ...request, chain }, {
-      client,
-      phase: "beforeFillParameters"
-    });
-  }
-  let block;
-  async function getBlock2() {
-    if (block)
-      return block;
-    block = await getAction(client, getBlock, "getBlock")({ blockTag: "latest" });
-    return block;
-  }
-  if (parameters.includes("nonce") && typeof nonce === "undefined" && account && !nonceManager)
-    request.nonce = await getAction(client, getTransactionCount, "getTransactionCount")({
-      address: account.address,
-      blockTag: "pending"
-    });
-  if ((parameters.includes("blobVersionedHashes") || parameters.includes("sidecars")) && blobs && kzg) {
-    const commitments = blobsToCommitments({ blobs, kzg });
-    if (parameters.includes("blobVersionedHashes")) {
-      const versionedHashes = commitmentsToVersionedHashes({
-        commitments,
-        to: "hex"
-      });
-      request.blobVersionedHashes = versionedHashes;
-    }
-    if (parameters.includes("sidecars")) {
-      const proofs = blobsToProofs({ blobs, commitments, kzg });
-      const sidecars = toBlobSidecars({
-        blobs,
-        commitments,
-        proofs,
-        to: "hex"
-      });
-      request.sidecars = sidecars;
-    }
-  }
-  if (parameters.includes("chainId"))
-    request.chainId = await getChainId2();
-  if ((parameters.includes("fees") || parameters.includes("type")) && typeof type === "undefined") {
-    try {
-      request.type = getTransactionType(request);
-    } catch {
-      let isEip1559Network = eip1559NetworkCache.get(client.uid);
-      if (typeof isEip1559Network === "undefined") {
-        const block2 = await getBlock2();
-        isEip1559Network = typeof block2?.baseFeePerGas === "bigint";
-        eip1559NetworkCache.set(client.uid, isEip1559Network);
-      }
-      request.type = isEip1559Network ? "eip1559" : "legacy";
-    }
-  }
-  if (parameters.includes("fees")) {
-    if (request.type !== "legacy" && request.type !== "eip2930") {
-      if (typeof request.maxFeePerGas === "undefined" || typeof request.maxPriorityFeePerGas === "undefined") {
-        const block2 = await getBlock2();
-        const { maxFeePerGas, maxPriorityFeePerGas } = await internal_estimateFeesPerGas(client, {
-          block: block2,
-          chain,
-          request
-        });
-        if (typeof request.maxPriorityFeePerGas === "undefined" && request.maxFeePerGas && request.maxFeePerGas < maxPriorityFeePerGas)
-          throw new MaxFeePerGasTooLowError({
-            maxPriorityFeePerGas
-          });
-        request.maxPriorityFeePerGas = maxPriorityFeePerGas;
-        request.maxFeePerGas = maxFeePerGas;
-      }
-    } else {
-      if (typeof request.maxFeePerGas !== "undefined" || typeof request.maxPriorityFeePerGas !== "undefined")
-        throw new Eip1559FeesNotSupportedError;
-      if (typeof request.gasPrice === "undefined") {
-        const block2 = await getBlock2();
-        const { gasPrice: gasPrice_ } = await internal_estimateFeesPerGas(client, {
-          block: block2,
-          chain,
-          request,
-          type: "legacy"
-        });
-        request.gasPrice = gasPrice_;
-      }
-    }
-  }
-  if (parameters.includes("gas") && typeof gas === "undefined")
-    request.gas = await getAction(client, estimateGas, "estimateGas")({
-      ...request,
-      account,
-      prepare: account?.type === "local" ? [] : ["blobVersionedHashes"]
-    });
-  if (prepareTransactionRequest2?.fn && prepareTransactionRequest2.runAt?.includes("afterFillParameters"))
-    request = await prepareTransactionRequest2.fn({ ...request, chain }, {
-      client,
-      phase: "afterFillParameters"
-    });
-  assertRequest(request);
-  delete request.parameters;
-  return request;
-}
-
-// node_modules/viem/_esm/actions/public/estimateGas.js
-async function estimateGas(client, args) {
-  const { account: account_ = client.account, prepare = true } = args;
-  const account = account_ ? parseAccount(account_) : undefined;
-  const parameters = (() => {
-    if (Array.isArray(prepare))
-      return prepare;
-    if (account?.type !== "local")
-      return ["blobVersionedHashes"];
-    return;
-  })();
-  try {
-    const to = await (async () => {
-      if (args.to)
-        return args.to;
-      if (args.authorizationList && args.authorizationList.length > 0)
-        return await recoverAuthorizationAddress({
-          authorization: args.authorizationList[0]
-        }).catch(() => {
-          throw new BaseError3("`to` is required. Could not infer from `authorizationList`");
-        });
-      return;
-    })();
-    const { accessList, authorizationList, blobs, blobVersionedHashes, blockNumber, blockTag, data, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, nonce, value, stateOverride, ...rest } = prepare ? await prepareTransactionRequest(client, {
-      ...args,
-      parameters,
-      to
-    }) : args;
-    if (gas && args.gas !== gas)
-      return gas;
-    const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
-    const block = blockNumberHex || blockTag;
-    const rpcStateOverride = serializeStateOverride(stateOverride);
-    assertRequest(args);
-    const chainFormat = client.chain?.formatters?.transactionRequest?.format;
-    const format2 = chainFormat || formatTransactionRequest;
-    const request = format2({
-      ...extract(rest, { format: chainFormat }),
-      account,
-      accessList,
-      authorizationList,
-      blobs,
-      blobVersionedHashes,
-      data,
-      gasPrice,
-      maxFeePerBlobGas,
-      maxFeePerGas,
-      maxPriorityFeePerGas,
-      nonce,
-      to,
-      value
-    }, "estimateGas");
-    return BigInt(await client.request({
-      method: "eth_estimateGas",
-      params: rpcStateOverride ? [
-        request,
-        block ?? client.experimental_blockTag ?? "latest",
-        rpcStateOverride
-      ] : block ? [request, block] : [request]
-    }));
-  } catch (err) {
-    throw getEstimateGasError(err, {
-      ...args,
-      account,
-      chain: client.chain
-    });
-  }
-}
-
-// node_modules/viem/_esm/actions/public/estimateContractGas.js
-async function estimateContractGas(client, parameters) {
-  const { abi, address, args, functionName, dataSuffix = typeof client.dataSuffix === "string" ? client.dataSuffix : client.dataSuffix?.value, ...request } = parameters;
-  const data = encodeFunctionData({
-    abi,
-    args,
-    functionName
-  });
-  try {
-    const gas = await getAction(client, estimateGas, "estimateGas")({
-      data: `${data}${dataSuffix ? dataSuffix.replace("0x", "") : ""}`,
-      to: address,
-      ...request
-    });
-    return gas;
-  } catch (error) {
-    const account = request.account ? parseAccount(request.account) : undefined;
-    throw getContractError(error, {
-      abi,
-      address,
-      args,
-      docsPath: "/docs/contract/estimateContractGas",
-      functionName,
-      sender: account?.address
-    });
-  }
-}
-
-// node_modules/viem/_esm/actions/public/getBalance.js
-init_abis();
-init_decodeFunctionResult();
-init_encodeFunctionData();
-init_formatBlockParameter();
-init_call();
-async function getBalance(client, { address, blockHash, blockNumber, blockTag = client.experimental_blockTag ?? "latest", requireCanonical }) {
-  const block = formatBlockParameter({
-    blockHash,
-    blockNumber,
-    blockTag,
-    requireCanonical
-  });
-  if (client.batch?.multicall && client.chain?.contracts?.multicall3) {
-    const multicall3Address = client.chain.contracts.multicall3.address;
-    const calldata = encodeFunctionData({
-      abi: multicall3Abi,
-      functionName: "getEthBalance",
-      args: [address]
-    });
-    const { data } = await getAction(client, call, "call")({
-      to: multicall3Address,
-      data: calldata,
-      blockHash,
-      blockNumber,
-      blockTag,
-      requireCanonical
-    });
-    return decodeFunctionResult({
-      abi: multicall3Abi,
-      functionName: "getEthBalance",
-      args: [address],
-      data: data || "0x"
-    });
-  }
-  const balance = await client.request({
-    method: "eth_getBalance",
-    params: [address, block]
-  });
-  return BigInt(balance);
-}
-
-// node_modules/viem/_esm/actions/public/getBlobBaseFee.js
-async function getBlobBaseFee(client) {
-  const baseFee = await client.request({
-    method: "eth_blobBaseFee"
-  });
-  return BigInt(baseFee);
-}
-
-// node_modules/viem/_esm/utils/promise/withCache.js
-var promiseCache = /* @__PURE__ */ new Map;
-var responseCache2 = /* @__PURE__ */ new Map;
-function getCache(cacheKey2) {
-  const buildCache = (cacheKey3, cache) => ({
-    clear: () => cache.delete(cacheKey3),
-    get: () => cache.get(cacheKey3),
-    set: (data) => cache.set(cacheKey3, data)
-  });
-  const promise = buildCache(cacheKey2, promiseCache);
-  const response = buildCache(cacheKey2, responseCache2);
-  return {
-    clear: () => {
-      promise.clear();
-      response.clear();
-    },
-    promise,
-    response
-  };
-}
-async function withCache(fn, { cacheKey: cacheKey2, cacheTime = Number.POSITIVE_INFINITY }) {
-  const cache = getCache(cacheKey2);
-  const response = cache.response.get();
-  if (response && cacheTime > 0) {
-    const age = Date.now() - response.created.getTime();
-    if (age < cacheTime)
-      return response.data;
-  }
-  let promise = cache.promise.get();
-  if (!promise) {
-    promise = fn();
-    cache.promise.set(promise);
-  }
-  try {
-    const data = await promise;
-    cache.response.set({ created: new Date, data });
-    return data;
-  } finally {
-    cache.promise.clear();
-  }
-}
-
-// node_modules/viem/_esm/actions/public/getBlockNumber.js
-var cacheKey2 = (id) => `blockNumber.${id}`;
-async function getBlockNumber(client, { cacheTime = client.cacheTime } = {}) {
-  const blockNumberHex = await withCache(() => client.request({
-    method: "eth_blockNumber"
-  }), { cacheKey: cacheKey2(client.uid), cacheTime });
-  return BigInt(blockNumberHex);
-}
-
-// node_modules/viem/_esm/actions/public/getBlockReceipts.js
-init_toHex();
-
-// node_modules/viem/_esm/utils/formatters/transactionReceipt.js
-init_fromHex();
-
-// node_modules/viem/_esm/utils/formatters/log.js
-function formatLog(log, { args, eventName } = {}) {
-  return {
-    ...log,
-    blockHash: log.blockHash ? log.blockHash : null,
-    blockNumber: log.blockNumber ? BigInt(log.blockNumber) : null,
-    blockTimestamp: log.blockTimestamp ? BigInt(log.blockTimestamp) : log.blockTimestamp === null ? null : undefined,
-    logIndex: log.logIndex ? Number(log.logIndex) : null,
-    transactionHash: log.transactionHash ? log.transactionHash : null,
-    transactionIndex: log.transactionIndex ? Number(log.transactionIndex) : null,
-    ...eventName ? { args, eventName } : {}
-  };
-}
-
-// node_modules/viem/_esm/utils/formatters/transactionReceipt.js
-var receiptStatuses = {
-  "0x0": "reverted",
-  "0x1": "success"
-};
-function formatTransactionReceipt(transactionReceipt, _) {
-  const receipt = {
-    ...transactionReceipt,
-    blockNumber: transactionReceipt.blockNumber ? BigInt(transactionReceipt.blockNumber) : null,
-    contractAddress: transactionReceipt.contractAddress ? transactionReceipt.contractAddress : null,
-    cumulativeGasUsed: transactionReceipt.cumulativeGasUsed ? BigInt(transactionReceipt.cumulativeGasUsed) : null,
-    effectiveGasPrice: transactionReceipt.effectiveGasPrice ? BigInt(transactionReceipt.effectiveGasPrice) : null,
-    gasUsed: transactionReceipt.gasUsed ? BigInt(transactionReceipt.gasUsed) : null,
-    logs: transactionReceipt.logs ? transactionReceipt.logs.map((log) => formatLog(log)) : null,
-    to: transactionReceipt.to ? transactionReceipt.to : null,
-    transactionIndex: transactionReceipt.transactionIndex ? hexToNumber(transactionReceipt.transactionIndex) : null,
-    status: transactionReceipt.status ? receiptStatuses[transactionReceipt.status] : null,
-    type: transactionReceipt.type ? transactionType[transactionReceipt.type] || transactionReceipt.type : null
-  };
-  if (transactionReceipt.blobGasPrice)
-    receipt.blobGasPrice = BigInt(transactionReceipt.blobGasPrice);
-  if (transactionReceipt.blobGasUsed)
-    receipt.blobGasUsed = BigInt(transactionReceipt.blobGasUsed);
-  return receipt;
-}
-
-// node_modules/viem/_esm/actions/public/getBlockReceipts.js
-async function getBlockReceipts(client, { blockHash, blockNumber, blockTag = client.experimental_blockTag ?? "latest" } = {}) {
-  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
-  const receipts = await client.request({
-    method: "eth_getBlockReceipts",
-    params: [blockHash || blockNumberHex || blockTag]
-  }, { dedupe: Boolean(blockHash || blockNumberHex) });
-  if (!receipts)
-    throw new BlockNotFoundError({ blockHash, blockNumber });
-  const format2 = client.chain?.formatters?.transactionReceipt?.format || formatTransactionReceipt;
-  return receipts.map((receipt) => format2(receipt, "getBlockReceipts"));
-}
-
-// node_modules/viem/_esm/actions/public/getBlockTransactionCount.js
-init_fromHex();
-init_toHex();
-async function getBlockTransactionCount(client, { blockHash, blockNumber, blockTag = "latest" } = {}) {
-  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
-  let count;
-  if (blockHash) {
-    count = await client.request({
-      method: "eth_getBlockTransactionCountByHash",
-      params: [blockHash]
-    }, { dedupe: true });
-  } else {
-    count = await client.request({
-      method: "eth_getBlockTransactionCountByNumber",
-      params: [blockNumberHex || blockTag]
-    }, { dedupe: Boolean(blockNumberHex) });
-  }
-  return hexToNumber(count);
-}
-
-// node_modules/viem/_esm/actions/public/getCode.js
-init_formatBlockParameter();
-async function getCode(client, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical }) {
-  const block = formatBlockParameter({
-    blockHash,
-    blockNumber,
-    blockTag,
-    requireCanonical
-  });
-  const hex = await client.request({
-    method: "eth_getCode",
-    params: [address, block]
-  }, {
-    dedupe: typeof blockNumber === "bigint" || blockHash !== undefined
-  });
-  if (hex === "0x")
-    return;
-  return hex;
-}
-
-// node_modules/viem/_esm/actions/public/getContractEvents.js
-init_getAbiItem();
-
-// node_modules/viem/_esm/utils/abi/parseEventLogs.js
-init_isAddressEqual();
-init_toBytes();
-init_keccak256();
-init_toEventSelector();
-
-// node_modules/viem/_esm/utils/abi/decodeEventLog.js
-init_abi();
-init_cursor();
-init_size();
-init_toEventSelector();
-init_decodeAbiParameters();
-init_formatAbiItem2();
-var docsPath7 = "/docs/contract/decodeEventLog";
-function decodeEventLog(parameters) {
-  const { abi, data, strict: strict_, topics } = parameters;
-  const strict = strict_ ?? true;
-  const [signature, ...argTopics] = topics;
-  if (!signature)
-    throw new AbiEventSignatureEmptyTopicsError({ docsPath: docsPath7 });
-  const abiItem = abi.find((x) => x.type === "event" && signature === toEventSelector(formatAbiItem2(x)));
-  if (!(abiItem && ("name" in abiItem)) || abiItem.type !== "event")
-    throw new AbiEventSignatureNotFoundError(signature, { docsPath: docsPath7 });
-  const { name, inputs } = abiItem;
-  const isUnnamed = inputs?.some((x) => !(("name" in x) && x.name));
-  const args = isUnnamed ? [] : {};
-  const indexedInputs = inputs.map((x, i) => [x, i]).filter(([x]) => ("indexed" in x) && x.indexed);
-  const missingIndexedInputs = [];
-  for (let i = 0;i < indexedInputs.length; i++) {
-    const [param, argIndex] = indexedInputs[i];
-    const topic = argTopics[i];
-    if (!topic) {
-      if (strict)
-        throw new DecodeLogTopicsMismatch({
-          abiItem,
-          param
-        });
-      missingIndexedInputs.push([param, argIndex]);
-      continue;
-    }
-    args[isUnnamed ? argIndex : param.name || argIndex] = decodeTopic({
-      param,
-      value: topic
-    });
-  }
-  const nonIndexedInputs = inputs.filter((x) => !(("indexed" in x) && x.indexed));
-  const inputsToDecode = strict ? nonIndexedInputs : [...missingIndexedInputs.map(([param]) => param), ...nonIndexedInputs];
-  if (inputsToDecode.length > 0) {
-    if (data && data !== "0x") {
-      try {
-        const decodedData = decodeAbiParameters(inputsToDecode, data);
-        if (decodedData) {
-          let dataIndex = 0;
-          if (!strict) {
-            for (const [param, argIndex] of missingIndexedInputs) {
-              args[isUnnamed ? argIndex : param.name || argIndex] = decodedData[dataIndex++];
-            }
-          }
-          if (isUnnamed) {
-            for (let i = 0;i < inputs.length; i++)
-              if (args[i] === undefined && dataIndex < decodedData.length)
-                args[i] = decodedData[dataIndex++];
-          } else
-            for (let i = 0;i < nonIndexedInputs.length; i++)
-              args[nonIndexedInputs[i].name] = decodedData[dataIndex++];
-        }
-      } catch (err) {
-        if (strict) {
-          if (err instanceof AbiDecodingDataSizeTooSmallError || err instanceof PositionOutOfBoundsError)
-            throw new DecodeLogDataMismatch({
-              abiItem,
-              data,
-              params: inputsToDecode,
-              size: size2(data)
-            });
-          throw err;
-        }
-      }
-    } else if (strict) {
-      throw new DecodeLogDataMismatch({
-        abiItem,
-        data: "0x",
-        params: inputsToDecode,
-        size: 0
-      });
-    }
-  }
-  return {
-    eventName: name,
-    args: Object.values(args).length > 0 ? args : undefined
-  };
-}
-function decodeTopic({ param, value }) {
-  if (param.type === "string" || param.type === "bytes" || param.type === "tuple" || param.type.match(/^(.*)\[(\d+)?\]$/))
-    return value;
-  const decodedArg = decodeAbiParameters([param], value) || [];
-  return decodedArg[0];
-}
-
-// node_modules/viem/_esm/utils/abi/parseEventLogs.js
-function parseEventLogs(parameters) {
-  const { abi, args, logs, strict = true } = parameters;
-  const eventName = (() => {
-    if (!parameters.eventName)
-      return;
-    if (Array.isArray(parameters.eventName))
-      return parameters.eventName;
-    return [parameters.eventName];
-  })();
-  const abiTopics = abi.filter((abiItem) => abiItem.type === "event").map((abiItem) => ({
-    abi: abiItem,
-    selector: toEventSelector(abiItem)
-  }));
-  return logs.map((log) => {
-    const formattedLog = typeof log.blockNumber === "string" ? formatLog(log) : log;
-    const abiItems = abiTopics.filter((abiTopic) => formattedLog.topics[0] === abiTopic.selector);
-    if (abiItems.length === 0)
-      return null;
-    let event;
-    let abiItem;
-    for (const item of abiItems) {
-      try {
-        event = decodeEventLog({
-          ...formattedLog,
-          abi: [item.abi],
-          strict: true
-        });
-        abiItem = item;
-        break;
-      } catch {}
-    }
-    if (!event && !strict) {
-      abiItem = abiItems[0];
-      try {
-        event = decodeEventLog({
-          data: formattedLog.data,
-          topics: formattedLog.topics,
-          abi: [abiItem.abi],
-          strict: false
-        });
-      } catch {
-        const isUnnamed = abiItem.abi.inputs?.some((x) => !(("name" in x) && x.name));
-        return {
-          ...formattedLog,
-          args: isUnnamed ? [] : {},
-          eventName: abiItem.abi.name
-        };
-      }
-    }
-    if (!event || !abiItem)
-      return null;
-    if (eventName && !eventName.includes(event.eventName))
-      return null;
-    if (!includesArgs({
-      args: event.args,
-      inputs: abiItem.abi.inputs,
-      matchArgs: args
-    }))
-      return null;
-    return { ...event, ...formattedLog };
-  }).filter(Boolean);
-}
-function includesArgs(parameters) {
-  const { args, inputs, matchArgs } = parameters;
-  if (!matchArgs)
-    return true;
-  if (!args)
-    return false;
-  function isEqual(input, value, arg) {
-    try {
-      if (input.type === "address")
-        return isAddressEqual(value, arg);
-      if (input.type === "string" || input.type === "bytes")
-        return keccak256(toBytes(value)) === arg;
-      return value === arg;
-    } catch {
-      return false;
-    }
-  }
-  if (Array.isArray(args) && Array.isArray(matchArgs)) {
-    return matchArgs.every((value, index2) => {
-      if (value === null || value === undefined)
-        return true;
-      const input = inputs[index2];
-      if (!input)
-        return false;
-      const value_ = Array.isArray(value) ? value : [value];
-      return value_.some((value2) => isEqual(input, value2, args[index2]));
-    });
-  }
-  if (typeof args === "object" && !Array.isArray(args) && typeof matchArgs === "object" && !Array.isArray(matchArgs))
-    return Object.entries(matchArgs).every(([key, value]) => {
-      if (value === null || value === undefined)
-        return true;
-      const input = inputs.find((input2) => input2.name === key);
-      if (!input)
-        return false;
-      const value_ = Array.isArray(value) ? value : [value];
-      return value_.some((value2) => isEqual(input, value2, args[key]));
-    });
-  return false;
-}
-
-// node_modules/viem/_esm/actions/public/getLogs.js
-init_toHex();
-async function getLogs(client, { address, blockHash, fromBlock, toBlock, event, events: events_, args, strict: strict_ } = {}) {
-  const strict = strict_ ?? false;
-  const events = events_ ?? (event ? [event] : undefined);
-  let topics = [];
-  if (events) {
-    const encoded = events.flatMap((event2) => encodeEventTopics({
-      abi: [event2],
-      eventName: event2.name,
-      args: events_ ? undefined : args
-    }));
-    topics = [encoded];
-    if (event)
-      topics = topics[0];
-  }
-  let logs;
-  if (blockHash) {
-    logs = await client.request({
-      method: "eth_getLogs",
-      params: [{ address, topics, blockHash }]
-    });
-  } else {
-    logs = await client.request({
-      method: "eth_getLogs",
-      params: [
-        {
-          address,
-          topics,
-          fromBlock: typeof fromBlock === "bigint" ? numberToHex(fromBlock) : fromBlock,
-          toBlock: typeof toBlock === "bigint" ? numberToHex(toBlock) : toBlock
-        }
-      ]
-    });
-  }
-  const formattedLogs = logs.map((log) => formatLog(log));
-  if (!events)
-    return formattedLogs;
-  return parseEventLogs({
-    abi: events,
-    args,
-    logs: formattedLogs,
-    strict
-  });
-}
-
-// node_modules/viem/_esm/actions/public/getContractEvents.js
-async function getContractEvents(client, parameters) {
-  const { abi, address, args, blockHash, eventName, fromBlock, toBlock, strict } = parameters;
-  const event = eventName ? getAbiItem({ abi, name: eventName }) : undefined;
-  const events = !event ? abi.filter((x) => x.type === "event") : undefined;
-  return getAction(client, getLogs, "getLogs")({
-    address,
-    args,
-    blockHash,
-    event,
-    events,
-    fromBlock,
-    toBlock,
-    strict
-  });
-}
-
-// node_modules/viem/_esm/actions/public/getDelegation.js
-init_getAddress();
-init_size();
-init_slice();
-async function getDelegation(client, { address, blockNumber, blockTag = "latest" }) {
-  const code = await getCode(client, {
-    address,
-    ...blockNumber !== undefined ? { blockNumber } : { blockTag }
-  });
-  if (!code)
-    return;
-  if (size2(code) !== 23)
-    return;
-  if (!code.startsWith("0xef0100"))
-    return;
-  return getAddress(slice(code, 3, 23));
-}
-
-// node_modules/viem/_esm/errors/eip712.js
-init_base();
-
-class Eip712DomainNotFoundError extends BaseError3 {
-  constructor({ address }) {
-    super(`No EIP-712 domain found on contract "${address}".`, {
-      metaMessages: [
-        "Ensure that:",
-        `- The contract is deployed at the address "${address}".`,
-        "- `eip712Domain()` function exists on the contract.",
-        "- `eip712Domain()` function matches signature to ERC-5267 specification."
-      ],
-      name: "Eip712DomainNotFoundError"
-    });
-  }
-}
-
-// node_modules/viem/_esm/actions/public/getEip712Domain.js
-async function getEip712Domain(client, parameters) {
-  const { address, factory, factoryData } = parameters;
-  try {
-    const [fields, name, version4, chainId, verifyingContract, salt, extensions] = await getAction(client, readContract, "readContract")({
-      abi,
-      address,
-      functionName: "eip712Domain",
-      factory,
-      factoryData
-    });
-    return {
-      domain: {
-        name,
-        version: version4,
-        chainId: Number(chainId),
-        verifyingContract,
-        salt
-      },
-      extensions,
-      fields
-    };
-  } catch (e) {
-    const error = e;
-    if (error.name === "ContractFunctionExecutionError" && error.cause.name === "ContractFunctionZeroDataError") {
-      throw new Eip712DomainNotFoundError({ address });
-    }
-    throw error;
-  }
-}
-var abi = [
-  {
-    inputs: [],
-    name: "eip712Domain",
-    outputs: [
-      { name: "fields", type: "bytes1" },
-      { name: "name", type: "string" },
-      { name: "version", type: "string" },
-      { name: "chainId", type: "uint256" },
-      { name: "verifyingContract", type: "address" },
-      { name: "salt", type: "bytes32" },
-      { name: "extensions", type: "uint256[]" }
-    ],
-    stateMutability: "view",
-    type: "function"
-  }
-];
-
-// node_modules/viem/_esm/actions/public/getFeeHistory.js
-init_toHex();
-
-// node_modules/viem/_esm/utils/formatters/feeHistory.js
-function formatFeeHistory(feeHistory) {
-  return {
-    baseFeePerGas: feeHistory.baseFeePerGas.map((value) => BigInt(value)),
-    gasUsedRatio: feeHistory.gasUsedRatio,
-    oldestBlock: BigInt(feeHistory.oldestBlock),
-    reward: feeHistory.reward?.map((reward) => reward.map((value) => BigInt(value)))
-  };
-}
-
-// node_modules/viem/_esm/actions/public/getFeeHistory.js
-async function getFeeHistory(client, { blockCount, blockNumber, blockTag = "latest", rewardPercentiles }) {
-  const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
-  const feeHistory = await client.request({
-    method: "eth_feeHistory",
-    params: [
-      numberToHex(blockCount),
-      blockNumberHex || blockTag,
-      rewardPercentiles
-    ]
-  }, { dedupe: Boolean(blockNumberHex) });
-  return formatFeeHistory(feeHistory);
-}
-
-// node_modules/viem/_esm/actions/public/getFilterChanges.js
-async function getFilterChanges(_client, { filter }) {
-  const strict = "strict" in filter && filter.strict;
-  const logs = await filter.request({
-    method: "eth_getFilterChanges",
-    params: [filter.id]
-  });
-  if (typeof logs[0] === "string")
-    return logs;
-  const formattedLogs = logs.map((log) => formatLog(log));
-  if (!("abi" in filter) || !filter.abi)
-    return formattedLogs;
-  return parseEventLogs({
-    abi: filter.abi,
-    logs: formattedLogs,
-    strict
-  });
-}
-
-// node_modules/viem/_esm/actions/public/getFilterLogs.js
-async function getFilterLogs(_client, { filter }) {
-  const strict = filter.strict ?? false;
-  const logs = await filter.request({
-    method: "eth_getFilterLogs",
-    params: [filter.id]
-  });
-  const formattedLogs = logs.map((log) => formatLog(log));
-  if (!filter.abi)
-    return formattedLogs;
-  return parseEventLogs({
-    abi: filter.abi,
-    logs: formattedLogs,
-    strict
-  });
-}
-
-// node_modules/viem/_esm/actions/public/getProof.js
-init_formatBlockParameter();
-
-// node_modules/viem/_esm/utils/index.js
-init_encodeFunctionData();
-init_fromHex();
-
-// node_modules/viem/_esm/utils/formatters/proof.js
-function formatStorageProof(storageProof) {
-  return storageProof.map((proof) => ({
-    ...proof,
-    value: BigInt(proof.value)
-  }));
-}
-function formatProof(proof) {
-  return {
-    ...proof,
-    balance: proof.balance ? BigInt(proof.balance) : undefined,
-    nonce: proof.nonce ? hexToNumber(proof.nonce) : undefined,
-    storageProof: proof.storageProof ? formatStorageProof(proof.storageProof) : undefined
-  };
-}
-
-// node_modules/viem/_esm/actions/public/getProof.js
-async function getProof(client, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical, storageKeys }) {
-  const block = formatBlockParameter({
-    blockHash,
-    blockNumber,
-    blockTag,
-    requireCanonical
-  });
-  const proof = await client.request({
-    method: "eth_getProof",
-    params: [address, storageKeys, block]
-  });
-  return formatProof(proof);
-}
-
-// node_modules/viem/_esm/actions/public/getRawTransaction.js
-init_transaction();
-async function getRawTransaction(client, { hash: hash2 }) {
-  const rawTransaction = await client.request({
-    method: "eth_getRawTransactionByHash",
-    params: [hash2]
-  }, { dedupe: true });
-  if (!rawTransaction)
-    throw new TransactionNotFoundError({ hash: hash2 });
-  return rawTransaction;
-}
-
-// node_modules/viem/_esm/actions/public/getStorageAt.js
-init_formatBlockParameter();
-async function getStorageAt(client, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical, slot }) {
-  const block = formatBlockParameter({
-    blockHash,
-    blockNumber,
-    blockTag,
-    requireCanonical
-  });
-  const data = await client.request({
-    method: "eth_getStorageAt",
-    params: [address, slot, block]
-  });
-  return data;
-}
-
-// node_modules/viem/_esm/actions/public/getStorageValues.js
-init_formatBlockParameter();
-async function getStorageValues(client, { blockHash, blockNumber, blockTag = "latest", requireCanonical, requests }) {
-  const block = formatBlockParameter({
-    blockHash,
-    blockNumber,
-    blockTag,
-    requireCanonical
-  });
-  return client.request({
-    method: "eth_getStorageValues",
-    params: [requests, block]
-  });
-}
-
-// node_modules/viem/_esm/actions/public/getTransaction.js
-init_transaction();
-init_toHex();
-async function getTransaction(client, { blockHash, blockNumber, blockTag: blockTag_, hash: hash2, index: index2, sender, nonce }) {
-  const blockTag = blockTag_ || "latest";
-  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
-  let transaction = null;
-  if (hash2) {
-    transaction = await client.request({
-      method: "eth_getTransactionByHash",
-      params: [hash2]
-    }, { dedupe: true });
-  } else if (blockHash) {
-    transaction = await client.request({
-      method: "eth_getTransactionByBlockHashAndIndex",
-      params: [blockHash, numberToHex(index2)]
-    }, { dedupe: true });
-  } else if ((blockNumberHex || blockTag) && typeof index2 === "number") {
-    transaction = await client.request({
-      method: "eth_getTransactionByBlockNumberAndIndex",
-      params: [blockNumberHex || blockTag, numberToHex(index2)]
-    }, { dedupe: Boolean(blockNumberHex) });
-  } else if (sender && typeof nonce === "number") {
-    transaction = await client.request({
-      method: "eth_getTransactionBySenderAndNonce",
-      params: [sender, numberToHex(nonce)]
-    }, { dedupe: true });
-  }
-  if (!transaction)
-    throw new TransactionNotFoundError({
-      blockHash,
-      blockNumber,
-      blockTag,
-      hash: hash2,
-      index: index2
-    });
-  const format2 = client.chain?.formatters?.transaction?.format || formatTransaction;
-  return format2(transaction, "getTransaction");
-}
-
-// node_modules/viem/_esm/actions/public/getTransactionConfirmations.js
-async function getTransactionConfirmations(client, { hash: hash2, transactionReceipt }) {
-  const [blockNumber, transaction] = await Promise.all([
-    getAction(client, getBlockNumber, "getBlockNumber")({}),
-    hash2 ? getAction(client, getTransaction, "getTransaction")({ hash: hash2 }) : undefined
-  ]);
-  const transactionBlockNumber = transactionReceipt?.blockNumber || transaction?.blockNumber;
-  if (!transactionBlockNumber)
-    return 0n;
-  return blockNumber - transactionBlockNumber + 1n;
-}
-
-// node_modules/viem/_esm/actions/public/getTransactionReceipt.js
-init_transaction();
-async function getTransactionReceipt(client, { hash: hash2 }) {
-  const receipt = await client.request({
-    method: "eth_getTransactionReceipt",
-    params: [hash2]
-  }, { dedupe: true });
-  if (!receipt)
-    throw new TransactionReceiptNotFoundError({ hash: hash2 });
-  const format2 = client.chain?.formatters?.transactionReceipt?.format || formatTransactionReceipt;
-  return format2(receipt, "getTransactionReceipt");
-}
-
-// node_modules/viem/_esm/actions/public/multicall.js
-init_abis();
-init_abi();
-init_base();
-init_contract();
-init_decodeFunctionResult();
-init_encodeFunctionData();
-init_getChainContractAddress();
-init_createBatchScheduler();
-async function multicall(client, parameters) {
-  const { account, authorizationList, allowFailure = true, blockHash, blockNumber, blockOverrides, blockTag, requireCanonical, stateOverride } = parameters;
-  const contracts = parameters.contracts;
-  const batch = typeof client.batch?.multicall === "object" ? client.batch.multicall : {};
-  const batchSize = parameters.batchSize ?? batch.batchSize ?? 1024;
-  const deployless = parameters.deployless ?? batch.deployless ?? false;
-  const multicallAddress = (() => {
-    if (parameters.multicallAddress)
-      return parameters.multicallAddress;
-    if (deployless)
-      return null;
-    if (client.chain) {
-      return getChainContractAddress({
-        blockNumber,
-        chain: client.chain,
-        contract: "multicall3"
-      });
-    }
-    throw new Error("client chain not configured. multicallAddress is required.");
-  })();
-  const chunkedCalls = [[]];
-  let currentChunk = 0;
-  let currentChunkSize = 0;
-  for (let i = 0;i < contracts.length; i++) {
-    const { abi: abi2, address, args, functionName } = contracts[i];
-    try {
-      const callData = encodeFunctionData({ abi: abi2, args, functionName });
-      currentChunkSize += (callData.length - 2) / 2;
-      if (batchSize > 0 && currentChunkSize > batchSize && chunkedCalls[currentChunk].length > 0) {
-        currentChunk++;
-        currentChunkSize = (callData.length - 2) / 2;
-        chunkedCalls[currentChunk] = [];
-      }
-      chunkedCalls[currentChunk] = [
-        ...chunkedCalls[currentChunk],
-        {
-          allowFailure: true,
-          callData,
-          target: address
-        }
-      ];
-    } catch (err) {
-      const error = getContractError(err, {
-        abi: abi2,
-        address,
-        args,
-        docsPath: "/docs/contract/multicall",
-        functionName,
-        sender: account
-      });
-      if (!allowFailure)
-        throw error;
-      chunkedCalls[currentChunk] = [
-        ...chunkedCalls[currentChunk],
-        {
-          allowFailure: true,
-          callData: "0x",
-          target: address
-        }
-      ];
-    }
-  }
-  const batching = Boolean(client.batch?.multicall);
-  const batches = batching ? chunkedCalls.flatMap((calls) => calls.map((call2) => [call2])) : chunkedCalls;
-  const aggregate3Results = await Promise.allSettled(batches.map((calls) => {
-    if (batching)
-      return scheduleMulticall2(client, {
-        account,
-        authorizationList,
-        batchSize,
-        blockHash,
-        blockNumber,
-        blockOverrides,
-        blockTag,
-        call: calls[0],
-        multicallAddress,
-        requireCanonical,
-        stateOverride
-      }).then((result) => [result]);
-    return getAction(client, readContract, "readContract")({
-      ...multicallAddress === null ? { code: multicall3Bytecode } : { address: multicallAddress },
-      abi: multicall3Abi,
-      account,
-      args: [calls],
-      authorizationList,
-      blockHash,
-      blockNumber,
-      blockOverrides,
-      blockTag,
-      functionName: "aggregate3",
-      requireCanonical,
-      stateOverride
-    });
-  }));
-  const results = [];
-  for (let i = 0;i < aggregate3Results.length; i++) {
-    const result = aggregate3Results[i];
-    if (result.status === "rejected") {
-      if (!allowFailure)
-        throw result.reason;
-      for (let j = 0;j < batches[i].length; j++) {
-        results.push({
-          status: "failure",
-          error: result.reason,
-          result: undefined
-        });
-      }
-      continue;
-    }
-    const aggregate3Result = result.value;
-    for (let j = 0;j < aggregate3Result.length; j++) {
-      const { returnData, success } = aggregate3Result[j];
-      const { callData } = batches[i][j];
-      const { abi: abi2, address, functionName, args } = contracts[results.length];
-      try {
-        if (callData === "0x")
-          throw new AbiDecodingZeroDataError;
-        if (!success)
-          throw new RawContractError({ data: returnData });
-        const result2 = decodeFunctionResult({
-          abi: abi2,
-          args,
-          data: returnData,
-          functionName
-        });
-        results.push(allowFailure ? { result: result2, status: "success" } : result2);
-      } catch (err) {
-        const error = getContractError(err, {
-          abi: abi2,
-          address,
-          args,
-          docsPath: "/docs/contract/multicall",
-          functionName
-        });
-        if (!allowFailure)
-          throw error;
-        results.push({ error, result: undefined, status: "failure" });
-      }
-    }
-  }
-  if (results.length !== contracts.length)
-    throw new BaseError3("multicall results mismatch");
-  return results;
-}
-async function scheduleMulticall2(client, parameters) {
-  const { batchSize, call: call2, multicallAddress, ...rest } = parameters;
-  const { wait = 0 } = typeof client.batch?.multicall === "object" ? client.batch.multicall : {};
-  const { schedule } = createBatchScheduler({
-    id: stringify(["multicall", client.uid, batchSize, multicallAddress, rest]),
-    wait,
-    shouldSplitBatch(calls) {
-      if (batchSize === 0)
-        return false;
-      const size6 = calls.reduce((size7, { callData }) => size7 + (callData.length - 2) / 2, 0);
-      return size6 > batchSize;
-    },
-    fn: (calls) => getAction(client, readContract, "readContract")({
-      ...multicallAddress === null ? { code: multicall3Bytecode } : { address: multicallAddress },
-      ...rest,
-      abi: multicall3Abi,
-      args: [calls],
-      functionName: "aggregate3"
-    })
-  });
-  const [result] = await schedule(call2);
-  return result;
-}
-
-// node_modules/viem/_esm/actions/public/simulateBlocks.js
-init_BlockOverrides();
-init_abi();
-init_contract();
-init_node();
-init_decodeFunctionResult();
-init_encodeFunctionData();
-init_toHex();
-init_getNodeError();
-init_transactionRequest();
-init_stateOverride2();
-init_assertRequest();
-async function simulateBlocks(client, parameters) {
-  const { blockNumber, blockTag = client.experimental_blockTag ?? "latest", blocks, returnFullTransactions, traceTransfers, validation } = parameters;
-  try {
-    const blockStateCalls = [];
-    for (const block2 of blocks) {
-      const blockOverrides = block2.blockOverrides ? toRpc2(block2.blockOverrides) : undefined;
-      const calls = block2.calls.map((call_) => {
-        const call2 = call_;
-        const account = call2.account ? parseAccount(call2.account) : undefined;
-        const data = call2.abi ? encodeFunctionData(call2) : call2.data;
-        const request = {
-          ...call2,
-          account,
-          data: call2.dataSuffix ? concat([data || "0x", call2.dataSuffix]) : data,
-          from: call2.from ?? account?.address
-        };
-        assertRequest(request);
-        return formatTransactionRequest(request);
-      });
-      const stateOverrides = block2.stateOverrides ? serializeStateOverride(block2.stateOverrides) : undefined;
-      blockStateCalls.push({
-        blockOverrides,
-        calls,
-        stateOverrides
-      });
-    }
-    const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
-    const block = blockNumberHex || blockTag;
-    const result = await client.request({
-      method: "eth_simulateV1",
-      params: [
-        { blockStateCalls, returnFullTransactions, traceTransfers, validation },
-        block
-      ]
-    });
-    return result.map((block2, i) => ({
-      ...formatBlock(block2),
-      calls: block2.calls.map((call2, j) => {
-        const { abi: abi2, args, functionName, to } = blocks[i].calls[j];
-        const data = call2.error?.data ?? call2.returnData;
-        const gasUsed = BigInt(call2.gasUsed);
-        const maxUsedGas = call2.maxUsedGas === undefined ? undefined : BigInt(call2.maxUsedGas);
-        const logs = call2.logs?.map((log) => formatLog(log));
-        const status = call2.status === "0x1" ? "success" : "failure";
-        const result2 = abi2 && status === "success" && data !== "0x" ? decodeFunctionResult({
-          abi: abi2,
-          data,
-          functionName
-        }) : null;
-        const error = (() => {
-          if (status === "success")
-            return;
-          let error2;
-          if (data === "0x")
-            error2 = new AbiDecodingZeroDataError;
-          else if (data)
-            error2 = new RawContractError({ data });
-          if (!error2)
-            return;
-          return getContractError(error2, {
-            abi: abi2 ?? [],
-            address: to ?? "0x",
-            args,
-            functionName: functionName ?? "<unknown>"
-          });
-        })();
-        return {
-          data,
-          gasUsed,
-          logs,
-          ...maxUsedGas === undefined ? {} : { maxUsedGas },
-          status,
-          ...status === "success" ? {
-            result: result2
-          } : {
-            error
-          }
-        };
-      })
-    }));
-  } catch (e) {
-    const cause = e;
-    const error = getNodeError(cause, {});
-    if (error instanceof UnknownNodeError)
-      throw cause;
-    throw error;
-  }
-}
-
-// node_modules/abitype/dist/esm/version.js
-var version4 = "1.3.0";
-
-// node_modules/abitype/dist/esm/errors.js
-class BaseError5 extends Error {
-  constructor(shortMessage, args = {}) {
-    const details = args.cause instanceof BaseError5 ? args.cause.details : args.cause?.message ? args.cause.message : args.details;
-    const docsPath8 = args.cause instanceof BaseError5 ? args.cause.docsPath || args.docsPath : args.docsPath;
-    const message = [
-      shortMessage || "An error occurred.",
-      "",
-      ...args.metaMessages ? [...args.metaMessages, ""] : [],
-      ...docsPath8 ? [`Docs: https://abitype.dev${docsPath8}`] : [],
-      ...details ? [`Details: ${details}`] : [],
-      `Version: abitype@${version4}`
-    ].join(`
-`);
-    super(message);
-    Object.defineProperty(this, "details", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: undefined
-    });
-    Object.defineProperty(this, "docsPath", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: undefined
-    });
-    Object.defineProperty(this, "metaMessages", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: undefined
-    });
-    Object.defineProperty(this, "shortMessage", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: undefined
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiTypeError"
-    });
-    if (args.cause)
-      this.cause = args.cause;
-    this.details = details;
-    this.docsPath = docsPath8;
-    this.metaMessages = args.metaMessages;
-    this.shortMessage = shortMessage;
-  }
-}
-
-// node_modules/abitype/dist/esm/regex.js
-function execTyped2(regex, string) {
-  const match2 = regex.exec(string);
-  return match2?.groups;
-}
-var bytesRegex4 = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
-var integerRegex4 = /^u?int(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
-var isTupleRegex2 = /^\(.+?\).*?$/;
-
-// node_modules/abitype/dist/esm/human-readable/formatAbiParameter.js
-var tupleRegex2 = /^tuple(?<array>(\[(\d*)\])*)$/;
-function formatAbiParameter3(abiParameter) {
-  let type = abiParameter.type;
-  if (tupleRegex2.test(abiParameter.type) && "components" in abiParameter) {
-    type = "(";
-    const length = abiParameter.components.length;
-    for (let i = 0;i < length; i++) {
-      const component = abiParameter.components[i];
-      type += formatAbiParameter3(component);
-      if (i < length - 1)
-        type += ", ";
-    }
-    const result = execTyped2(tupleRegex2, abiParameter.type);
-    type += `)${result?.array || ""}`;
-    return formatAbiParameter3({
-      ...abiParameter,
-      type
-    });
-  }
-  if ("indexed" in abiParameter && abiParameter.indexed)
-    type = `${type} indexed`;
-  if (abiParameter.name)
-    return `${type} ${abiParameter.name}`;
-  return type;
-}
-
-// node_modules/abitype/dist/esm/human-readable/formatAbiParameters.js
-function formatAbiParameters3(abiParameters) {
-  let params = "";
-  const length = abiParameters.length;
-  for (let i = 0;i < length; i++) {
-    const abiParameter = abiParameters[i];
-    params += formatAbiParameter3(abiParameter);
-    if (i !== length - 1)
-      params += ", ";
-  }
-  return params;
-}
-
-// node_modules/abitype/dist/esm/human-readable/formatAbiItem.js
-function formatAbiItem4(abiItem) {
-  if (abiItem.type === "function")
-    return `function ${abiItem.name}(${formatAbiParameters3(abiItem.inputs)})${abiItem.stateMutability && abiItem.stateMutability !== "nonpayable" ? ` ${abiItem.stateMutability}` : ""}${abiItem.outputs?.length ? ` returns (${formatAbiParameters3(abiItem.outputs)})` : ""}`;
-  if (abiItem.type === "event")
-    return `event ${abiItem.name}(${formatAbiParameters3(abiItem.inputs)})`;
-  if (abiItem.type === "error")
-    return `error ${abiItem.name}(${formatAbiParameters3(abiItem.inputs)})`;
-  if (abiItem.type === "constructor")
-    return `constructor(${formatAbiParameters3(abiItem.inputs)})${abiItem.stateMutability === "payable" ? " payable" : ""}`;
-  if (abiItem.type === "fallback")
-    return `fallback() external${abiItem.stateMutability === "payable" ? " payable" : ""}`;
-  return "receive() external payable";
-}
-// node_modules/abitype/dist/esm/human-readable/runtime/signatures.js
-var errorSignatureRegex2 = /^error (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
-function isErrorSignature2(signature) {
-  return errorSignatureRegex2.test(signature);
-}
-function execErrorSignature2(signature) {
-  return execTyped2(errorSignatureRegex2, signature);
-}
-var eventSignatureRegex2 = /^event (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
-function isEventSignature2(signature) {
-  return eventSignatureRegex2.test(signature);
-}
-function execEventSignature2(signature) {
-  return execTyped2(eventSignatureRegex2, signature);
-}
-var functionSignatureRegex2 = /^function (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)(?: (?<scope>external|public{1}))?(?: (?<stateMutability>pure|view|nonpayable|payable{1}))?(?: returns\s?\((?<returns>.*?)\))?$/;
-function isFunctionSignature2(signature) {
-  return functionSignatureRegex2.test(signature);
-}
-function execFunctionSignature2(signature) {
-  return execTyped2(functionSignatureRegex2, signature);
-}
-var structSignatureRegex2 = /^struct (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*) \{(?<properties>.*?)\}$/;
-function isStructSignature2(signature) {
-  return structSignatureRegex2.test(signature);
-}
-function execStructSignature2(signature) {
-  return execTyped2(structSignatureRegex2, signature);
-}
-var constructorSignatureRegex2 = /^constructor\((?<parameters>.*?)\)(?:\s(?<stateMutability>payable{1}))?$/;
-function isConstructorSignature2(signature) {
-  return constructorSignatureRegex2.test(signature);
-}
-function execConstructorSignature2(signature) {
-  return execTyped2(constructorSignatureRegex2, signature);
-}
-var fallbackSignatureRegex2 = /^fallback\(\) external(?:\s(?<stateMutability>payable{1}))?$/;
-function isFallbackSignature2(signature) {
-  return fallbackSignatureRegex2.test(signature);
-}
-function execFallbackSignature2(signature) {
-  return execTyped2(fallbackSignatureRegex2, signature);
-}
-var receiveSignatureRegex2 = /^receive\(\) external payable$/;
-function isReceiveSignature2(signature) {
-  return receiveSignatureRegex2.test(signature);
-}
-var modifiers2 = new Set([
-  "memory",
-  "indexed",
-  "storage",
-  "calldata"
-]);
-var eventModifiers2 = new Set(["indexed"]);
-var functionModifiers2 = new Set([
-  "calldata",
-  "memory",
-  "storage"
-]);
-
-// node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
-class InvalidAbiItemError2 extends BaseError5 {
-  constructor({ signature }) {
-    super("Failed to parse ABI item.", {
-      details: `parseAbiItem(${JSON.stringify(signature, null, 2)})`,
-      docsPath: "/api/human#parseabiitem-1"
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidAbiItemError"
-    });
-  }
-}
-
-class UnknownTypeError3 extends BaseError5 {
-  constructor({ type }) {
-    super("Unknown type.", {
-      metaMessages: [
-        `Type "${type}" is not a valid ABI type. Perhaps you forgot to include a struct signature?`
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "UnknownTypeError"
-    });
-  }
-}
-
-class UnknownSolidityTypeError3 extends BaseError5 {
-  constructor({ type }) {
-    super("Unknown type.", {
-      metaMessages: [`Type "${type}" is not a valid ABI type.`]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "UnknownSolidityTypeError"
-    });
-  }
-}
-
-// node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
-class InvalidAbiParametersError2 extends BaseError5 {
-  constructor({ params }) {
-    super("Failed to parse ABI parameters.", {
-      details: `parseAbiParameters(${JSON.stringify(params, null, 2)})`,
-      docsPath: "/api/human#parseabiparameters-1"
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidAbiParametersError"
-    });
-  }
-}
-
-class InvalidParameterError3 extends BaseError5 {
-  constructor({ param }) {
-    super("Invalid ABI parameter.", {
-      details: param
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidParameterError"
-    });
-  }
-}
-
-class SolidityProtectedKeywordError3 extends BaseError5 {
-  constructor({ param, name }) {
-    super("Invalid ABI parameter.", {
-      details: param,
-      metaMessages: [
-        `"${name}" is a protected Solidity keyword. More info: https://docs.soliditylang.org/en/latest/cheatsheet.html`
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "SolidityProtectedKeywordError"
-    });
-  }
-}
-
-class InvalidModifierError3 extends BaseError5 {
-  constructor({ param, type, modifier }) {
-    super("Invalid ABI parameter.", {
-      details: param,
-      metaMessages: [
-        `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidModifierError"
-    });
-  }
-}
-
-class InvalidFunctionModifierError3 extends BaseError5 {
-  constructor({ param, type, modifier }) {
-    super("Invalid ABI parameter.", {
-      details: param,
-      metaMessages: [
-        `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`,
-        `Data location can only be specified for array, struct, or mapping types, but "${modifier}" was given.`
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidFunctionModifierError"
-    });
-  }
-}
-
-class InvalidAbiTypeParameterError3 extends BaseError5 {
-  constructor({ abiParameter }) {
-    super("Invalid ABI parameter.", {
-      details: JSON.stringify(abiParameter, null, 2),
-      metaMessages: ["ABI parameter type is invalid."]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidAbiTypeParameterError"
-    });
-  }
-}
-
-// node_modules/abitype/dist/esm/human-readable/errors/signature.js
-class InvalidSignatureError3 extends BaseError5 {
-  constructor({ signature, type }) {
-    super(`Invalid ${type} signature.`, {
-      details: signature
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidSignatureError"
-    });
-  }
-}
-
-class UnknownSignatureError3 extends BaseError5 {
-  constructor({ signature }) {
-    super("Unknown signature.", {
-      details: signature
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "UnknownSignatureError"
-    });
-  }
-}
-
-class InvalidStructSignatureError3 extends BaseError5 {
-  constructor({ signature }) {
-    super("Invalid struct signature.", {
-      details: signature,
-      metaMessages: ["No properties exist."]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidStructSignatureError"
-    });
-  }
-}
-
-// node_modules/abitype/dist/esm/human-readable/errors/struct.js
-class CircularReferenceError3 extends BaseError5 {
-  constructor({ type }) {
-    super("Circular reference detected.", {
-      metaMessages: [`Struct "${type}" is a circular reference.`]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "CircularReferenceError"
-    });
-  }
-}
-
-// node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
-class InvalidParenthesisError3 extends BaseError5 {
-  constructor({ current, depth }) {
-    super("Unbalanced parentheses.", {
-      metaMessages: [
-        `"${current.trim()}" has too many ${depth > 0 ? "opening" : "closing"} parentheses.`
-      ],
-      details: `Depth "${depth}"`
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "InvalidParenthesisError"
-    });
-  }
-}
-
-// node_modules/abitype/dist/esm/human-readable/runtime/cache.js
-function getParameterCacheKey2(param, type, structs) {
-  let structKey = "";
-  if (structs)
-    for (const struct of Object.entries(structs)) {
-      if (!struct)
-        continue;
-      let propertyKey = "";
-      for (const property of struct[1]) {
-        propertyKey += `[${property.type}${property.name ? `:${property.name}` : ""}]`;
-      }
-      structKey += `(${struct[0]}{${propertyKey}})`;
-    }
-  if (type)
-    return `${type}:${param}${structKey}`;
-  return `${param}${structKey}`;
-}
-var parameterCache2 = new Map([
-  ["address", { type: "address" }],
-  ["bool", { type: "bool" }],
-  ["bytes", { type: "bytes" }],
-  ["bytes32", { type: "bytes32" }],
-  ["int", { type: "int256" }],
-  ["int256", { type: "int256" }],
-  ["string", { type: "string" }],
-  ["uint", { type: "uint256" }],
-  ["uint8", { type: "uint8" }],
-  ["uint16", { type: "uint16" }],
-  ["uint24", { type: "uint24" }],
-  ["uint32", { type: "uint32" }],
-  ["uint64", { type: "uint64" }],
-  ["uint96", { type: "uint96" }],
-  ["uint112", { type: "uint112" }],
-  ["uint160", { type: "uint160" }],
-  ["uint192", { type: "uint192" }],
-  ["uint256", { type: "uint256" }],
-  ["address owner", { type: "address", name: "owner" }],
-  ["address to", { type: "address", name: "to" }],
-  ["bool approved", { type: "bool", name: "approved" }],
-  ["bytes _data", { type: "bytes", name: "_data" }],
-  ["bytes data", { type: "bytes", name: "data" }],
-  ["bytes signature", { type: "bytes", name: "signature" }],
-  ["bytes32 hash", { type: "bytes32", name: "hash" }],
-  ["bytes32 r", { type: "bytes32", name: "r" }],
-  ["bytes32 root", { type: "bytes32", name: "root" }],
-  ["bytes32 s", { type: "bytes32", name: "s" }],
-  ["string name", { type: "string", name: "name" }],
-  ["string symbol", { type: "string", name: "symbol" }],
-  ["string tokenURI", { type: "string", name: "tokenURI" }],
-  ["uint tokenId", { type: "uint256", name: "tokenId" }],
-  ["uint8 v", { type: "uint8", name: "v" }],
-  ["uint256 balance", { type: "uint256", name: "balance" }],
-  ["uint256 tokenId", { type: "uint256", name: "tokenId" }],
-  ["uint256 value", { type: "uint256", name: "value" }],
-  [
-    "event:address indexed from",
-    { type: "address", name: "from", indexed: true }
-  ],
-  ["event:address indexed to", { type: "address", name: "to", indexed: true }],
-  [
-    "event:uint indexed tokenId",
-    { type: "uint256", name: "tokenId", indexed: true }
-  ],
-  [
-    "event:uint256 indexed tokenId",
-    { type: "uint256", name: "tokenId", indexed: true }
-  ]
-]);
-
-// node_modules/abitype/dist/esm/human-readable/runtime/utils.js
-function parseSignature2(signature, structs = {}) {
-  if (isFunctionSignature2(signature))
-    return parseFunctionSignature2(signature, structs);
-  if (isEventSignature2(signature))
-    return parseEventSignature2(signature, structs);
-  if (isErrorSignature2(signature))
-    return parseErrorSignature2(signature, structs);
-  if (isConstructorSignature2(signature))
-    return parseConstructorSignature2(signature, structs);
-  if (isFallbackSignature2(signature))
-    return parseFallbackSignature2(signature);
-  if (isReceiveSignature2(signature))
-    return {
-      type: "receive",
-      stateMutability: "payable"
-    };
-  throw new UnknownSignatureError3({ signature });
-}
-function parseFunctionSignature2(signature, structs = {}) {
-  const match2 = execFunctionSignature2(signature);
-  if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "function" });
-  const inputParams = splitParameters2(match2.parameters);
-  const inputs = [];
-  const inputLength = inputParams.length;
-  for (let i = 0;i < inputLength; i++) {
-    inputs.push(parseAbiParameter4(inputParams[i], {
-      modifiers: functionModifiers2,
-      structs,
-      type: "function"
-    }));
-  }
-  const outputs = [];
-  if (match2.returns) {
-    const outputParams = splitParameters2(match2.returns);
-    const outputLength = outputParams.length;
-    for (let i = 0;i < outputLength; i++) {
-      outputs.push(parseAbiParameter4(outputParams[i], {
-        modifiers: functionModifiers2,
-        structs,
-        type: "function"
-      }));
-    }
-  }
-  return {
-    name: match2.name,
-    type: "function",
-    stateMutability: match2.stateMutability ?? "nonpayable",
-    inputs,
-    outputs
-  };
-}
-function parseEventSignature2(signature, structs = {}) {
-  const match2 = execEventSignature2(signature);
-  if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "event" });
-  const params = splitParameters2(match2.parameters);
-  const abiParameters = [];
-  const length = params.length;
-  for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], {
-      modifiers: eventModifiers2,
-      structs,
-      type: "event"
-    }));
-  return { name: match2.name, type: "event", inputs: abiParameters };
-}
-function parseErrorSignature2(signature, structs = {}) {
-  const match2 = execErrorSignature2(signature);
-  if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "error" });
-  const params = splitParameters2(match2.parameters);
-  const abiParameters = [];
-  const length = params.length;
-  for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "error" }));
-  return { name: match2.name, type: "error", inputs: abiParameters };
-}
-function parseConstructorSignature2(signature, structs = {}) {
-  const match2 = execConstructorSignature2(signature);
-  if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "constructor" });
-  const params = splitParameters2(match2.parameters);
-  const abiParameters = [];
-  const length = params.length;
-  for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "constructor" }));
-  return {
-    type: "constructor",
-    stateMutability: match2.stateMutability ?? "nonpayable",
-    inputs: abiParameters
-  };
-}
-function parseFallbackSignature2(signature) {
-  const match2 = execFallbackSignature2(signature);
-  if (!match2)
-    throw new InvalidSignatureError3({ signature, type: "fallback" });
-  return {
-    type: "fallback",
-    stateMutability: match2.stateMutability ?? "nonpayable"
-  };
-}
-var abiParameterWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
-var abiParameterWithTupleRegex2 = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
-var dynamicIntegerRegex2 = /^u?int$/;
-function parseAbiParameter4(param, options) {
-  const parameterCacheKey = getParameterCacheKey2(param, options?.type, options?.structs);
-  if (parameterCache2.has(parameterCacheKey))
-    return parameterCache2.get(parameterCacheKey);
-  const isTuple = isTupleRegex2.test(param);
-  const match2 = execTyped2(isTuple ? abiParameterWithTupleRegex2 : abiParameterWithoutTupleRegex2, param);
-  if (!match2)
-    throw new InvalidParameterError3({ param });
-  if (match2.name && isSolidityKeyword2(match2.name))
-    throw new SolidityProtectedKeywordError3({ param, name: match2.name });
-  const name = match2.name ? { name: match2.name } : {};
-  const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
-  const structs = options?.structs ?? {};
-  let type;
-  let components = {};
-  if (isTuple) {
-    type = "tuple";
-    const params = splitParameters2(match2.type);
-    const components_ = [];
-    const length = params.length;
-    for (let i = 0;i < length; i++) {
-      components_.push(parseAbiParameter4(params[i], { structs }));
-    }
-    components = { components: components_ };
-  } else if (match2.type in structs) {
-    type = "tuple";
-    components = { components: structs[match2.type] };
-  } else if (dynamicIntegerRegex2.test(match2.type)) {
-    type = `${match2.type}256`;
-  } else if (match2.type === "address payable") {
-    type = "address";
-  } else {
-    type = match2.type;
-    if (!(options?.type === "struct") && !isSolidityType2(type))
-      throw new UnknownSolidityTypeError3({ type });
-  }
-  if (match2.modifier) {
-    if (!options?.modifiers?.has?.(match2.modifier))
-      throw new InvalidModifierError3({
-        param,
-        type: options?.type,
-        modifier: match2.modifier
-      });
-    if (functionModifiers2.has(match2.modifier) && !isValidDataLocation2(type, !!match2.array))
-      throw new InvalidFunctionModifierError3({
-        param,
-        type: options?.type,
-        modifier: match2.modifier
-      });
-  }
-  const abiParameter = {
-    type: `${type}${match2.array ?? ""}`,
-    ...name,
-    ...indexed,
-    ...components
-  };
-  parameterCache2.set(parameterCacheKey, abiParameter);
-  return abiParameter;
-}
-function splitParameters2(params, result = [], current = "", depth = 0) {
-  const length = params.trim().length;
-  for (let i = 0;i < length; i++) {
-    const char = params[i];
-    const tail = params.slice(i + 1);
-    switch (char) {
-      case ",":
-        return depth === 0 ? splitParameters2(tail, [...result, current.trim()]) : splitParameters2(tail, result, `${current}${char}`, depth);
-      case "(":
-        return splitParameters2(tail, result, `${current}${char}`, depth + 1);
-      case ")":
-        return splitParameters2(tail, result, `${current}${char}`, depth - 1);
-      default:
-        return splitParameters2(tail, result, `${current}${char}`, depth);
-    }
-  }
-  if (current === "")
-    return result;
-  if (depth !== 0)
-    throw new InvalidParenthesisError3({ current, depth });
-  result.push(current.trim());
-  return result;
-}
-function isSolidityType2(type) {
-  return type === "address" || type === "bool" || type === "function" || type === "string" || bytesRegex4.test(type) || integerRegex4.test(type);
-}
-var protectedKeywordsRegex2 = /^(?:after|alias|anonymous|apply|auto|byte|calldata|case|catch|constant|copyof|default|defined|error|event|external|false|final|function|immutable|implements|in|indexed|inline|internal|let|mapping|match|memory|mutable|null|of|override|partial|private|promise|public|pure|reference|relocatable|return|returns|sizeof|static|storage|struct|super|supports|switch|this|true|try|typedef|typeof|var|view|virtual)$/;
-function isSolidityKeyword2(name) {
-  return name === "address" || name === "bool" || name === "function" || name === "string" || name === "tuple" || bytesRegex4.test(name) || integerRegex4.test(name) || protectedKeywordsRegex2.test(name);
-}
-function isValidDataLocation2(type, isArray) {
-  return isArray || type === "bytes" || type === "string" || type === "tuple";
-}
-
-// node_modules/abitype/dist/esm/human-readable/runtime/structs.js
-function parseStructs2(signatures) {
-  const shallowStructs = {};
-  const signaturesLength = signatures.length;
-  for (let i = 0;i < signaturesLength; i++) {
-    const signature = signatures[i];
-    if (!isStructSignature2(signature))
-      continue;
-    const match2 = execStructSignature2(signature);
-    if (!match2)
-      throw new InvalidSignatureError3({ signature, type: "struct" });
-    const properties = match2.properties.split(";");
-    const components = [];
-    const propertiesLength = properties.length;
-    for (let k = 0;k < propertiesLength; k++) {
-      const property = properties[k];
-      const trimmed = property.trim();
-      if (!trimmed)
-        continue;
-      const abiParameter = parseAbiParameter4(trimmed, {
-        type: "struct"
-      });
-      components.push(abiParameter);
-    }
-    if (!components.length)
-      throw new InvalidStructSignatureError3({ signature });
-    shallowStructs[match2.name] = components;
-  }
-  const resolvedStructs = {};
-  const entries = Object.entries(shallowStructs);
-  const entriesLength = entries.length;
-  for (let i = 0;i < entriesLength; i++) {
-    const [name, parameters] = entries[i];
-    resolvedStructs[name] = resolveStructs2(parameters, shallowStructs);
-  }
-  return resolvedStructs;
-}
-var typeWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*)(?<array>(?:\[\d*?\])+?)?$/;
-function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) {
-  const components = [];
-  const length = abiParameters.length;
-  for (let i = 0;i < length; i++) {
-    const abiParameter = abiParameters[i];
-    const isTuple = isTupleRegex2.test(abiParameter.type);
-    if (isTuple)
-      components.push(abiParameter);
-    else {
-      const match2 = execTyped2(typeWithoutTupleRegex2, abiParameter.type);
-      if (!match2?.type)
-        throw new InvalidAbiTypeParameterError3({ abiParameter });
-      const { array, type } = match2;
-      if (type in structs) {
-        if (ancestors.has(type))
-          throw new CircularReferenceError3({ type });
-        components.push({
-          ...abiParameter,
-          type: `tuple${array ?? ""}`,
-          components: resolveStructs2(structs[type], structs, new Set([...ancestors, type]))
-        });
-      } else {
-        if (isSolidityType2(type))
-          components.push(abiParameter);
-        else
-          throw new UnknownTypeError3({ type });
-      }
-    }
-  }
-  return components;
-}
-
-// node_modules/abitype/dist/esm/human-readable/parseAbiItem.js
-function parseAbiItem3(signature) {
-  let abiItem;
-  if (typeof signature === "string")
-    abiItem = parseSignature2(signature);
-  else {
-    const structs = parseStructs2(signature);
-    const length = signature.length;
-    for (let i = 0;i < length; i++) {
-      const signature_ = signature[i];
-      if (isStructSignature2(signature_))
-        continue;
-      abiItem = parseSignature2(signature_, structs);
-      break;
-    }
-  }
-  if (!abiItem)
-    throw new InvalidAbiItemError2({ signature });
-  return abiItem;
-}
-// node_modules/abitype/dist/esm/human-readable/parseAbiParameters.js
-function parseAbiParameters3(params) {
-  const abiParameters = [];
-  if (typeof params === "string") {
-    const parameters = splitParameters2(params);
-    const length = parameters.length;
-    for (let i = 0;i < length; i++) {
-      abiParameters.push(parseAbiParameter4(parameters[i], { modifiers: modifiers2 }));
-    }
-  } else {
-    const structs = parseStructs2(params);
-    const length = params.length;
-    for (let i = 0;i < length; i++) {
-      const signature = params[i];
-      if (isStructSignature2(signature))
-        continue;
-      const parameters = splitParameters2(signature);
-      const length2 = parameters.length;
-      for (let k = 0;k < length2; k++) {
-        abiParameters.push(parseAbiParameter4(parameters[k], { modifiers: modifiers2, structs }));
-      }
-    }
-  }
-  if (abiParameters.length === 0)
-    throw new InvalidAbiParametersError2({ params });
-  return abiParameters;
-}
-// node_modules/ox/_esm/core/AbiItem.js
-init_Errors();
-
-// node_modules/ox/_esm/core/Hash.js
-init_sha3();
-init_Bytes();
-init_Hex();
-function keccak2563(value, options = {}) {
-  const { as = typeof value === "string" ? "Hex" : "Bytes" } = options;
-  const bytes = keccak_256(from2(value));
-  if (as === "Bytes")
-    return bytes;
-  return fromBytes(bytes);
-}
-
-// node_modules/ox/_esm/core/AbiItem.js
-init_Hex();
-
-// node_modules/ox/_esm/core/Address.js
-init_Bytes();
-
-// node_modules/ox/_esm/core/internal/lru.js
-class LruMap2 extends Map {
-  constructor(size6) {
-    super();
-    Object.defineProperty(this, "maxSize", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: undefined
-    });
-    this.maxSize = size6;
-  }
-  get(key) {
-    const value = super.get(key);
-    if (super.has(key) && value !== undefined) {
-      this.delete(key);
-      super.set(key, value);
-    }
-    return value;
-  }
-  set(key, value) {
-    super.set(key, value);
-    if (this.maxSize && this.size > this.maxSize) {
-      const firstKey = this.keys().next().value;
-      if (firstKey)
-        this.delete(firstKey);
-    }
-    return this;
-  }
-}
-
-// node_modules/ox/_esm/core/Caches.js
-var caches = {
-  checksum: /* @__PURE__ */ new LruMap2(8192)
-};
-var checksum = caches.checksum;
-
-// node_modules/ox/_esm/core/Address.js
-init_Errors();
-
-// node_modules/ox/_esm/core/PublicKey.js
-init_Bytes();
-init_Errors();
-init_Hex();
-function assert3(publicKey, options = {}) {
-  const { compressed } = options;
-  const { prefix, x, y } = publicKey;
-  if (compressed === false || typeof x === "bigint" && typeof y === "bigint") {
-    if (prefix !== 4)
-      throw new InvalidPrefixError({
-        prefix,
-        cause: new InvalidUncompressedPrefixError
-      });
-    return;
-  }
-  if (compressed === true || typeof x === "bigint" && typeof y === "undefined") {
-    if (prefix !== 3 && prefix !== 2)
-      throw new InvalidPrefixError({
-        prefix,
-        cause: new InvalidCompressedPrefixError
-      });
-    return;
-  }
-  throw new InvalidError({ publicKey });
-}
-function from4(value) {
-  const publicKey = (() => {
-    if (validate2(value))
-      return fromHex3(value);
-    if (validate(value))
-      return fromBytes3(value);
-    const { prefix, x, y } = value;
-    if (typeof x === "bigint" && typeof y === "bigint")
-      return { prefix: prefix ?? 4, x, y };
-    return { prefix, x };
-  })();
-  assert3(publicKey);
-  return publicKey;
-}
-function fromBytes3(publicKey) {
-  return fromHex3(fromBytes(publicKey));
-}
-function fromHex3(publicKey) {
-  if (publicKey.length !== 132 && publicKey.length !== 130 && publicKey.length !== 68)
-    throw new InvalidSerializedSizeError({ publicKey });
-  if (publicKey.length === 130) {
-    const x2 = BigInt(slice3(publicKey, 0, 32));
-    const y = BigInt(slice3(publicKey, 32, 64));
-    return {
-      prefix: 4,
-      x: x2,
-      y
-    };
-  }
-  if (publicKey.length === 132) {
-    const prefix2 = Number(slice3(publicKey, 0, 1));
-    const x2 = BigInt(slice3(publicKey, 1, 33));
-    const y = BigInt(slice3(publicKey, 33, 65));
-    return {
-      prefix: prefix2,
-      x: x2,
-      y
-    };
-  }
-  const prefix = Number(slice3(publicKey, 0, 1));
-  const x = BigInt(slice3(publicKey, 1, 33));
-  return {
-    prefix,
-    x
-  };
-}
-function toHex3(publicKey, options = {}) {
-  assert3(publicKey);
-  const { prefix, x, y } = publicKey;
-  const { includePrefix = true } = options;
-  const publicKey_ = concat2(includePrefix ? fromNumber(prefix, { size: 1 }) : "0x", fromNumber(x, { size: 32 }), typeof y === "bigint" ? fromNumber(y, { size: 32 }) : "0x");
-  return publicKey_;
-}
-class InvalidError extends BaseError4 {
-  constructor({ publicKey }) {
-    super(`Value \`${stringify2(publicKey)}\` is not a valid public key.`, {
-      metaMessages: [
-        "Public key must contain:",
-        "- an `x` and `prefix` value (compressed)",
-        "- an `x`, `y`, and `prefix` value (uncompressed)"
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "PublicKey.InvalidError"
-    });
-  }
-}
-
-class InvalidPrefixError extends BaseError4 {
-  constructor({ prefix, cause }) {
-    super(`Prefix "${prefix}" is invalid.`, {
-      cause
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "PublicKey.InvalidPrefixError"
-    });
-  }
-}
-
-class InvalidCompressedPrefixError extends BaseError4 {
-  constructor() {
-    super("Prefix must be 2 or 3 for compressed public keys.");
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "PublicKey.InvalidCompressedPrefixError"
-    });
-  }
-}
-
-class InvalidUncompressedPrefixError extends BaseError4 {
-  constructor() {
-    super("Prefix must be 4 for uncompressed public keys.");
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "PublicKey.InvalidUncompressedPrefixError"
-    });
-  }
-}
-
-class InvalidSerializedSizeError extends BaseError4 {
-  constructor({ publicKey }) {
-    super(`Value \`${publicKey}\` is an invalid public key size.`, {
-      metaMessages: [
-        "Expected: 33 bytes (compressed + prefix), 64 bytes (uncompressed) or 65 bytes (uncompressed + prefix).",
-        `Received ${size4(from3(publicKey))} bytes.`
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "PublicKey.InvalidSerializedSizeError"
-    });
-  }
-}
-
-// node_modules/ox/_esm/core/Address.js
-var addressRegex2 = /^0x[a-fA-F0-9]{40}$/;
-function assert4(value, options = {}) {
-  const { strict = true } = options;
-  if (!addressRegex2.test(value))
-    throw new InvalidAddressError2({
-      address: value,
-      cause: new InvalidInputError
-    });
-  if (strict) {
-    if (value.toLowerCase() === value)
-      return;
-    if (checksum2(value) !== value)
-      throw new InvalidAddressError2({
-        address: value,
-        cause: new InvalidChecksumError
-      });
-  }
-}
-function checksum2(address) {
-  if (checksum.has(address))
-    return checksum.get(address);
-  assert4(address, { strict: false });
-  const hexAddress = address.substring(2).toLowerCase();
-  const hash2 = keccak2563(fromString(hexAddress), { as: "Bytes" });
-  const characters = hexAddress.split("");
-  for (let i = 0;i < 40; i += 2) {
-    if (hash2[i >> 1] >> 4 >= 8 && characters[i]) {
-      characters[i] = characters[i].toUpperCase();
-    }
-    if ((hash2[i >> 1] & 15) >= 8 && characters[i + 1]) {
-      characters[i + 1] = characters[i + 1].toUpperCase();
-    }
-  }
-  const result = `0x${characters.join("")}`;
-  checksum.set(address, result);
-  return result;
-}
-function from5(address, options = {}) {
-  const { checksum: checksumVal = false } = options;
-  assert4(address);
-  if (checksumVal)
-    return checksum2(address);
-  return address;
-}
-function fromPublicKey(publicKey, options = {}) {
-  const address = keccak2563(`0x${toHex3(publicKey).slice(4)}`).substring(26);
-  return from5(`0x${address}`, options);
-}
-function validate3(address, options = {}) {
-  const { strict = true } = options ?? {};
-  try {
-    assert4(address, { strict });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-class InvalidAddressError2 extends BaseError4 {
-  constructor({ address, cause }) {
-    super(`Address "${address}" is invalid.`, {
-      cause
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Address.InvalidAddressError"
-    });
-  }
-}
-
-class InvalidInputError extends BaseError4 {
-  constructor() {
-    super("Address is not a 20 byte (40 hexadecimal character) value.");
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Address.InvalidInputError"
-    });
-  }
-}
-
-class InvalidChecksumError extends BaseError4 {
-  constructor() {
-    super("Address does not match its checksum counterpart.");
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Address.InvalidChecksumError"
-    });
-  }
-}
-
-// node_modules/ox/_esm/core/internal/abiItem.js
-init_Errors();
-function normalizeSignature2(signature) {
-  let active = true;
-  let current = "";
-  let level = 0;
-  let result = "";
-  let valid = false;
-  for (let i = 0;i < signature.length; i++) {
-    const char = signature[i];
-    if (["(", ")", ","].includes(char))
-      active = true;
-    if (char === "(")
-      level++;
-    if (char === ")")
-      level--;
-    if (!active)
-      continue;
-    if (level === 0) {
-      if (char === " " && ["event", "function", "error", ""].includes(result))
-        result = "";
-      else {
-        result += char;
-        if (char === ")") {
-          valid = true;
-          break;
-        }
-      }
-      continue;
-    }
-    if (char === " ") {
-      if (signature[i - 1] !== "," && current !== "," && current !== ",(") {
-        current = "";
-        active = false;
-      }
-      continue;
-    }
-    result += char;
-    current += char;
-  }
-  if (!valid)
-    throw new BaseError4("Unable to normalize signature.");
-  return result;
-}
-function isArgOfType2(arg, abiParameter) {
-  const argType = typeof arg;
-  const abiParameterType = abiParameter.type;
-  switch (abiParameterType) {
-    case "address":
-      return validate3(arg, { strict: false });
-    case "bool":
-      return argType === "boolean";
-    case "function":
-      return argType === "string";
-    case "string":
-      return argType === "string";
-    default: {
-      if (abiParameterType === "tuple" && "components" in abiParameter)
-        return Object.values(abiParameter.components).every((component, index2) => {
-          return isArgOfType2(Object.values(arg)[index2], component);
-        });
-      if (/^u?int(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/.test(abiParameterType))
-        return argType === "number" || argType === "bigint";
-      if (/^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/.test(abiParameterType))
-        return argType === "string" || arg instanceof Uint8Array;
-      if (/[a-z]+[1-9]{0,3}(\[[0-9]{0,}\])+$/.test(abiParameterType)) {
-        return Array.isArray(arg) && arg.every((x) => isArgOfType2(x, {
-          ...abiParameter,
-          type: abiParameterType.replace(/(\[[0-9]{0,}\])$/, "")
-        }));
-      }
-      return false;
-    }
-  }
-}
-function getAmbiguousTypes2(sourceParameters, targetParameters, args) {
-  for (const parameterIndex in sourceParameters) {
-    const sourceParameter = sourceParameters[parameterIndex];
-    const targetParameter = targetParameters[parameterIndex];
-    if (sourceParameter.type === "tuple" && targetParameter.type === "tuple" && "components" in sourceParameter && "components" in targetParameter)
-      return getAmbiguousTypes2(sourceParameter.components, targetParameter.components, args[parameterIndex]);
-    const types = [sourceParameter.type, targetParameter.type];
-    const ambiguous = (() => {
-      if (types.includes("address") && types.includes("bytes20"))
-        return true;
-      if (types.includes("address") && types.includes("string"))
-        return validate3(args[parameterIndex], {
-          strict: false
-        });
-      if (types.includes("address") && types.includes("bytes"))
-        return validate3(args[parameterIndex], {
-          strict: false
-        });
-      return false;
-    })();
-    if (ambiguous)
-      return types;
-  }
-  return;
-}
-
-// node_modules/ox/_esm/core/AbiItem.js
-function from6(abiItem, options = {}) {
-  const { prepare = true } = options;
-  const item = (() => {
-    if (Array.isArray(abiItem))
-      return parseAbiItem3(abiItem);
-    if (typeof abiItem === "string")
-      return parseAbiItem3(abiItem);
-    return abiItem;
-  })();
-  return {
-    ...item,
-    ...prepare ? { hash: getSignatureHash(item) } : {}
-  };
-}
-function fromAbi(abi2, name, options) {
-  const { args = [], prepare = true } = options ?? {};
-  const isSelector = validate2(name, { strict: false });
-  const abiItems = abi2.filter((abiItem2) => {
-    if (isSelector) {
-      if (abiItem2.type === "function" || abiItem2.type === "error")
-        return getSelector(abiItem2) === slice3(name, 0, 4);
-      if (abiItem2.type === "event")
-        return getSignatureHash(abiItem2) === name;
-      return false;
-    }
-    return "name" in abiItem2 && abiItem2.name === name;
-  });
-  if (abiItems.length === 0)
-    throw new NotFoundError({ name });
-  if (abiItems.length === 1)
-    return {
-      ...abiItems[0],
-      ...prepare ? { hash: getSignatureHash(abiItems[0]) } : {}
-    };
-  let matchedAbiItem;
-  for (const abiItem2 of abiItems) {
-    if (!("inputs" in abiItem2))
-      continue;
-    if (!args || args.length === 0) {
-      if (!abiItem2.inputs || abiItem2.inputs.length === 0)
-        return {
-          ...abiItem2,
-          ...prepare ? { hash: getSignatureHash(abiItem2) } : {}
-        };
-      continue;
-    }
-    if (!abiItem2.inputs)
-      continue;
-    if (abiItem2.inputs.length === 0)
-      continue;
-    if (abiItem2.inputs.length !== args.length)
-      continue;
-    const matched = args.every((arg, index2) => {
-      const abiParameter = "inputs" in abiItem2 && abiItem2.inputs[index2];
-      if (!abiParameter)
-        return false;
-      return isArgOfType2(arg, abiParameter);
-    });
-    if (matched) {
-      if (matchedAbiItem && "inputs" in matchedAbiItem && matchedAbiItem.inputs) {
-        const ambiguousTypes = getAmbiguousTypes2(abiItem2.inputs, matchedAbiItem.inputs, args);
-        if (ambiguousTypes)
-          throw new AmbiguityError({
-            abiItem: abiItem2,
-            type: ambiguousTypes[0]
-          }, {
-            abiItem: matchedAbiItem,
-            type: ambiguousTypes[1]
-          });
-      }
-      matchedAbiItem = abiItem2;
-    }
-  }
-  const abiItem = (() => {
-    if (matchedAbiItem)
-      return matchedAbiItem;
-    const [abiItem2, ...overloads] = abiItems;
-    return { ...abiItem2, overloads };
-  })();
-  if (!abiItem)
-    throw new NotFoundError({ name });
-  return {
-    ...abiItem,
-    ...prepare ? { hash: getSignatureHash(abiItem) } : {}
-  };
-}
-function getSelector(...parameters) {
-  const abiItem = (() => {
-    if (Array.isArray(parameters[0])) {
-      const [abi2, name] = parameters;
-      return fromAbi(abi2, name);
-    }
-    return parameters[0];
-  })();
-  return slice3(getSignatureHash(abiItem), 0, 4);
-}
-function getSignature(...parameters) {
-  const abiItem = (() => {
-    if (Array.isArray(parameters[0])) {
-      const [abi2, name] = parameters;
-      return fromAbi(abi2, name);
-    }
-    return parameters[0];
-  })();
-  const signature = (() => {
-    if (typeof abiItem === "string")
-      return abiItem;
-    return formatAbiItem4(abiItem);
-  })();
-  return normalizeSignature2(signature);
-}
-function getSignatureHash(...parameters) {
-  const abiItem = (() => {
-    if (Array.isArray(parameters[0])) {
-      const [abi2, name] = parameters;
-      return fromAbi(abi2, name);
-    }
-    return parameters[0];
-  })();
-  if (typeof abiItem !== "string" && "hash" in abiItem && abiItem.hash)
-    return abiItem.hash;
-  return keccak2563(fromString2(getSignature(abiItem)));
-}
-
-class AmbiguityError extends BaseError4 {
-  constructor(x, y) {
-    super("Found ambiguous types in overloaded ABI Items.", {
-      metaMessages: [
-        `\`${x.type}\` in \`${normalizeSignature2(formatAbiItem4(x.abiItem))}\`, and`,
-        `\`${y.type}\` in \`${normalizeSignature2(formatAbiItem4(y.abiItem))}\``,
-        "",
-        "These types encode differently and cannot be distinguished at runtime.",
-        "Remove one of the ambiguous items in the ABI."
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiItem.AmbiguityError"
-    });
-  }
-}
-
-class NotFoundError extends BaseError4 {
-  constructor({ name, data, type = "item" }) {
-    const selector = (() => {
-      if (name)
-        return ` with name "${name}"`;
-      if (data)
-        return ` with data "${data}"`;
-      return "";
-    })();
-    super(`ABI ${type}${selector} not found.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiItem.NotFoundError"
-    });
-  }
-}
-
-// node_modules/ox/_esm/core/AbiParameters.js
-init_Bytes();
-init_Errors();
-init_Hex();
-
-// node_modules/ox/_esm/core/internal/abiParameters.js
-init_Bytes();
-init_Errors();
-init_Hex();
-
-// node_modules/ox/_esm/core/Solidity.js
-var arrayRegex2 = /^(.*)\[([0-9]*)\]$/;
-var bytesRegex5 = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
-var integerRegex5 = /^(u?int)(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
-var maxInt82 = 2n ** (8n - 1n) - 1n;
-var maxInt162 = 2n ** (16n - 1n) - 1n;
-var maxInt242 = 2n ** (24n - 1n) - 1n;
-var maxInt322 = 2n ** (32n - 1n) - 1n;
-var maxInt402 = 2n ** (40n - 1n) - 1n;
-var maxInt482 = 2n ** (48n - 1n) - 1n;
-var maxInt562 = 2n ** (56n - 1n) - 1n;
-var maxInt642 = 2n ** (64n - 1n) - 1n;
-var maxInt722 = 2n ** (72n - 1n) - 1n;
-var maxInt802 = 2n ** (80n - 1n) - 1n;
-var maxInt882 = 2n ** (88n - 1n) - 1n;
-var maxInt962 = 2n ** (96n - 1n) - 1n;
-var maxInt1042 = 2n ** (104n - 1n) - 1n;
-var maxInt1122 = 2n ** (112n - 1n) - 1n;
-var maxInt1202 = 2n ** (120n - 1n) - 1n;
-var maxInt1282 = 2n ** (128n - 1n) - 1n;
-var maxInt1362 = 2n ** (136n - 1n) - 1n;
-var maxInt1442 = 2n ** (144n - 1n) - 1n;
-var maxInt1522 = 2n ** (152n - 1n) - 1n;
-var maxInt1602 = 2n ** (160n - 1n) - 1n;
-var maxInt1682 = 2n ** (168n - 1n) - 1n;
-var maxInt1762 = 2n ** (176n - 1n) - 1n;
-var maxInt1842 = 2n ** (184n - 1n) - 1n;
-var maxInt1922 = 2n ** (192n - 1n) - 1n;
-var maxInt2002 = 2n ** (200n - 1n) - 1n;
-var maxInt2082 = 2n ** (208n - 1n) - 1n;
-var maxInt2162 = 2n ** (216n - 1n) - 1n;
-var maxInt2242 = 2n ** (224n - 1n) - 1n;
-var maxInt2322 = 2n ** (232n - 1n) - 1n;
-var maxInt2402 = 2n ** (240n - 1n) - 1n;
-var maxInt2482 = 2n ** (248n - 1n) - 1n;
-var maxInt2562 = 2n ** (256n - 1n) - 1n;
-var minInt82 = -(2n ** (8n - 1n));
-var minInt162 = -(2n ** (16n - 1n));
-var minInt242 = -(2n ** (24n - 1n));
-var minInt322 = -(2n ** (32n - 1n));
-var minInt402 = -(2n ** (40n - 1n));
-var minInt482 = -(2n ** (48n - 1n));
-var minInt562 = -(2n ** (56n - 1n));
-var minInt642 = -(2n ** (64n - 1n));
-var minInt722 = -(2n ** (72n - 1n));
-var minInt802 = -(2n ** (80n - 1n));
-var minInt882 = -(2n ** (88n - 1n));
-var minInt962 = -(2n ** (96n - 1n));
-var minInt1042 = -(2n ** (104n - 1n));
-var minInt1122 = -(2n ** (112n - 1n));
-var minInt1202 = -(2n ** (120n - 1n));
-var minInt1282 = -(2n ** (128n - 1n));
-var minInt1362 = -(2n ** (136n - 1n));
-var minInt1442 = -(2n ** (144n - 1n));
-var minInt1522 = -(2n ** (152n - 1n));
-var minInt1602 = -(2n ** (160n - 1n));
-var minInt1682 = -(2n ** (168n - 1n));
-var minInt1762 = -(2n ** (176n - 1n));
-var minInt1842 = -(2n ** (184n - 1n));
-var minInt1922 = -(2n ** (192n - 1n));
-var minInt2002 = -(2n ** (200n - 1n));
-var minInt2082 = -(2n ** (208n - 1n));
-var minInt2162 = -(2n ** (216n - 1n));
-var minInt2242 = -(2n ** (224n - 1n));
-var minInt2322 = -(2n ** (232n - 1n));
-var minInt2402 = -(2n ** (240n - 1n));
-var minInt2482 = -(2n ** (248n - 1n));
-var minInt2562 = -(2n ** (256n - 1n));
-var maxUint82 = 2n ** 8n - 1n;
-var maxUint162 = 2n ** 16n - 1n;
-var maxUint242 = 2n ** 24n - 1n;
-var maxUint322 = 2n ** 32n - 1n;
-var maxUint402 = 2n ** 40n - 1n;
-var maxUint482 = 2n ** 48n - 1n;
-var maxUint562 = 2n ** 56n - 1n;
-var maxUint642 = 2n ** 64n - 1n;
-var maxUint722 = 2n ** 72n - 1n;
-var maxUint802 = 2n ** 80n - 1n;
-var maxUint882 = 2n ** 88n - 1n;
-var maxUint962 = 2n ** 96n - 1n;
-var maxUint1042 = 2n ** 104n - 1n;
-var maxUint1122 = 2n ** 112n - 1n;
-var maxUint1202 = 2n ** 120n - 1n;
-var maxUint1282 = 2n ** 128n - 1n;
-var maxUint1362 = 2n ** 136n - 1n;
-var maxUint1442 = 2n ** 144n - 1n;
-var maxUint1522 = 2n ** 152n - 1n;
-var maxUint1602 = 2n ** 160n - 1n;
-var maxUint1682 = 2n ** 168n - 1n;
-var maxUint1762 = 2n ** 176n - 1n;
-var maxUint1842 = 2n ** 184n - 1n;
-var maxUint1922 = 2n ** 192n - 1n;
-var maxUint2002 = 2n ** 200n - 1n;
-var maxUint2082 = 2n ** 208n - 1n;
-var maxUint2162 = 2n ** 216n - 1n;
-var maxUint2242 = 2n ** 224n - 1n;
-var maxUint2322 = 2n ** 232n - 1n;
-var maxUint2402 = 2n ** 240n - 1n;
-var maxUint2482 = 2n ** 248n - 1n;
-var maxUint2562 = 2n ** 256n - 1n;
-
-// node_modules/ox/_esm/core/internal/abiParameters.js
-function decodeParameter2(cursor, param, options) {
-  const { checksumAddress: checksumAddress2, staticPosition } = options;
-  const arrayComponents = getArrayComponents2(param.type);
-  if (arrayComponents) {
-    const [length, type] = arrayComponents;
-    return decodeArray2(cursor, { ...param, type }, { checksumAddress: checksumAddress2, length, staticPosition });
-  }
-  if (param.type === "tuple")
-    return decodeTuple2(cursor, param, {
-      checksumAddress: checksumAddress2,
-      staticPosition
-    });
-  if (param.type === "address")
-    return decodeAddress3(cursor, { checksum: checksumAddress2 });
-  if (param.type === "bool")
-    return decodeBool2(cursor);
-  if (param.type.startsWith("bytes"))
-    return decodeBytes2(cursor, param, { staticPosition });
-  if (param.type.startsWith("uint") || param.type.startsWith("int"))
-    return decodeNumber2(cursor, param);
-  if (param.type === "string")
-    return decodeString2(cursor, { staticPosition });
-  throw new InvalidTypeError(param.type);
-}
-var sizeOfLength2 = 32;
-var sizeOfOffset2 = 32;
-function decodeAddress3(cursor, options = {}) {
-  const { checksum: checksum3 = false } = options;
-  const value = cursor.readBytes(32);
-  const wrap = (address) => checksum3 ? checksum2(address) : address;
-  return [wrap(fromBytes(slice2(value, -20))), 32];
-}
-function decodeArray2(cursor, param, options) {
-  const { checksumAddress: checksumAddress2, length, staticPosition } = options;
-  if (length === null) {
-    const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
-    const start = staticPosition + offset;
-    const startOfData = start + sizeOfLength2;
-    cursor.setPosition(start);
-    const length2 = toNumber2(cursor.readBytes(sizeOfLength2));
-    const dynamicChild = hasDynamicChild2(param);
-    let consumed2 = 0;
-    const value2 = [];
-    for (let i = 0;i < length2; ++i) {
-      cursor.setPosition(startOfData + (dynamicChild ? i * 32 : consumed2));
-      const [data, consumed_] = decodeParameter2(cursor, param, {
-        checksumAddress: checksumAddress2,
-        staticPosition: startOfData
-      });
-      consumed2 += consumed_;
-      value2.push(data);
-      if (consumed_ === 0) {
-        cursor.assertReadLimit();
-        cursor._touch();
-      }
-    }
-    cursor.setPosition(staticPosition + 32);
-    return [value2, 32];
-  }
-  if (hasDynamicChild2(param)) {
-    const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
-    const start = staticPosition + offset;
-    const value2 = [];
-    for (let i = 0;i < length; ++i) {
-      cursor.setPosition(start + i * 32);
-      const [data] = decodeParameter2(cursor, param, {
-        checksumAddress: checksumAddress2,
-        staticPosition: start
-      });
-      value2.push(data);
-    }
-    cursor.setPosition(staticPosition + 32);
-    return [value2, 32];
-  }
-  let consumed = 0;
-  const value = [];
-  for (let i = 0;i < length; ++i) {
-    const [data, consumed_] = decodeParameter2(cursor, param, {
-      checksumAddress: checksumAddress2,
-      staticPosition: staticPosition + consumed
-    });
-    consumed += consumed_;
-    value.push(data);
-    if (consumed_ === 0) {
-      cursor.assertReadLimit();
-      cursor._touch();
-    }
-  }
-  return [value, consumed];
-}
-function decodeBool2(cursor) {
-  return [toBoolean(cursor.readBytes(32), { size: 32 }), 32];
-}
-function decodeBytes2(cursor, param, { staticPosition }) {
-  const [_, size6] = param.type.split("bytes");
-  if (!size6) {
-    const offset = toNumber2(cursor.readBytes(32));
-    cursor.setPosition(staticPosition + offset);
-    const length = toNumber2(cursor.readBytes(32));
-    if (length === 0) {
-      cursor.setPosition(staticPosition + 32);
-      return ["0x", 32];
-    }
-    const data = cursor.readBytes(length);
-    cursor.setPosition(staticPosition + 32);
-    return [fromBytes(data), 32];
-  }
-  const value = fromBytes(cursor.readBytes(Number.parseInt(size6, 10), 32));
-  return [value, 32];
-}
-function decodeNumber2(cursor, param) {
-  const signed = param.type.startsWith("int");
-  const size6 = Number.parseInt(param.type.split("int")[1] || "256", 10);
-  const value = cursor.readBytes(32);
-  return [
-    size6 > 48 ? toBigInt2(value, { signed }) : toNumber2(value, { signed }),
-    32
-  ];
-}
-function decodeTuple2(cursor, param, options) {
-  const { checksumAddress: checksumAddress2, staticPosition } = options;
-  const hasUnnamedChild = param.components.length === 0 || param.components.some(({ name }) => !name);
-  const value = hasUnnamedChild ? [] : {};
-  let consumed = 0;
-  if (hasDynamicChild2(param)) {
-    const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
-    const start = staticPosition + offset;
-    for (let i = 0;i < param.components.length; ++i) {
-      const component = param.components[i];
-      cursor.setPosition(start + consumed);
-      const [data, consumed_] = decodeParameter2(cursor, component, {
-        checksumAddress: checksumAddress2,
-        staticPosition: start
-      });
-      consumed += consumed_;
-      value[hasUnnamedChild ? i : component?.name] = data;
-    }
-    cursor.setPosition(staticPosition + 32);
-    return [value, 32];
-  }
-  for (let i = 0;i < param.components.length; ++i) {
-    const component = param.components[i];
-    const [data, consumed_] = decodeParameter2(cursor, component, {
-      checksumAddress: checksumAddress2,
-      staticPosition
-    });
-    value[hasUnnamedChild ? i : component?.name] = data;
-    consumed += consumed_;
-  }
-  return [value, consumed];
-}
-function decodeString2(cursor, { staticPosition }) {
-  const offset = toNumber2(cursor.readBytes(32));
-  const start = staticPosition + offset;
-  cursor.setPosition(start);
-  const length = toNumber2(cursor.readBytes(32));
-  if (length === 0) {
-    cursor.setPosition(staticPosition + 32);
-    return ["", 32];
-  }
-  const data = cursor.readBytes(length, 32);
-  const value = toString(trimLeft(data));
-  cursor.setPosition(staticPosition + 32);
-  return [value, 32];
-}
-function prepareParameters({ checksumAddress: checksumAddress2, parameters, values }) {
-  const preparedParameters = [];
-  for (let i = 0;i < parameters.length; i++) {
-    preparedParameters.push(prepareParameter({
-      checksumAddress: checksumAddress2,
-      parameter: parameters[i],
-      value: values[i]
-    }));
-  }
-  return preparedParameters;
-}
-function prepareParameter({ checksumAddress: checksumAddress2 = false, parameter: parameter_, value }) {
-  const parameter = parameter_;
-  const arrayComponents = getArrayComponents2(parameter.type);
-  if (arrayComponents) {
-    const [length, type] = arrayComponents;
-    return encodeArray2(value, {
-      checksumAddress: checksumAddress2,
-      length,
-      parameter: {
-        ...parameter,
-        type
-      }
-    });
-  }
-  if (parameter.type === "tuple") {
-    return encodeTuple2(value, {
-      checksumAddress: checksumAddress2,
-      parameter
-    });
-  }
-  if (parameter.type === "address") {
-    return encodeAddress2(value, {
-      checksum: checksumAddress2
-    });
-  }
-  if (parameter.type === "bool") {
-    return encodeBoolean(value);
-  }
-  if (parameter.type.startsWith("uint") || parameter.type.startsWith("int")) {
-    const signed = parameter.type.startsWith("int");
-    const [, , size6 = "256"] = integerRegex5.exec(parameter.type) ?? [];
-    return encodeNumber2(value, {
-      signed,
-      size: Number(size6)
-    });
-  }
-  if (parameter.type.startsWith("bytes")) {
-    return encodeBytes2(value, { type: parameter.type });
-  }
-  if (parameter.type === "string") {
-    return encodeString2(value);
-  }
-  throw new InvalidTypeError(parameter.type);
-}
-function encode(preparedParameters) {
-  let staticSize = 0;
-  for (let i = 0;i < preparedParameters.length; i++) {
-    const { dynamic, encoded } = preparedParameters[i];
-    if (dynamic)
-      staticSize += 32;
-    else
-      staticSize += size4(encoded);
-  }
-  const staticParameters = [];
-  const dynamicParameters = [];
-  let dynamicSize = 0;
-  for (let i = 0;i < preparedParameters.length; i++) {
-    const { dynamic, encoded } = preparedParameters[i];
-    if (dynamic) {
-      staticParameters.push(fromNumber(staticSize + dynamicSize, { size: 32 }));
-      dynamicParameters.push(encoded);
-      dynamicSize += size4(encoded);
-    } else {
-      staticParameters.push(encoded);
-    }
-  }
-  return concat2(...staticParameters, ...dynamicParameters);
-}
-function encodeAddress2(value, options) {
-  const { checksum: checksum3 = false } = options;
-  assert4(value, { strict: checksum3 });
-  return {
-    dynamic: false,
-    encoded: padLeft(value.toLowerCase())
-  };
-}
-function encodeArray2(value, options) {
-  const { checksumAddress: checksumAddress2, length, parameter } = options;
-  const dynamic = length === null;
-  if (!Array.isArray(value))
-    throw new InvalidArrayError2(value);
-  if (!dynamic && value.length !== length)
-    throw new ArrayLengthMismatchError({
-      expectedLength: length,
-      givenLength: value.length,
-      type: `${parameter.type}[${length}]`
-    });
-  let dynamicChild = value.length === 0 && hasDynamicChild2(parameter);
-  const preparedParameters = [];
-  for (let i = 0;i < value.length; i++) {
-    const preparedParam = prepareParameter({
-      checksumAddress: checksumAddress2,
-      parameter,
-      value: value[i]
-    });
-    if (preparedParam.dynamic)
-      dynamicChild = true;
-    preparedParameters.push(preparedParam);
-  }
-  if (dynamic || dynamicChild) {
-    const data = encode(preparedParameters);
-    if (dynamic) {
-      const length2 = fromNumber(preparedParameters.length, { size: 32 });
-      return {
-        dynamic: true,
-        encoded: preparedParameters.length > 0 ? concat2(length2, data) : length2
-      };
-    }
-    if (dynamicChild)
-      return { dynamic: true, encoded: data };
-  }
-  return {
-    dynamic: false,
-    encoded: concat2(...preparedParameters.map(({ encoded }) => encoded))
-  };
-}
-function encodeBytes2(value, { type }) {
-  const [, parametersize] = type.split("bytes");
-  const bytesSize = size4(value);
-  if (!parametersize) {
-    let value_ = value;
-    if (bytesSize % 32 !== 0)
-      value_ = padRight(value_, Math.ceil((value.length - 2) / 2 / 32) * 32);
-    return {
-      dynamic: true,
-      encoded: concat2(padLeft(fromNumber(bytesSize, { size: 32 })), value_)
-    };
-  }
-  if (bytesSize !== Number.parseInt(parametersize, 10))
-    throw new BytesSizeMismatchError2({
-      expectedSize: Number.parseInt(parametersize, 10),
-      value
-    });
-  return { dynamic: false, encoded: padRight(value) };
-}
-function encodeBoolean(value) {
-  if (typeof value !== "boolean")
-    throw new BaseError4(`Invalid boolean value: "${value}" (type: ${typeof value}). Expected: \`true\` or \`false\`.`);
-  return { dynamic: false, encoded: padLeft(fromBoolean(value)) };
-}
-function encodeNumber2(value, { signed, size: size6 }) {
-  if (typeof size6 === "number") {
-    const max = 2n ** (BigInt(size6) - (signed ? 1n : 0n)) - 1n;
-    const min = signed ? -max - 1n : 0n;
-    if (value > max || value < min)
-      throw new IntegerOutOfRangeError2({
-        max: max.toString(),
-        min: min.toString(),
-        signed,
-        size: size6 / 8,
-        value: value.toString()
-      });
-  }
-  return {
-    dynamic: false,
-    encoded: fromNumber(value, {
-      size: 32,
-      signed
-    })
-  };
-}
-function encodeString2(value) {
-  const hexValue = fromString2(value);
-  const partsLength = Math.ceil(size4(hexValue) / 32);
-  const parts = [];
-  for (let i = 0;i < partsLength; i++) {
-    parts.push(padRight(slice3(hexValue, i * 32, (i + 1) * 32)));
-  }
-  return {
-    dynamic: true,
-    encoded: concat2(padRight(fromNumber(size4(hexValue), { size: 32 })), ...parts)
-  };
-}
-function encodeTuple2(value, options) {
-  const { checksumAddress: checksumAddress2, parameter } = options;
-  let dynamic = false;
-  const preparedParameters = [];
-  for (let i = 0;i < parameter.components.length; i++) {
-    const param_ = parameter.components[i];
-    const index2 = Array.isArray(value) ? i : param_.name;
-    const preparedParam = prepareParameter({
-      checksumAddress: checksumAddress2,
-      parameter: param_,
-      value: value[index2]
-    });
-    preparedParameters.push(preparedParam);
-    if (preparedParam.dynamic)
-      dynamic = true;
-  }
-  return {
-    dynamic,
-    encoded: dynamic ? encode(preparedParameters) : concat2(...preparedParameters.map(({ encoded }) => encoded))
-  };
-}
-function getArrayComponents2(type) {
-  const matches = type.match(/^(.*)\[(\d+)?\]$/);
-  return matches ? [matches[2] ? Number(matches[2]) : null, matches[1]] : undefined;
-}
-function hasDynamicChild2(param) {
-  const { type } = param;
-  if (type === "string")
-    return true;
-  if (type === "bytes")
-    return true;
-  if (type.endsWith("[]"))
-    return true;
-  if (type === "tuple")
-    return param.components?.some(hasDynamicChild2);
-  const arrayComponents = getArrayComponents2(param.type);
-  if (arrayComponents && hasDynamicChild2({
-    ...param,
-    type: arrayComponents[1]
-  }))
-    return true;
-  return false;
-}
-
-// node_modules/ox/_esm/core/internal/cursor.js
-init_Errors();
-var staticCursor2 = {
-  bytes: new Uint8Array,
-  dataView: new DataView(new ArrayBuffer(0)),
-  position: 0,
-  positionReadCount: new Map,
-  recursiveReadCount: 0,
-  recursiveReadLimit: Number.POSITIVE_INFINITY,
-  assertReadLimit() {
-    if (this.recursiveReadCount >= this.recursiveReadLimit)
-      throw new RecursiveReadLimitExceededError2({
-        count: this.recursiveReadCount + 1,
-        limit: this.recursiveReadLimit
-      });
-  },
-  assertPosition(position) {
-    if (position < 0 || position > this.bytes.length - 1)
-      throw new PositionOutOfBoundsError2({
-        length: this.bytes.length,
-        position
-      });
-  },
-  decrementPosition(offset) {
-    if (offset < 0)
-      throw new NegativeOffsetError2({ offset });
-    const position = this.position - offset;
-    this.assertPosition(position);
-    this.position = position;
-  },
-  getReadCount(position) {
-    return this.positionReadCount.get(position || this.position) || 0;
-  },
-  incrementPosition(offset) {
-    if (offset < 0)
-      throw new NegativeOffsetError2({ offset });
-    const position = this.position + offset;
-    this.assertPosition(position);
-    this.position = position;
-  },
-  inspectByte(position_) {
-    const position = position_ ?? this.position;
-    this.assertPosition(position);
-    return this.bytes[position];
-  },
-  inspectBytes(length, position_) {
-    const position = position_ ?? this.position;
-    this.assertPosition(position + length - 1);
-    return this.bytes.subarray(position, position + length);
-  },
-  inspectUint8(position_) {
-    const position = position_ ?? this.position;
-    this.assertPosition(position);
-    return this.bytes[position];
-  },
-  inspectUint16(position_) {
-    const position = position_ ?? this.position;
-    this.assertPosition(position + 1);
-    return this.dataView.getUint16(position);
-  },
-  inspectUint24(position_) {
-    const position = position_ ?? this.position;
-    this.assertPosition(position + 2);
-    return (this.dataView.getUint16(position) << 8) + this.dataView.getUint8(position + 2);
-  },
-  inspectUint32(position_) {
-    const position = position_ ?? this.position;
-    this.assertPosition(position + 3);
-    return this.dataView.getUint32(position);
-  },
-  pushByte(byte) {
-    this.assertPosition(this.position);
-    this.bytes[this.position] = byte;
-    this.position++;
-  },
-  pushBytes(bytes) {
-    this.assertPosition(this.position + bytes.length - 1);
-    this.bytes.set(bytes, this.position);
-    this.position += bytes.length;
-  },
-  pushUint8(value) {
-    this.assertPosition(this.position);
-    this.bytes[this.position] = value;
-    this.position++;
-  },
-  pushUint16(value) {
-    this.assertPosition(this.position + 1);
-    this.dataView.setUint16(this.position, value);
-    this.position += 2;
-  },
-  pushUint24(value) {
-    this.assertPosition(this.position + 2);
-    this.dataView.setUint16(this.position, value >> 8);
-    this.dataView.setUint8(this.position + 2, value & ~4294967040);
-    this.position += 3;
-  },
-  pushUint32(value) {
-    this.assertPosition(this.position + 3);
-    this.dataView.setUint32(this.position, value);
-    this.position += 4;
-  },
-  readByte() {
-    this.assertReadLimit();
-    this._touch();
-    const value = this.inspectByte();
-    this.position++;
-    return value;
-  },
-  readBytes(length, size6) {
-    this.assertReadLimit();
-    this._touch();
-    const value = this.inspectBytes(length);
-    this.position += size6 ?? length;
-    return value;
-  },
-  readUint8() {
-    this.assertReadLimit();
-    this._touch();
-    const value = this.inspectUint8();
-    this.position += 1;
-    return value;
-  },
-  readUint16() {
-    this.assertReadLimit();
-    this._touch();
-    const value = this.inspectUint16();
-    this.position += 2;
-    return value;
-  },
-  readUint24() {
-    this.assertReadLimit();
-    this._touch();
-    const value = this.inspectUint24();
-    this.position += 3;
-    return value;
-  },
-  readUint32() {
-    this.assertReadLimit();
-    this._touch();
-    const value = this.inspectUint32();
-    this.position += 4;
-    return value;
-  },
-  get remaining() {
-    return this.bytes.length - this.position;
-  },
-  setPosition(position) {
-    const oldPosition = this.position;
-    this.assertPosition(position);
-    this.position = position;
-    return () => this.position = oldPosition;
-  },
-  _touch() {
-    if (this.recursiveReadLimit === Number.POSITIVE_INFINITY)
-      return;
-    const count = this.getReadCount();
-    this.positionReadCount.set(this.position, count + 1);
-    if (count > 0)
-      this.recursiveReadCount++;
-  }
-};
-function create(bytes, { recursiveReadLimit = 8192 } = {}) {
-  const cursor = Object.create(staticCursor2);
-  cursor.bytes = bytes;
-  cursor.dataView = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  cursor.positionReadCount = new Map;
-  cursor.recursiveReadLimit = recursiveReadLimit;
-  return cursor;
-}
-
-class NegativeOffsetError2 extends BaseError4 {
-  constructor({ offset }) {
-    super(`Offset \`${offset}\` cannot be negative.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Cursor.NegativeOffsetError"
-    });
-  }
-}
-
-class PositionOutOfBoundsError2 extends BaseError4 {
-  constructor({ length, position }) {
-    super(`Position \`${position}\` is out of bounds (\`0 < position < ${length}\`).`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Cursor.PositionOutOfBoundsError"
-    });
-  }
-}
-
-class RecursiveReadLimitExceededError2 extends BaseError4 {
-  constructor({ count, limit }) {
-    super(`Recursive read limit of \`${limit}\` exceeded (recursive read count: \`${count}\`).`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Cursor.RecursiveReadLimitExceededError"
-    });
-  }
-}
-
-// node_modules/ox/_esm/core/AbiParameters.js
-function decode(parameters, data, options = {}) {
-  const { as = "Array", checksumAddress: checksumAddress2 = false } = options;
-  const bytes = typeof data === "string" ? fromHex(data) : data;
-  const cursor = create(bytes);
-  if (size3(bytes) === 0 && parameters.length > 0)
-    throw new ZeroDataError;
-  if (size3(bytes) && size3(bytes) < 32)
-    throw new DataSizeTooSmallError({
-      data: typeof data === "string" ? data : fromBytes(data),
-      parameters,
-      size: size3(bytes)
-    });
-  let consumed = 0;
-  const values = as === "Array" ? [] : {};
-  for (let i = 0;i < parameters.length; ++i) {
-    const param = parameters[i];
-    if (consumed < bytes.length)
-      cursor.setPosition(consumed);
-    const [data2, consumed_] = decodeParameter2(cursor, param, {
-      checksumAddress: checksumAddress2,
-      staticPosition: 0
-    });
-    consumed += consumed_;
-    if (as === "Array")
-      values.push(data2);
-    else
-      values[param.name ?? i] = data2;
-  }
-  return values;
-}
-function encode2(parameters, values, options) {
-  const { checksumAddress: checksumAddress2 = false } = options ?? {};
-  if (parameters.length !== values.length)
-    throw new LengthMismatchError({
-      expectedLength: parameters.length,
-      givenLength: values.length
-    });
-  const preparedParameters = prepareParameters({
-    checksumAddress: checksumAddress2,
-    parameters,
-    values
-  });
-  const data = encode(preparedParameters);
-  if (data.length === 0)
-    return "0x";
-  return data;
-}
-function encodePacked2(types, values) {
-  if (types.length !== values.length)
-    throw new LengthMismatchError({
-      expectedLength: types.length,
-      givenLength: values.length
-    });
-  const data = [];
-  for (let i = 0;i < types.length; i++) {
-    const type = types[i];
-    const value = values[i];
-    data.push(encodePacked2.encode(type, value));
-  }
-  return concat2(...data);
-}
-(function(encodePacked3) {
-  function encode3(type, value, isArray = false) {
-    if (type === "address") {
-      const address = value;
-      assert4(address);
-      return padLeft(address.toLowerCase(), isArray ? 32 : 0);
-    }
-    if (type === "string")
-      return fromString2(value);
-    if (type === "bytes")
-      return value;
-    if (type === "bool")
-      return padLeft(fromBoolean(value), isArray ? 32 : 1);
-    const intMatch = type.match(integerRegex5);
-    if (intMatch) {
-      const [_type, baseType, bits = "256"] = intMatch;
-      const size6 = Number.parseInt(bits, 10) / 8;
-      return fromNumber(value, {
-        size: isArray ? 32 : size6,
-        signed: baseType === "int"
-      });
-    }
-    const bytesMatch = type.match(bytesRegex5);
-    if (bytesMatch) {
-      const [_type, size6] = bytesMatch;
-      if (Number.parseInt(size6, 10) !== (value.length - 2) / 2)
-        throw new BytesSizeMismatchError2({
-          expectedSize: Number.parseInt(size6, 10),
-          value
-        });
-      return padRight(value, isArray ? 32 : 0);
-    }
-    const arrayMatch = type.match(arrayRegex2);
-    if (arrayMatch && Array.isArray(value)) {
-      const [_type, childType] = arrayMatch;
-      const data = [];
-      for (let i = 0;i < value.length; i++) {
-        data.push(encode3(childType, value[i], true));
-      }
-      if (data.length === 0)
-        return "0x";
-      return concat2(...data);
-    }
-    throw new InvalidTypeError(type);
-  }
-  encodePacked3.encode = encode3;
-})(encodePacked2 || (encodePacked2 = {}));
-function from7(parameters) {
-  if (Array.isArray(parameters) && typeof parameters[0] === "string")
-    return parseAbiParameters3(parameters);
-  if (typeof parameters === "string")
-    return parseAbiParameters3(parameters);
-  return parameters;
-}
-
-class DataSizeTooSmallError extends BaseError4 {
-  constructor({ data, parameters, size: size6 }) {
-    super(`Data size of ${size6} bytes is too small for given parameters.`, {
-      metaMessages: [
-        `Params: (${formatAbiParameters3(parameters)})`,
-        `Data:   ${data} (${size6} bytes)`
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiParameters.DataSizeTooSmallError"
-    });
-  }
-}
-
-class ZeroDataError extends BaseError4 {
-  constructor() {
-    super('Cannot decode zero data ("0x") with ABI parameters.');
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiParameters.ZeroDataError"
-    });
-  }
-}
-
-class ArrayLengthMismatchError extends BaseError4 {
-  constructor({ expectedLength, givenLength, type }) {
-    super(`Array length mismatch for type \`${type}\`. Expected: \`${expectedLength}\`. Given: \`${givenLength}\`.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiParameters.ArrayLengthMismatchError"
-    });
-  }
-}
-
-class BytesSizeMismatchError2 extends BaseError4 {
-  constructor({ expectedSize, value }) {
-    super(`Size of bytes "${value}" (bytes${size4(value)}) does not match expected size (bytes${expectedSize}).`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiParameters.BytesSizeMismatchError"
-    });
-  }
-}
-
-class LengthMismatchError extends BaseError4 {
-  constructor({ expectedLength, givenLength }) {
-    super([
-      "ABI encoding parameters/values length mismatch.",
-      `Expected length (parameters): ${expectedLength}`,
-      `Given length (values): ${givenLength}`
-    ].join(`
-`));
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiParameters.LengthMismatchError"
-    });
-  }
-}
-
-class InvalidArrayError2 extends BaseError4 {
-  constructor(value) {
-    super(`Value \`${value}\` is not a valid array.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiParameters.InvalidArrayError"
-    });
-  }
-}
-
-class InvalidTypeError extends BaseError4 {
-  constructor(type) {
-    super(`Type \`${type}\` is not a valid ABI Type.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "AbiParameters.InvalidTypeError"
-    });
-  }
-}
-
-// node_modules/ox/_esm/core/AbiConstructor.js
-init_Hex();
-function encode3(...parameters) {
-  const [abiConstructor, options] = (() => {
-    if (Array.isArray(parameters[0])) {
-      const [abi2, options2] = parameters;
-      return [fromAbi2(abi2), options2];
-    }
-    return parameters;
-  })();
-  const { bytecode, args } = options;
-  return concat2(bytecode, abiConstructor.inputs?.length && args?.length ? encode2(abiConstructor.inputs, args) : "0x");
-}
-function from8(abiConstructor) {
-  return from6(abiConstructor);
-}
-function fromAbi2(abi2) {
-  const item = abi2.find((item2) => item2.type === "constructor");
-  if (!item)
-    throw new NotFoundError({ name: "constructor" });
-  return item;
-}
-
-// node_modules/ox/_esm/core/AbiEvent.js
-function from9(abiEvent, options = {}) {
-  return from6(abiEvent, options);
-}
-function getSelector2(abiItem) {
-  return getSignatureHash(abiItem);
-}
-
-// node_modules/ox/_esm/core/AbiFunction.js
-init_Hex();
-function decodeResult(...parameters) {
-  const [abiFunction, data, options = {}] = (() => {
-    if (Array.isArray(parameters[0])) {
-      const [abi2, name, data2, options2] = parameters;
-      return [fromAbi3(abi2, name), data2, options2];
-    }
-    return parameters;
-  })();
-  const values = decode(abiFunction.outputs, data, options);
-  if (values && Object.keys(values).length === 0)
-    return;
-  if (values && Object.keys(values).length === 1) {
-    if (Array.isArray(values))
-      return values[0];
-    return Object.values(values)[0];
-  }
-  return values;
-}
-function encodeData(...parameters) {
-  const [abiFunction, args = []] = (() => {
-    if (Array.isArray(parameters[0])) {
-      const [abi2, name, args3] = parameters;
-      return [fromAbi3(abi2, name, { args: args3 }), args3];
-    }
-    const [abiFunction2, args2] = parameters;
-    return [abiFunction2, args2];
-  })();
-  const { overloads } = abiFunction;
-  const item = overloads ? fromAbi3([abiFunction, ...overloads], abiFunction.name, {
-    args
-  }) : abiFunction;
-  const selector = getSelector3(item);
-  const data = args.length > 0 ? encode2(item.inputs, args) : undefined;
-  return data ? concat2(selector, data) : selector;
-}
-function from10(abiFunction, options = {}) {
-  return from6(abiFunction, options);
-}
-function fromAbi3(abi2, name, options) {
-  const item = fromAbi(abi2, name, options);
-  if (item.type !== "function")
-    throw new NotFoundError({ name, type: "function" });
-  return item;
-}
-function getSelector3(abiItem) {
-  return getSelector(abiItem);
-}
-// node_modules/viem/_esm/constants/address.js
-var ethAddress = "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee";
-var zeroAddress = "0x0000000000000000000000000000000000000000";
-
-// node_modules/viem/_esm/actions/public/simulateCalls.js
-init_base();
-init_contract();
-init_node();
-init_pad();
-init_fromHex();
-init_call();
-var getBalanceCode = "0x6080604052348015600e575f80fd5b5061016d8061001c5f395ff3fe608060405234801561000f575f80fd5b5060043610610029575f3560e01c8063f8b2cb4f1461002d575b5f80fd5b610047600480360381019061004291906100db565b61005d565b604051610054919061011e565b60405180910390f35b5f8173ffffffffffffffffffffffffffffffffffffffff16319050919050565b5f80fd5b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f6100aa82610081565b9050919050565b6100ba816100a0565b81146100c4575f80fd5b50565b5f813590506100d5816100b1565b92915050565b5f602082840312156100f0576100ef61007d565b5b5f6100fd848285016100c7565b91505092915050565b5f819050919050565b61011881610106565b82525050565b5f6020820190506101315f83018461010f565b9291505056fea26469706673582212203b9fe929fe995c7cf9887f0bdba8a36dd78e8b73f149b17d2d9ad7cd09d2dc6264736f6c634300081a0033";
-var staticCallCode = "0x608060405234801561000f575f5ffd5b5060043610610029575f3560e01c8063fd00430c1461002d575b5f5ffd5b6100476004803603810190610042919061012b565b610049565b005b80825f375f5f825f865afa610060573d5f5f3e3d5ffd5b3d5f5f3e3d5ff35b5f5ffd5b5f5ffd5b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f61009982610070565b9050919050565b6100a98161008f565b81146100b3575f5ffd5b50565b5f813590506100c4816100a0565b92915050565b5f5ffd5b5f5ffd5b5f5ffd5b5f5f83601f8401126100eb576100ea6100ca565b5b8235905067ffffffffffffffff811115610108576101076100ce565b5b602083019150836001820283011115610124576101236100d2565b5b9250929050565b5f5f5f6040848603121561014257610141610068565b5b5f61014f868287016100b6565b935050602084013567ffffffffffffffff8111156101705761016f61006c565b5b61017c868287016100d6565b9250925050925092509256fea2646970667358221220635ed99185cacf3f2acba6921f23687c969cec2bbaf5f9ad599f507e6e105e6964736f6c63430008230033";
-var assetProbeGas = 1000000n;
-var staticCallAddressBase = 0x00000000000000000000000000000000deadbeefn;
-var transferEventSelector = getSelector2(from9("event Transfer(address indexed from, address indexed to, uint256 value)"));
-var balanceOfFunction = from10("function balanceOf(address) returns (uint256)");
-var decimalsFunction = from10("function decimals() returns (uint256)");
-var tokenUriFunction = from10("function tokenURI(uint256) returns (string)");
-var symbolFunction = from10("function symbol() returns (string)");
-var staticCallFunction = from10("function query(address target, bytes data)");
-async function simulateCalls(client, parameters) {
-  const { blockNumber, blockTag, calls, stateOverrides, traceAssetChanges, traceTransfers, validation } = parameters;
-  const account = parameters.account ? parseAccount(parameters.account) : undefined;
-  if (traceAssetChanges && !account)
-    throw new BaseError3("`account` is required when `traceAssetChanges` is true");
-  const getBalanceData = account ? encode3(from8("constructor(bytes, bytes)"), {
-    bytecode: deploylessCallViaBytecodeBytecode,
-    args: [
-      getBalanceCode,
-      encodeData(from10("function getBalance(address)"), [account.address])
-    ]
-  }) : undefined;
-  const blockTag_ = blockTag ?? client.experimental_blockTag ?? "latest";
-  let baseBlockNumber = blockNumber;
-  if (traceAssetChanges && typeof baseBlockNumber !== "bigint" && blockTag_ !== "earliest" && blockTag_ !== "pending") {
-    if (blockTag_ === "latest")
-      baseBlockNumber = await getBlockNumber(client, { cacheTime: 0 });
-    else {
-      const block2 = await getBlock(client, { blockTag: blockTag_ });
-      if (typeof block2.number !== "bigint")
-        throw new BaseError3(`Block tag \`${blockTag_}\` did not resolve to a number.`);
-      baseBlockNumber = block2.number;
-    }
-  }
-  const block_ = typeof baseBlockNumber === "bigint" ? { blockNumber: baseBlockNumber } : { blockTag: blockTag_ };
-  const discovery = traceAssetChanges ? await simulateBlocks(client, {
-    ...block_,
-    blocks: [
-      {
-        calls: calls.map((call2) => ({
-          ...call2,
-          from: account.address
-        })),
-        stateOverrides
-      }
-    ],
-    traceTransfers,
-    validation
-  }) : undefined;
-  const assetAddresses = discovery ? [
-    ...new Set([
-      ...tokensFromLogs(discovery[0].calls.flatMap((call2) => call2.logs ?? []), account.address),
-      ...parameters.calls.map((call2) => call2.to?.toLowerCase())
-    ])
-  ].filter((address) => Boolean(address) && address !== ethAddress && address !== zeroAddress) : [];
-  const staticCallAddress = getStaticCallAddress([
-    ...account ? [account.address] : [],
-    ...assetAddresses,
-    ...stateOverrides?.map(({ address }) => address) ?? []
-  ]);
-  const staticCallStateOverrides = [
-    { address: staticCallAddress, code: staticCallCode }
-  ];
-  const [balanceCallsPre, blocks] = await Promise.all([
-    traceAssetChanges ? Promise.all([
-      readBalance(client, {
-        account: account.address,
-        ...block_,
-        data: getBalanceData,
-        stateOverride: stateOverrides
-      }),
-      ...assetAddresses.map((address) => readBalance(client, {
-        account: account.address,
-        address,
-        ...block_,
-        data: encodeData(balanceOfFunction, [
-          account.address
-        ]),
-        staticCallAddress,
-        stateOverride: stateOverrides
-      }))
-    ]) : [],
-    simulateBlocks(client, {
-      ...block_,
-      blocks: [
-        {
-          calls: [...calls, { to: zeroAddress }].map((call2) => ({
-            ...call2,
-            from: account?.address
-          })),
-          stateOverrides
-        },
-        ...traceAssetChanges ? [
-          {
-            calls: [{ data: getBalanceData }]
-          },
-          {
-            calls: assetAddresses.map((address) => ({
-              to: staticCallAddress,
-              gas: assetProbeGas,
-              data: encodeStaticCall(address, encodeData(balanceOfFunction, [
-                account.address
-              ]))
-            })),
-            stateOverrides: staticCallStateOverrides
-          },
-          {
-            calls: assetAddresses.map((address) => ({
-              to: staticCallAddress,
-              gas: assetProbeGas,
-              data: encodeStaticCall(address, encodeData(decimalsFunction))
-            })),
-            stateOverrides: staticCallStateOverrides
-          },
-          {
-            calls: assetAddresses.map((address) => ({
-              to: staticCallAddress,
-              gas: assetProbeGas,
-              data: encodeStaticCall(address, encodeData(tokenUriFunction, [0n]))
-            })),
-            stateOverrides: staticCallStateOverrides
-          },
-          {
-            calls: assetAddresses.map((address) => ({
-              to: staticCallAddress,
-              gas: assetProbeGas,
-              data: encodeStaticCall(address, encodeData(symbolFunction))
-            })),
-            stateOverrides: staticCallStateOverrides
-          }
-        ] : []
-      ],
-      traceTransfers,
-      validation
-    })
-  ]);
-  const block_results = blocks[0];
-  const [block_ethPost, block_assetsPost, block_decimals, block_tokenURI, block_symbols] = traceAssetChanges ? blocks.slice(1) : [];
-  const { calls: block_calls, ...block } = block_results;
-  const results = block_calls.slice(0, -1);
-  const balancesPre = balanceCallsPre.map((call2) => isBalance(call2) ? hexToBigInt(call2.data) : null);
-  const ethPost = block_ethPost?.calls ?? [];
-  const assetsPost = block_assetsPost?.calls ?? [];
-  const balanceCallsPost = [...ethPost, ...assetsPost];
-  const balancesPost = balanceCallsPost.map((call2) => isBalance(call2) ? hexToBigInt(call2.data) : null);
-  const decimals = (block_decimals?.calls ?? []).map((call2) => decodeAssetResult(call2, decimalsFunction));
-  const symbols = (block_symbols?.calls ?? []).map((call2) => decodeAssetResult(call2, symbolFunction));
-  const tokenURI = (block_tokenURI?.calls ?? []).map((call2) => decodeAssetResult(call2, tokenUriFunction));
-  const changes = [];
-  for (const [i, balancePost] of balancesPost.entries()) {
-    const balancePre_ = balancesPre[i];
-    const preCall = balanceCallsPre[i];
-    const balancePre = typeof balancePre_ === "bigint" ? balancePre_ : i > 0 && preCall?.status === "success" && preCall.data === "0x" ? 0n : null;
-    if (typeof balancePost !== "bigint")
-      continue;
-    if (typeof balancePre !== "bigint")
-      continue;
-    const decimals_ = decimals[i - 1];
-    const symbol_ = symbols[i - 1];
-    const tokenURI_ = tokenURI[i - 1];
-    const token = (() => {
-      if (i === 0)
-        return {
-          address: ethAddress,
-          decimals: 18,
-          symbol: "ETH"
-        };
-      return {
-        address: assetAddresses[i - 1],
-        decimals: tokenURI_ || decimals_ ? Number(decimals_ ?? 1) : undefined,
-        symbol: symbol_ ?? undefined
-      };
-    })();
-    changes.push({
-      token,
-      value: {
-        pre: balancePre,
-        post: balancePost,
-        diff: balancePost - balancePre
-      }
-    });
-  }
-  return {
-    assetChanges: changes,
-    block,
-    results
-  };
-}
-function encodeStaticCall(address, data) {
-  return encodeData(staticCallFunction, [address, data]);
-}
-function tokensFromLogs(logs, account) {
-  const account_ = pad(account.toLowerCase(), { size: 32 });
-  return logs.filter((log) => {
-    if (log.topics[0]?.toLowerCase() !== transferEventSelector)
-      return false;
-    if (log.address.toLowerCase() === ethAddress)
-      return false;
-    return log.topics[1]?.toLowerCase() === account_ || log.topics[2]?.toLowerCase() === account_;
-  }).map((log) => log.address.toLowerCase());
-}
-function isBalance(call2) {
-  return call2.status === "success" && /^0x[\da-f]{64}$/i.test(call2.data);
-}
-function decodeAssetResult(call2, abiFunction) {
-  if (call2.status === "failure" || call2.data === "0x")
-    return null;
-  try {
-    return decodeResult(abiFunction, call2.data);
-  } catch {
-    return null;
-  }
-}
-async function readBalance(client, parameters) {
-  const { account, address, blockNumber, blockTag, data, staticCallAddress, stateOverride } = parameters;
-  try {
-    const result = await call({ ...client, ccipRead: false }, {
-      account: address ? zeroAddress : account,
-      data: address ? encodeStaticCall(address, data) : data,
-      stateOverride: address && staticCallAddress ? [
-        ...stateOverride ?? [],
-        { address: staticCallAddress, code: staticCallCode }
-      ] : stateOverride,
-      ...address ? { gas: assetProbeGas, to: staticCallAddress } : {},
-      ...typeof blockNumber === "bigint" ? { blockNumber } : { blockTag }
-    });
-    return { data: result.data ?? "0x", status: "success" };
-  } catch (error) {
-    if (!(error instanceof CallExecutionError) || !(error.cause instanceof ExecutionRevertedError))
-      throw error;
-    return { data: "0x", status: "failure" };
-  }
-}
-function getStaticCallAddress(addresses) {
-  const occupied = new Set(addresses.map((address) => address.toLowerCase()));
-  let value = staticCallAddressBase;
-  while (occupied.has(`0x${value.toString(16).padStart(40, "0")}`))
-    value++;
-  return `0x${value.toString(16).padStart(40, "0")}`;
-}
-
-// node_modules/viem/_esm/actions/public/simulateContract.js
-init_decodeFunctionResult();
-init_encodeFunctionData();
-init_call();
-async function simulateContract(client, parameters) {
-  const { abi: abi2, address, args, functionName, dataSuffix = typeof client.dataSuffix === "string" ? client.dataSuffix : client.dataSuffix?.value, ...callRequest } = parameters;
-  const account = callRequest.account ? parseAccount(callRequest.account) : client.account;
-  const calldata = encodeFunctionData({ abi: abi2, args, functionName });
-  try {
-    const { data } = await getAction(client, call, "call")({
-      batch: false,
-      data: `${calldata}${dataSuffix ? dataSuffix.replace("0x", "") : ""}`,
-      to: address,
-      ...callRequest,
-      account
-    });
-    const result = decodeFunctionResult({
-      abi: abi2,
-      args,
-      functionName,
-      data: data || "0x"
-    });
-    const minimizedAbi = abi2.filter((abiItem) => ("name" in abiItem) && abiItem.name === parameters.functionName);
-    return {
-      result,
-      request: {
-        abi: minimizedAbi,
-        address,
-        args,
-        dataSuffix,
-        functionName,
-        ...callRequest,
-        account
-      }
-    };
-  } catch (error) {
-    throw getContractError(error, {
-      abi: abi2,
-      address,
-      args,
-      docsPath: "/docs/contract/simulateContract",
-      functionName,
-      sender: account?.address
-    });
-  }
-}
-
-// node_modules/viem/_esm/actions/public/uninstallFilter.js
-async function uninstallFilter(_client, { filter }) {
-  return filter.request({
-    method: "eth_uninstallFilter",
-    params: [filter.id]
-  });
-}
-
-// node_modules/ox/_esm/erc6492/SignatureErc6492.js
-var exports_SignatureErc6492 = {};
-__export(exports_SignatureErc6492, {
-  wrap: () => wrap,
-  validate: () => validate4,
-  unwrap: () => unwrap,
-  universalSignatureValidatorBytecode: () => universalSignatureValidatorBytecode,
-  universalSignatureValidatorAbi: () => universalSignatureValidatorAbi,
-  magicBytes: () => magicBytes,
-  from: () => from11,
-  assert: () => assert5,
-  InvalidWrappedSignatureError: () => InvalidWrappedSignatureError
-});
-init_Errors();
-init_Hex();
-var magicBytes = "0x6492649264926492649264926492649264926492649264926492649264926492";
-var universalSignatureValidatorBytecode = "0x608060405234801561001057600080fd5b5060405161069438038061069483398101604081905261002f9161051e565b600061003c848484610048565b9050806000526001601ff35b60007f64926492649264926492649264926492649264926492649264926492649264926100748361040c565b036101e7576000606080848060200190518101906100929190610577565b60405192955090935091506000906001600160a01b038516906100b69085906105dd565b6000604051808303816000865af19150503d80600081146100f3576040519150601f19603f3d011682016040523d82523d6000602084013e6100f8565b606091505b50509050876001600160a01b03163b60000361016057806101605760405162461bcd60e51b815260206004820152601e60248201527f5369676e617475726556616c696461746f723a206465706c6f796d656e74000060448201526064015b60405180910390fd5b604051630b135d3f60e11b808252906001600160a01b038a1690631626ba7e90610190908b9087906004016105f9565b602060405180830381865afa1580156101ad573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906101d19190610633565b6001600160e01b03191614945050505050610405565b6001600160a01b0384163b1561027a57604051630b135d3f60e11b808252906001600160a01b03861690631626ba7e9061022790879087906004016105f9565b602060405180830381865afa158015610244573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906102689190610633565b6001600160e01b031916149050610405565b81516041146102df5760405162461bcd60e51b815260206004820152603a602482015260008051602061067483398151915260448201527f3a20696e76616c6964207369676e6174757265206c656e6774680000000000006064820152608401610157565b6102e7610425565b5060208201516040808401518451859392600091859190811061030c5761030c61065d565b016020015160f81c9050601b811480159061032b57508060ff16601c14155b1561038c5760405162461bcd60e51b815260206004820152603b602482015260008051602061067483398151915260448201527f3a20696e76616c6964207369676e617475726520762076616c756500000000006064820152608401610157565b60408051600081526020810180835289905260ff83169181019190915260608101849052608081018390526001600160a01b0389169060019060a0016020604051602081039080840390855afa1580156103ea573d6000803e3d6000fd5b505050602060405103516001600160a01b0316149450505050505b9392505050565b600060208251101561041d57600080fd5b508051015190565b60405180606001604052806003906020820280368337509192915050565b6001600160a01b038116811461045857600080fd5b50565b634e487b7160e01b600052604160045260246000fd5b60005b8381101561048c578181015183820152602001610474565b50506000910152565b600082601f8301126104a657600080fd5b81516001600160401b038111156104bf576104bf61045b565b604051601f8201601f19908116603f011681016001600160401b03811182821017156104ed576104ed61045b565b60405281815283820160200185101561050557600080fd5b610516826020830160208701610471565b949350505050565b60008060006060848603121561053357600080fd5b835161053e81610443565b6020850151604086015191945092506001600160401b0381111561056157600080fd5b61056d86828701610495565b9150509250925092565b60008060006060848603121561058c57600080fd5b835161059781610443565b60208501519093506001600160401b038111156105b357600080fd5b6105bf86828701610495565b604086015190935090506001600160401b0381111561056157600080fd5b600082516105ef818460208701610471565b9190910192915050565b828152604060208201526000825180604084015261061e816060850160208701610471565b601f01601f1916919091016060019392505050565b60006020828403121561064557600080fd5b81516001600160e01b03198116811461040557600080fd5b634e487b7160e01b600052603260045260246000fdfe5369676e617475726556616c696461746f72237265636f7665725369676e6572";
-var universalSignatureValidatorAbi = [
-  {
-    inputs: [
-      {
-        name: "_signer",
-        type: "address"
-      },
-      {
-        name: "_hash",
-        type: "bytes32"
-      },
-      {
-        name: "_signature",
-        type: "bytes"
-      }
-    ],
-    stateMutability: "nonpayable",
-    type: "constructor"
-  },
-  {
-    inputs: [
-      {
-        name: "_signer",
-        type: "address"
-      },
-      {
-        name: "_hash",
-        type: "bytes32"
-      },
-      {
-        name: "_signature",
-        type: "bytes"
-      }
-    ],
-    outputs: [
-      {
-        type: "bool"
-      }
-    ],
-    stateMutability: "nonpayable",
-    type: "function",
-    name: "isValidSig"
-  }
-];
-function assert5(wrapped) {
-  if (slice3(wrapped, -32) !== magicBytes)
-    throw new InvalidWrappedSignatureError(wrapped);
-}
-function from11(wrapped) {
-  if (typeof wrapped === "string")
-    return unwrap(wrapped);
-  return wrapped;
-}
-function unwrap(wrapped) {
-  assert5(wrapped);
-  const [to, data, signature] = decode(from7("address, bytes, bytes"), wrapped);
-  return { data, signature, to };
-}
-function wrap(value) {
-  const { data, signature, to } = value;
-  return concat2(encode2(from7("address, bytes, bytes"), [
-    to,
-    data,
-    signature
-  ]), magicBytes);
-}
-function validate4(wrapped) {
-  try {
-    assert5(wrapped);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-class InvalidWrappedSignatureError extends BaseError4 {
-  constructor(wrapped) {
-    super(`Value \`${wrapped}\` is an invalid ERC-6492 wrapped signature.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "SignatureErc6492.InvalidWrappedSignatureError"
-    });
-  }
-}
-// node_modules/ox/_esm/erc8010/SignatureErc8010.js
-var exports_SignatureErc8010 = {};
-__export(exports_SignatureErc8010, {
-  wrap: () => wrap2,
-  validate: () => validate5,
-  unwrap: () => unwrap2,
-  suffixParameters: () => suffixParameters,
-  magicBytes: () => magicBytes2,
-  from: () => from15,
-  assert: () => assert7,
-  InvalidWrappedSignatureError: () => InvalidWrappedSignatureError2
-});
-
-// node_modules/ox/_esm/core/Authorization.js
-init_Hex();
-
-// node_modules/ox/_esm/core/Rlp.js
-init_Bytes();
-init_Errors();
-init_Hex();
-function from12(value, options) {
-  const { as } = options;
-  const encodable = getEncodable2(value);
-  const cursor = create(new Uint8Array(encodable.length));
-  encodable.encode(cursor);
-  if (as === "Hex")
-    return fromBytes(cursor.bytes);
-  return cursor.bytes;
-}
-function fromHex4(hex, options = {}) {
-  const { as = "Hex" } = options;
-  return from12(hex, { as });
-}
-function getEncodable2(bytes) {
-  if (Array.isArray(bytes))
-    return getEncodableList2(bytes.map((x) => getEncodable2(x)));
-  return getEncodableBytes2(bytes);
-}
-function getEncodableList2(list) {
-  const bodyLength = list.reduce((acc, x) => acc + x.length, 0);
-  const sizeOfBodyLength = getSizeOfLength2(bodyLength);
-  const length = (() => {
-    if (bodyLength <= 55)
-      return 1 + bodyLength;
-    return 1 + sizeOfBodyLength + bodyLength;
-  })();
-  return {
-    length,
-    encode(cursor) {
-      if (bodyLength <= 55) {
-        cursor.pushByte(192 + bodyLength);
-      } else {
-        cursor.pushByte(192 + 55 + sizeOfBodyLength);
-        if (sizeOfBodyLength === 1)
-          cursor.pushUint8(bodyLength);
-        else if (sizeOfBodyLength === 2)
-          cursor.pushUint16(bodyLength);
-        else if (sizeOfBodyLength === 3)
-          cursor.pushUint24(bodyLength);
-        else
-          cursor.pushUint32(bodyLength);
-      }
-      for (const { encode: encode4 } of list) {
-        encode4(cursor);
-      }
-    }
-  };
-}
-function getEncodableBytes2(bytesOrHex) {
-  const bytes = typeof bytesOrHex === "string" ? fromHex(bytesOrHex) : bytesOrHex;
-  const sizeOfBytesLength = getSizeOfLength2(bytes.length);
-  const length = (() => {
-    if (bytes.length === 1 && bytes[0] < 128)
-      return 1;
-    if (bytes.length <= 55)
-      return 1 + bytes.length;
-    return 1 + sizeOfBytesLength + bytes.length;
-  })();
-  return {
-    length,
-    encode(cursor) {
-      if (bytes.length === 1 && bytes[0] < 128) {
-        cursor.pushBytes(bytes);
-      } else if (bytes.length <= 55) {
-        cursor.pushByte(128 + bytes.length);
-        cursor.pushBytes(bytes);
-      } else {
-        cursor.pushByte(128 + 55 + sizeOfBytesLength);
-        if (sizeOfBytesLength === 1)
-          cursor.pushUint8(bytes.length);
-        else if (sizeOfBytesLength === 2)
-          cursor.pushUint16(bytes.length);
-        else if (sizeOfBytesLength === 3)
-          cursor.pushUint24(bytes.length);
-        else
-          cursor.pushUint32(bytes.length);
-        cursor.pushBytes(bytes);
-      }
-    }
-  };
-}
-function getSizeOfLength2(length) {
-  if (length <= 255)
-    return 1;
-  if (length <= 65535)
-    return 2;
-  if (length <= 16777215)
-    return 3;
-  if (length <= 4294967295)
-    return 4;
-  throw new BaseError4("Length is too large.");
-}
-
-// node_modules/ox/node_modules/@noble/curves/esm/secp256k1.js
-init_sha2();
-
-// node_modules/ox/node_modules/@noble/curves/esm/_shortw_utils.js
-init_hmac();
-init_utils2();
-
-// node_modules/ox/node_modules/@noble/curves/esm/abstract/modular.js
-init_utils2();
-init_utils3();
-/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-var _0n8 = BigInt(0);
-var _1n8 = BigInt(1);
-var _2n5 = /* @__PURE__ */ BigInt(2);
-var _3n3 = /* @__PURE__ */ BigInt(3);
-var _4n3 = /* @__PURE__ */ BigInt(4);
-var _5n2 = /* @__PURE__ */ BigInt(5);
-var _8n2 = /* @__PURE__ */ BigInt(8);
-function mod2(a, b) {
-  const result = a % b;
-  return result >= _0n8 ? result : b + result;
-}
-function pow22(x, power, modulo) {
-  let res = x;
-  while (power-- > _0n8) {
-    res *= res;
-    res %= modulo;
-  }
-  return res;
-}
-function invert2(number, modulo) {
-  if (number === _0n8)
-    throw new Error("invert: expected non-zero number");
-  if (modulo <= _0n8)
-    throw new Error("invert: expected positive modulus, got " + modulo);
-  let a = mod2(number, modulo);
-  let b = modulo;
-  let x = _0n8, y = _1n8, u = _1n8, v = _0n8;
-  while (a !== _0n8) {
-    const q = b / a;
-    const r = b % a;
-    const m = x - u * q;
-    const n = y - v * q;
-    b = a, a = r, x = u, y = v, u = m, v = n;
-  }
-  const gcd = b;
-  if (gcd !== _1n8)
-    throw new Error("invert: does not exist");
-  return mod2(x, modulo);
-}
-function sqrt3mod42(Fp, n) {
-  const p1div4 = (Fp.ORDER + _1n8) / _4n3;
-  const root = Fp.pow(n, p1div4);
-  if (!Fp.eql(Fp.sqr(root), n))
-    throw new Error("Cannot find square root");
-  return root;
-}
-function sqrt5mod82(Fp, n) {
-  const p5div8 = (Fp.ORDER - _5n2) / _8n2;
-  const n2 = Fp.mul(n, _2n5);
-  const v = Fp.pow(n2, p5div8);
-  const nv = Fp.mul(n, v);
-  const i = Fp.mul(Fp.mul(nv, _2n5), v);
-  const root = Fp.mul(nv, Fp.sub(i, Fp.ONE));
-  if (!Fp.eql(Fp.sqr(root), n))
-    throw new Error("Cannot find square root");
-  return root;
-}
-function tonelliShanks2(P) {
-  if (P < BigInt(3))
-    throw new Error("sqrt is not defined for small field");
-  let Q = P - _1n8;
-  let S = 0;
-  while (Q % _2n5 === _0n8) {
-    Q /= _2n5;
-    S++;
-  }
-  let Z = _2n5;
-  const _Fp = Field2(P);
-  while (FpLegendre2(_Fp, Z) === 1) {
-    if (Z++ > 1000)
-      throw new Error("Cannot find square root: probably non-prime P");
-  }
-  if (S === 1)
-    return sqrt3mod42;
-  let cc = _Fp.pow(Z, Q);
-  const Q1div2 = (Q + _1n8) / _2n5;
-  return function tonelliSlow(Fp, n) {
-    if (Fp.is0(n))
-      return n;
-    if (FpLegendre2(Fp, n) !== 1)
-      throw new Error("Cannot find square root");
-    let M = S;
-    let c = Fp.mul(Fp.ONE, cc);
-    let t = Fp.pow(n, Q);
-    let R = Fp.pow(n, Q1div2);
-    while (!Fp.eql(t, Fp.ONE)) {
-      if (Fp.is0(t))
-        return Fp.ZERO;
-      let i = 1;
-      let t_tmp = Fp.sqr(t);
-      while (!Fp.eql(t_tmp, Fp.ONE)) {
-        i++;
-        t_tmp = Fp.sqr(t_tmp);
-        if (i === M)
-          throw new Error("Cannot find square root");
-      }
-      const exponent = _1n8 << BigInt(M - i - 1);
-      const b = Fp.pow(c, exponent);
-      M = i;
-      c = Fp.sqr(b);
-      t = Fp.mul(t, c);
-      R = Fp.mul(R, b);
-    }
-    return R;
-  };
-}
-function FpSqrt2(P) {
-  if (P % _4n3 === _3n3)
-    return sqrt3mod42;
-  if (P % _8n2 === _5n2)
-    return sqrt5mod82;
-  return tonelliShanks2(P);
-}
-var FIELD_FIELDS2 = [
-  "create",
-  "isValid",
-  "is0",
-  "neg",
-  "inv",
-  "sqrt",
-  "sqr",
-  "eql",
-  "add",
-  "sub",
-  "mul",
-  "pow",
-  "div",
-  "addN",
-  "subN",
-  "mulN",
-  "sqrN"
-];
-function validateField2(field) {
-  const initial = {
-    ORDER: "bigint",
-    MASK: "bigint",
-    BYTES: "isSafeInteger",
-    BITS: "isSafeInteger"
-  };
-  const opts = FIELD_FIELDS2.reduce((map, val) => {
-    map[val] = "function";
-    return map;
-  }, initial);
-  return validateObject(field, opts);
-}
-function FpPow2(Fp, num2, power) {
-  if (power < _0n8)
-    throw new Error("invalid exponent, negatives unsupported");
-  if (power === _0n8)
-    return Fp.ONE;
-  if (power === _1n8)
-    return num2;
-  let p = Fp.ONE;
-  let d = num2;
-  while (power > _0n8) {
-    if (power & _1n8)
-      p = Fp.mul(p, d);
-    d = Fp.sqr(d);
-    power >>= _1n8;
-  }
-  return p;
-}
-function FpInvertBatch2(Fp, nums, passZero = false) {
-  const inverted = new Array(nums.length).fill(passZero ? Fp.ZERO : undefined);
-  const multipliedAcc = nums.reduce((acc, num2, i) => {
-    if (Fp.is0(num2))
-      return acc;
-    inverted[i] = acc;
-    return Fp.mul(acc, num2);
-  }, Fp.ONE);
-  const invertedAcc = Fp.inv(multipliedAcc);
-  nums.reduceRight((acc, num2, i) => {
-    if (Fp.is0(num2))
-      return acc;
-    inverted[i] = Fp.mul(acc, inverted[i]);
-    return Fp.mul(acc, num2);
-  }, invertedAcc);
-  return inverted;
-}
-function FpLegendre2(Fp, n) {
-  const p1mod2 = (Fp.ORDER - _1n8) / _2n5;
-  const powered = Fp.pow(n, p1mod2);
-  const yes = Fp.eql(powered, Fp.ONE);
-  const zero = Fp.eql(powered, Fp.ZERO);
-  const no = Fp.eql(powered, Fp.neg(Fp.ONE));
-  if (!yes && !zero && !no)
-    throw new Error("invalid Legendre symbol result");
-  return yes ? 1 : zero ? 0 : -1;
-}
-function nLength2(n, nBitLength) {
-  if (nBitLength !== undefined)
-    anumber(nBitLength);
-  const _nBitLength = nBitLength !== undefined ? nBitLength : n.toString(2).length;
-  const nByteLength = Math.ceil(_nBitLength / 8);
-  return { nBitLength: _nBitLength, nByteLength };
-}
-function Field2(ORDER, bitLen3, isLE2 = false, redef = {}) {
-  if (ORDER <= _0n8)
-    throw new Error("invalid field: expected ORDER > 0, got " + ORDER);
-  const { nBitLength: BITS, nByteLength: BYTES } = nLength2(ORDER, bitLen3);
-  if (BYTES > 2048)
-    throw new Error("invalid field: expected ORDER of <= 2048 bytes");
-  let sqrtP;
-  const f = Object.freeze({
-    ORDER,
-    isLE: isLE2,
-    BITS,
-    BYTES,
-    MASK: bitMask(BITS),
-    ZERO: _0n8,
-    ONE: _1n8,
-    create: (num2) => mod2(num2, ORDER),
-    isValid: (num2) => {
-      if (typeof num2 !== "bigint")
-        throw new Error("invalid field element: expected bigint, got " + typeof num2);
-      return _0n8 <= num2 && num2 < ORDER;
-    },
-    is0: (num2) => num2 === _0n8,
-    isOdd: (num2) => (num2 & _1n8) === _1n8,
-    neg: (num2) => mod2(-num2, ORDER),
-    eql: (lhs, rhs) => lhs === rhs,
-    sqr: (num2) => mod2(num2 * num2, ORDER),
-    add: (lhs, rhs) => mod2(lhs + rhs, ORDER),
-    sub: (lhs, rhs) => mod2(lhs - rhs, ORDER),
-    mul: (lhs, rhs) => mod2(lhs * rhs, ORDER),
-    pow: (num2, power) => FpPow2(f, num2, power),
-    div: (lhs, rhs) => mod2(lhs * invert2(rhs, ORDER), ORDER),
-    sqrN: (num2) => num2 * num2,
-    addN: (lhs, rhs) => lhs + rhs,
-    subN: (lhs, rhs) => lhs - rhs,
-    mulN: (lhs, rhs) => lhs * rhs,
-    inv: (num2) => invert2(num2, ORDER),
-    sqrt: redef.sqrt || ((n) => {
-      if (!sqrtP)
-        sqrtP = FpSqrt2(ORDER);
-      return sqrtP(f, n);
-    }),
-    toBytes: (num2) => isLE2 ? numberToBytesLE(num2, BYTES) : numberToBytesBE(num2, BYTES),
-    fromBytes: (bytes) => {
-      if (bytes.length !== BYTES)
-        throw new Error("Field.fromBytes: expected " + BYTES + " bytes, got " + bytes.length);
-      return isLE2 ? bytesToNumberLE(bytes) : bytesToNumberBE(bytes);
-    },
-    invertBatch: (lst) => FpInvertBatch2(f, lst),
-    cmov: (a, b, c) => c ? b : a
-  });
-  return Object.freeze(f);
-}
-function getFieldBytesLength2(fieldOrder) {
-  if (typeof fieldOrder !== "bigint")
-    throw new Error("field order must be bigint");
-  const bitLength = fieldOrder.toString(2).length;
-  return Math.ceil(bitLength / 8);
-}
-function getMinHashLength2(fieldOrder) {
-  const length = getFieldBytesLength2(fieldOrder);
-  return length + Math.ceil(length / 2);
-}
-function mapHashToField2(key, fieldOrder, isLE2 = false) {
-  const len = key.length;
-  const fieldLen = getFieldBytesLength2(fieldOrder);
-  const minLen = getMinHashLength2(fieldOrder);
-  if (len < 16 || len < minLen || len > 1024)
-    throw new Error("expected " + minLen + "-1024 bytes of input, got " + len);
-  const num2 = isLE2 ? bytesToNumberLE(key) : bytesToNumberBE(key);
-  const reduced = mod2(num2, fieldOrder - _1n8) + _1n8;
-  return isLE2 ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
-}
-
-// node_modules/ox/node_modules/@noble/curves/esm/abstract/curve.js
-init_utils3();
-/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-var _0n9 = BigInt(0);
-var _1n9 = BigInt(1);
-function constTimeNegate2(condition, item) {
-  const neg = item.negate();
-  return condition ? neg : item;
-}
-function validateW2(W, bits) {
-  if (!Number.isSafeInteger(W) || W <= 0 || W > bits)
-    throw new Error("invalid window size, expected [1.." + bits + "], got W=" + W);
-}
-function calcWOpts2(W, scalarBits) {
-  validateW2(W, scalarBits);
-  const windows = Math.ceil(scalarBits / W) + 1;
-  const windowSize = 2 ** (W - 1);
-  const maxNumber = 2 ** W;
-  const mask = bitMask(W);
-  const shiftBy = BigInt(W);
-  return { windows, windowSize, mask, maxNumber, shiftBy };
-}
-function calcOffsets2(n, window2, wOpts) {
-  const { windowSize, mask, maxNumber, shiftBy } = wOpts;
-  let wbits = Number(n & mask);
-  let nextN = n >> shiftBy;
-  if (wbits > windowSize) {
-    wbits -= maxNumber;
-    nextN += _1n9;
-  }
-  const offsetStart = window2 * windowSize;
-  const offset = offsetStart + Math.abs(wbits) - 1;
-  const isZero = wbits === 0;
-  const isNeg = wbits < 0;
-  const isNegF = window2 % 2 !== 0;
-  const offsetF = offsetStart;
-  return { nextN, offset, isZero, isNeg, isNegF, offsetF };
-}
-function validateMSMPoints2(points, c) {
-  if (!Array.isArray(points))
-    throw new Error("array expected");
-  points.forEach((p, i) => {
-    if (!(p instanceof c))
-      throw new Error("invalid point at index " + i);
-  });
-}
-function validateMSMScalars2(scalars, field) {
-  if (!Array.isArray(scalars))
-    throw new Error("array of scalars expected");
-  scalars.forEach((s, i) => {
-    if (!field.isValid(s))
-      throw new Error("invalid scalar at index " + i);
-  });
-}
-var pointPrecomputes2 = new WeakMap;
-var pointWindowSizes2 = new WeakMap;
-function getW2(P) {
-  return pointWindowSizes2.get(P) || 1;
-}
-function wNAF2(c, bits) {
-  return {
-    constTimeNegate: constTimeNegate2,
-    hasPrecomputes(elm) {
-      return getW2(elm) !== 1;
-    },
-    unsafeLadder(elm, n, p = c.ZERO) {
-      let d = elm;
-      while (n > _0n9) {
-        if (n & _1n9)
-          p = p.add(d);
-        d = d.double();
-        n >>= _1n9;
-      }
-      return p;
-    },
-    precomputeWindow(elm, W) {
-      const { windows, windowSize } = calcWOpts2(W, bits);
-      const points = [];
-      let p = elm;
-      let base = p;
-      for (let window2 = 0;window2 < windows; window2++) {
-        base = p;
-        points.push(base);
-        for (let i = 1;i < windowSize; i++) {
-          base = base.add(p);
-          points.push(base);
-        }
-        p = base.double();
-      }
-      return points;
-    },
-    wNAF(W, precomputes, n) {
-      let p = c.ZERO;
-      let f = c.BASE;
-      const wo = calcWOpts2(W, bits);
-      for (let window2 = 0;window2 < wo.windows; window2++) {
-        const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets2(n, window2, wo);
-        n = nextN;
-        if (isZero) {
-          f = f.add(constTimeNegate2(isNegF, precomputes[offsetF]));
-        } else {
-          p = p.add(constTimeNegate2(isNeg, precomputes[offset]));
-        }
-      }
-      return { p, f };
-    },
-    wNAFUnsafe(W, precomputes, n, acc = c.ZERO) {
-      const wo = calcWOpts2(W, bits);
-      for (let window2 = 0;window2 < wo.windows; window2++) {
-        if (n === _0n9)
-          break;
-        const { nextN, offset, isZero, isNeg } = calcOffsets2(n, window2, wo);
-        n = nextN;
-        if (isZero) {
-          continue;
-        } else {
-          const item = precomputes[offset];
-          acc = acc.add(isNeg ? item.negate() : item);
-        }
-      }
-      return acc;
-    },
-    getPrecomputes(W, P, transform) {
-      let comp = pointPrecomputes2.get(P);
-      if (!comp) {
-        comp = this.precomputeWindow(P, W);
-        if (W !== 1)
-          pointPrecomputes2.set(P, transform(comp));
-      }
-      return comp;
-    },
-    wNAFCached(P, n, transform) {
-      const W = getW2(P);
-      return this.wNAF(W, this.getPrecomputes(W, P, transform), n);
-    },
-    wNAFCachedUnsafe(P, n, transform, prev) {
-      const W = getW2(P);
-      if (W === 1)
-        return this.unsafeLadder(P, n, prev);
-      return this.wNAFUnsafe(W, this.getPrecomputes(W, P, transform), n, prev);
-    },
-    setWindowSize(P, W) {
-      validateW2(W, bits);
-      pointWindowSizes2.set(P, W);
-      pointPrecomputes2.delete(P);
-    }
-  };
-}
-function pippenger2(c, fieldN, points, scalars) {
-  validateMSMPoints2(points, c);
-  validateMSMScalars2(scalars, fieldN);
-  const plength = points.length;
-  const slength = scalars.length;
-  if (plength !== slength)
-    throw new Error("arrays of points and scalars must have equal length");
-  const zero = c.ZERO;
-  const wbits = bitLen(BigInt(plength));
-  let windowSize = 1;
-  if (wbits > 12)
-    windowSize = wbits - 3;
-  else if (wbits > 4)
-    windowSize = wbits - 2;
-  else if (wbits > 0)
-    windowSize = 2;
-  const MASK = bitMask(windowSize);
-  const buckets = new Array(Number(MASK) + 1).fill(zero);
-  const lastBits = Math.floor((fieldN.BITS - 1) / windowSize) * windowSize;
-  let sum = zero;
-  for (let i = lastBits;i >= 0; i -= windowSize) {
-    buckets.fill(zero);
-    for (let j = 0;j < slength; j++) {
-      const scalar = scalars[j];
-      const wbits2 = Number(scalar >> BigInt(i) & MASK);
-      buckets[wbits2] = buckets[wbits2].add(points[j]);
-    }
-    let resI = zero;
-    for (let j = buckets.length - 1, sumI = zero;j > 0; j--) {
-      sumI = sumI.add(buckets[j]);
-      resI = resI.add(sumI);
-    }
-    sum = sum.add(resI);
-    if (i !== 0)
-      for (let j = 0;j < windowSize; j++)
-        sum = sum.double();
-  }
-  return sum;
-}
-function validateBasic2(curve) {
-  validateField2(curve.Fp);
-  validateObject(curve, {
-    n: "bigint",
-    h: "bigint",
-    Gx: "field",
-    Gy: "field"
-  }, {
-    nBitLength: "isSafeInteger",
-    nByteLength: "isSafeInteger"
-  });
-  return Object.freeze({
-    ...nLength2(curve.n, curve.nBitLength),
-    ...curve,
-    ...{ p: curve.Fp.ORDER }
-  });
-}
-
-// node_modules/ox/node_modules/@noble/curves/esm/abstract/weierstrass.js
-init_utils3();
-/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-function validateSigVerOpts2(opts) {
-  if (opts.lowS !== undefined)
-    abool("lowS", opts.lowS);
-  if (opts.prehash !== undefined)
-    abool("prehash", opts.prehash);
-}
-function validatePointOpts2(curve) {
-  const opts = validateBasic2(curve);
-  validateObject(opts, {
-    a: "field",
-    b: "field"
-  }, {
-    allowInfinityPoint: "boolean",
-    allowedPrivateKeyLengths: "array",
-    clearCofactor: "function",
-    fromBytes: "function",
-    isTorsionFree: "function",
-    toBytes: "function",
-    wrapPrivateKey: "boolean"
-  });
-  const { endo, Fp, a } = opts;
-  if (endo) {
-    if (!Fp.eql(a, Fp.ZERO)) {
-      throw new Error("invalid endo: CURVE.a must be 0");
-    }
-    if (typeof endo !== "object" || typeof endo.beta !== "bigint" || typeof endo.splitScalar !== "function") {
-      throw new Error('invalid endo: expected "beta": bigint and "splitScalar": function');
-    }
-  }
-  return Object.freeze({ ...opts });
-}
-
-class DERErr2 extends Error {
-  constructor(m = "") {
-    super(m);
-  }
-}
-var DER2 = {
-  Err: DERErr2,
-  _tlv: {
-    encode: (tag, data) => {
-      const { Err: E } = DER2;
-      if (tag < 0 || tag > 256)
-        throw new E("tlv.encode: wrong tag");
-      if (data.length & 1)
-        throw new E("tlv.encode: unpadded data");
-      const dataLen = data.length / 2;
-      const len = numberToHexUnpadded(dataLen);
-      if (len.length / 2 & 128)
-        throw new E("tlv.encode: long form length too big");
-      const lenLen = dataLen > 127 ? numberToHexUnpadded(len.length / 2 | 128) : "";
-      const t = numberToHexUnpadded(tag);
-      return t + lenLen + len + data;
-    },
-    decode(tag, data) {
-      const { Err: E } = DER2;
-      let pos = 0;
-      if (tag < 0 || tag > 256)
-        throw new E("tlv.encode: wrong tag");
-      if (data.length < 2 || data[pos++] !== tag)
-        throw new E("tlv.decode: wrong tlv");
-      const first = data[pos++];
-      const isLong = !!(first & 128);
-      let length = 0;
-      if (!isLong)
-        length = first;
-      else {
-        const lenLen = first & 127;
-        if (!lenLen)
-          throw new E("tlv.decode(long): indefinite length not supported");
-        if (lenLen > 4)
-          throw new E("tlv.decode(long): byte length is too big");
-        const lengthBytes = data.subarray(pos, pos + lenLen);
-        if (lengthBytes.length !== lenLen)
-          throw new E("tlv.decode: length bytes not complete");
-        if (lengthBytes[0] === 0)
-          throw new E("tlv.decode(long): zero leftmost byte");
-        for (const b of lengthBytes)
-          length = length << 8 | b;
-        pos += lenLen;
-        if (length < 128)
-          throw new E("tlv.decode(long): not minimal encoding");
-      }
-      const v = data.subarray(pos, pos + length);
-      if (v.length !== length)
-        throw new E("tlv.decode: wrong value length");
-      return { v, l: data.subarray(pos + length) };
-    }
-  },
-  _int: {
-    encode(num2) {
-      const { Err: E } = DER2;
-      if (num2 < _0n10)
-        throw new E("integer: negative integers are not allowed");
-      let hex = numberToHexUnpadded(num2);
-      if (Number.parseInt(hex[0], 16) & 8)
-        hex = "00" + hex;
-      if (hex.length & 1)
-        throw new E("unexpected DER parsing assertion: unpadded hex");
-      return hex;
-    },
-    decode(data) {
-      const { Err: E } = DER2;
-      if (data[0] & 128)
-        throw new E("invalid signature integer: negative");
-      if (data[0] === 0 && !(data[1] & 128))
-        throw new E("invalid signature integer: unnecessary leading zero");
-      return bytesToNumberBE(data);
-    }
-  },
-  toSig(hex) {
-    const { Err: E, _int: int, _tlv: tlv } = DER2;
-    const data = ensureBytes("signature", hex);
-    const { v: seqBytes, l: seqLeftBytes } = tlv.decode(48, data);
-    if (seqLeftBytes.length)
-      throw new E("invalid signature: left bytes after parsing");
-    const { v: rBytes, l: rLeftBytes } = tlv.decode(2, seqBytes);
-    const { v: sBytes, l: sLeftBytes } = tlv.decode(2, rLeftBytes);
-    if (sLeftBytes.length)
-      throw new E("invalid signature: left bytes after parsing");
-    return { r: int.decode(rBytes), s: int.decode(sBytes) };
-  },
-  hexFromSig(sig) {
-    const { _tlv: tlv, _int: int } = DER2;
-    const rs = tlv.encode(2, int.encode(sig.r));
-    const ss = tlv.encode(2, int.encode(sig.s));
-    const seq = rs + ss;
-    return tlv.encode(48, seq);
-  }
-};
-function numToSizedHex2(num2, size6) {
-  return bytesToHex2(numberToBytesBE(num2, size6));
-}
-var _0n10 = BigInt(0);
-var _1n10 = BigInt(1);
-var _2n6 = BigInt(2);
-var _3n4 = BigInt(3);
-var _4n4 = BigInt(4);
-function weierstrassPoints2(opts) {
-  const CURVE = validatePointOpts2(opts);
-  const { Fp } = CURVE;
-  const Fn = Field2(CURVE.n, CURVE.nBitLength);
-  const toBytes4 = CURVE.toBytes || ((_c, point, _isCompressed) => {
-    const a = point.toAffine();
-    return concatBytes3(Uint8Array.from([4]), Fp.toBytes(a.x), Fp.toBytes(a.y));
-  });
-  const fromBytes4 = CURVE.fromBytes || ((bytes) => {
-    const tail = bytes.subarray(1);
-    const x = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
-    const y = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
-    return { x, y };
-  });
-  function weierstrassEquation(x) {
-    const { a, b } = CURVE;
-    const x2 = Fp.sqr(x);
-    const x3 = Fp.mul(x2, x);
-    return Fp.add(Fp.add(x3, Fp.mul(x, a)), b);
-  }
-  function isValidXY(x, y) {
-    const left = Fp.sqr(y);
-    const right = weierstrassEquation(x);
-    return Fp.eql(left, right);
-  }
-  if (!isValidXY(CURVE.Gx, CURVE.Gy))
-    throw new Error("bad curve params: generator point");
-  const _4a3 = Fp.mul(Fp.pow(CURVE.a, _3n4), _4n4);
-  const _27b2 = Fp.mul(Fp.sqr(CURVE.b), BigInt(27));
-  if (Fp.is0(Fp.add(_4a3, _27b2)))
-    throw new Error("bad curve params: a or b");
-  function isWithinCurveOrder(num2) {
-    return inRange(num2, _1n10, CURVE.n);
-  }
-  function normPrivateKeyToScalar(key) {
-    const { allowedPrivateKeyLengths: lengths, nByteLength, wrapPrivateKey, n: N } = CURVE;
-    if (lengths && typeof key !== "bigint") {
-      if (isBytes2(key))
-        key = bytesToHex2(key);
-      if (typeof key !== "string" || !lengths.includes(key.length))
-        throw new Error("invalid private key");
-      key = key.padStart(nByteLength * 2, "0");
-    }
-    let num2;
-    try {
-      num2 = typeof key === "bigint" ? key : bytesToNumberBE(ensureBytes("private key", key, nByteLength));
-    } catch (error) {
-      throw new Error("invalid private key, expected hex or " + nByteLength + " bytes, got " + typeof key);
-    }
-    if (wrapPrivateKey)
-      num2 = mod2(num2, N);
-    aInRange("private key", num2, _1n10, N);
-    return num2;
-  }
-  function aprjpoint(other) {
-    if (!(other instanceof Point2))
-      throw new Error("ProjectivePoint expected");
-  }
-  const toAffineMemo = memoized((p, iz) => {
-    const { px: x, py: y, pz: z } = p;
-    if (Fp.eql(z, Fp.ONE))
-      return { x, y };
-    const is0 = p.is0();
-    if (iz == null)
-      iz = is0 ? Fp.ONE : Fp.inv(z);
-    const ax = Fp.mul(x, iz);
-    const ay = Fp.mul(y, iz);
-    const zz = Fp.mul(z, iz);
-    if (is0)
-      return { x: Fp.ZERO, y: Fp.ZERO };
-    if (!Fp.eql(zz, Fp.ONE))
-      throw new Error("invZ was invalid");
-    return { x: ax, y: ay };
-  });
-  const assertValidMemo = memoized((p) => {
-    if (p.is0()) {
-      if (CURVE.allowInfinityPoint && !Fp.is0(p.py))
-        return;
-      throw new Error("bad point: ZERO");
-    }
-    const { x, y } = p.toAffine();
-    if (!Fp.isValid(x) || !Fp.isValid(y))
-      throw new Error("bad point: x or y not FE");
-    if (!isValidXY(x, y))
-      throw new Error("bad point: equation left != right");
-    if (!p.isTorsionFree())
-      throw new Error("bad point: not in prime-order subgroup");
-    return true;
-  });
-
-  class Point2 {
-    constructor(px, py, pz) {
-      if (px == null || !Fp.isValid(px))
-        throw new Error("x required");
-      if (py == null || !Fp.isValid(py) || Fp.is0(py))
-        throw new Error("y required");
-      if (pz == null || !Fp.isValid(pz))
-        throw new Error("z required");
-      this.px = px;
-      this.py = py;
-      this.pz = pz;
-      Object.freeze(this);
-    }
-    static fromAffine(p) {
-      const { x, y } = p || {};
-      if (!p || !Fp.isValid(x) || !Fp.isValid(y))
-        throw new Error("invalid affine point");
-      if (p instanceof Point2)
-        throw new Error("projective point not allowed");
-      const is0 = (i) => Fp.eql(i, Fp.ZERO);
-      if (is0(x) && is0(y))
-        return Point2.ZERO;
-      return new Point2(x, y, Fp.ONE);
-    }
-    get x() {
-      return this.toAffine().x;
-    }
-    get y() {
-      return this.toAffine().y;
-    }
-    static normalizeZ(points) {
-      const toInv = FpInvertBatch2(Fp, points.map((p) => p.pz));
-      return points.map((p, i) => p.toAffine(toInv[i])).map(Point2.fromAffine);
-    }
-    static fromHex(hex) {
-      const P = Point2.fromAffine(fromBytes4(ensureBytes("pointHex", hex)));
-      P.assertValidity();
-      return P;
-    }
-    static fromPrivateKey(privateKey) {
-      return Point2.BASE.multiply(normPrivateKeyToScalar(privateKey));
-    }
-    static msm(points, scalars) {
-      return pippenger2(Point2, Fn, points, scalars);
-    }
-    _setWindowSize(windowSize) {
-      wnaf.setWindowSize(this, windowSize);
-    }
-    assertValidity() {
-      assertValidMemo(this);
-    }
-    hasEvenY() {
-      const { y } = this.toAffine();
-      if (Fp.isOdd)
-        return !Fp.isOdd(y);
-      throw new Error("Field doesn't support isOdd");
-    }
-    equals(other) {
-      aprjpoint(other);
-      const { px: X1, py: Y1, pz: Z1 } = this;
-      const { px: X2, py: Y2, pz: Z2 } = other;
-      const U1 = Fp.eql(Fp.mul(X1, Z2), Fp.mul(X2, Z1));
-      const U2 = Fp.eql(Fp.mul(Y1, Z2), Fp.mul(Y2, Z1));
-      return U1 && U2;
-    }
-    negate() {
-      return new Point2(this.px, Fp.neg(this.py), this.pz);
-    }
-    double() {
-      const { a, b } = CURVE;
-      const b3 = Fp.mul(b, _3n4);
-      const { px: X1, py: Y1, pz: Z1 } = this;
-      let { ZERO: X3, ZERO: Y3, ZERO: Z3 } = Fp;
-      let t0 = Fp.mul(X1, X1);
-      let t1 = Fp.mul(Y1, Y1);
-      let t2 = Fp.mul(Z1, Z1);
-      let t3 = Fp.mul(X1, Y1);
-      t3 = Fp.add(t3, t3);
-      Z3 = Fp.mul(X1, Z1);
-      Z3 = Fp.add(Z3, Z3);
-      X3 = Fp.mul(a, Z3);
-      Y3 = Fp.mul(b3, t2);
-      Y3 = Fp.add(X3, Y3);
-      X3 = Fp.sub(t1, Y3);
-      Y3 = Fp.add(t1, Y3);
-      Y3 = Fp.mul(X3, Y3);
-      X3 = Fp.mul(t3, X3);
-      Z3 = Fp.mul(b3, Z3);
-      t2 = Fp.mul(a, t2);
-      t3 = Fp.sub(t0, t2);
-      t3 = Fp.mul(a, t3);
-      t3 = Fp.add(t3, Z3);
-      Z3 = Fp.add(t0, t0);
-      t0 = Fp.add(Z3, t0);
-      t0 = Fp.add(t0, t2);
-      t0 = Fp.mul(t0, t3);
-      Y3 = Fp.add(Y3, t0);
-      t2 = Fp.mul(Y1, Z1);
-      t2 = Fp.add(t2, t2);
-      t0 = Fp.mul(t2, t3);
-      X3 = Fp.sub(X3, t0);
-      Z3 = Fp.mul(t2, t1);
-      Z3 = Fp.add(Z3, Z3);
-      Z3 = Fp.add(Z3, Z3);
-      return new Point2(X3, Y3, Z3);
-    }
-    add(other) {
-      aprjpoint(other);
-      const { px: X1, py: Y1, pz: Z1 } = this;
-      const { px: X2, py: Y2, pz: Z2 } = other;
-      let { ZERO: X3, ZERO: Y3, ZERO: Z3 } = Fp;
-      const a = CURVE.a;
-      const b3 = Fp.mul(CURVE.b, _3n4);
-      let t0 = Fp.mul(X1, X2);
-      let t1 = Fp.mul(Y1, Y2);
-      let t2 = Fp.mul(Z1, Z2);
-      let t3 = Fp.add(X1, Y1);
-      let t4 = Fp.add(X2, Y2);
-      t3 = Fp.mul(t3, t4);
-      t4 = Fp.add(t0, t1);
-      t3 = Fp.sub(t3, t4);
-      t4 = Fp.add(X1, Z1);
-      let t5 = Fp.add(X2, Z2);
-      t4 = Fp.mul(t4, t5);
-      t5 = Fp.add(t0, t2);
-      t4 = Fp.sub(t4, t5);
-      t5 = Fp.add(Y1, Z1);
-      X3 = Fp.add(Y2, Z2);
-      t5 = Fp.mul(t5, X3);
-      X3 = Fp.add(t1, t2);
-      t5 = Fp.sub(t5, X3);
-      Z3 = Fp.mul(a, t4);
-      X3 = Fp.mul(b3, t2);
-      Z3 = Fp.add(X3, Z3);
-      X3 = Fp.sub(t1, Z3);
-      Z3 = Fp.add(t1, Z3);
-      Y3 = Fp.mul(X3, Z3);
-      t1 = Fp.add(t0, t0);
-      t1 = Fp.add(t1, t0);
-      t2 = Fp.mul(a, t2);
-      t4 = Fp.mul(b3, t4);
-      t1 = Fp.add(t1, t2);
-      t2 = Fp.sub(t0, t2);
-      t2 = Fp.mul(a, t2);
-      t4 = Fp.add(t4, t2);
-      t0 = Fp.mul(t1, t4);
-      Y3 = Fp.add(Y3, t0);
-      t0 = Fp.mul(t5, t4);
-      X3 = Fp.mul(t3, X3);
-      X3 = Fp.sub(X3, t0);
-      t0 = Fp.mul(t3, t1);
-      Z3 = Fp.mul(t5, Z3);
-      Z3 = Fp.add(Z3, t0);
-      return new Point2(X3, Y3, Z3);
-    }
-    subtract(other) {
-      return this.add(other.negate());
-    }
-    is0() {
-      return this.equals(Point2.ZERO);
-    }
-    wNAF(n) {
-      return wnaf.wNAFCached(this, n, Point2.normalizeZ);
-    }
-    multiplyUnsafe(sc) {
-      const { endo: endo2, n: N } = CURVE;
-      aInRange("scalar", sc, _0n10, N);
-      const I = Point2.ZERO;
-      if (sc === _0n10)
-        return I;
-      if (this.is0() || sc === _1n10)
-        return this;
-      if (!endo2 || wnaf.hasPrecomputes(this))
-        return wnaf.wNAFCachedUnsafe(this, sc, Point2.normalizeZ);
-      let { k1neg, k1, k2neg, k2 } = endo2.splitScalar(sc);
-      let k1p = I;
-      let k2p = I;
-      let d = this;
-      while (k1 > _0n10 || k2 > _0n10) {
-        if (k1 & _1n10)
-          k1p = k1p.add(d);
-        if (k2 & _1n10)
-          k2p = k2p.add(d);
-        d = d.double();
-        k1 >>= _1n10;
-        k2 >>= _1n10;
-      }
-      if (k1neg)
-        k1p = k1p.negate();
-      if (k2neg)
-        k2p = k2p.negate();
-      k2p = new Point2(Fp.mul(k2p.px, endo2.beta), k2p.py, k2p.pz);
-      return k1p.add(k2p);
-    }
-    multiply(scalar) {
-      const { endo: endo2, n: N } = CURVE;
-      aInRange("scalar", scalar, _1n10, N);
-      let point, fake;
-      if (endo2) {
-        const { k1neg, k1, k2neg, k2 } = endo2.splitScalar(scalar);
-        let { p: k1p, f: f1p } = this.wNAF(k1);
-        let { p: k2p, f: f2p } = this.wNAF(k2);
-        k1p = wnaf.constTimeNegate(k1neg, k1p);
-        k2p = wnaf.constTimeNegate(k2neg, k2p);
-        k2p = new Point2(Fp.mul(k2p.px, endo2.beta), k2p.py, k2p.pz);
-        point = k1p.add(k2p);
-        fake = f1p.add(f2p);
-      } else {
-        const { p, f } = this.wNAF(scalar);
-        point = p;
-        fake = f;
-      }
-      return Point2.normalizeZ([point, fake])[0];
-    }
-    multiplyAndAddUnsafe(Q, a, b) {
-      const G = Point2.BASE;
-      const mul = (P, a2) => a2 === _0n10 || a2 === _1n10 || !P.equals(G) ? P.multiplyUnsafe(a2) : P.multiply(a2);
-      const sum = mul(this, a).add(mul(Q, b));
-      return sum.is0() ? undefined : sum;
-    }
-    toAffine(iz) {
-      return toAffineMemo(this, iz);
-    }
-    isTorsionFree() {
-      const { h: cofactor, isTorsionFree } = CURVE;
-      if (cofactor === _1n10)
-        return true;
-      if (isTorsionFree)
-        return isTorsionFree(Point2, this);
-      throw new Error("isTorsionFree() has not been declared for the elliptic curve");
-    }
-    clearCofactor() {
-      const { h: cofactor, clearCofactor } = CURVE;
-      if (cofactor === _1n10)
-        return this;
-      if (clearCofactor)
-        return clearCofactor(Point2, this);
-      return this.multiplyUnsafe(CURVE.h);
-    }
-    toRawBytes(isCompressed = true) {
-      abool("isCompressed", isCompressed);
-      this.assertValidity();
-      return toBytes4(Point2, this, isCompressed);
-    }
-    toHex(isCompressed = true) {
-      abool("isCompressed", isCompressed);
-      return bytesToHex2(this.toRawBytes(isCompressed));
-    }
-  }
-  Point2.BASE = new Point2(CURVE.Gx, CURVE.Gy, Fp.ONE);
-  Point2.ZERO = new Point2(Fp.ZERO, Fp.ONE, Fp.ZERO);
-  const { endo, nBitLength } = CURVE;
-  const wnaf = wNAF2(Point2, endo ? Math.ceil(nBitLength / 2) : nBitLength);
-  return {
-    CURVE,
-    ProjectivePoint: Point2,
-    normPrivateKeyToScalar,
-    weierstrassEquation,
-    isWithinCurveOrder
-  };
-}
-function validateOpts2(curve) {
-  const opts = validateBasic2(curve);
-  validateObject(opts, {
-    hash: "hash",
-    hmac: "function",
-    randomBytes: "function"
-  }, {
-    bits2int: "function",
-    bits2int_modN: "function",
-    lowS: "boolean"
-  });
-  return Object.freeze({ lowS: true, ...opts });
-}
-function weierstrass2(curveDef) {
-  const CURVE = validateOpts2(curveDef);
-  const { Fp, n: CURVE_ORDER, nByteLength, nBitLength } = CURVE;
-  const compressedLen = Fp.BYTES + 1;
-  const uncompressedLen = 2 * Fp.BYTES + 1;
-  function modN2(a) {
-    return mod2(a, CURVE_ORDER);
-  }
-  function invN(a) {
-    return invert2(a, CURVE_ORDER);
-  }
-  const { ProjectivePoint: Point2, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints2({
-    ...CURVE,
-    toBytes(_c, point, isCompressed) {
-      const a = point.toAffine();
-      const x = Fp.toBytes(a.x);
-      const cat = concatBytes3;
-      abool("isCompressed", isCompressed);
-      if (isCompressed) {
-        return cat(Uint8Array.from([point.hasEvenY() ? 2 : 3]), x);
-      } else {
-        return cat(Uint8Array.from([4]), x, Fp.toBytes(a.y));
-      }
-    },
-    fromBytes(bytes) {
-      const len = bytes.length;
-      const head = bytes[0];
-      const tail = bytes.subarray(1);
-      if (len === compressedLen && (head === 2 || head === 3)) {
-        const x = bytesToNumberBE(tail);
-        if (!inRange(x, _1n10, Fp.ORDER))
-          throw new Error("Point is not on curve");
-        const y2 = weierstrassEquation(x);
-        let y;
-        try {
-          y = Fp.sqrt(y2);
-        } catch (sqrtError) {
-          const suffix = sqrtError instanceof Error ? ": " + sqrtError.message : "";
-          throw new Error("Point is not on curve" + suffix);
-        }
-        const isYOdd = (y & _1n10) === _1n10;
-        const isHeadOdd = (head & 1) === 1;
-        if (isHeadOdd !== isYOdd)
-          y = Fp.neg(y);
-        return { x, y };
-      } else if (len === uncompressedLen && head === 4) {
-        const x = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
-        const y = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
-        return { x, y };
-      } else {
-        const cl = compressedLen;
-        const ul = uncompressedLen;
-        throw new Error("invalid Point, expected length of " + cl + ", or uncompressed " + ul + ", got " + len);
-      }
-    }
-  });
-  function isBiggerThanHalfOrder(number) {
-    const HALF = CURVE_ORDER >> _1n10;
-    return number > HALF;
-  }
-  function normalizeS(s) {
-    return isBiggerThanHalfOrder(s) ? modN2(-s) : s;
-  }
-  const slcNum = (b, from13, to) => bytesToNumberBE(b.slice(from13, to));
-
-  class Signature {
-    constructor(r, s, recovery) {
-      aInRange("r", r, _1n10, CURVE_ORDER);
-      aInRange("s", s, _1n10, CURVE_ORDER);
-      this.r = r;
-      this.s = s;
-      if (recovery != null)
-        this.recovery = recovery;
-      Object.freeze(this);
-    }
-    static fromCompact(hex) {
-      const l = nByteLength;
-      hex = ensureBytes("compactSignature", hex, l * 2);
-      return new Signature(slcNum(hex, 0, l), slcNum(hex, l, 2 * l));
-    }
-    static fromDER(hex) {
-      const { r, s } = DER2.toSig(ensureBytes("DER", hex));
-      return new Signature(r, s);
-    }
-    assertValidity() {}
-    addRecoveryBit(recovery) {
-      return new Signature(this.r, this.s, recovery);
-    }
-    recoverPublicKey(msgHash) {
-      const { r, s, recovery: rec } = this;
-      const h = bits2int_modN(ensureBytes("msgHash", msgHash));
-      if (rec == null || ![0, 1, 2, 3].includes(rec))
-        throw new Error("recovery id invalid");
-      const radj = rec === 2 || rec === 3 ? r + CURVE.n : r;
-      if (radj >= Fp.ORDER)
-        throw new Error("recovery id 2 or 3 invalid");
-      const prefix = (rec & 1) === 0 ? "02" : "03";
-      const R = Point2.fromHex(prefix + numToSizedHex2(radj, Fp.BYTES));
-      const ir = invN(radj);
-      const u1 = modN2(-h * ir);
-      const u2 = modN2(s * ir);
-      const Q = Point2.BASE.multiplyAndAddUnsafe(R, u1, u2);
-      if (!Q)
-        throw new Error("point at infinify");
-      Q.assertValidity();
-      return Q;
-    }
-    hasHighS() {
-      return isBiggerThanHalfOrder(this.s);
-    }
-    normalizeS() {
-      return this.hasHighS() ? new Signature(this.r, modN2(-this.s), this.recovery) : this;
-    }
-    toDERRawBytes() {
-      return hexToBytes2(this.toDERHex());
-    }
-    toDERHex() {
-      return DER2.hexFromSig(this);
-    }
-    toCompactRawBytes() {
-      return hexToBytes2(this.toCompactHex());
-    }
-    toCompactHex() {
-      const l = nByteLength;
-      return numToSizedHex2(this.r, l) + numToSizedHex2(this.s, l);
-    }
-  }
-  const utils = {
-    isValidPrivateKey(privateKey) {
-      try {
-        normPrivateKeyToScalar(privateKey);
-        return true;
-      } catch (error) {
-        return false;
-      }
-    },
-    normPrivateKeyToScalar,
-    randomPrivateKey: () => {
-      const length = getMinHashLength2(CURVE.n);
-      return mapHashToField2(CURVE.randomBytes(length), CURVE.n);
-    },
-    precompute(windowSize = 8, point = Point2.BASE) {
-      point._setWindowSize(windowSize);
-      point.multiply(BigInt(3));
-      return point;
-    }
-  };
-  function getPublicKey(privateKey, isCompressed = true) {
-    return Point2.fromPrivateKey(privateKey).toRawBytes(isCompressed);
-  }
-  function isProbPub(item) {
-    if (typeof item === "bigint")
-      return false;
-    if (item instanceof Point2)
-      return true;
-    const arr = ensureBytes("key", item);
-    const len = arr.length;
-    const fpl = Fp.BYTES;
-    const compLen = fpl + 1;
-    const uncompLen = 2 * fpl + 1;
-    if (CURVE.allowedPrivateKeyLengths || nByteLength === compLen) {
-      return;
-    } else {
-      return len === compLen || len === uncompLen;
-    }
-  }
-  function getSharedSecret(privateA, publicB, isCompressed = true) {
-    if (isProbPub(privateA) === true)
-      throw new Error("first arg must be private key");
-    if (isProbPub(publicB) === false)
-      throw new Error("second arg must be public key");
-    const b = Point2.fromHex(publicB);
-    return b.multiply(normPrivateKeyToScalar(privateA)).toRawBytes(isCompressed);
-  }
-  const bits2int = CURVE.bits2int || function(bytes) {
-    if (bytes.length > 8192)
-      throw new Error("input is too large");
-    const num2 = bytesToNumberBE(bytes);
-    const delta = bytes.length * 8 - nBitLength;
-    return delta > 0 ? num2 >> BigInt(delta) : num2;
-  };
-  const bits2int_modN = CURVE.bits2int_modN || function(bytes) {
-    return modN2(bits2int(bytes));
-  };
-  const ORDER_MASK = bitMask(nBitLength);
-  function int2octets(num2) {
-    aInRange("num < 2^" + nBitLength, num2, _0n10, ORDER_MASK);
-    return numberToBytesBE(num2, nByteLength);
-  }
-  function prepSig(msgHash, privateKey, opts = defaultSigOpts) {
-    if (["recovered", "canonical"].some((k) => (k in opts)))
-      throw new Error("sign() legacy options not supported");
-    const { hash: hash2, randomBytes: randomBytes2 } = CURVE;
-    let { lowS, prehash, extraEntropy: ent } = opts;
-    if (lowS == null)
-      lowS = true;
-    msgHash = ensureBytes("msgHash", msgHash);
-    validateSigVerOpts2(opts);
-    if (prehash)
-      msgHash = ensureBytes("prehashed msgHash", hash2(msgHash));
-    const h1int = bits2int_modN(msgHash);
-    const d = normPrivateKeyToScalar(privateKey);
-    const seedArgs = [int2octets(d), int2octets(h1int)];
-    if (ent != null && ent !== false) {
-      const e = ent === true ? randomBytes2(Fp.BYTES) : ent;
-      seedArgs.push(ensureBytes("extraEntropy", e));
-    }
-    const seed = concatBytes3(...seedArgs);
-    const m = h1int;
-    function k2sig(kBytes) {
-      const k = bits2int(kBytes);
-      if (!isWithinCurveOrder(k))
-        return;
-      const ik = invN(k);
-      const q = Point2.BASE.multiply(k).toAffine();
-      const r = modN2(q.x);
-      if (r === _0n10)
-        return;
-      const s = modN2(ik * modN2(m + r * d));
-      if (s === _0n10)
-        return;
-      let recovery = (q.x === r ? 0 : 2) | Number(q.y & _1n10);
-      let normS = s;
-      if (lowS && isBiggerThanHalfOrder(s)) {
-        normS = normalizeS(s);
-        recovery ^= 1;
-      }
-      return new Signature(r, normS, recovery);
-    }
-    return { seed, k2sig };
-  }
-  const defaultSigOpts = { lowS: CURVE.lowS, prehash: false };
-  const defaultVerOpts = { lowS: CURVE.lowS, prehash: false };
-  function sign(msgHash, privKey, opts = defaultSigOpts) {
-    const { seed, k2sig } = prepSig(msgHash, privKey, opts);
-    const C = CURVE;
-    const drbg = createHmacDrbg(C.hash.outputLen, C.nByteLength, C.hmac);
-    return drbg(seed, k2sig);
-  }
-  Point2.BASE._setWindowSize(8);
-  function verify(signature, msgHash, publicKey, opts = defaultVerOpts) {
-    const sg = signature;
-    msgHash = ensureBytes("msgHash", msgHash);
-    publicKey = ensureBytes("publicKey", publicKey);
-    const { lowS, prehash, format: format2 } = opts;
-    validateSigVerOpts2(opts);
-    if ("strict" in opts)
-      throw new Error("options.strict was renamed to lowS");
-    if (format2 !== undefined && format2 !== "compact" && format2 !== "der")
-      throw new Error("format must be compact or der");
-    const isHex3 = typeof sg === "string" || isBytes2(sg);
-    const isObj = !isHex3 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
-    if (!isHex3 && !isObj)
-      throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
-    let _sig = undefined;
-    let P;
-    try {
-      if (isObj)
-        _sig = new Signature(sg.r, sg.s);
-      if (isHex3) {
-        try {
-          if (format2 !== "compact")
-            _sig = Signature.fromDER(sg);
-        } catch (derError) {
-          if (!(derError instanceof DER2.Err))
-            throw derError;
-        }
-        if (!_sig && format2 !== "der")
-          _sig = Signature.fromCompact(sg);
-      }
-      P = Point2.fromHex(publicKey);
-    } catch (error) {
-      return false;
-    }
-    if (!_sig)
-      return false;
-    if (lowS && _sig.hasHighS())
-      return false;
-    if (prehash)
-      msgHash = CURVE.hash(msgHash);
-    const { r, s } = _sig;
-    const h = bits2int_modN(msgHash);
-    const is = invN(s);
-    const u1 = modN2(h * is);
-    const u2 = modN2(r * is);
-    const R = Point2.BASE.multiplyAndAddUnsafe(P, u1, u2)?.toAffine();
-    if (!R)
-      return false;
-    const v = modN2(R.x);
-    return v === r;
-  }
-  return {
-    CURVE,
-    getPublicKey,
-    getSharedSecret,
-    sign,
-    verify,
-    ProjectivePoint: Point2,
-    Signature,
-    utils
-  };
-}
-
-// node_modules/ox/node_modules/@noble/curves/esm/_shortw_utils.js
-/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-function getHash2(hash2) {
-  return {
-    hash: hash2,
-    hmac: (key, ...msgs) => hmac(hash2, key, concatBytes(...msgs)),
-    randomBytes
-  };
-}
-function createCurve2(curveDef, defHash) {
-  const create2 = (hash2) => weierstrass2({ ...curveDef, ...getHash2(hash2) });
-  return { ...create2(defHash), create: create2 };
-}
-
-// node_modules/ox/node_modules/@noble/curves/esm/secp256k1.js
-/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
-var secp256k1P2 = BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
-var secp256k1N2 = BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
-var _0n11 = BigInt(0);
-var _1n11 = BigInt(1);
-var _2n7 = BigInt(2);
-var divNearest2 = (a, b) => (a + b / _2n7) / b;
-function sqrtMod2(y) {
-  const P = secp256k1P2;
-  const _3n5 = BigInt(3), _6n = BigInt(6), _11n = BigInt(11), _22n = BigInt(22);
-  const _23n = BigInt(23), _44n = BigInt(44), _88n = BigInt(88);
-  const b2 = y * y * y % P;
-  const b3 = b2 * b2 * y % P;
-  const b6 = pow22(b3, _3n5, P) * b3 % P;
-  const b9 = pow22(b6, _3n5, P) * b3 % P;
-  const b11 = pow22(b9, _2n7, P) * b2 % P;
-  const b22 = pow22(b11, _11n, P) * b11 % P;
-  const b44 = pow22(b22, _22n, P) * b22 % P;
-  const b88 = pow22(b44, _44n, P) * b44 % P;
-  const b176 = pow22(b88, _88n, P) * b88 % P;
-  const b220 = pow22(b176, _44n, P) * b44 % P;
-  const b223 = pow22(b220, _3n5, P) * b3 % P;
-  const t1 = pow22(b223, _23n, P) * b22 % P;
-  const t2 = pow22(t1, _6n, P) * b2 % P;
-  const root = pow22(t2, _2n7, P);
-  if (!Fpk12.eql(Fpk12.sqr(root), y))
-    throw new Error("Cannot find square root");
-  return root;
-}
-var Fpk12 = Field2(secp256k1P2, undefined, undefined, { sqrt: sqrtMod2 });
-var secp256k12 = createCurve2({
-  a: _0n11,
-  b: BigInt(7),
-  Fp: Fpk12,
-  n: secp256k1N2,
-  Gx: BigInt("55066263022277343669578718895168534326250603453777594175500187360389116729240"),
-  Gy: BigInt("32670510020758816978083085130507043184471273380659243275938904335757337482424"),
-  h: BigInt(1),
-  lowS: true,
-  endo: {
-    beta: BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee"),
-    splitScalar: (k) => {
-      const n = secp256k1N2;
-      const a1 = BigInt("0x3086d221a7d46bcde86c90e49284eb15");
-      const b1 = -_1n11 * BigInt("0xe4437ed6010e88286f547fa90abfe4c3");
-      const a2 = BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8");
-      const b2 = a1;
-      const POW_2_128 = BigInt("0x100000000000000000000000000000000");
-      const c1 = divNearest2(b2 * k, n);
-      const c2 = divNearest2(-b1 * k, n);
-      let k1 = mod2(k - c1 * a1 - c2 * a2, n);
-      let k2 = mod2(-c1 * b1 - c2 * b2, n);
-      const k1neg = k1 > POW_2_128;
-      const k2neg = k2 > POW_2_128;
-      if (k1neg)
-        k1 = n - k1;
-      if (k2neg)
-        k2 = n - k2;
-      if (k1 > POW_2_128 || k2 > POW_2_128) {
-        throw new Error("splitScalar: Endomorphism failed, k=" + k);
-      }
-      return { k1neg, k1, k2neg, k2 };
-    }
-  }
-}, sha2562);
-
-// node_modules/ox/_esm/core/Signature.js
-init_Errors();
-init_Hex();
-function assert6(signature, options = {}) {
-  const { recovered } = options;
-  if (typeof signature.r === "undefined")
-    throw new MissingPropertiesError({ signature });
-  if (typeof signature.s === "undefined")
-    throw new MissingPropertiesError({ signature });
-  if (recovered && typeof signature.yParity === "undefined")
-    throw new MissingPropertiesError({ signature });
-  if (signature.r < 0n || signature.r > maxUint2562)
-    throw new InvalidRError({ value: signature.r });
-  if (signature.s < 0n || signature.s > maxUint2562)
-    throw new InvalidSError({ value: signature.s });
-  if (typeof signature.yParity === "number" && signature.yParity !== 0 && signature.yParity !== 1)
-    throw new InvalidYParityError({ value: signature.yParity });
-}
-function fromBytes4(signature) {
-  return fromHex5(fromBytes(signature));
-}
-function fromHex5(signature) {
-  if (signature.length !== 130 && signature.length !== 132)
-    throw new InvalidSerializedSizeError2({ signature });
-  const r = BigInt(slice3(signature, 0, 32));
-  const s = BigInt(slice3(signature, 32, 64));
-  const yParity = (() => {
-    const yParity2 = Number(`0x${signature.slice(130)}`);
-    if (Number.isNaN(yParity2))
-      return;
-    try {
-      return vToYParity(yParity2);
-    } catch {
-      throw new InvalidYParityError({ value: yParity2 });
-    }
-  })();
-  if (typeof yParity === "undefined")
-    return {
-      r,
-      s
-    };
-  return {
-    r,
-    s,
-    yParity
-  };
-}
-function extract3(value) {
-  if (typeof value.r === "undefined")
-    return;
-  if (typeof value.s === "undefined")
-    return;
-  return from13(value);
-}
-function from13(signature) {
-  const signature_ = (() => {
-    if (typeof signature === "string")
-      return fromHex5(signature);
-    if (signature instanceof Uint8Array)
-      return fromBytes4(signature);
-    if (typeof signature.r === "string")
-      return fromRpc2(signature);
-    if (signature.v)
-      return fromLegacy(signature);
-    return {
-      r: signature.r,
-      s: signature.s,
-      ...typeof signature.yParity !== "undefined" ? { yParity: signature.yParity } : {}
-    };
-  })();
-  assert6(signature_);
-  return signature_;
-}
-function fromLegacy(signature) {
-  return {
-    r: signature.r,
-    s: signature.s,
-    yParity: vToYParity(signature.v)
-  };
-}
-function fromRpc2(signature) {
-  const yParity = (() => {
-    const v = signature.v ? Number(signature.v) : undefined;
-    let yParity2 = signature.yParity ? Number(signature.yParity) : undefined;
-    if (typeof v === "number" && typeof yParity2 !== "number")
-      yParity2 = vToYParity(v);
-    if (typeof yParity2 !== "number")
-      throw new InvalidYParityError({ value: signature.yParity });
-    return yParity2;
-  })();
-  return {
-    r: BigInt(signature.r),
-    s: BigInt(signature.s),
-    yParity
-  };
-}
-function toTuple(signature) {
-  const { r, s, yParity } = signature;
-  return [
-    yParity ? "0x01" : "0x",
-    r === 0n ? "0x" : trimLeft2(fromNumber(r)),
-    s === 0n ? "0x" : trimLeft2(fromNumber(s))
-  ];
-}
-function vToYParity(v) {
-  if (v === 0 || v === 27)
-    return 0;
-  if (v === 1 || v === 28)
-    return 1;
-  if (v >= 35)
-    return v % 2 === 0 ? 1 : 0;
-  throw new InvalidVError({ value: v });
-}
-class InvalidSerializedSizeError2 extends BaseError4 {
-  constructor({ signature }) {
-    super(`Value \`${signature}\` is an invalid signature size.`, {
-      metaMessages: [
-        "Expected: 64 bytes or 65 bytes.",
-        `Received ${size4(from3(signature))} bytes.`
-      ]
-    });
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Signature.InvalidSerializedSizeError"
-    });
-  }
-}
-
-class MissingPropertiesError extends BaseError4 {
-  constructor({ signature }) {
-    super(`Signature \`${stringify2(signature)}\` is missing either an \`r\`, \`s\`, or \`yParity\` property.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Signature.MissingPropertiesError"
-    });
-  }
-}
-
-class InvalidRError extends BaseError4 {
-  constructor({ value }) {
-    super(`Value \`${value}\` is an invalid r value. r must be a positive integer less than 2^256.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Signature.InvalidRError"
-    });
-  }
-}
-
-class InvalidSError extends BaseError4 {
-  constructor({ value }) {
-    super(`Value \`${value}\` is an invalid s value. s must be a positive integer less than 2^256.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Signature.InvalidSError"
-    });
-  }
-}
-
-class InvalidYParityError extends BaseError4 {
-  constructor({ value }) {
-    super(`Value \`${value}\` is an invalid y-parity value. Y-parity must be 0 or 1.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Signature.InvalidYParityError"
-    });
-  }
-}
-
-class InvalidVError extends BaseError4 {
-  constructor({ value }) {
-    super(`Value \`${value}\` is an invalid v value. v must be 27, 28 or >=35.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "Signature.InvalidVError"
-    });
-  }
-}
-
-// node_modules/ox/_esm/core/Authorization.js
-function from14(authorization, options = {}) {
-  if (typeof authorization.chainId === "string")
-    return fromRpc3(authorization);
-  return { ...authorization, ...options.signature };
-}
-function fromRpc3(authorization) {
-  const { address, chainId, nonce } = authorization;
-  const signature = extract3(authorization);
-  return {
-    address,
-    chainId: Number(chainId),
-    nonce: BigInt(nonce),
-    ...signature
-  };
-}
-function getSignPayload(authorization) {
-  return hash2(authorization, { presign: true });
-}
-function hash2(authorization, options = {}) {
-  const { presign } = options;
-  return keccak2563(concat2("0x05", fromHex4(toTuple2(presign ? {
-    address: authorization.address,
-    chainId: authorization.chainId,
-    nonce: authorization.nonce
-  } : authorization))));
-}
-function toTuple2(authorization) {
-  const { address, chainId, nonce } = authorization;
-  const signature = extract3(authorization);
-  return [
-    chainId ? fromNumber(chainId) : "0x",
-    address,
-    nonce ? fromNumber(nonce) : "0x",
-    ...signature ? toTuple(signature) : []
-  ];
-}
-
-// node_modules/ox/_esm/erc8010/SignatureErc8010.js
-init_Errors();
-init_Hex();
-
-// node_modules/ox/_esm/core/Secp256k1.js
-init_Bytes();
-init_Hex();
-function recoverAddress3(options) {
-  return fromPublicKey(recoverPublicKey3(options));
-}
-function recoverPublicKey3(options) {
-  const { payload, signature } = options;
-  const { r, s, yParity } = signature;
-  const signature_ = new secp256k12.Signature(BigInt(r), BigInt(s)).addRecoveryBit(yParity);
-  const point = signature_.recoverPublicKey(from3(payload).substring(2));
-  return from4(point);
-}
-var fromSeedDomain = fromString("ox.secp256k1.fromSeed.v1");
-
-// node_modules/ox/_esm/erc8010/SignatureErc8010.js
-var magicBytes2 = "0x8010801080108010801080108010801080108010801080108010801080108010";
-var suffixParameters = from7("(uint256 chainId, address delegation, uint256 nonce, uint8 yParity, uint256 r, uint256 s), address to, bytes data");
-function assert7(value) {
-  if (typeof value === "string") {
-    if (slice3(value, -32) !== magicBytes2)
-      throw new InvalidWrappedSignatureError2(value);
-  } else
-    assert6(value.authorization);
-}
-function from15(value) {
-  if (typeof value === "string")
-    return unwrap2(value);
-  return value;
-}
-function unwrap2(wrapped) {
-  assert7(wrapped);
-  const suffixLength = toNumber(slice3(wrapped, -64, -32));
-  const suffix = slice3(wrapped, -suffixLength - 64, -64);
-  const signature = slice3(wrapped, 0, -suffixLength - 64);
-  const [auth, to, data] = decode(suffixParameters, suffix);
-  const authorization = from14({
-    address: auth.delegation,
-    chainId: Number(auth.chainId),
-    nonce: auth.nonce,
-    yParity: auth.yParity,
-    r: auth.r,
-    s: auth.s
-  });
-  return {
-    authorization,
-    signature,
-    ...data && data !== "0x" ? { data, to } : {}
-  };
-}
-function wrap2(value) {
-  const { data, signature } = value;
-  assert7(value);
-  const self2 = recoverAddress3({
-    payload: getSignPayload(value.authorization),
-    signature: from13(value.authorization)
-  });
-  const suffix = encode2(suffixParameters, [
-    {
-      ...value.authorization,
-      delegation: value.authorization.address,
-      chainId: BigInt(value.authorization.chainId)
-    },
-    value.to ?? self2,
-    data ?? "0x"
-  ]);
-  const suffixLength = fromNumber(size4(suffix), { size: 32 });
-  return concat2(signature, suffix, suffixLength, magicBytes2);
-}
-function validate5(value) {
-  try {
-    assert7(value);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-class InvalidWrappedSignatureError2 extends BaseError4 {
-  constructor(wrapped) {
-    super(`Value \`${wrapped}\` is an invalid ERC-8010 wrapped signature.`);
-    Object.defineProperty(this, "name", {
-      enumerable: true,
-      configurable: true,
-      writable: true,
-      value: "SignatureErc8010.InvalidWrappedSignatureError"
-    });
-  }
-}
-// node_modules/viem/_esm/actions/public/verifyHash.js
-init_abis();
-init_contract();
-init_encodeDeployData();
-init_encodeFunctionData();
-init_getAddress();
-init_isAddressEqual();
-
-// node_modules/viem/_esm/utils/authorization/verifyAuthorization.js
-init_getAddress();
-init_isAddressEqual();
-async function verifyAuthorization2({ address, authorization, signature }) {
-  return isAddressEqual(getAddress(address), await recoverAuthorizationAddress({
-    authorization,
-    signature
-  }));
-}
-
-// node_modules/viem/_esm/actions/public/verifyHash.js
-init_fromHex();
-init_toHex();
-
-// node_modules/viem/_esm/utils/signature/serializeSignature.js
-init_secp256k1();
-init_fromHex();
-init_toBytes();
-function serializeSignature({ r, s, to = "hex", v, yParity }) {
-  const yParity_ = (() => {
-    if (yParity === 0 || yParity === 1)
-      return yParity;
-    if (v && (v === 27n || v === 28n || v >= 35n))
-      return v % 2n === 0n ? 1 : 0;
-    throw new Error("Invalid `v` or `yParity` value");
-  })();
-  const signature = `0x${new secp256k1.Signature(hexToBigInt(r), hexToBigInt(s)).toCompactHex()}${yParity_ === 0 ? "1b" : "1c"}`;
-  if (to === "hex")
-    return signature;
-  return hexToBytes(signature);
-}
-
-// node_modules/viem/_esm/actions/public/verifyHash.js
-init_call();
-async function verifyHash2(client, parameters) {
-  const { address, chain = client.chain, hash: hash3, erc6492VerifierAddress: verifierAddress = parameters.universalSignatureVerifierAddress ?? chain?.contracts?.erc6492Verifier?.address, multicallAddress = parameters.multicallAddress ?? chain?.contracts?.multicall3?.address, mode = "auto" } = parameters;
-  if (chain?.verifyHash)
-    return await chain.verifyHash(client, parameters);
-  const signature = (() => {
-    const signature2 = parameters.signature;
-    if (isHex(signature2))
-      return signature2;
-    if (typeof signature2 === "object" && "r" in signature2 && "s" in signature2)
-      return serializeSignature(signature2);
-    return bytesToHex(signature2);
-  })();
-  try {
-    if (mode === "eoa") {
-      try {
-        const verified = isAddressEqual(getAddress(address), await recoverAddress({ hash: hash3, signature }));
-        if (verified)
-          return true;
-      } catch {}
-    }
-    if (exports_SignatureErc8010.validate(signature))
-      return await verifyErc8010(client, {
-        ...parameters,
-        multicallAddress,
-        signature
-      });
-    return await verifyErc6492(client, {
-      ...parameters,
-      verifierAddress,
-      signature
-    });
-  } catch (error) {
-    if (mode !== "eoa") {
-      try {
-        const verified = isAddressEqual(getAddress(address), await recoverAddress({ hash: hash3, signature }));
-        if (verified)
-          return true;
-      } catch {}
-    }
-    if (error instanceof VerificationError) {
-      return false;
-    }
-    throw error;
-  }
-}
-async function verifyErc8010(client, parameters) {
-  const { address, blockHash, blockNumber, blockTag, hash: hash3, multicallAddress, requireCanonical } = parameters;
-  const { authorization: authorization_ox, data: initData, signature, to } = exports_SignatureErc8010.unwrap(parameters.signature);
-  const code = await getCode(client, {
-    address,
-    blockHash,
-    blockNumber,
-    blockTag,
-    requireCanonical
-  });
-  if (code === concatHex(["0xef0100", authorization_ox.address]))
-    return await verifyErc1271(client, {
-      ...parameters,
-      signature
-    });
-  const authorization = {
-    address: authorization_ox.address,
-    chainId: Number(authorization_ox.chainId),
-    nonce: Number(authorization_ox.nonce),
-    r: numberToHex(authorization_ox.r, { size: 32 }),
-    s: numberToHex(authorization_ox.s, { size: 32 }),
-    yParity: authorization_ox.yParity
-  };
-  const valid = await verifyAuthorization2({
-    address,
-    authorization
-  });
-  if (!valid)
-    throw new VerificationError;
-  const results = await getAction(client, readContract, "readContract")({
-    ...multicallAddress ? { address: multicallAddress } : { code: multicall3Bytecode },
-    authorizationList: [authorization],
-    abi: multicall3Abi,
-    blockHash,
-    blockNumber,
-    blockTag: "pending",
-    functionName: "aggregate3",
-    requireCanonical,
-    args: [
-      [
-        ...initData ? [
-          {
-            allowFailure: true,
-            target: to ?? address,
-            callData: initData
-          }
-        ] : [],
-        {
-          allowFailure: true,
-          target: address,
-          callData: encodeFunctionData({
-            abi: erc1271Abi,
-            functionName: "isValidSignature",
-            args: [hash3, signature]
-          })
-        }
-      ]
-    ]
-  });
-  const data = results[results.length - 1]?.returnData;
-  if (data?.startsWith("0x1626ba7e"))
-    return true;
-  throw new VerificationError;
-}
-async function verifyErc6492(client, parameters) {
-  const { address, factory, factoryData, hash: hash3, signature, verifierAddress, ...rest } = parameters;
-  const wrappedSignature = await (async () => {
-    if (!factory && !factoryData)
-      return signature;
-    if (exports_SignatureErc6492.validate(signature))
-      return signature;
-    return exports_SignatureErc6492.wrap({
-      data: factoryData,
-      signature,
-      to: factory
-    });
-  })();
-  const args = verifierAddress ? {
-    to: verifierAddress,
-    data: encodeFunctionData({
-      abi: erc6492SignatureValidatorAbi,
-      functionName: "isValidSig",
-      args: [address, hash3, wrappedSignature]
-    }),
-    ...rest
-  } : {
-    data: encodeDeployData({
-      abi: erc6492SignatureValidatorAbi,
-      args: [address, hash3, wrappedSignature],
-      bytecode: erc6492SignatureValidatorByteCode
-    }),
-    ...rest
-  };
-  const { data } = await getAction(client, call, "call")(args).catch((error) => {
-    if (error instanceof CallExecutionError)
-      throw new VerificationError;
-    throw error;
-  });
-  if (hexToBool(data ?? "0x0"))
-    return true;
-  throw new VerificationError;
-}
-async function verifyErc1271(client, parameters) {
-  const { address, blockHash, blockNumber, blockTag, hash: hash3, requireCanonical, signature } = parameters;
-  const result = await getAction(client, readContract, "readContract")({
-    address,
-    abi: erc1271Abi,
-    args: [hash3, signature],
-    blockHash,
-    blockNumber,
-    blockTag,
-    functionName: "isValidSignature",
-    requireCanonical
-  }).catch((error) => {
-    if (error instanceof ContractFunctionExecutionError)
-      throw new VerificationError;
-    throw error;
-  });
-  if (result.startsWith("0x1626ba7e"))
-    return true;
-  throw new VerificationError;
-}
-
-class VerificationError extends Error {
-}
-
-// node_modules/viem/_esm/utils/signature/hashMessage.js
-init_keccak256();
-
-// node_modules/viem/_esm/constants/strings.js
-var presignMessagePrefix = `\x19Ethereum Signed Message:
-`;
-
-// node_modules/viem/_esm/utils/signature/toPrefixedMessage.js
-init_size();
-init_toHex();
-function toPrefixedMessage(message_) {
-  const message = (() => {
-    if (typeof message_ === "string")
-      return stringToHex(message_);
-    if (typeof message_.raw === "string")
-      return message_.raw;
-    return bytesToHex(message_.raw);
-  })();
-  const prefix = stringToHex(`${presignMessagePrefix}${size2(message)}`);
-  return concat([prefix, message]);
-}
-
-// node_modules/viem/_esm/utils/signature/hashMessage.js
-function hashMessage2(message, to_) {
-  return keccak256(toPrefixedMessage(message), to_);
-}
-
-// node_modules/viem/_esm/actions/public/verifyMessage.js
-async function verifyMessage2(client, { address, message, factory, factoryData, signature, ...callRequest }) {
-  const hash3 = hashMessage2(message);
-  return getAction(client, verifyHash2, "verifyHash")({
-    address,
-    factory,
-    factoryData,
-    hash: hash3,
-    signature,
-    ...callRequest
-  });
-}
-
-// node_modules/viem/_esm/utils/signature/hashTypedData.js
-init_encodeAbiParameters();
-init_toHex();
-init_keccak256();
-
-// node_modules/viem/_esm/utils/typedData.js
-init_abi();
-init_address();
-
-// node_modules/viem/_esm/errors/typedData.js
-init_base();
-
-class InvalidDomainError extends BaseError3 {
-  constructor({ domain }) {
-    super(`Invalid domain "${stringify(domain)}".`, {
-      metaMessages: ["Must be a valid EIP-712 domain."]
-    });
-  }
-}
-
-class InvalidPrimaryTypeError extends BaseError3 {
-  constructor({ primaryType, types }) {
-    super(`Invalid primary type \`${primaryType}\` must be one of \`${JSON.stringify(Object.keys(types))}\`.`, {
-      docsPath: "/api/glossary/Errors#typeddatainvalidprimarytypeerror",
-      metaMessages: ["Check that the primary type is a key in `types`."]
-    });
-  }
-}
-
-class InvalidStructTypeError extends BaseError3 {
-  constructor({ type }) {
-    super(`Struct type "${type}" is invalid.`, {
-      metaMessages: ["Struct type must not be a Solidity type."],
-      name: "InvalidStructTypeError"
-    });
-  }
-}
-
-class InvalidTypedDataTypeError extends BaseError3 {
-  constructor({ type }) {
-    const canonicalType = type.replace(/^(u?int)/, "$&256");
-    super(`Type "${type}" is not a valid EIP-712 type.`, {
-      metaMessages: [`Use "${canonicalType}" instead.`],
-      name: "InvalidTypedDataTypeError"
-    });
-  }
-}
-
-// node_modules/viem/_esm/utils/typedData.js
-init_isAddress();
-init_size();
-init_toHex();
-init_regex2();
-function validateTypedData2(parameters) {
-  const { domain, message, primaryType, types } = parameters;
-  const validateData = (struct, data) => {
-    for (const param of struct) {
-      const { name, type } = param;
-      const value = data[name];
-      const baseType = type.replace(/(\[[0-9]*\])+$/, "");
-      if (baseType === "int" || baseType === "uint")
-        throw new InvalidTypedDataTypeError({ type });
-      const integerMatch = type.match(integerRegex2);
-      if (integerMatch && (typeof value === "number" || typeof value === "bigint")) {
-        const [_type, base, size_] = integerMatch;
-        numberToHex(value, {
-          signed: base === "int",
-          size: Number.parseInt(size_, 10) / 8
-        });
-      }
-      if (type === "address" && typeof value === "string" && !isAddress(value))
-        throw new InvalidAddressError({ address: value });
-      const bytesMatch = type.match(bytesRegex2);
-      if (bytesMatch) {
-        const [_type, size_] = bytesMatch;
-        if (size_ && size2(value) !== Number.parseInt(size_, 10))
-          throw new BytesSizeMismatchError({
-            expectedSize: Number.parseInt(size_, 10),
-            givenSize: size2(value)
-          });
-      }
-      const struct2 = types[type];
-      if (struct2) {
-        validateReference(type);
-        validateData(struct2, value);
-      }
-    }
-  };
-  if (types.EIP712Domain && domain) {
-    if (typeof domain !== "object")
-      throw new InvalidDomainError({ domain });
-    validateData(types.EIP712Domain, domain);
-  }
-  if (primaryType !== "EIP712Domain") {
-    if (types[primaryType])
-      validateData(types[primaryType], message);
-    else
-      throw new InvalidPrimaryTypeError({ primaryType, types });
-  }
-}
-function getTypesForEIP712Domain({ domain }) {
-  return [
-    typeof domain?.name === "string" && { name: "name", type: "string" },
-    domain?.version && { name: "version", type: "string" },
-    (typeof domain?.chainId === "number" || typeof domain?.chainId === "bigint") && {
-      name: "chainId",
-      type: "uint256"
-    },
-    domain?.verifyingContract && {
-      name: "verifyingContract",
-      type: "address"
-    },
-    domain?.salt && { name: "salt", type: "bytes32" }
-  ].filter(Boolean);
-}
-function validateReference(type) {
-  if (type === "address" || type === "bool" || type === "string" || type.startsWith("bytes") || type.startsWith("uint") || type.startsWith("int"))
-    throw new InvalidStructTypeError({ type });
-}
-
-// node_modules/viem/_esm/utils/signature/hashTypedData.js
-function hashTypedData2(parameters) {
-  const { domain = {}, message, primaryType } = parameters;
-  const types = {
-    EIP712Domain: getTypesForEIP712Domain({ domain }),
-    ...parameters.types
-  };
-  validateTypedData2({
-    domain,
-    message,
-    primaryType,
-    types
-  });
-  const parts = ["0x1901"];
-  if (domain)
-    parts.push(hashDomain({
-      domain,
-      types
-    }));
-  if (primaryType !== "EIP712Domain")
-    parts.push(hashStruct2({
-      data: message,
-      primaryType,
-      types
-    }));
-  return keccak256(concat(parts));
-}
-function hashDomain({ domain, types }) {
-  return hashStruct2({
-    data: domain,
-    primaryType: "EIP712Domain",
-    types
-  });
-}
-function hashStruct2({ data, primaryType, types }) {
-  const encoded = encodeData2({
-    data,
-    primaryType,
-    types
-  });
-  return keccak256(encoded);
-}
-function encodeData2({ data, primaryType, types }) {
-  const encodedTypes = [{ type: "bytes32" }];
-  const encodedValues = [hashType({ primaryType, types })];
-  for (const field of types[primaryType]) {
-    const [type, value] = encodeField({
-      types,
-      name: field.name,
-      type: field.type,
-      value: data[field.name]
-    });
-    encodedTypes.push(type);
-    encodedValues.push(value);
-  }
-  return encodeAbiParameters(encodedTypes, encodedValues);
-}
-function hashType({ primaryType, types }) {
-  const encodedHashType = toHex(encodeType({ primaryType, types }));
-  return keccak256(encodedHashType);
-}
-function encodeType({ primaryType, types }) {
-  let result = "";
-  const unsortedDeps = findTypeDependencies({ primaryType, types });
-  unsortedDeps.delete(primaryType);
-  const deps = [primaryType, ...Array.from(unsortedDeps).sort()];
-  for (const type of deps) {
-    result += `${type}(${types[type].map(({ name, type: t }) => `${t} ${name}`).join(",")})`;
-  }
-  return result;
-}
-function findTypeDependencies({ primaryType: primaryType_, types }, results = new Set) {
-  const match2 = primaryType_.match(/^\w*/u);
-  const primaryType = match2?.[0];
-  if (results.has(primaryType) || types[primaryType] === undefined) {
-    return results;
-  }
-  results.add(primaryType);
-  for (const field of types[primaryType]) {
-    findTypeDependencies({ primaryType: field.type, types }, results);
-  }
-  return results;
-}
-function encodeField({ types, name, type, value }) {
-  if (types[type] !== undefined) {
-    return [
-      { type: "bytes32" },
-      keccak256(encodeData2({ data: value, primaryType: type, types }))
-    ];
-  }
-  if (type === "bytes")
-    return [{ type: "bytes32" }, keccak256(value)];
-  if (type === "string")
-    return [{ type: "bytes32" }, keccak256(toHex(value))];
-  if (type.lastIndexOf("]") === type.length - 1) {
-    const parsedType = type.slice(0, type.lastIndexOf("["));
-    const typeValuePairs = value.map((item) => encodeField({
-      name,
-      type: parsedType,
-      types,
-      value: item
-    }));
-    return [
-      { type: "bytes32" },
-      keccak256(encodeAbiParameters(typeValuePairs.map(([t]) => t), typeValuePairs.map(([, v]) => v)))
-    ];
-  }
-  return [{ type }, value];
-}
-
-// node_modules/viem/_esm/actions/public/verifyTypedData.js
-async function verifyTypedData2(client, parameters) {
-  const { address, factory, factoryData, signature, message, primaryType, types, domain, ...callRequest } = parameters;
-  const hash3 = hashTypedData2({ message, primaryType, types, domain });
-  return getAction(client, verifyHash2, "verifyHash")({
-    address,
-    factory,
-    factoryData,
-    hash: hash3,
-    signature,
-    ...callRequest
-  });
-}
-
-// node_modules/viem/_esm/actions/public/waitForTransactionReceipt.js
-init_transaction();
-init_isAddressEqual();
-
-// node_modules/viem/_esm/utils/observe.js
-var listenersCache = /* @__PURE__ */ new Map;
-var cleanupCache = /* @__PURE__ */ new Map;
-var callbackCount = 0;
-function observe(observerId, callbacks, fn) {
-  const callbackId = ++callbackCount;
-  const getListeners = () => listenersCache.get(observerId) || [];
-  const unsubscribe = () => {
-    const listeners2 = getListeners();
-    const nextListeners = listeners2.filter((cb) => cb.id !== callbackId);
-    if (nextListeners.length === 0) {
-      listenersCache.delete(observerId);
-      cleanupCache.delete(observerId);
-      return;
-    }
-    listenersCache.set(observerId, nextListeners);
-  };
-  const unwatch = () => {
-    const listeners2 = getListeners();
-    if (!listeners2.some((cb) => cb.id === callbackId))
-      return;
-    const cleanup2 = cleanupCache.get(observerId);
-    if (listeners2.length === 1 && cleanup2) {
-      const p = cleanup2();
-      if (p instanceof Promise)
-        p.catch(() => {});
-    }
-    unsubscribe();
-  };
-  const listeners = getListeners();
-  listenersCache.set(observerId, [
-    ...listeners,
-    { id: callbackId, fns: callbacks }
-  ]);
-  if (listeners && listeners.length > 0)
-    return unwatch;
-  const emit = {};
-  for (const key in callbacks) {
-    emit[key] = (...args) => {
-      const listeners2 = getListeners();
-      if (listeners2.length === 0)
-        return;
-      for (const listener of listeners2)
-        listener.fns[key]?.(...args);
-    };
-  }
-  const cleanup = fn(emit);
-  if (typeof cleanup === "function")
-    cleanupCache.set(observerId, cleanup);
-  return unwatch;
-}
-// node_modules/viem/_esm/utils/wait.js
-async function wait(time, { signal } = {}) {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) {
-      reject(getAbortError(signal));
-      return;
-    }
-    const cleanup = () => signal?.removeEventListener("abort", onAbort);
-    const timeout = setTimeout(() => {
-      cleanup();
-      resolve();
-    }, time);
-    const onAbort = () => {
-      clearTimeout(timeout);
-      cleanup();
-      reject(getAbortError(signal));
-    };
-    signal?.addEventListener("abort", onAbort, { once: true });
-  });
-}
-
-// node_modules/viem/_esm/utils/promise/withRetry.js
-function withRetry(fn, { delay: delay_ = 100, retryCount = 2, shouldRetry = () => true, signal } = {}) {
-  return new Promise((resolve, reject) => {
-    const attemptRetry = async ({ count = 0 } = {}) => {
-      if (signal?.aborted) {
-        reject(getAbortError(signal));
-        return;
-      }
-      const retry = async ({ error }) => {
-        const delay = typeof delay_ === "function" ? delay_({ count, error }) : delay_;
-        if (delay) {
-          try {
-            await wait(delay, { signal });
-          } catch (err) {
-            reject(err);
-            return;
-          }
-        }
-        return attemptRetry({ count: count + 1 });
-      };
-      try {
-        const data = await fn();
-        resolve(data);
-      } catch (err) {
-        if (signal?.aborted) {
-          reject(getAbortError(signal));
-          return;
-        }
-        if (isAbortError(err)) {
-          reject(err);
-          return;
-        }
-        if (count < retryCount && await shouldRetry({ count, error: err }))
-          return retry({ error: err });
-        reject(err);
-      }
-    };
-    attemptRetry().catch(reject);
-  });
-}
-// node_modules/viem/_esm/actions/public/watchBlockNumber.js
-init_fromHex();
-
-// node_modules/viem/_esm/utils/poll.js
-function poll(fn, { emitOnBegin, initialWaitTime, interval }) {
-  let active = true;
-  const unwatch = () => active = false;
-  const watch = async () => {
-    let data;
-    if (emitOnBegin)
-      data = await fn({ unpoll: unwatch });
-    const initialWait = await initialWaitTime?.(data) ?? interval;
-    await wait(initialWait);
-    const poll2 = async () => {
-      if (!active)
-        return;
-      await fn({ unpoll: unwatch });
-      await wait(interval);
-      poll2();
-    };
-    poll2();
-  };
-  watch();
-  return unwatch;
-}
-// node_modules/viem/_esm/actions/public/watchBlockNumber.js
-function watchBlockNumber(client, { emitOnBegin = false, emitMissed = false, onBlockNumber, onError, poll: poll_, pollingInterval = client.pollingInterval }) {
-  const enablePolling = (() => {
-    if (typeof poll_ !== "undefined")
-      return poll_;
-    if (client.transport.type === "webSocket" || client.transport.type === "ipc")
-      return false;
-    if (client.transport.type === "fallback" && (client.transport.transports[0].config.type === "webSocket" || client.transport.transports[0].config.type === "ipc"))
-      return false;
-    return true;
-  })();
-  let prevBlockNumber;
-  const pollBlockNumber = () => {
-    const observerId = stringify([
-      "watchBlockNumber",
-      client.uid,
-      emitOnBegin,
-      emitMissed,
-      pollingInterval
-    ]);
-    return observe(observerId, { onBlockNumber, onError }, (emit) => poll(async () => {
-      try {
-        const blockNumber = await getAction(client, getBlockNumber, "getBlockNumber")({ cacheTime: 0 });
-        if (prevBlockNumber !== undefined) {
-          if (blockNumber === prevBlockNumber)
-            return;
-          if (blockNumber - prevBlockNumber > 1 && emitMissed) {
-            for (let i = prevBlockNumber + 1n;i < blockNumber; i++) {
-              emit.onBlockNumber(i, prevBlockNumber);
-              prevBlockNumber = i;
-            }
-          }
-        }
-        if (prevBlockNumber === undefined || blockNumber > prevBlockNumber) {
-          emit.onBlockNumber(blockNumber, prevBlockNumber);
-          prevBlockNumber = blockNumber;
-        }
-      } catch (err) {
-        emit.onError?.(err);
-      }
-    }, {
-      emitOnBegin,
-      interval: pollingInterval
-    }));
-  };
-  const subscribeBlockNumber = () => {
-    const observerId = stringify([
-      "watchBlockNumber",
-      client.uid,
-      emitOnBegin,
-      emitMissed
-    ]);
-    return observe(observerId, { onBlockNumber, onError }, (emit) => {
-      let active = true;
-      let unsubscribe = () => active = false;
-      (async () => {
-        try {
-          const transport = (() => {
-            if (client.transport.type === "fallback") {
-              const transport2 = client.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
-              if (!transport2)
-                return client.transport;
-              return transport2.value;
-            }
-            return client.transport;
-          })();
-          const { unsubscribe: unsubscribe_ } = await transport.subscribe({
-            params: ["newHeads"],
-            onData(data) {
-              if (!active)
-                return;
-              const blockNumber = hexToBigInt(data.result?.number);
-              emit.onBlockNumber(blockNumber, prevBlockNumber);
-              prevBlockNumber = blockNumber;
-            },
-            onError(error) {
-              emit.onError?.(error);
-            }
-          });
-          unsubscribe = unsubscribe_;
-          if (!active)
-            unsubscribe();
-        } catch (err) {
-          onError?.(err);
-        }
-      })();
-      return () => unsubscribe();
-    });
-  };
-  return enablePolling ? pollBlockNumber() : subscribeBlockNumber();
-}
-
-// node_modules/viem/_esm/actions/public/waitForTransactionReceipt.js
-async function waitForTransactionReceipt(client, parameters) {
-  const {
-    checkReplacement = client.chain?.supportsTransactionReplacementDetection ?? true,
-    confirmations = 1,
-    hash: hash3,
-    onReplaced,
-    retryCount = 6,
-    retryDelay = ({ count }) => ~~(1 << count) * 200,
-    timeout = 180000
-  } = parameters;
-  const pollingInterval = (() => {
-    if (parameters.pollingInterval)
-      return parameters.pollingInterval;
-    if (client.chain?.experimental_preconfirmationTime)
-      return client.chain.experimental_preconfirmationTime;
-    return client.pollingInterval;
-  })();
-  const observerId = stringify([
-    "waitForTransactionReceipt",
-    client.uid,
-    hash3,
-    {
-      checkReplacement,
-      confirmations,
-      pollingInterval,
-      retryCount,
-      timeout
-    }
-  ]);
-  let transaction;
-  let replacedTransaction;
-  let receipt;
-  let retrying = false;
-  let _unobserve;
-  let _unwatch;
-  const { promise, resolve, reject } = withResolvers();
-  const timer = timeout ? setTimeout(() => {
-    _unwatch?.();
-    _unobserve?.();
-    reject(new WaitForTransactionReceiptTimeoutError({ hash: hash3 }));
-  }, timeout) : undefined;
-  _unobserve = observe(observerId, { onReplaced, resolve, reject }, async (emit) => {
-    receipt = await getAction(client, getTransactionReceipt, "getTransactionReceipt")({ hash: hash3 }).catch(() => {
-      return;
-    });
-    if (receipt && confirmations <= 1) {
-      clearTimeout(timer);
-      emit.resolve(receipt);
-      _unobserve?.();
-      return;
-    }
-    _unwatch = getAction(client, watchBlockNumber, "watchBlockNumber")({
-      emitMissed: true,
-      emitOnBegin: true,
-      poll: true,
-      pollingInterval,
-      async onBlockNumber(blockNumber_) {
-        const done = (fn) => {
-          clearTimeout(timer);
-          _unwatch?.();
-          fn();
-          _unobserve?.();
-        };
-        let blockNumber = blockNumber_;
-        if (retrying)
-          return;
-        try {
-          if (receipt) {
-            if (confirmations > 1 && (!receipt.blockNumber || blockNumber - receipt.blockNumber + 1n < confirmations))
-              return;
-            done(() => emit.resolve(receipt));
-            return;
-          }
-          if (checkReplacement && !transaction) {
-            retrying = true;
-            await withRetry(async () => {
-              transaction = await getAction(client, getTransaction, "getTransaction")({ hash: hash3 });
-              if (transaction.blockNumber)
-                blockNumber = transaction.blockNumber;
-            }, {
-              delay: retryDelay,
-              retryCount
-            });
-            retrying = false;
-          }
-          receipt = await getAction(client, getTransactionReceipt, "getTransactionReceipt")({ hash: hash3 });
-          if (confirmations > 1 && (!receipt.blockNumber || blockNumber - receipt.blockNumber + 1n < confirmations))
-            return;
-          done(() => emit.resolve(receipt));
-        } catch (err) {
-          if (err instanceof TransactionNotFoundError || err instanceof TransactionReceiptNotFoundError) {
-            if (!transaction) {
-              retrying = false;
-              return;
-            }
-            try {
-              replacedTransaction = transaction;
-              retrying = true;
-              const block = await withRetry(() => getAction(client, getBlock, "getBlock")({
-                blockNumber,
-                includeTransactions: true
-              }), {
-                delay: retryDelay,
-                retryCount,
-                shouldRetry: ({ error }) => error instanceof BlockNotFoundError
-              });
-              retrying = false;
-              const replacementTransaction = block.transactions.find(({ from: from16, hash: hash4, nonce }) => isAddressEqual(from16, replacedTransaction.from) && hash4 !== replacedTransaction.hash && nonce === replacedTransaction.nonce);
-              if (!replacementTransaction)
-                return;
-              receipt = await getAction(client, getTransactionReceipt, "getTransactionReceipt")({
-                hash: replacementTransaction.hash
-              });
-              if (confirmations > 1 && (!receipt.blockNumber || blockNumber - receipt.blockNumber + 1n < confirmations))
-                return;
-              let reason = "replaced";
-              if ((replacementTransaction.to && replacedTransaction.to ? isAddressEqual(replacementTransaction.to, replacedTransaction.to) : replacementTransaction.to === replacedTransaction.to) && replacementTransaction.value === replacedTransaction.value && replacementTransaction.input === replacedTransaction.input) {
-                reason = "repriced";
-              } else if (replacementTransaction.from === replacementTransaction.to && replacementTransaction.value === 0n) {
-                reason = "cancelled";
-              }
-              done(() => {
-                emit.onReplaced?.({
-                  reason,
-                  replacedTransaction,
-                  transaction: replacementTransaction,
-                  transactionReceipt: receipt
-                });
-                emit.resolve(receipt);
-              });
-            } catch (err_) {
-              done(() => emit.reject(err_));
-            }
-          } else {
-            done(() => emit.reject(err));
-          }
-        }
-      }
-    });
-  });
-  return promise;
-}
-
-// node_modules/viem/_esm/actions/public/watchBlockHeaders.js
-var blockFields = [
-  "size",
-  "totalDifficulty",
-  "transactions",
-  "uncles",
-  "withdrawals"
-];
-function watchBlockHeaders(client, { onBlockHeader, onError }) {
-  let prevBlockHeader;
-  const observerId = stringify(["watchBlockHeaders", client.uid]);
-  return observe(observerId, { onBlockHeader, onError }, (emit) => {
-    let active = true;
-    let subscribed = false;
-    let unsubscribe = () => active = false;
-    (async () => {
-      try {
-        const transport = (() => {
-          if (client.transport.type === "fallback") {
-            const transport2 = client.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
-            if (!transport2)
-              return client.transport;
-            return transport2.value;
-          }
-          return client.transport;
-        })();
-        const { unsubscribe: unsubscribe_ } = await transport.subscribe({
-          params: ["newHeads"],
-          onData(data) {
-            if (!active)
-              return;
-            const blockHeader = (client.chain?.formatters?.block?.format || formatBlock)(data.result, "watchBlockHeaders");
-            for (const field of blockFields)
-              delete blockHeader[field];
-            emit.onBlockHeader(blockHeader, prevBlockHeader);
-            prevBlockHeader = blockHeader;
-          },
-          onError(error) {
-            if (subscribed)
-              emit.onError?.(error);
-          }
-        });
-        subscribed = true;
-        unsubscribe = unsubscribe_;
-        if (!active)
-          unsubscribe();
-      } catch (err) {
-        emit.onError?.(err);
-      }
-    })();
-    return () => unsubscribe();
-  });
-}
-// node_modules/viem/_esm/actions/public/watchBlocks.js
-function watchBlocks(client, { blockTag = client.experimental_blockTag ?? "latest", emitMissed = false, emitOnBegin = false, onBlock, onError, includeTransactions: includeTransactions_, poll: poll_, pollingInterval = client.pollingInterval }) {
-  const enablePolling = (() => {
-    if (typeof poll_ !== "undefined")
-      return poll_;
-    if (client.transport.type === "webSocket" || client.transport.type === "ipc")
-      return false;
-    if (client.transport.type === "fallback" && (client.transport.transports[0].config.type === "webSocket" || client.transport.transports[0].config.type === "ipc"))
-      return false;
-    return true;
-  })();
-  const includeTransactions = includeTransactions_ ?? false;
-  let prevBlock;
-  const pollBlocks = () => {
-    const observerId = stringify([
-      "watchBlocks",
-      client.uid,
-      blockTag,
-      emitMissed,
-      emitOnBegin,
-      includeTransactions,
-      pollingInterval
-    ]);
-    return observe(observerId, { onBlock, onError }, (emit) => poll(async () => {
-      try {
-        const block = await getAction(client, getBlock, "getBlock")({
-          blockTag,
-          includeTransactions
-        });
-        if (block.number !== null && prevBlock?.number != null) {
-          if (block.number === prevBlock.number)
-            return;
-          if (block.number - prevBlock.number > 1 && emitMissed) {
-            for (let i = prevBlock?.number + 1n;i < block.number; i++) {
-              const block2 = await getAction(client, getBlock, "getBlock")({
-                blockNumber: i,
-                includeTransactions
-              });
-              emit.onBlock(block2, prevBlock);
-              prevBlock = block2;
-            }
-          }
-        }
-        if (prevBlock?.number == null || blockTag === "pending" && block?.number == null || block.number !== null && block.number > prevBlock.number) {
-          emit.onBlock(block, prevBlock);
-          prevBlock = block;
-        }
-      } catch (err) {
-        emit.onError?.(err);
-      }
-    }, {
-      emitOnBegin,
-      interval: pollingInterval
-    }));
-  };
-  const subscribeBlocks = () => {
-    let active = true;
-    let emitFetched = true;
-    let unsubscribe = () => active = false;
-    (async () => {
-      try {
-        if (emitOnBegin) {
-          getAction(client, getBlock, "getBlock")({
-            blockTag,
-            includeTransactions
-          }).then((block) => {
-            if (!active)
-              return;
-            if (!emitFetched)
-              return;
-            onBlock(block, undefined);
-            emitFetched = false;
-          }).catch(onError);
-        }
-        const transport = (() => {
-          if (client.transport.type === "fallback") {
-            const transport2 = client.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
-            if (!transport2)
-              return client.transport;
-            return transport2.value;
-          }
-          return client.transport;
-        })();
-        const { unsubscribe: unsubscribe_ } = await transport.subscribe({
-          params: ["newHeads"],
-          async onData(data) {
-            if (!active)
-              return;
-            const block = await getAction(client, getBlock, "getBlock")({
-              blockNumber: data.result?.number,
-              includeTransactions
-            }).catch(() => {});
-            if (!active)
-              return;
-            onBlock(block, prevBlock);
-            emitFetched = false;
-            prevBlock = block;
-          },
-          onError(error) {
-            onError?.(error);
-          }
-        });
-        unsubscribe = unsubscribe_;
-        if (!active)
-          unsubscribe();
-      } catch (err) {
-        onError?.(err);
-      }
-    })();
-    return () => unsubscribe();
-  };
-  return enablePolling ? pollBlocks() : subscribeBlocks();
-}
-
-// node_modules/viem/_esm/actions/public/watchContractEvent.js
-init_abi();
-init_rpc();
-function watchContractEvent(client, parameters) {
-  const { abi: abi2, address, args, batch = true, eventName, fromBlock, onError, onLogs, poll: poll_, pollingInterval = client.pollingInterval, strict: strict_ } = parameters;
-  const enablePolling = (() => {
-    if (typeof poll_ !== "undefined")
-      return poll_;
-    if (typeof fromBlock === "bigint")
-      return true;
-    if (client.transport.type === "webSocket" || client.transport.type === "ipc")
-      return false;
-    if (client.transport.type === "fallback" && (client.transport.transports[0].config.type === "webSocket" || client.transport.transports[0].config.type === "ipc"))
-      return false;
-    return true;
-  })();
-  const pollContractEvent = () => {
-    const strict = strict_ ?? false;
-    const observerId = stringify([
-      "watchContractEvent",
-      address,
-      args,
-      batch,
-      client.uid,
-      eventName,
-      pollingInterval,
-      strict,
-      fromBlock
-    ]);
-    return observe(observerId, { onLogs, onError }, (emit) => {
-      let previousBlockNumber;
-      if (fromBlock !== undefined)
-        previousBlockNumber = fromBlock - 1n;
-      let filter;
-      let initialized = false;
-      const unwatch = poll(async () => {
-        if (!initialized) {
-          try {
-            filter = await getAction(client, createContractEventFilter, "createContractEventFilter")({
-              abi: abi2,
-              address,
-              args,
-              eventName,
-              strict,
-              fromBlock
-            });
-          } catch {}
-          initialized = true;
-          return;
-        }
-        try {
-          let logs;
-          if (filter) {
-            logs = await getAction(client, getFilterChanges, "getFilterChanges")({ filter });
-          } else {
-            const blockNumber = await getAction(client, getBlockNumber, "getBlockNumber")({});
-            if (previousBlockNumber && previousBlockNumber < blockNumber) {
-              logs = await getAction(client, getContractEvents, "getContractEvents")({
-                abi: abi2,
-                address,
-                args,
-                eventName,
-                fromBlock: previousBlockNumber + 1n,
-                toBlock: blockNumber,
-                strict
-              });
-            } else {
-              logs = [];
-            }
-            previousBlockNumber = blockNumber;
-          }
-          if (logs.length === 0)
-            return;
-          if (batch)
-            emit.onLogs(logs);
-          else
-            for (const log of logs)
-              emit.onLogs([log]);
-        } catch (err) {
-          if (filter && err instanceof InvalidInputRpcError)
-            initialized = false;
-          emit.onError?.(err);
-        }
-      }, {
-        emitOnBegin: true,
-        interval: pollingInterval
-      });
-      return async () => {
-        if (filter)
-          await getAction(client, uninstallFilter, "uninstallFilter")({ filter });
-        unwatch();
-      };
-    });
-  };
-  const subscribeContractEvent = () => {
-    const strict = strict_ ?? false;
-    const observerId = stringify([
-      "watchContractEvent",
-      address,
-      args,
-      batch,
-      client.uid,
-      eventName,
-      pollingInterval,
-      strict
-    ]);
-    let active = true;
-    let unsubscribe = () => active = false;
-    return observe(observerId, { onLogs, onError }, (emit) => {
-      (async () => {
-        try {
-          const transport = (() => {
-            if (client.transport.type === "fallback") {
-              const transport2 = client.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
-              if (!transport2)
-                return client.transport;
-              return transport2.value;
-            }
-            return client.transport;
-          })();
-          const topics = eventName ? encodeEventTopics({
-            abi: abi2,
-            eventName,
-            args
-          }) : [];
-          const { unsubscribe: unsubscribe_ } = await transport.subscribe({
-            params: ["logs", { address, topics }],
-            onData(data) {
-              if (!active)
-                return;
-              const log = data.result;
-              try {
-                const { eventName: eventName2, args: args2 } = decodeEventLog({
-                  abi: abi2,
-                  data: log.data,
-                  topics: log.topics,
-                  strict: strict_
-                });
-                const formatted = formatLog(log, {
-                  args: args2,
-                  eventName: eventName2
-                });
-                emit.onLogs([formatted]);
-              } catch (err) {
-                let eventName2;
-                let isUnnamed;
-                if (err instanceof DecodeLogDataMismatch || err instanceof DecodeLogTopicsMismatch) {
-                  if (strict_)
-                    return;
-                  eventName2 = err.abiItem.name;
-                  isUnnamed = err.abiItem.inputs?.some((x) => !(("name" in x) && x.name));
-                }
-                const formatted = formatLog(log, {
-                  args: isUnnamed ? [] : {},
-                  eventName: eventName2
-                });
-                emit.onLogs([formatted]);
-              }
-            },
-            onError(error) {
-              emit.onError?.(error);
-            }
-          });
-          unsubscribe = unsubscribe_;
-          if (!active)
-            unsubscribe();
-        } catch (err) {
-          onError?.(err);
-        }
-      })();
-      return () => unsubscribe();
-    });
-  };
-  return enablePolling ? pollContractEvent() : subscribeContractEvent();
-}
-
-// node_modules/viem/_esm/actions/public/watchEvent.js
-init_abi();
-init_rpc();
-function watchEvent(client, { address, args, batch = true, event, events, fromBlock, onError, onLogs, poll: poll_, pollingInterval = client.pollingInterval, strict: strict_ }) {
-  const enablePolling = (() => {
-    if (typeof poll_ !== "undefined")
-      return poll_;
-    if (typeof fromBlock === "bigint")
-      return true;
-    if (client.transport.type === "webSocket" || client.transport.type === "ipc")
-      return false;
-    if (client.transport.type === "fallback" && (client.transport.transports[0].config.type === "webSocket" || client.transport.transports[0].config.type === "ipc"))
-      return false;
-    return true;
-  })();
-  const strict = strict_ ?? false;
-  const pollEvent = () => {
-    const observerId = stringify([
-      "watchEvent",
-      address,
-      args,
-      batch,
-      client.uid,
-      event,
-      pollingInterval,
-      fromBlock
-    ]);
-    return observe(observerId, { onLogs, onError }, (emit) => {
-      let previousBlockNumber;
-      if (fromBlock !== undefined)
-        previousBlockNumber = fromBlock - 1n;
-      let filter;
-      let initialized = false;
-      const unwatch = poll(async () => {
-        if (!initialized) {
-          try {
-            filter = await getAction(client, createEventFilter, "createEventFilter")({
-              address,
-              args,
-              event,
-              events,
-              strict,
-              fromBlock
-            });
-          } catch {}
-          initialized = true;
-          return;
-        }
-        try {
-          let logs;
-          if (filter) {
-            logs = await getAction(client, getFilterChanges, "getFilterChanges")({ filter });
-          } else {
-            const blockNumber = await getAction(client, getBlockNumber, "getBlockNumber")({});
-            if (previousBlockNumber && previousBlockNumber !== blockNumber) {
-              logs = await getAction(client, getLogs, "getLogs")({
-                address,
-                args,
-                event,
-                events,
-                fromBlock: previousBlockNumber + 1n,
-                toBlock: blockNumber
-              });
-            } else {
-              logs = [];
-            }
-            previousBlockNumber = blockNumber;
-          }
-          if (logs.length === 0)
-            return;
-          if (batch)
-            emit.onLogs(logs);
-          else
-            for (const log of logs)
-              emit.onLogs([log]);
-        } catch (err) {
-          if (filter && err instanceof InvalidInputRpcError)
-            initialized = false;
-          emit.onError?.(err);
-        }
-      }, {
-        emitOnBegin: true,
-        interval: pollingInterval
-      });
-      return async () => {
-        if (filter)
-          await getAction(client, uninstallFilter, "uninstallFilter")({ filter });
-        unwatch();
-      };
-    });
-  };
-  const subscribeEvent = () => {
-    let active = true;
-    let unsubscribe = () => active = false;
-    (async () => {
-      try {
-        const transport = (() => {
-          if (client.transport.type === "fallback") {
-            const transport2 = client.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
-            if (!transport2)
-              return client.transport;
-            return transport2.value;
-          }
-          return client.transport;
-        })();
-        const events_ = events ?? (event ? [event] : undefined);
-        let topics = [];
-        if (events_) {
-          const encoded = events_.flatMap((event2) => encodeEventTopics({
-            abi: [event2],
-            eventName: event2.name,
-            args
-          }));
-          topics = [encoded];
-          if (event)
-            topics = topics[0];
-        }
-        const { unsubscribe: unsubscribe_ } = await transport.subscribe({
-          params: ["logs", { address, topics }],
-          onData(data) {
-            if (!active)
-              return;
-            const log = data.result;
-            try {
-              const { eventName, args: args2 } = decodeEventLog({
-                abi: events_ ?? [],
-                data: log.data,
-                topics: log.topics,
-                strict
-              });
-              const formatted = formatLog(log, { args: args2, eventName });
-              onLogs([formatted]);
-            } catch (err) {
-              let eventName;
-              let isUnnamed;
-              if (err instanceof DecodeLogDataMismatch || err instanceof DecodeLogTopicsMismatch) {
-                if (strict_)
-                  return;
-                eventName = err.abiItem.name;
-                isUnnamed = err.abiItem.inputs?.some((x) => !(("name" in x) && x.name));
-              }
-              const formatted = formatLog(log, {
-                args: isUnnamed ? [] : {},
-                eventName
-              });
-              onLogs([formatted]);
-            }
-          },
-          onError(error) {
-            onError?.(error);
-          }
-        });
-        unsubscribe = unsubscribe_;
-        if (!active)
-          unsubscribe();
-      } catch (err) {
-        onError?.(err);
-      }
-    })();
-    return () => unsubscribe();
-  };
-  return enablePolling ? pollEvent() : subscribeEvent();
-}
-// node_modules/viem/_esm/actions/public/watchPendingTransactions.js
-function watchPendingTransactions(client, { batch = true, onError, onTransactions, poll: poll_, pollingInterval = client.pollingInterval }) {
-  const enablePolling = typeof poll_ !== "undefined" ? poll_ : client.transport.type !== "webSocket" && client.transport.type !== "ipc";
-  const pollPendingTransactions = () => {
-    const observerId = stringify([
-      "watchPendingTransactions",
-      client.uid,
-      batch,
-      pollingInterval
-    ]);
-    return observe(observerId, { onTransactions, onError }, (emit) => {
-      let filter;
-      const unwatch = poll(async () => {
-        try {
-          if (!filter) {
-            try {
-              filter = await getAction(client, createPendingTransactionFilter, "createPendingTransactionFilter")({});
-              return;
-            } catch (err) {
-              unwatch();
-              throw err;
-            }
-          }
-          const hashes = await getAction(client, getFilterChanges, "getFilterChanges")({ filter });
-          if (hashes.length === 0)
-            return;
-          if (batch)
-            emit.onTransactions(hashes);
-          else
-            for (const hash3 of hashes)
-              emit.onTransactions([hash3]);
-        } catch (err) {
-          emit.onError?.(err);
-        }
-      }, {
-        emitOnBegin: true,
-        interval: pollingInterval
-      });
-      return async () => {
-        if (filter)
-          await getAction(client, uninstallFilter, "uninstallFilter")({ filter });
-        unwatch();
-      };
-    });
-  };
-  const subscribePendingTransactions = () => {
-    let active = true;
-    let unsubscribe = () => active = false;
-    (async () => {
-      try {
-        const { unsubscribe: unsubscribe_ } = await client.transport.subscribe({
-          params: ["newPendingTransactions"],
-          onData(data) {
-            if (!active)
-              return;
-            const transaction = data.result;
-            onTransactions([transaction]);
-          },
-          onError(error) {
-            onError?.(error);
-          }
-        });
-        unsubscribe = unsubscribe_;
-        if (!active)
-          unsubscribe();
-      } catch (err) {
-        onError?.(err);
-      }
-    })();
-    return () => unsubscribe();
-  };
-  return enablePolling ? pollPendingTransactions() : subscribePendingTransactions();
-}
-
-// node_modules/viem/_esm/utils/siwe/parseSiweMessage.js
-var siweDateTimeRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
-function isValidSiweDateTime(value) {
-  if (!siweDateTimeRegex.test(value))
-    return false;
-  return !Number.isNaN(new Date(value).getTime());
-}
-function parseSiweDateTime(value) {
-  if (!isValidSiweDateTime(value))
-    return new Date(Number.NaN);
-  return new Date(value);
-}
-function parseSiweMessage(message) {
-  const { scheme, statement, ...prefix } = message.match(prefixRegex)?.groups ?? {};
-  const { chainId, expirationTime, issuedAt, notBefore, requestId, resources: resources_, ...suffix } = message.match(suffixRegex)?.groups ?? {};
-  const resources = resources_?.split(`
-- `).slice(1);
-  return {
-    ...prefix,
-    ...suffix,
-    ...chainId ? { chainId: Number(chainId) } : {},
-    ...expirationTime ? { expirationTime: parseSiweDateTime(expirationTime) } : {},
-    ...issuedAt ? { issuedAt: parseSiweDateTime(issuedAt) } : {},
-    ...notBefore ? { notBefore: parseSiweDateTime(notBefore) } : {},
-    ...requestId ? { requestId } : {},
-    ...resources ? { resources } : {},
-    ...scheme ? { scheme } : {},
-    ...statement ? { statement } : {}
-  };
-}
-var prefixRegex = /^(?:(?<scheme>[a-zA-Z][a-zA-Z0-9+\-.]*):\/\/)?(?<domain>[a-zA-Z0-9+-.]*(?::[0-9]{1,5})?) (?:wants you to sign in with your Ethereum account:\n)(?<address>0x[a-fA-F0-9]{40})\n\n(?:(?<statement>.*)\n\n)?/;
-var suffixRegex = /(?:URI: (?<uri>.+))\n(?:Version: (?<version>.+))\n(?:Chain ID: (?<chainId>\d+))\n(?:Nonce: (?<nonce>[a-zA-Z0-9]+))\n(?:Issued At: (?<issuedAt>.+))(?:\nExpiration Time: (?<expirationTime>.+))?(?:\nNot Before: (?<notBefore>.+))?(?:\nRequest ID: (?<requestId>.*))?(?:\nResources:(?<resources>(?:\n- .+)*))?/;
-
-// node_modules/viem/_esm/utils/siwe/validateSiweMessage.js
-init_isAddress();
-init_isAddressEqual();
-function validateSiweMessage(parameters) {
-  const { address, domain, message, nonce, scheme, time = new Date } = parameters;
-  if (domain && message.domain !== domain)
-    return false;
-  if (nonce && message.nonce !== nonce)
-    return false;
-  if (scheme && message.scheme !== scheme)
-    return false;
-  if (Number.isNaN(time.getTime()))
-    return false;
-  if (message.expirationTime) {
-    if (Number.isNaN(message.expirationTime.getTime()))
-      return false;
-    if (time >= message.expirationTime)
-      return false;
-  }
-  if (message.notBefore) {
-    if (Number.isNaN(message.notBefore.getTime()))
-      return false;
-    if (time < message.notBefore)
-      return false;
-  }
-  try {
-    if (!message.address)
-      return false;
-    if (!isAddress(message.address, { strict: false }))
-      return false;
-    if (address && !isAddressEqual(message.address, address))
-      return false;
-  } catch {
-    return false;
-  }
-  return true;
-}
-
-// node_modules/viem/_esm/actions/siwe/verifySiweMessage.js
-async function verifySiweMessage(client, parameters) {
-  const { address, domain, message, nonce, scheme, signature, time = new Date, ...callRequest } = parameters;
-  const parsed = parseSiweMessage(message);
-  if (!parsed.address)
-    return false;
-  const isValid = validateSiweMessage({
-    address,
-    domain,
-    message: parsed,
-    nonce,
-    scheme,
-    time
-  });
-  if (!isValid)
-    return false;
-  const hash3 = hashMessage2(message);
-  return verifyHash2(client, {
-    address: parsed.address,
-    hash: hash3,
-    signature,
-    ...callRequest
-  });
-}
-// node_modules/viem/_esm/actions/token/getAllowance.js
-init_abis();
-
-// node_modules/viem/_esm/actions/token/internal.js
-init_abis();
-init_isAddress();
-init_isAddressEqual();
-
-// node_modules/viem/_esm/utils/unit/formatUnits.js
-init_Value();
-function formatUnits2(value, decimals) {
-  return format(value, decimals);
-}
-
-// node_modules/viem/_esm/utils/unit/parseUnits.js
-init_Value();
-function parseUnits2(value, decimals) {
-  return from(value, decimals);
-}
-
-// node_modules/viem/_esm/actions/token/internal.js
-function toAmount(amount, decimals) {
-  return { amount, decimals, formatted: formatUnits2(amount, decimals) };
-}
-function resolveToken(client, parameters) {
-  const { decimals, token } = parameters;
-  const declared = findDeclaredToken(client, token);
-  if (declared)
-    return {
-      address: declared.address,
-      decimals: decimals ?? declared.decimals
-    };
-  if (isAddress(token, { strict: false }))
-    return {
-      address: token,
-      decimals: decimals ?? inferDecimals(client, token)
-    };
-  throw new Error(`Token "${token}" is not a declared ERC-20 token on the client's \`tokens\` array (with an address for the client's chain), and is not a valid address.`);
-}
-function findDeclaredToken(client, token) {
-  const tokens = client.tokens;
-  const chainId = client.chain?.id;
-  if (!tokens || chainId === undefined)
-    return;
-  const bySymbol = findTokenBySymbol(tokens, token);
-  if (bySymbol)
-    return resolveTokenForChain(bySymbol, chainId);
-  if (isAddress(token, { strict: false }))
-    for (const token_ of tokens) {
-      const resolved = resolveTokenForChain(token_, chainId);
-      if (resolved && isAddressEqual(resolved.address, token))
-        return resolved;
-    }
-  return;
-}
-function resolveTokenForChain(token, chainId) {
-  const address = token.addresses[chainId];
-  if (!address)
-    return;
-  return {
-    address,
-    currency: token.currency,
-    decimals: token.decimals,
-    name: token.name,
-    popular: token.popular,
-    symbol: token.symbol
-  };
-}
-function findTokenBySymbol(tokens, symbol) {
-  const lowerSymbol = symbol.toLowerCase();
-  for (const token of tokens) {
-    if (token.symbol?.toLowerCase() === lowerSymbol)
-      return token;
-  }
-  return;
-}
-function inferDecimals(client, address) {
-  const tokens = client.tokens;
-  const chainId = client.chain?.id;
-  if (tokens && chainId !== undefined)
-    for (const token of tokens) {
-      const resolved = resolveTokenForChain(token, chainId);
-      if (resolved && isAddressEqual(resolved.address, address))
-        return resolved.decimals;
-    }
-  return;
-}
-async function resolveTokenWithDecimals(client, parameters) {
-  const { address, decimals } = resolveToken(client, parameters);
-  if (decimals !== undefined)
-    return { address, decimals };
-  return {
-    address,
-    decimals: await readContract(client, {
-      abi: erc20Abi,
-      address,
-      functionName: "decimals"
-    })
-  };
-}
-function defineCall(call2) {
-  return {
-    ...call2,
-    data: encodeFunctionData(call2),
-    to: call2.address
-  };
-}
-
-// node_modules/viem/_esm/actions/token/getAllowance.js
-async function getAllowance(client, parameters) {
-  const { account, decimals, spender, token, ...rest } = parameters;
-  const [amount, { decimals: resolved }] = await Promise.all([
-    readContract(client, {
-      ...rest,
-      ...getAllowance.call(client, { account, spender, token })
-    }),
-    resolveTokenWithDecimals(client, {
-      decimals,
-      token
-    })
-  ]);
-  return toAmount(amount, resolved);
-}
-(function(getAllowance2) {
-  function call2(client, args) {
-    return defineCall({
-      address: resolveToken(client, args).address,
-      abi: erc20Abi,
-      functionName: "allowance",
-      args: [args.account, args.spender]
-    });
-  }
-  getAllowance2.call = call2;
-})(getAllowance || (getAllowance = {}));
-// node_modules/viem/_esm/actions/token/getBalance.js
-init_abis();
-
-// node_modules/viem/_esm/errors/account.js
-init_base();
-
-class AccountNotFoundError extends BaseError3 {
-  constructor({ docsPath: docsPath8 } = {}) {
-    super([
-      "Could not find an Account to execute with this Action.",
-      "Please provide an Account with the `account` argument on the Action, or by supplying an `account` to the Client."
-    ].join(`
-`), {
-      docsPath: docsPath8,
-      docsSlug: "account",
-      name: "AccountNotFoundError"
-    });
-  }
-}
-
-// node_modules/viem/_esm/actions/token/getBalance.js
-async function getBalance2(client, parameters) {
-  const { account: account_ = client.account, decimals, token, ...rest } = parameters;
-  if (!account_)
-    throw new AccountNotFoundError;
-  const account = parseAccount(account_).address;
-  const [amount, { decimals: resolved }] = await Promise.all([
-    readContract(client, {
-      ...rest,
-      ...getBalance2.call(client, { account, token })
-    }),
-    resolveTokenWithDecimals(client, {
-      decimals,
-      token
-    })
-  ]);
-  return toAmount(amount, resolved);
-}
-(function(getBalance3) {
-  function call2(client, args) {
-    const account_ = args.account ?? client.account;
-    if (!account_)
-      throw new AccountNotFoundError;
-    const account = parseAccount(account_).address;
-    return defineCall({
-      address: resolveToken(client, args).address,
-      abi: erc20Abi,
-      functionName: "balanceOf",
-      args: [account]
-    });
-  }
-  getBalance3.call = call2;
-})(getBalance2 || (getBalance2 = {}));
-// node_modules/viem/_esm/actions/token/getMetadata.js
-init_abis();
-async function getMetadata(client, parameters) {
-  const { token, ...rest } = parameters;
-  const { address } = resolveToken(client, { token });
-  const declared = findDeclaredToken(client, token);
-  const [decimals_, name, symbol] = await Promise.all([
-    declared?.decimals ?? readContract(client, {
-      ...rest,
-      abi: erc20Abi,
-      address,
-      functionName: "decimals"
-    }),
-    declared?.name ?? readContract(client, {
-      ...rest,
-      abi: erc20Abi,
-      address,
-      functionName: "name"
-    }),
-    declared?.symbol ?? readContract(client, {
-      ...rest,
-      abi: erc20Abi,
-      address,
-      functionName: "symbol"
-    })
-  ]);
-  return {
-    decimals: decimals_,
-    name,
-    symbol
-  };
-}
-// node_modules/viem/_esm/actions/token/getTotalSupply.js
-init_abis();
-async function getTotalSupply(client, parameters) {
-  const { decimals, token, ...rest } = parameters;
-  const [amount, { decimals: resolved }] = await Promise.all([
-    readContract(client, {
-      ...rest,
-      ...getTotalSupply.call(client, { token })
-    }),
-    resolveTokenWithDecimals(client, {
-      decimals,
-      token
-    })
-  ]);
-  return toAmount(amount, resolved);
-}
-(function(getTotalSupply2) {
-  function call2(client, args) {
-    return defineCall({
-      address: resolveToken(client, args).address,
-      abi: erc20Abi,
-      args: [],
-      functionName: "totalSupply"
-    });
-  }
-  getTotalSupply2.call = call2;
-})(getTotalSupply || (getTotalSupply = {}));
-// node_modules/viem/_esm/actions/wallet/sendRawTransaction.js
-async function sendRawTransaction(client, { serializedTransaction }) {
-  return client.request({
-    method: "eth_sendRawTransaction",
-    params: [serializedTransaction]
-  }, { retryCount: 0 });
-}
-
-// node_modules/viem/_esm/actions/wallet/sendRawTransactionSync.js
-init_transaction();
-async function sendRawTransactionSync(client, { serializedTransaction, throwOnReceiptRevert, timeout }) {
-  const receipt = await client.request({
-    method: "eth_sendRawTransactionSync",
-    params: timeout ? [serializedTransaction, timeout] : [serializedTransaction]
-  }, { retryCount: 0 });
-  const format2 = client.chain?.formatters?.transactionReceipt?.format || formatTransactionReceipt;
-  const formatted = format2(receipt);
-  if (formatted.status === "reverted" && throwOnReceiptRevert)
-    throw new TransactionReceiptRevertedError({ receipt: formatted });
-  return formatted;
-}
-
-// node_modules/viem/_esm/clients/decorators/public.js
-function publicActions(client) {
-  return {
-    call: (args) => call(client, args),
-    createAccessList: (args) => createAccessList(client, args),
-    createBlockFilter: () => createBlockFilter(client),
-    createContractEventFilter: (args) => createContractEventFilter(client, args),
-    createEventFilter: (args) => createEventFilter(client, args),
-    createPendingTransactionFilter: () => createPendingTransactionFilter(client),
-    estimateContractGas: (args) => estimateContractGas(client, args),
-    estimateGas: (args) => estimateGas(client, args),
-    getBalance: (args) => getBalance(client, args),
-    getBlobBaseFee: () => getBlobBaseFee(client),
-    getBlock: (args) => getBlock(client, args),
-    getBlockNumber: (args) => getBlockNumber(client, args),
-    getBlockReceipts: (args) => getBlockReceipts(client, args),
-    getBlockTransactionCount: (args) => getBlockTransactionCount(client, args),
-    getBytecode: (args) => getCode(client, args),
-    getChainId: () => getChainId(client),
-    getCode: (args) => getCode(client, args),
-    getContractEvents: (args) => getContractEvents(client, args),
-    getDelegation: (args) => getDelegation(client, args),
-    getEip712Domain: (args) => getEip712Domain(client, args),
-    getEnsAddress: (args) => getEnsAddress(client, args),
-    getEnsAvatar: (args) => getEnsAvatar(client, args),
-    getEnsName: (args) => getEnsName(client, args),
-    getEnsResolver: (args) => getEnsResolver(client, args),
-    getEnsText: (args) => getEnsText(client, args),
-    getFeeHistory: (args) => getFeeHistory(client, args),
-    estimateFeesPerGas: (args) => estimateFeesPerGas(client, args),
-    getFilterChanges: (args) => getFilterChanges(client, args),
-    getFilterLogs: (args) => getFilterLogs(client, args),
-    getGasPrice: () => getGasPrice(client),
-    getLogs: (args) => getLogs(client, args),
-    getProof: (args) => getProof(client, args),
-    estimateMaxPriorityFeePerGas: (args) => estimateMaxPriorityFeePerGas(client, args),
-    fillTransaction: (args) => fillTransaction(client, args),
-    getRawTransaction: (args) => getRawTransaction(client, args),
-    getStorageAt: (args) => getStorageAt(client, args),
-    getStorageValues: (args) => getStorageValues(client, args),
-    getTransaction: (args) => getTransaction(client, args),
-    getTransactionConfirmations: (args) => getTransactionConfirmations(client, args),
-    getTransactionCount: (args) => getTransactionCount(client, args),
-    getTransactionReceipt: (args) => getTransactionReceipt(client, args),
-    multicall: (args) => multicall(client, args),
-    prepareTransactionRequest: (args) => prepareTransactionRequest(client, args),
-    readContract: (args) => readContract(client, args),
-    sendRawTransaction: (args) => sendRawTransaction(client, args),
-    sendRawTransactionSync: (args) => sendRawTransactionSync(client, args),
-    simulate: (args) => simulateBlocks(client, args),
-    simulateBlocks: (args) => simulateBlocks(client, args),
-    simulateCalls: (args) => simulateCalls(client, args),
-    simulateContract: (args) => simulateContract(client, args),
-    verifyHash: (args) => verifyHash2(client, args),
-    verifyMessage: (args) => verifyMessage2(client, args),
-    verifySiweMessage: (args) => verifySiweMessage(client, args),
-    verifyTypedData: (args) => verifyTypedData2(client, args),
-    uninstallFilter: (args) => uninstallFilter(client, args),
-    waitForTransactionReceipt: (args) => waitForTransactionReceipt(client, args),
-    watchBlockHeaders: (args) => watchBlockHeaders(client, args),
-    watchBlocks: (args) => watchBlocks(client, args),
-    watchBlockNumber: (args) => watchBlockNumber(client, args),
-    watchContractEvent: (args) => watchContractEvent(client, args),
-    watchEvent: (args) => watchEvent(client, args),
-    watchPendingTransactions: (args) => watchPendingTransactions(client, args),
-    token: bindPublicToken(client)
-  };
-}
-function bindPublicToken(client) {
-  return {
-    getAllowance: bindActionDecorators(client, getAllowance),
-    getBalance: bindActionDecorators(client, getBalance2),
-    getMetadata: bindActionDecorators(client, getMetadata),
-    getTotalSupply: bindActionDecorators(client, getTotalSupply)
-  };
-}
-
-// node_modules/viem/_esm/clients/createPublicClient.js
-function createPublicClient(parameters) {
-  const { key = "public", name = "Public Client" } = parameters;
-  const client = createClient({
-    ...parameters,
-    key,
-    name,
-    type: "publicClient"
-  });
-  return client.extend(publicActions);
-}
-// node_modules/viem/_esm/clients/transports/http.js
-init_request();
-
-// node_modules/viem/_esm/errors/transport.js
-init_base();
-
-class UrlRequiredError extends BaseError3 {
-  constructor() {
-    super("No URL was provided to the Transport. Please provide a valid RPC URL to the Transport.", {
-      docsPath: "/docs/clients/intro",
-      name: "UrlRequiredError"
-    });
-  }
-}
-
-// node_modules/viem/_esm/clients/transports/http.js
-init_createBatchScheduler();
-
-// node_modules/viem/_esm/utils/rpc/http.js
-init_request();
-
-// node_modules/viem/_esm/utils/promise/withTimeout.js
-function withTimeout(fn, { errorInstance = new Error("timed out"), timeout, signal }) {
-  return new Promise((resolve, reject) => {
-    (async () => {
-      let timeoutId;
-      const controller = new AbortController;
-      try {
-        if (timeout > 0) {
-          timeoutId = setTimeout(() => {
-            if (signal) {
-              controller.abort();
-            } else {
-              reject(errorInstance);
-            }
-          }, timeout);
-        }
-        resolve(await fn({ signal: controller?.signal || null }));
-      } catch (err) {
-        if (controller?.signal.aborted && isAbortError(err)) {
-          reject(errorInstance);
-          return;
-        }
-        reject(err);
-      } finally {
-        clearTimeout(timeoutId);
-      }
-    })();
-  });
-}
-// node_modules/viem/_esm/utils/rpc/id.js
-function createIdStore() {
-  return {
-    current: 0,
-    take() {
-      return this.current++;
-    },
-    reset() {
-      this.current = 0;
-    }
-  };
-}
-var idCache = /* @__PURE__ */ createIdStore();
-
-// node_modules/viem/_esm/utils/rpc/http.js
-var defaultMaxResponseBodySize = 10485760;
-function getHttpRpcClient2(url_, options = {}) {
-  const { url, headers: headers_url } = parseUrl(url_);
-  return {
-    async request(params) {
-      const { body, fetchFn = options.fetchFn ?? fetch, maxResponseBodySize = options.maxResponseBodySize ?? defaultMaxResponseBodySize, onRequest = options.onRequest, onResponse = options.onResponse, timeout = options.timeout ?? 1e4 } = params;
-      const fetchOptions = {
-        ...options.fetchOptions ?? {},
-        ...params.fetchOptions ?? {}
-      };
-      const { headers, method, signal: signal_ } = fetchOptions;
-      try {
-        const { response, responseBody } = await withTimeout(async ({ signal: timeoutSignal }) => {
-          const { signal, cleanup } = anySignal([
-            signal_,
-            timeout > 0 ? timeoutSignal : null
-          ]);
-          try {
-            const init = {
-              ...fetchOptions,
-              body: Array.isArray(body) ? stringify(body.map((body2) => ({
-                jsonrpc: "2.0",
-                id: body2.id ?? idCache.take(),
-                ...body2
-              }))) : stringify({
-                jsonrpc: "2.0",
-                id: body.id ?? idCache.take(),
-                ...body
-              }),
-              headers: {
-                ...headers_url,
-                "Content-Type": "application/json",
-                ...headers
-              },
-              method: method || "POST",
-              signal
-            };
-            const request = new Request(url, init);
-            const args = await onRequest?.(request, init) ?? {
-              ...init,
-              url
-            };
-            const response2 = await fetchFn(args.url ?? url, args);
-            if (onResponse)
-              await onResponse(response2);
-            const responseBody2 = await readResponseBody(response2, {
-              maxResponseBodySize
-            });
-            return { response: response2, responseBody: responseBody2 };
-          } finally {
-            cleanup();
-          }
-        }, {
-          errorInstance: new TimeoutError({ body, url }),
-          timeout,
-          signal: true
-        });
-        let data;
-        if (response.headers.get("Content-Type")?.startsWith("application/json"))
-          data = JSON.parse(responseBody);
-        else {
-          data = responseBody;
-          try {
-            data = JSON.parse(data || "{}");
-          } catch (err) {
-            if (response.ok)
-              throw err;
-            data = { error: data };
-          }
-        }
-        if (!response.ok) {
-          if (typeof data.error?.code === "number" && typeof data.error?.message === "string")
-            return data;
-          throw new HttpRequestError({
-            body,
-            details: stringify(data.error) || response.statusText,
-            headers: response.headers,
-            status: response.status,
-            url
-          });
-        }
-        return data;
-      } catch (err) {
-        if (signal_?.aborted)
-          throw getAbortError(signal_);
-        if (isAbortError(err))
-          throw err;
-        if (err instanceof HttpRequestError)
-          throw err;
-        if (err instanceof ResponseBodyTooLargeError)
-          throw err;
-        if (err instanceof TimeoutError)
-          throw err;
-        throw new HttpRequestError({
-          body,
-          cause: err,
-          url
-        });
-      }
-    }
-  };
-}
-function anySignal(signals) {
-  const signals_ = signals.filter((signal) => !!signal);
-  if (signals_.length < 2)
-    return { signal: signals_[0] ?? null, cleanup: () => {} };
-  const controller = new AbortController;
-  const onAbort = () => {
-    cleanup();
-    controller.abort(signals_.find((signal) => signal.aborted)?.reason);
-  };
-  const cleanup = () => {
-    for (const signal of signals_)
-      signal.removeEventListener("abort", onAbort);
-  };
-  for (const signal of signals_) {
-    if (signal.aborted) {
-      cleanup();
-      controller.abort(signal.reason);
-      break;
-    }
-    signal.addEventListener("abort", onAbort);
-  }
-  return { signal: controller.signal, cleanup };
-}
-async function readResponseBody(response, { maxResponseBodySize }) {
-  if (maxResponseBodySize === false)
-    return response.text();
-  const contentLength = response.headers.get("Content-Length");
-  if (contentLength) {
-    const size7 = Number(contentLength);
-    if (size7 > maxResponseBodySize)
-      throw new ResponseBodyTooLargeError({
-        maxSize: maxResponseBodySize,
-        size: size7
-      });
-  }
-  if (!response.body) {
-    const body2 = await response.text();
-    const size7 = new TextEncoder().encode(body2).length;
-    if (size7 > maxResponseBodySize)
-      throw new ResponseBodyTooLargeError({
-        maxSize: maxResponseBodySize,
-        size: size7
-      });
-    return body2;
-  }
-  const reader = response.body.getReader();
-  const decoder2 = new TextDecoder;
-  let body = "";
-  let size6 = 0;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done)
-        break;
-      size6 += value.byteLength;
-      if (size6 > maxResponseBodySize) {
-        await reader.cancel();
-        throw new ResponseBodyTooLargeError({
-          maxSize: maxResponseBodySize,
-          size: size6
-        });
-      }
-      body += decoder2.decode(value, { stream: true });
-    }
-    body += decoder2.decode();
-    return body;
-  } finally {
-    reader.releaseLock();
-  }
-}
-function parseUrl(url_) {
-  try {
-    const url = new URL(url_);
-    const result = (() => {
-      if (url.username) {
-        const credentials = `${decodeURIComponent(url.username)}:${decodeURIComponent(url.password)}`;
-        url.username = "";
-        url.password = "";
-        return {
-          url: url.toString(),
-          headers: { Authorization: `Basic ${btoa(credentials)}` }
-        };
-      }
-      return;
-    })();
-    return { url: url.toString(), ...result };
-  } catch {
-    return { url: url_ };
-  }
-}
-
-// node_modules/viem/_esm/utils/buildRequest.js
-init_base();
-init_request();
-init_rpc();
-
-// node_modules/viem/_esm/utils/promise/withDedupe.js
-init_lru();
-var promiseCache2 = /* @__PURE__ */ new LruMap(8192);
-function withDedupe(fn, { enabled = true, id }) {
-  if (!enabled || !id)
-    return fn();
-  if (promiseCache2.get(id))
-    return promiseCache2.get(id);
-  const promise = fn().finally(() => promiseCache2.delete(id));
-  promiseCache2.set(id, promise);
-  return promise;
-}
-
-// node_modules/viem/_esm/utils/buildRequest.js
-function buildRequest2(request, options = {}) {
-  return async (args, overrideOptions = {}) => {
-    const { dedupe = false, methods, retryDelay = 150, retryCount = 3, signal, uid: uid2 } = {
-      ...options,
-      ...overrideOptions
-    };
-    const { method } = args;
-    if (methods?.exclude?.includes(method))
-      throw new MethodNotSupportedRpcError(new Error("method not supported"), {
-        method
-      });
-    if (methods?.include && !methods.include.includes(method))
-      throw new MethodNotSupportedRpcError(new Error("method not supported"), {
-        method
-      });
-    if (signal?.aborted)
-      throw getAbortError(signal);
-    const requestId = dedupe ? hashString(`${uid2}.${stringify(args)}`) : undefined;
-    return withDedupe(() => withRetry(async () => {
-      try {
-        return await request(args, signal ? { signal } : undefined);
-      } catch (err_) {
-        if (signal?.aborted)
-          throw getAbortError(signal);
-        if (isAbortError(err_))
-          throw err_;
-        const err = err_;
-        switch (err.code) {
-          case ParseRpcError.code:
-            throw new ParseRpcError(err);
-          case InvalidRequestRpcError.code:
-            throw new InvalidRequestRpcError(err);
-          case MethodNotFoundRpcError.code:
-            throw new MethodNotFoundRpcError(err, { method: args.method });
-          case InvalidParamsRpcError.code:
-            throw new InvalidParamsRpcError(err);
-          case InternalRpcError.code:
-            throw new InternalRpcError(err);
-          case InvalidInputRpcError.code:
-            throw new InvalidInputRpcError(err);
-          case ResourceNotFoundRpcError.code:
-            throw new ResourceNotFoundRpcError(err);
-          case ResourceUnavailableRpcError.code:
-            throw new ResourceUnavailableRpcError(err);
-          case TransactionRejectedRpcError.code:
-            throw new TransactionRejectedRpcError(err);
-          case MethodNotSupportedRpcError.code:
-            throw new MethodNotSupportedRpcError(err, {
-              method: args.method
-            });
-          case LimitExceededRpcError.code:
-            throw new LimitExceededRpcError(err);
-          case JsonRpcVersionUnsupportedError.code:
-            throw new JsonRpcVersionUnsupportedError(err);
-          case UserRejectedRequestError.code:
-            throw new UserRejectedRequestError(err);
-          case UnauthorizedProviderError.code:
-            throw new UnauthorizedProviderError(err);
-          case UnsupportedProviderMethodError.code:
-            throw new UnsupportedProviderMethodError(err);
-          case ProviderDisconnectedError.code:
-            throw new ProviderDisconnectedError(err);
-          case ChainDisconnectedError.code:
-            throw new ChainDisconnectedError(err);
-          case SwitchChainError.code:
-            throw new SwitchChainError(err);
-          case UnsupportedNonOptionalCapabilityError.code:
-            throw new UnsupportedNonOptionalCapabilityError(err);
-          case UnsupportedChainIdError.code:
-            throw new UnsupportedChainIdError(err);
-          case DuplicateIdError.code:
-            throw new DuplicateIdError(err);
-          case UnknownBundleIdError.code:
-            throw new UnknownBundleIdError(err);
-          case BundleTooLargeError.code:
-            throw new BundleTooLargeError(err);
-          case AtomicReadyWalletRejectedUpgradeError.code:
-            throw new AtomicReadyWalletRejectedUpgradeError(err);
-          case AtomicityNotSupportedError.code:
-            throw new AtomicityNotSupportedError(err);
-          case 5000:
-            throw new UserRejectedRequestError(err);
-          case WalletConnectSessionSettlementError.code:
-            throw new WalletConnectSessionSettlementError(err);
-          default:
-            if (err_ instanceof BaseError3)
-              throw err_;
-            throw new UnknownRpcError(err);
-        }
-      }
-    }, {
-      delay: ({ count, error }) => {
-        if (error && error instanceof HttpRequestError) {
-          const retryAfter = error?.headers?.get("Retry-After");
-          if (retryAfter?.match(/\d/))
-            return Number.parseInt(retryAfter, 10) * 1000;
-        }
-        return ~~(1 << count) * retryDelay;
-      },
-      retryCount,
-      signal,
-      shouldRetry: ({ error }) => shouldRetry(error)
-    }), { enabled: dedupe, id: requestId });
-  };
-}
-function shouldRetry(error) {
-  if (isAbortError(error))
-    return false;
-  if ("code" in error && typeof error.code === "number") {
-    if (error.code === -1)
-      return true;
-    if (error.code === LimitExceededRpcError.code)
-      return true;
-    if (error.code === InternalRpcError.code)
-      return true;
-    if (error.code === 429)
-      return true;
-    if (error.code === -32007)
-      return true;
-    return false;
-  }
-  if (error instanceof HttpRequestError && error.status) {
-    if (error.status === 403)
-      return true;
-    if (error.status === 408)
-      return true;
-    if (error.status === 413)
-      return true;
-    if (error.status === 429)
-      return true;
-    if (error.status === 500)
-      return true;
-    if (error.status === 502)
-      return true;
-    if (error.status === 503)
-      return true;
-    if (error.status === 504)
-      return true;
-    return false;
-  }
-  return true;
-}
-function hashString(str, seed = 0) {
-  let h1 = 3735928559 ^ seed;
-  let h2 = 1103547991 ^ seed;
-  for (let i = 0;i < str.length; i++) {
-    const ch = str.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507);
-  h1 ^= Math.imul(h2 ^ h2 >>> 16, 3266489909);
-  h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507);
-  h2 ^= Math.imul(h1 ^ h1 >>> 16, 3266489909);
-  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-}
-
-// node_modules/viem/_esm/clients/transports/createTransport.js
-function createTransport({ key, methods, name, request, retryCount = 3, retryDelay = 150, timeout, type }, value) {
-  const uid2 = uid();
-  return {
-    config: {
-      key,
-      methods,
-      name,
-      request,
-      retryCount,
-      retryDelay,
-      timeout,
-      type
-    },
-    request: buildRequest2(request, { methods, retryCount, retryDelay, uid: uid2 }),
-    value
-  };
-}
-
-// node_modules/viem/_esm/clients/transports/http.js
-var signalId = 0;
-var signalIds = new WeakMap;
-function getSignalId(signal) {
-  if (!signal)
-    return "default";
-  const id = signalIds.get(signal);
-  if (id !== undefined)
-    return id;
-  const nextId = signalId++;
-  signalIds.set(signal, nextId);
-  return nextId;
-}
-function http(url, config = {}) {
-  const { batch, fetchFn, fetchOptions, key = "http", maxResponseBodySize, methods, name = "HTTP JSON-RPC", onFetchRequest, onFetchResponse, retryDelay, raw: raw2 } = config;
-  return ({ chain, retryCount: retryCount_, timeout: timeout_ }) => {
-    const { batchSize = 1000, wait: wait2 = 0 } = typeof batch === "object" ? batch : {};
-    const retryCount = config.retryCount ?? retryCount_;
-    const timeout = timeout_ ?? config.timeout ?? 1e4;
-    const url_ = url || chain?.rpcUrls.default.http[0];
-    if (!url_)
-      throw new UrlRequiredError;
-    const rpcClient = getHttpRpcClient2(url_, {
-      fetchFn,
-      fetchOptions,
-      maxResponseBodySize,
-      onRequest: onFetchRequest,
-      onResponse: onFetchResponse,
-      timeout
-    });
-    return createTransport({
-      key,
-      methods,
-      name,
-      async request({ method, params }, options) {
-        const body = { method, params };
-        const fetchOptions2 = options?.signal ? { signal: options.signal } : undefined;
-        const { schedule } = createBatchScheduler({
-          id: `${url_}.${getSignalId(options?.signal)}`,
-          wait: wait2,
-          shouldSplitBatch(requests) {
-            return requests.length > batchSize;
-          },
-          fn: (body2) => rpcClient.request({
-            body: body2,
-            fetchOptions: fetchOptions2
-          }),
-          sort: (a, b) => a.id - b.id
-        });
-        const fn = async (body2) => batch ? schedule(body2) : [
-          await rpcClient.request({
-            body: body2,
-            fetchOptions: fetchOptions2
-          })
-        ];
-        const [{ error, result }] = await fn(body);
-        if (raw2)
-          return { error, result };
-        if (error)
-          throw new RpcRequestError({
-            body,
-            error,
-            url: url_
-          });
-        return result;
-      },
-      retryCount,
-      retryDelay,
-      timeout,
-      type: "http"
-    }, {
-      fetchOptions,
-      url: url_
-    });
-  };
-}
-
-// node_modules/viem/_esm/index.js
-init_encodeAbiParameters();
-init_isAddress();
-init_toBytes();
-init_keccak256();
-
-// node_modules/viem/_esm/utils/signature/verifyMessage.js
-init_getAddress();
-init_isAddressEqual();
-
-// node_modules/viem/_esm/utils/signature/recoverMessageAddress.js
-async function recoverMessageAddress2({ message, signature }) {
-  return recoverAddress({ hash: hashMessage2(message), signature });
-}
-
-// node_modules/viem/_esm/utils/signature/verifyMessage.js
-async function verifyMessage3({ address, message, signature }) {
-  return isAddressEqual(getAddress(address), await recoverMessageAddress2({ message, signature }));
-}
 // node_modules/@neondatabase/serverless/index.mjs
 var Po = Object.create;
 var Ie = Object.defineProperty;
@@ -44789,7 +33149,7 @@ var Ss = V(() => {
 var _s = T((Kh, Cs) => {
   h();
   var { Transform: tc } = (xr(), O(br)), { StringDecoder: rc } = (Ss(), O(vs)), Se = Symbol("last"), It = Symbol("decoder");
-  function nc2(r, e, t) {
+  function nc(r, e, t) {
     let n;
     if (this.overflow) {
       if (n = this[It].write(r).split(this.matcher), n.length === 1)
@@ -44810,7 +33170,7 @@ var _s = T((Kh, Cs) => {
     }
     t();
   }
-  a(nc2, "transform");
+  a(nc, "transform");
   function ic(r) {
     if (this[Se] += this[It].end(), this[Se])
       try {
@@ -44837,7 +33197,7 @@ var _s = T((Kh, Cs) => {
       case 2:
         typeof r == "function" ? (t = e, e = r, r = /\r?\n/) : typeof e == "object" && (t = e, e = Es);
     }
-    t = Object.assign({}, t), t.autoDestroy = true, t.transform = nc2, t.flush = ic, t.readableObjectMode = true;
+    t = Object.assign({}, t), t.autoDestroy = true, t.transform = nc, t.flush = ic, t.readableObjectMode = true;
     let n = new tc(t);
     return n[Se] = "", n[It] = new rc("utf8"), n.matcher = r, n.mapper = e, n.maxLength = t.maxLength, n.skipOverflow = t.skipOverflow || false, n.overflow = false, n._destroy = function(i, s) {
       this._writableState.errorEmitted = false, s(i);
@@ -47340,6 +35700,8 @@ var SEC_SCHEMA = [
      code_hash TEXT, code_expires DOUBLE PRECISION, attempts INTEGER NOT NULL DEFAULT 0, last_code_at DOUBLE PRECISION,
      sends_day TEXT, sends_count INTEGER NOT NULL DEFAULT 0, created_at DOUBLE PRECISION NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS user_prefs (address TEXT PRIMARY KEY, prefs TEXT NOT NULL, updated_at DOUBLE PRECISION NOT NULL)`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS sign_in_email_enc TEXT`,
+  `ALTER TABLE users ADD COLUMN IF NOT EXISTS login_kind TEXT`,
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`
 ];
 
@@ -47422,7 +35784,7 @@ async function batch(stmts) {
   await c.transaction(stmts.map(([text, params]) => c.query(text, params ?? [])));
 }
 var readyPromise = null;
-var SCHEMA_VERSION = 12;
+var SCHEMA_VERSION = 13;
 async function init() {
   const current = await rawQuery("SELECT value FROM security_config WHERE key = 'schema_version'").catch(() => []);
   if (current[0]?.value === String(SCHEMA_VERSION))
@@ -47515,11 +35877,8 @@ async function seedIfEmpty() {
   await batch(stmts);
 }
 
-// server/auth.ts
-import { createHash as createHash3, randomBytes as randomBytes3 } from "node:crypto";
-
 // server/sec/crypto.ts
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes as randomBytes2, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 function encryptionKey() {
   const hex = process.env.APP_ENCRYPTION_KEY;
   return hex && /^[0-9a-fA-F]{64}$/.test(hex) ? Buffer.from(hex, "hex") : null;
@@ -47529,7 +35888,7 @@ function encryptSecret(plain) {
   const key = encryptionKey();
   if (!key)
     throw new Error("APP_ENCRYPTION_KEY is not configured");
-  const iv = randomBytes2(12);
+  const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key, iv);
   const enc = Buffer.concat([cipher.update(plain, "utf8"), cipher.final()]);
   return [iv, cipher.getAuthTag(), enc].map((b2) => b2.toString("base64")).join(".");
@@ -47577,7 +35936,7 @@ function base32Decode(s) {
     bytes.push(parseInt(bits.slice(i, i + 8), 2));
   return Buffer.from(bytes);
 }
-var newTotpSecret = () => base32Encode(randomBytes2(20));
+var newTotpSecret = () => base32Encode(randomBytes(20));
 function totpAt(secret, timeMs) {
   const counter = Math.floor(timeMs / 30000);
   const msg = Buffer.alloc(8);
@@ -47593,6 +35952,11697 @@ function verifyTotp(secret, code, nowMs = Date.now()) {
   return [-1, 0, 1].some((w) => safeEqual(totpAt(secret, nowMs + w * 30000), code));
 }
 var totpUri = (label, secret) => `otpauth://totp/${encodeURIComponent(`TradePort:${label}`)}?secret=${secret}&issuer=TradePort`;
+
+// server/sec/signinEmail.ts
+var TICKET_TTL_MS = 10 * 60000;
+function key() {
+  return process.env.APP_ENCRYPTION_KEY ?? "";
+}
+function sign(body) {
+  return createHmac2("sha256", key()).update(`ubq-signin-email:${body}`).digest("base64url");
+}
+function makeEmailTicket(email, now = Date.now()) {
+  const body = Buffer.from(JSON.stringify({ e: encryptSecret(email), x: now + TICKET_TTL_MS })).toString("base64url");
+  return `${body}.${sign(body)}`;
+}
+function readEmailTicket(ticket, now = Date.now()) {
+  if (typeof ticket !== "string" || ticket.length > 2000 || !key())
+    return null;
+  const [body, mac, extra] = ticket.split(".");
+  if (!body || !mac || extra !== undefined || !safeEqual(mac, sign(body)))
+    return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
+    if (typeof parsed.e !== "string" || typeof parsed.x !== "number" || parsed.x < now)
+      return null;
+    return decryptSecret(parsed.e);
+  } catch {
+    return null;
+  }
+}
+function storedSignInEmail(enc) {
+  if (!enc)
+    return null;
+  try {
+    return decryptSecret(enc);
+  } catch {
+    return null;
+  }
+}
+async function recordSignIn(address, ticket, via) {
+  const email = readEmailTicket(ticket);
+  if (email) {
+    await exec("UPDATE users SET sign_in_email_enc = $2, login_kind = 'email' WHERE address = $1", [address, encryptSecret(email)]);
+  } else if (via === "google") {
+    await exec("UPDATE users SET login_kind = 'google' WHERE address = $1 AND (login_kind IS NULL OR login_kind = 'google')", [address]);
+  }
+}
+
+// node_modules/hono/dist/request/constants.js
+var GET_MATCH_RESULT = Symbol();
+
+// node_modules/hono/dist/utils/buffer.js
+var bufferToFormData = (arrayBuffer, contentType2) => {
+  return new Response(arrayBuffer, { headers: { "Content-Type": contentType2.replace(/^[^;]+/, (mediaType) => mediaType.toLowerCase()) } }).formData();
+};
+
+// node_modules/hono/dist/utils/body.js
+var MAX_NESTED_OBJECTS = 1e4;
+var isRawRequest = (request) => ("headers" in request);
+var parseBody = async (request, options = Object.create(null)) => {
+  const { all = false, dot = false } = options;
+  const mediaType = (isRawRequest(request) ? request.headers : request.raw.headers).get("Content-Type")?.split(";")[0].trim().toLowerCase();
+  if (mediaType === "multipart/form-data" || mediaType === "application/x-www-form-urlencoded")
+    return parseFormData(request, {
+      all,
+      dot
+    });
+  return {};
+};
+async function parseFormData(request, options) {
+  if (!isRawRequest(request) && request.bodyCache.formData)
+    return convertFormDataToBodyData(await request.bodyCache.formData, options);
+  const headers = isRawRequest(request) ? request.headers : request.raw.headers;
+  const arrayBuffer = await request.arrayBuffer();
+  const formDataPromise = bufferToFormData(arrayBuffer, headers.get("Content-Type") || "");
+  if (!isRawRequest(request))
+    request.bodyCache.formData = formDataPromise;
+  const formData = await formDataPromise;
+  if (formData)
+    return convertFormDataToBodyData(formData, options);
+  return {};
+}
+function convertFormDataToBodyData(formData, options) {
+  const form = Object.create(null);
+  const nestingState = { count: 0 };
+  formData.forEach((value, key2) => {
+    if (!(options.all || key2.endsWith("[]")))
+      form[key2] = value;
+    else
+      handleParsingAllValues(form, key2, value);
+  });
+  if (options.dot)
+    Object.entries(form).forEach(([key2, value]) => {
+      if (key2.includes(".")) {
+        handleParsingNestedValues(form, key2, value, nestingState);
+        delete form[key2];
+      }
+    });
+  return form;
+}
+var handleParsingAllValues = (form, key2, value) => {
+  if (form[key2] !== undefined) {
+    if (Array.isArray(form[key2]))
+      form[key2].push(value);
+    else
+      form[key2] = [form[key2], value];
+  } else if (!key2.endsWith("[]"))
+    form[key2] = value;
+  else
+    form[key2] = [value];
+};
+var handleParsingNestedValues = (form, key2, value, state) => {
+  if (/(?:^|\.)__proto__\./.test(key2))
+    return;
+  let nestedForm = form;
+  const keys = key2.split(".", 34);
+  if (keys.length > 33)
+    throwNestingLimitExceeded();
+  keys.forEach((key3, index) => {
+    if (index === keys.length - 1)
+      nestedForm[key3] = value;
+    else {
+      if (!nestedForm[key3] || typeof nestedForm[key3] !== "object" || Array.isArray(nestedForm[key3]) || nestedForm[key3] instanceof File) {
+        if (state.count++ >= MAX_NESTED_OBJECTS)
+          throwNestingLimitExceeded();
+        nestedForm[key3] = Object.create(null);
+      }
+      nestedForm = nestedForm[key3];
+    }
+  });
+};
+var throwNestingLimitExceeded = () => {
+  throw new Error("Nesting limit exceeded");
+};
+
+// node_modules/hono/dist/utils/url.js
+var splitPath = (path) => {
+  const paths = path.split("/");
+  if (paths[0] === "")
+    paths.shift();
+  return paths;
+};
+var splitRoutingPath = (routePath) => {
+  const { groups, path } = extractGroupsFromPath(routePath);
+  const paths = splitPath(path);
+  return replaceGroupMarks(paths, groups);
+};
+var extractGroupsFromPath = (path) => {
+  const groups = [];
+  path = path.replace(/\{[^}]+\}/g, (match, index) => {
+    const mark = `@${index}`;
+    groups.push([mark, match]);
+    return mark;
+  });
+  return {
+    groups,
+    path
+  };
+};
+var replaceGroupMarks = (paths, groups) => {
+  for (let i = groups.length - 1;i >= 0; i--) {
+    const [mark] = groups[i];
+    for (let j = paths.length - 1;j >= 0; j--)
+      if (paths[j].includes(mark)) {
+        paths[j] = paths[j].replace(mark, groups[i][1]);
+        break;
+      }
+  }
+  return paths;
+};
+var patternCache = {};
+var getPattern = (label, next) => {
+  if (label === "*")
+    return "*";
+  const match = label.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
+  if (match) {
+    const cacheKey2 = `${label}#${next}`;
+    if (!patternCache[cacheKey2]) {
+      if (match[2])
+        patternCache[cacheKey2] = next && next[0] !== ":" && next[0] !== "*" ? [
+          cacheKey2,
+          match[1],
+          new RegExp(`^${match[2]}(?=/${next})`)
+        ] : [
+          label,
+          match[1],
+          new RegExp(`^${match[2]}$`)
+        ];
+      else
+        patternCache[cacheKey2] = [
+          label,
+          match[1],
+          true
+        ];
+    }
+    return patternCache[cacheKey2];
+  }
+  return null;
+};
+var tryDecode = (str, decoder) => {
+  try {
+    return decoder(str);
+  } catch {
+    return str.replace(/(?:%[0-9A-Fa-f]{2})+/g, (match) => {
+      try {
+        return decoder(match);
+      } catch {
+        return match;
+      }
+    });
+  }
+};
+var tryDecodeURI = (str) => tryDecode(str, decodeURI);
+var getPath = (request) => {
+  const url = request.url;
+  const start = url.indexOf("/", url.indexOf(":") + 4);
+  let i = start;
+  for (;i < url.length; i++) {
+    const charCode = url.charCodeAt(i);
+    if (charCode === 37) {
+      const queryIndex = url.indexOf("?", i);
+      const hashIndex = url.indexOf("#", i);
+      const end = queryIndex === -1 ? hashIndex === -1 ? undefined : hashIndex : hashIndex === -1 ? queryIndex : Math.min(queryIndex, hashIndex);
+      const path = url.slice(start, end);
+      return tryDecodeURI(path.includes("%25") ? path.replace(/%25/g, "%2525") : path);
+    } else if (charCode === 63 || charCode === 35)
+      break;
+  }
+  return url.slice(start, i);
+};
+var getPathNoStrict = (request) => {
+  const result = getPath(request);
+  return result.length > 1 && result.at(-1) === "/" ? result.slice(0, -1) : result;
+};
+var stripPathPrefix = (rawPath, decodedPath, prefixLength) => {
+  if (rawPath.at(-1) === "/" && decodedPath.at(-1) !== "/")
+    rawPath = rawPath.slice(0, -1);
+  let index = 0;
+  for (let i = decodedPath.indexOf("/");i !== -1 && i < prefixLength; i = decodedPath.indexOf("/", i + 1)) {
+    index = rawPath.indexOf("/", index + 1);
+    if (index === -1)
+      return "/";
+  }
+  return rawPath.slice(index) || "/";
+};
+var mergePath = (base, sub, ...rest) => {
+  if (rest.length)
+    sub = mergePath(sub, ...rest);
+  return `${base?.[0] === "/" ? "" : "/"}${base}${sub === "/" ? "" : `${base?.at(-1) === "/" ? "" : "/"}${sub?.[0] === "/" ? sub.slice(1) : sub}`}`;
+};
+var checkOptionalParameter = (path) => {
+  if (path.charCodeAt(path.length - 1) !== 63 || !path.includes(":"))
+    return null;
+  const segments = path.split("/");
+  const results = [];
+  let basePath = "";
+  segments.forEach((segment) => {
+    if (segment !== "" && !/\:/.test(segment))
+      basePath += "/" + segment;
+    else if (/\:/.test(segment)) {
+      if (segment.charCodeAt(segment.length - 1) === 63) {
+        if (results.length === 0 && basePath === "")
+          results.push("/");
+        else
+          results.push(basePath);
+        const optionalSegment = segment.slice(0, -1);
+        basePath += "/" + optionalSegment;
+        results.push(basePath);
+      } else
+        basePath += "/" + segment;
+    }
+  });
+  return results.filter((v2, i, a2) => a2.indexOf(v2) === i);
+};
+var tryDecodeURIComponent = (str) => str.indexOf("%") !== -1 ? tryDecode(str, decodeURIComponent_) : str;
+var _decodeURI = (value) => {
+  if (value.indexOf("+") !== -1)
+    value = value.replace(/\+/g, " ");
+  return tryDecodeURIComponent(value);
+};
+var _getQueryParam = (url, key2, multiple) => {
+  const hashIndex = url.indexOf("#", 8);
+  if (hashIndex !== -1)
+    url = url.slice(0, hashIndex);
+  let encoded;
+  if (!multiple && key2 && !/[%+&=]/.test(key2)) {
+    const queryIndex = url.indexOf("?", 8);
+    let keyIndex2 = queryIndex;
+    if (keyIndex2 === -1)
+      return;
+    if (!url.startsWith(key2, keyIndex2 + 1))
+      keyIndex2 = url.indexOf(`&${key2}`, keyIndex2 + 1);
+    while (keyIndex2 !== -1) {
+      const trailingKeyCode = url.charCodeAt(keyIndex2 + key2.length + 1);
+      if (trailingKeyCode === 61 || trailingKeyCode === 38 || isNaN(trailingKeyCode)) {
+        if (keyIndex2 > queryIndex && /(?:^|&)[^=&]*[%+]/.test(url.slice(queryIndex + 1, keyIndex2)))
+          break;
+        if (trailingKeyCode === 61) {
+          const valueIndex = keyIndex2 + key2.length + 2;
+          const endIndex = url.indexOf("&", valueIndex);
+          return _decodeURI(url.slice(valueIndex, endIndex === -1 ? undefined : endIndex));
+        }
+        return "";
+      }
+      keyIndex2 = url.indexOf(`&${key2}`, keyIndex2 + 1);
+    }
+    encoded = /[%+]/.test(url);
+    if (!encoded)
+      return;
+  }
+  const results = Object.create(null);
+  encoded ??= /[%+]/.test(url);
+  let keyIndex = url.indexOf("?", 8);
+  while (keyIndex !== -1) {
+    const nextKeyIndex = url.indexOf("&", keyIndex + 1);
+    let valueIndex = url.indexOf("=", keyIndex);
+    if (valueIndex > nextKeyIndex && nextKeyIndex !== -1)
+      valueIndex = -1;
+    let name = url.slice(keyIndex + 1, valueIndex === -1 ? nextKeyIndex === -1 ? undefined : nextKeyIndex : valueIndex);
+    if (encoded)
+      name = _decodeURI(name);
+    keyIndex = nextKeyIndex;
+    if (name === "")
+      continue;
+    let value;
+    if (valueIndex === -1)
+      value = "";
+    else {
+      value = url.slice(valueIndex + 1, nextKeyIndex === -1 ? undefined : nextKeyIndex);
+      if (encoded)
+        value = _decodeURI(value);
+    }
+    if (multiple) {
+      if (!(results[name] && Array.isArray(results[name])))
+        results[name] = [];
+      results[name].push(value);
+    } else
+      results[name] ??= value;
+  }
+  return key2 ? results[key2] : results;
+};
+var getQueryParam = _getQueryParam;
+var getQueryParams = (url, key2) => {
+  return _getQueryParam(url, key2, true);
+};
+var decodeURIComponent_ = decodeURIComponent;
+
+// node_modules/hono/dist/request.js
+var HonoRequest = class {
+  raw;
+  #validatedData;
+  #matchResult;
+  routeIndex = 0;
+  path;
+  bodyCache = {};
+  constructor(request, path = "/", matchResult = [[]]) {
+    this.raw = request;
+    this.path = path;
+    this.#matchResult = matchResult;
+  }
+  param(key2) {
+    return key2 ? this.#getDecodedParam(key2) : this.#getAllDecodedParams();
+  }
+  #getDecodedParam(key2) {
+    const paramKey = this.#matchResult[0][this.routeIndex]?.[1][key2];
+    const param = this.#getParamValue(paramKey);
+    return param && tryDecodeURIComponent(param);
+  }
+  #getAllDecodedParams() {
+    const decoded = {};
+    const keys = Object.keys(this.#matchResult[0][this.routeIndex]?.[1] ?? {});
+    for (const key2 of keys) {
+      const value = this.#getParamValue(this.#matchResult[0][this.routeIndex][1][key2]);
+      if (value !== undefined)
+        decoded[key2] = tryDecodeURIComponent(value);
+    }
+    return decoded;
+  }
+  #getParamValue(paramKey) {
+    return this.#matchResult[1] ? this.#matchResult[1][paramKey] : paramKey;
+  }
+  query(key2) {
+    return getQueryParam(this.url, key2);
+  }
+  queries(key2) {
+    return getQueryParams(this.url, key2);
+  }
+  header(name) {
+    if (name)
+      return this.raw.headers.get(name) ?? undefined;
+    const headerData = Object.create(null);
+    this.raw.headers.forEach((value, key2) => {
+      headerData[key2] = value;
+    });
+    return headerData;
+  }
+  async parseBody(options) {
+    return parseBody(this, options);
+  }
+  #cachedBody = (key2) => {
+    const { bodyCache, raw } = this;
+    const cachedBody = bodyCache[key2];
+    if (cachedBody)
+      return cachedBody;
+    for (const anyCachedKey in bodyCache)
+      return bodyCache[anyCachedKey].then((body) => {
+        if (anyCachedKey === "json")
+          body = JSON.stringify(body);
+        const contentType2 = anyCachedKey === "formData" ? undefined : raw.headers.get("content-type");
+        return new Response(body, { headers: contentType2 ? { "Content-Type": contentType2 } : undefined })[key2]();
+      });
+    return bodyCache[key2] = raw[key2]();
+  };
+  json() {
+    return this.#cachedBody("text").then((text) => JSON.parse(text));
+  }
+  text() {
+    return this.#cachedBody("text");
+  }
+  arrayBuffer() {
+    return this.#cachedBody("arrayBuffer");
+  }
+  bytes() {
+    return this.#cachedBody("arrayBuffer").then((buffer) => new Uint8Array(buffer));
+  }
+  blob() {
+    return this.#cachedBody("blob");
+  }
+  formData() {
+    return this.#cachedBody("formData");
+  }
+  addValidatedData(target, data) {
+    (this.#validatedData ??= {})[target] = data;
+  }
+  valid(target) {
+    return this.#validatedData?.[target];
+  }
+  get url() {
+    return this.raw.url;
+  }
+  get method() {
+    return this.raw.method;
+  }
+  get [GET_MATCH_RESULT]() {
+    return this.#matchResult;
+  }
+  get matchedRoutes() {
+    return this.#matchResult[0].map(([[, route]]) => route);
+  }
+  get routePath() {
+    return this.#matchResult[0].map(([[, route]]) => route)[this.routeIndex].path;
+  }
+};
+
+// node_modules/hono/dist/utils/html.js
+var HtmlEscapedCallbackPhase = {
+  Stringify: 1,
+  BeforeStream: 2,
+  Stream: 3
+};
+var raw = (value, callbacks) => {
+  const escapedString = new String(value);
+  escapedString.isEscaped = true;
+  escapedString.callbacks = callbacks;
+  return escapedString;
+};
+var resolveCallback = async (str, phase, preserveCallbacks, context, buffer) => {
+  if (typeof str === "object" && !(str instanceof String)) {
+    if (!(str instanceof Promise))
+      str = str.toString();
+    if (str instanceof Promise)
+      str = await str;
+  }
+  const callbacks = str.callbacks;
+  if (!callbacks?.length)
+    return Promise.resolve(str);
+  if (buffer)
+    buffer[0] += str;
+  else
+    buffer = [str];
+  const resStr = Promise.all(callbacks.map((c) => c({
+    phase,
+    buffer,
+    context
+  }))).then((res) => Promise.all(res.filter(Boolean).map((str2) => resolveCallback(str2, phase, false, context, buffer))).then(() => buffer[0]));
+  if (preserveCallbacks)
+    return raw(await resStr, callbacks);
+  else
+    return resStr;
+};
+
+// node_modules/hono/dist/context.js
+var TEXT_PLAIN = "text/plain; charset=UTF-8";
+var setDefaultContentType = (contentType2, headers) => {
+  return {
+    "Content-Type": contentType2,
+    ...headers
+  };
+};
+var createResponseInstance = (body, init2) => new Response(body, init2);
+var Context = class {
+  #rawRequest;
+  #req;
+  env = {};
+  #var;
+  finalized = false;
+  error;
+  #status;
+  #executionCtx;
+  #res;
+  #layout;
+  #renderer;
+  #notFoundHandler;
+  #preparedHeaders;
+  #matchResult;
+  #path;
+  constructor(req, options) {
+    this.#rawRequest = req;
+    if (options) {
+      this.#executionCtx = options.executionCtx;
+      this.env = options.env;
+      this.#notFoundHandler = options.notFoundHandler;
+      this.#path = options.path;
+      this.#matchResult = options.matchResult;
+    }
+  }
+  get req() {
+    this.#req ??= new HonoRequest(this.#rawRequest, this.#path, this.#matchResult);
+    return this.#req;
+  }
+  get event() {
+    if (this.#executionCtx && "respondWith" in this.#executionCtx)
+      return this.#executionCtx;
+    else
+      throw Error("This context has no FetchEvent");
+  }
+  get executionCtx() {
+    if (this.#executionCtx)
+      return this.#executionCtx;
+    else
+      throw Error("This context has no ExecutionContext");
+  }
+  get res() {
+    return this.#res ||= createResponseInstance(null, { headers: this.#preparedHeaders ??= new Headers });
+  }
+  set res(_res) {
+    if (this.#res && _res) {
+      _res = createResponseInstance(_res.body, _res);
+      for (const [k, v2] of this.#res.headers.entries()) {
+        if (k === "content-type")
+          continue;
+        if (k === "set-cookie") {
+          const cookies = this.#res.headers.getSetCookie();
+          _res.headers.delete("set-cookie");
+          for (const cookie of cookies)
+            _res.headers.append("set-cookie", cookie);
+        } else
+          _res.headers.set(k, v2);
+      }
+    }
+    this.#res = _res;
+    this.finalized = true;
+  }
+  render = (...args) => {
+    this.#renderer ??= (content) => this.html(content);
+    return this.#renderer(...args);
+  };
+  setLayout = (layout) => this.#layout = layout;
+  getLayout = () => this.#layout;
+  setRenderer = (renderer) => {
+    this.#renderer = renderer;
+  };
+  header = (name, value, options) => {
+    if (this.finalized && !this.#res.bodyUsed)
+      this.#res = createResponseInstance(this.#res.body, this.#res);
+    const headers = this.#res ? this.#res.headers : this.#preparedHeaders ??= new Headers;
+    if (value === undefined)
+      headers.delete(name);
+    else if (options?.append)
+      headers.append(name, value);
+    else
+      headers.set(name, value);
+  };
+  status = (status) => {
+    this.#status = status;
+  };
+  set = (key2, value) => {
+    this.#var ??= /* @__PURE__ */ new Map;
+    this.#var.set(key2, value);
+  };
+  get = (key2) => {
+    return this.#var ? this.#var.get(key2) : undefined;
+  };
+  get var() {
+    if (!this.#var)
+      return {};
+    return Object.fromEntries(this.#var);
+  }
+  #newResponse(data, arg, headers) {
+    let responseHeaders = this.#res ? new Headers(this.#res.headers) : this.#preparedHeaders;
+    if (typeof arg === "object" && arg.headers) {
+      responseHeaders ??= new Headers;
+      for (const [key2, value] of new Headers(arg.headers))
+        if (key2 === "set-cookie")
+          responseHeaders.append(key2, value);
+        else
+          responseHeaders.set(key2, value);
+    }
+    if (headers) {
+      if (!responseHeaders) {
+        let count = 0;
+        for (const k in headers)
+          if (++count > 1 || typeof headers[k] !== "string") {
+            responseHeaders = new Headers;
+            break;
+          }
+      }
+      if (responseHeaders)
+        for (const k in headers) {
+          const v2 = headers[k];
+          if (typeof v2 === "string")
+            responseHeaders.set(k, v2);
+          else {
+            responseHeaders.delete(k);
+            for (const v22 of v2)
+              responseHeaders.append(k, v22);
+          }
+        }
+    }
+    const status = typeof arg === "number" ? arg : arg?.status ?? this.#status;
+    return createResponseInstance(data, {
+      status,
+      headers: responseHeaders ?? headers
+    });
+  }
+  newResponse = (...args) => this.#newResponse(...args);
+  body = (data, arg, headers) => this.#newResponse(data, arg, headers);
+  text = (text, arg, headers) => {
+    return !this.#preparedHeaders && !this.#status && !arg && !headers && !this.finalized ? new Response(text) : this.#newResponse(text, arg, setDefaultContentType(TEXT_PLAIN, headers));
+  };
+  json = (object, arg, headers) => {
+    return this.#newResponse(JSON.stringify(object), arg, setDefaultContentType("application/json", headers));
+  };
+  html = (html, arg, headers) => {
+    const res = (html2) => this.#newResponse(html2, arg, setDefaultContentType("text/html; charset=UTF-8", headers));
+    return typeof html === "object" ? resolveCallback(html, HtmlEscapedCallbackPhase.Stringify, false, {}).then(res) : res(html);
+  };
+  redirect = (location, status) => {
+    const locationString = String(location);
+    this.header("Location", !/[^\x00-\xFF]/.test(locationString) ? locationString : encodeURI(locationString));
+    return this.newResponse(null, status ?? 302);
+  };
+  notFound = () => {
+    this.#notFoundHandler ??= () => createResponseInstance();
+    return this.#notFoundHandler(this);
+  };
+};
+
+// node_modules/hono/dist/compose.js
+var compose = (middleware, onError, onNotFound) => {
+  return (context, next) => {
+    let index = -1;
+    return dispatch(0);
+    async function dispatch(i) {
+      if (i <= index)
+        throw new Error("next() called multiple times");
+      index = i;
+      let res;
+      let isError = false;
+      let handler;
+      if (middleware[i]) {
+        handler = middleware[i][0][0];
+        context.req.routeIndex = i;
+      } else
+        handler = i === middleware.length && next || undefined;
+      if (handler)
+        try {
+          res = await handler(context, () => dispatch(i + 1));
+        } catch (err) {
+          if (err instanceof Error && onError) {
+            context.error = err;
+            res = await onError(err, context);
+            isError = true;
+          } else
+            throw err;
+        }
+      else if (context.finalized === false && onNotFound)
+        res = await onNotFound(context);
+      if (res && (context.finalized === false || isError))
+        context.res = res;
+      return context;
+    }
+  };
+};
+
+// node_modules/hono/dist/router.js
+var METHODS = [
+  "get",
+  "post",
+  "put",
+  "delete",
+  "options",
+  "patch",
+  "query"
+];
+var MESSAGE_MATCHER_IS_ALREADY_BUILT = "Can not add a route since the matcher is already built.";
+var UnsupportedPathError = class extends Error {
+};
+
+// node_modules/hono/dist/utils/constants.js
+var COMPOSED_HANDLER = "__COMPOSED_HANDLER";
+
+// node_modules/hono/dist/utils/mount.js
+var getPathPrefixLength = (c, pathPrefix, routePath) => {
+  if (!/[:*]/.test(pathPrefix))
+    return pathPrefix.length;
+  const path = c.req.path;
+  const matchResult = c.req[GET_MATCH_RESULT];
+  const paramNames = /* @__PURE__ */ new Set;
+  let length = 0;
+  for (const part of splitRoutingPath(pathPrefix)) {
+    const pattern = getPattern(part);
+    if (pattern && pattern !== "*") {
+      const name = pattern[1];
+      if (paramNames.has(name))
+        throw new Error(`mount(): Duplicate path parameter "${name}" in "${routePath}".`);
+      paramNames.add(name);
+    }
+    if (pattern && pattern !== "*" && pattern[2] !== true) {
+      const value = matchResult.length === 2 ? matchResult[1][matchResult[0][c.req.routeIndex][1][pattern[1]]] : matchResult[0][c.req.routeIndex][1][pattern[1]];
+      length += value.length + 1;
+    } else if (pattern || part.endsWith("*")) {
+      const end = path.indexOf("/", length + 1);
+      length = end === -1 ? path.length : end;
+    } else
+      length += part.length + 1;
+  }
+  return length;
+};
+var createMountedRequest = (c, pathPrefix, routePath) => {
+  if (/[^/]\*$/.test(routePath))
+    throw new Error(`mount(): Wildcard must follow "/" in "${routePath}".`);
+  const url = new URL(c.req.raw.url);
+  url.pathname = stripPathPrefix(url.pathname, c.req.path, getPathPrefixLength(c, pathPrefix, routePath));
+  return new Request(url, c.req.raw);
+};
+
+// node_modules/hono/dist/hono-base.js
+var notFoundHandler = (c) => {
+  return c.text("404 Not Found", 404);
+};
+var errorHandler = (err, c) => {
+  if ("getResponse" in err) {
+    const res = err.getResponse();
+    return c.newResponse(res.body, res);
+  }
+  console.error(err);
+  return c.text("Internal Server Error", 500);
+};
+var Hono = class Hono2 {
+  get;
+  post;
+  put;
+  delete;
+  options;
+  patch;
+  query;
+  all;
+  on;
+  use;
+  router;
+  getPath;
+  _basePath = "/";
+  #path = "/";
+  routes = [];
+  constructor(options = {}) {
+    [...METHODS, "all"].forEach((method) => {
+      this[method] = (args1, ...args) => {
+        const methodName = method.toUpperCase();
+        if (typeof args1 === "string")
+          this.#path = args1;
+        else
+          this.#addRoute(methodName, this.#path, args1);
+        args.forEach((handler) => {
+          this.#addRoute(methodName, this.#path, handler);
+        });
+        return this;
+      };
+    });
+    this.on = (method, path, ...handlers) => {
+      for (const p2 of [path].flat()) {
+        this.#path = p2;
+        for (const m of [method].flat()) {
+          const methodName = m.toUpperCase();
+          for (const handler of handlers)
+            this.#addRoute(methodName, this.#path, handler);
+        }
+      }
+      return this;
+    };
+    this.use = (arg1, ...handlers) => {
+      if (typeof arg1 === "string")
+        this.#path = arg1;
+      else {
+        this.#path = "*";
+        handlers.unshift(arg1);
+      }
+      handlers.forEach((handler) => {
+        this.#addRoute("ALL", this.#path, handler);
+      });
+      return this;
+    };
+    const { strict, ...optionsWithoutStrict } = options;
+    Object.assign(this, optionsWithoutStrict);
+    this.getPath = strict ?? true ? options.getPath ?? getPath : getPathNoStrict;
+  }
+  #clone() {
+    const clone = new Hono2({
+      router: this.router,
+      getPath: this.getPath
+    });
+    clone.errorHandler = this.errorHandler;
+    clone.#notFoundHandler = this.#notFoundHandler;
+    clone.routes = this.routes;
+    return clone;
+  }
+  #notFoundHandler = notFoundHandler;
+  errorHandler = errorHandler;
+  route(path, app) {
+    const subApp = this.basePath(path);
+    app.routes.map((r) => {
+      let handler;
+      if (app.errorHandler === errorHandler)
+        handler = r.handler;
+      else {
+        handler = async (c, next) => (await compose([], app.errorHandler)(c, () => r.handler(c, next))).res;
+        handler[COMPOSED_HANDLER] = r.handler;
+      }
+      subApp.#addRoute(r.method, r.path, handler, r.basePath);
+    });
+    return this;
+  }
+  basePath(path) {
+    const subApp = this.#clone();
+    subApp._basePath = mergePath(this._basePath, path);
+    return subApp;
+  }
+  onError = (handler) => {
+    this.errorHandler = handler;
+    return this;
+  };
+  notFound = (handler) => {
+    this.#notFoundHandler = handler;
+    return this;
+  };
+  mount(path, applicationHandler, options) {
+    let replaceRequest;
+    let optionHandler;
+    if (options) {
+      if (typeof options === "function")
+        optionHandler = options;
+      else {
+        optionHandler = options.optionHandler;
+        if (options.replaceRequest === false)
+          replaceRequest = (request) => request;
+        else
+          replaceRequest = options.replaceRequest;
+      }
+    }
+    const getOptions = optionHandler ? (c) => {
+      const options2 = optionHandler(c);
+      return Array.isArray(options2) ? options2 : [options2];
+    } : (c) => {
+      let executionContext = undefined;
+      try {
+        executionContext = c.executionCtx;
+      } catch {}
+      return [c.env, executionContext];
+    };
+    const mergedPath = mergePath(this._basePath, path);
+    const defaultReplaceRequest = (c) => createMountedRequest(c, mergedPath.replace(/\/$/, ""), mergePath(mergedPath, "*"));
+    const handler = async (c, next) => {
+      const res = await applicationHandler(replaceRequest ? replaceRequest(c.req.raw) : defaultReplaceRequest(c), ...getOptions(c));
+      if (res)
+        return res;
+      await next();
+    };
+    this.#addRoute("ALL", mergePath(path, "*"), handler);
+    return this;
+  }
+  #addRoute(method, path, handler, baseRoutePath) {
+    path = mergePath(this._basePath, path);
+    const r = {
+      basePath: baseRoutePath !== undefined ? mergePath(this._basePath, baseRoutePath) : this._basePath,
+      path,
+      method,
+      handler
+    };
+    this.router.add(method, path, [handler, r]);
+    this.routes.push(r);
+  }
+  #handleError(err, c) {
+    if (err instanceof Error)
+      return this.errorHandler(err, c);
+    throw err;
+  }
+  #dispatch(request, executionCtx, env, method) {
+    if (method === "HEAD")
+      return (async () => new Response(null, await this.#dispatch(request, executionCtx, env, "GET")))();
+    const path = this.getPath(request, { env });
+    const matchResult = this.router.match(method, path);
+    const c = new Context(request, {
+      path,
+      matchResult,
+      env,
+      executionCtx,
+      notFoundHandler: this.#notFoundHandler
+    });
+    if (matchResult[0].length === 1) {
+      let res;
+      try {
+        res = matchResult[0][0][0][0](c, async () => {
+          c.res = await this.#notFoundHandler(c);
+        });
+      } catch (err) {
+        return this.#handleError(err, c);
+      }
+      return res instanceof Promise ? res.then((resolved) => resolved || (c.finalized ? c.res : this.#notFoundHandler(c))).catch((err) => this.#handleError(err, c)) : res ?? this.#notFoundHandler(c);
+    }
+    const composed = compose(matchResult[0], this.errorHandler, this.#notFoundHandler);
+    return (async () => {
+      try {
+        const context = await composed(c);
+        if (!context.finalized)
+          throw new Error("Context is not finalized. Did you forget to return a Response object or `await next()`?");
+        return context.res;
+      } catch (err) {
+        return this.#handleError(err, c);
+      }
+    })();
+  }
+  fetch = (request, ...rest) => {
+    return this.#dispatch(request, rest[1], rest[0], request.method);
+  };
+  request = (input, requestInit, Env, executionCtx) => {
+    if (input instanceof Request)
+      return this.fetch(requestInit ? new Request(input, requestInit) : input, Env, executionCtx);
+    input = input.toString();
+    return this.fetch(new Request(/^https?:\/\//.test(input) ? input : `http://localhost${mergePath("/", input)}`, requestInit), Env, executionCtx);
+  };
+  fire = () => {
+    addEventListener("fetch", (event) => {
+      event.respondWith(this.#dispatch(event.request, event, undefined, event.request.method));
+    });
+  };
+};
+
+// node_modules/hono/dist/router/utils.js
+var createNullObject = () => Object.create(null);
+
+// node_modules/hono/dist/router/reg-exp-router/matcher.js
+var emptyParam = [];
+function match(method, path) {
+  const matchers = this.buildAllMatchers();
+  const match2 = (method2, path2) => {
+    const matcher = matchers[method2] || matchers["ALL"];
+    const staticMatch = matcher[2][path2];
+    if (staticMatch)
+      return staticMatch;
+    const match3 = path2.match(matcher[0]);
+    if (!match3)
+      return [[], emptyParam];
+    const index = match3.indexOf("", 1);
+    return [matcher[1][index], match3];
+  };
+  this.match = match2;
+  return match2(method, path);
+}
+
+// node_modules/hono/dist/router/reg-exp-router/node.js
+var LABEL_REG_EXP_STR = "[^/]+";
+var ONLY_WILDCARD_REG_EXP_STR = "[^]*";
+var TAIL_WILDCARD_REG_EXP_STR = "(?:|/[^]*)";
+var PATH_ERROR = Symbol();
+var regExpMetaChars = /* @__PURE__ */ new Set(".\\+*[^]$()");
+function compareKey(a2, b2) {
+  if (a2.length === 1)
+    return b2.length === 1 ? a2 < b2 ? -1 : 1 : -1;
+  if (b2.length === 1)
+    return 1;
+  if (a2 === "[^]*" || a2 === "(?:|/[^]*)")
+    return b2 === "[^]*" ? -1 : 1;
+  else if (b2 === "[^]*" || b2 === "(?:|/[^]*)")
+    return -1;
+  if (a2 === "[^/]+")
+    return 1;
+  else if (b2 === "[^/]+")
+    return -1;
+  return a2.length === b2.length ? a2 < b2 ? -1 : 1 : b2.length - a2.length;
+}
+var Node = class Node2 {
+  #index;
+  #varIndex;
+  #children = createNullObject();
+  insert(tokens, index, paramMap, context, keys) {
+    let node = this;
+    for (let i = 0, len = tokens.length;i < len; i++) {
+      const token = tokens[i];
+      const pattern = token.length === 1 ? token === "*" ? i === len - 1 ? [
+        "",
+        "",
+        ONLY_WILDCARD_REG_EXP_STR
+      ] : [
+        "",
+        "",
+        LABEL_REG_EXP_STR
+      ] : null : token === "/*" ? [
+        "",
+        "",
+        TAIL_WILDCARD_REG_EXP_STR
+      ] : token.match(/^\:([^\{\}]+)(?:\{(.+)\})?$/);
+      let nextNode;
+      if (pattern) {
+        const name = pattern[1];
+        let regexpStr = pattern[2] || "[^/]+";
+        if (name && pattern[2]) {
+          if (new RegExp(regexpStr).test(""))
+            throw PATH_ERROR;
+          regexpStr = regexpStr.replace(/^\((?!\?:)(?=[^)]+\)$)/, "(?:");
+          if (/\((?!\?:)/.test(regexpStr))
+            throw PATH_ERROR;
+          if (regexpStr.length === 1 && regExpMetaChars.has(regexpStr))
+            throw PATH_ERROR;
+        }
+        keys.push(regexpStr);
+        nextNode = node.#children[regexpStr];
+        if (!nextNode) {
+          if (regexpStr !== "[^]*" && regexpStr !== "(?:|/[^]*)") {
+            for (const k in node.#children)
+              if ((regexpStr.length > 1 || k.length > 1) && k !== "[^]*" && k !== "(?:|/[^]*)")
+                throw PATH_ERROR;
+          }
+          nextNode = node.#children[regexpStr] = new Node2;
+        }
+        if (name !== "") {
+          nextNode.#varIndex ??= context.varIndex++;
+          paramMap.push([name, nextNode.#varIndex]);
+        }
+      } else {
+        keys.push(token);
+        nextNode = node.#children[token];
+        if (!nextNode) {
+          for (const k in node.#children)
+            if (k.length > 1 && k !== "[^]*" && k !== "(?:|/[^]*)")
+              throw PATH_ERROR;
+          nextNode = node.#children[token] = new Node2;
+        }
+      }
+      node = nextNode;
+    }
+    if (node.#index !== undefined)
+      throw PATH_ERROR;
+    node.#index = index;
+  }
+  buildRegExpStr() {
+    const strList = Object.keys(this.#children).sort(compareKey).map((k) => {
+      const c = this.#children[k];
+      const childStr = c.buildRegExpStr();
+      return childStr === "" ? "" : (typeof c.#varIndex === "number" ? `(${k})@${c.#varIndex}` : regExpMetaChars.has(k) ? `\\${k}` : k) + childStr;
+    }).filter(Boolean);
+    if (typeof this.#index === "number" && this.#index !== -1)
+      strList.unshift(`#${this.#index}`);
+    if (strList.length === 0)
+      return "";
+    if (strList.length === 1)
+      return strList[0];
+    return "(?:" + strList.join("|") + ")";
+  }
+};
+
+// node_modules/hono/dist/router/reg-exp-router/trie.js
+var Trie = class {
+  #context = { varIndex: 0 };
+  #root = new Node;
+  #index = 0;
+  paths = createNullObject();
+  insert(path, isStatic) {
+    const keys = [];
+    if (isStatic) {
+      this.#root.insert(path.split(""), -1, [], this.#context, keys);
+      this.paths[path] = [
+        -1,
+        [],
+        keys
+      ];
+      return;
+    }
+    const paramAssoc = [];
+    const groups = [];
+    let markedPath = path;
+    for (let i = 0;; ) {
+      let replaced = false;
+      markedPath = markedPath.replace(/\{(?:\{[\d,]+\}|[^}])+\}/g, (m) => {
+        const mark = `@\\${i}`;
+        groups[i] = [mark, m];
+        i++;
+        replaced = true;
+        return mark;
+      });
+      if (!replaced)
+        break;
+    }
+    const tokens = markedPath.match(/(?::[^\/]+)|(?:\/\*$)|./gs) || [];
+    for (let i = groups.length - 1;i >= 0; i--) {
+      const [mark] = groups[i];
+      for (let j = tokens.length - 1;j >= 0; j--)
+        if (tokens[j].indexOf(mark) !== -1) {
+          tokens[j] = tokens[j].replace(mark, groups[i][1]);
+          break;
+        }
+    }
+    this.#root.insert(tokens, this.#index, paramAssoc, this.#context, keys);
+    this.paths[path] = [
+      this.#index++,
+      paramAssoc,
+      keys
+    ];
+  }
+  buildRegExp() {
+    let regexp = this.#root.buildRegExpStr();
+    if (regexp === "")
+      return [
+        /^$/,
+        [],
+        []
+      ];
+    let captureIndex = 0;
+    const indexReplacementMap = [];
+    const paramReplacementMap = [];
+    regexp = regexp.replace(/#(\d+)|@(\d+)|\.\*\$/g, (_, handlerIndex, paramIndex) => {
+      if (handlerIndex !== undefined) {
+        indexReplacementMap[++captureIndex] = Number(handlerIndex);
+        return "$()";
+      }
+      if (paramIndex !== undefined) {
+        paramReplacementMap[Number(paramIndex)] = ++captureIndex;
+        return "";
+      }
+      return "";
+    });
+    return [
+      new RegExp(`^${regexp}`),
+      indexReplacementMap,
+      paramReplacementMap
+    ];
+  }
+};
+
+// node_modules/hono/dist/router/reg-exp-router/router.js
+function endsWithWildcard(keys) {
+  const tail = keys[keys.length - 1];
+  return tail === "[^]*" || tail === "(?:|/[^]*)";
+}
+function covers(wildcard, target) {
+  const last = wildcard.length - 1;
+  for (let i = 0;i < last; i++)
+    if (wildcard[i] !== target[i])
+      return false;
+  return wildcard[last] === "[^]*" || target.length === last || target[last] === "/";
+}
+var RegExpRouter = class {
+  name = "RegExpRouter";
+  #handlers;
+  #tries;
+  constructor() {
+    this.#handlers = { ["ALL"]: [] };
+    this.#tries = { ["ALL"]: new Trie };
+  }
+  #insertPath(method, path) {
+    try {
+      this.#tries[method].insert(path, !/\*|\/:/.test(path));
+    } catch (e) {
+      throw e === PATH_ERROR ? new UnsupportedPathError(path) : e;
+    }
+  }
+  add(method, path, handler) {
+    const handlers = this.#handlers;
+    if (!handlers)
+      throw new Error(MESSAGE_MATCHER_IS_ALREADY_BUILT);
+    const tries = this.#tries;
+    if (!handlers[method]) {
+      tries[method] = new Trie;
+      handlers[method] = [...handlers["ALL"]];
+      for (const p2 in tries["ALL"].paths)
+        this.#insertPath(method, p2);
+    }
+    if (path === "/*")
+      path = "*";
+    const methods = method === "ALL" ? Object.keys(handlers) : [method];
+    const paths = checkOptionalParameter(path) || [path];
+    for (const path2 of paths)
+      for (const m of methods) {
+        if (!tries[m].paths[path2])
+          this.#insertPath(m, path2);
+        handlers[m].push([handler, path2]);
+      }
+  }
+  match = match;
+  buildAllMatchers() {
+    const matchers = createNullObject();
+    for (const method of Object.keys(this.#handlers))
+      matchers[method] = this.#buildMatcher(method);
+    this.#handlers = this.#tries = undefined;
+    return matchers;
+  }
+  #buildMatcher(method) {
+    const handlers = this.#handlers[method];
+    const trie = this.#tries[method];
+    const staticMap = createNullObject();
+    const handlerData = [];
+    const [regexp, indexReplacementMap, paramReplacementMap] = trie.buildRegExp();
+    const own = createNullObject();
+    const entries = handlers.map(([h2, p2], i) => {
+      (own[p2] ??= []).push(i);
+      return [h2, trie.paths[p2][1].reduceRight((map, [key2, varIndex]) => {
+        map[key2] = paramReplacementMap[varIndex];
+        return map;
+      }, createNullObject())];
+    });
+    const wildcards = Object.keys(own).filter((p2) => endsWithWildcard(trie.paths[p2][2]));
+    for (const path in trie.paths) {
+      const [index, , keys] = trie.paths[path];
+      const indexes = [...own[path]];
+      for (const p2 of wildcards)
+        if (p2 !== path && covers(trie.paths[p2][2], keys))
+          indexes.push(...own[p2]);
+      const data = indexes.sort((a2, b2) => a2 - b2).map((i) => entries[i]);
+      if (index === -1) {
+        const last = Math.max(-1, ...data.flatMap(([, map]) => Object.values(map)));
+        staticMap[path] = [data, last === -1 ? emptyParam : path.match(regexp).slice(0, last + 1)];
+      } else
+        handlerData[index] = data;
+    }
+    return [
+      regexp,
+      indexReplacementMap.map((i) => handlerData[i]),
+      staticMap
+    ];
+  }
+};
+
+// node_modules/hono/dist/router/smart-router/router.js
+var SmartRouter = class {
+  name = "SmartRouter";
+  #routers = [];
+  #routes = [];
+  constructor(init2) {
+    this.#routers = init2.routers;
+  }
+  add(method, path, handler) {
+    if (!this.#routes)
+      throw new Error(MESSAGE_MATCHER_IS_ALREADY_BUILT);
+    this.#routes.push([
+      method,
+      path,
+      handler
+    ]);
+  }
+  match(method, path) {
+    if (!this.#routes)
+      throw new Error("Fatal error");
+    const routers = this.#routers;
+    const routes = this.#routes;
+    const len = routers.length;
+    let i = 0;
+    let res;
+    for (;i < len; i++) {
+      const router = routers[i];
+      try {
+        for (let i2 = 0, len2 = routes.length;i2 < len2; i2++)
+          router.add(...routes[i2]);
+        res = router.match(method, path);
+      } catch (e) {
+        if (e instanceof UnsupportedPathError)
+          continue;
+        throw e;
+      }
+      this.match = router.match.bind(router);
+      this.#routers = [router];
+      this.#routes = undefined;
+      break;
+    }
+    if (i === len)
+      throw new Error("Fatal error");
+    this.name = `SmartRouter + ${this.activeRouter.name}`;
+    return res;
+  }
+  get activeRouter() {
+    if (this.#routes || this.#routers.length !== 1)
+      throw new Error("No active router has been determined yet.");
+    return this.#routers[0];
+  }
+};
+
+// node_modules/hono/dist/router/trie-router/node.js
+var emptyParams = createNullObject();
+var order = 0;
+var Node3 = class Node4 {
+  #methods = [];
+  #children = createNullObject();
+  #patterns = [];
+  #pattern;
+  #params = emptyParams;
+  insert(method, path, handler) {
+    let curNode = this;
+    const parts = splitRoutingPath(path);
+    const possibleKeys = /* @__PURE__ */ new Set;
+    let i = 0;
+    for (const p2 of parts) {
+      const nextP = parts[++i];
+      const pattern = getPattern(p2, nextP) || (nextP === undefined && p2 && p2.indexOf("*") === p2.length - 1 ? p2 : null);
+      const isParam = Array.isArray(pattern);
+      const key2 = isParam ? pattern[0] : pattern || p2;
+      const child = curNode.#children[key2] ||= new Node4;
+      if (pattern && !child.#pattern) {
+        child.#pattern = pattern;
+        curNode.#patterns.push(child);
+      }
+      curNode = child;
+      if (isParam)
+        possibleKeys.add(pattern[1]);
+    }
+    curNode.#methods.push({ [method]: {
+      handler,
+      possibleKeys: [...possibleKeys],
+      score: ++order
+    } });
+  }
+  #pushHandlerSets(handlerSets, node, method, nodeParams, params) {
+    for (let i = 0, len = node.#methods.length;i < len; i++) {
+      const m = node.#methods[i];
+      const handlerSet = m[method] || m["ALL"];
+      if (handlerSet) {
+        handlerSet.params = createNullObject();
+        handlerSets.push(handlerSet);
+        for (let i2 = 0, len2 = handlerSet.possibleKeys.length;i2 < len2; i2++) {
+          const key2 = handlerSet.possibleKeys[i2];
+          handlerSet.params[key2] = params?.[key2] && !i2 ? params[key2] : nodeParams[key2] ?? params?.[key2];
+        }
+      }
+    }
+  }
+  search(method, path) {
+    const handlerSets = [];
+    this.#params = emptyParams;
+    let curNodes = [this];
+    const parts = splitPath(path);
+    const curNodesQueue = [];
+    const len = parts.length;
+    let partOffsets = null;
+    for (let i = 0;i < len; i++) {
+      const part = parts[i];
+      const isLast = i === len - 1;
+      const tempNodes = [];
+      for (let j = 0, len2 = curNodes.length;j < len2; j++) {
+        const node = curNodes[j];
+        const nextNode = node.#children[part];
+        if (nextNode) {
+          nextNode.#params = node.#params;
+          if (isLast) {
+            if (nextNode.#children["*"])
+              this.#pushHandlerSets(handlerSets, nextNode.#children["*"], method, node.#params);
+            this.#pushHandlerSets(handlerSets, nextNode, method, node.#params);
+          } else
+            tempNodes.push(nextNode);
+        }
+        for (const child of node.#patterns) {
+          const pattern = child.#pattern;
+          const params = node.#params === emptyParams ? {} : { ...node.#params };
+          if (typeof pattern === "string") {
+            if (pattern === "*" || part.startsWith(pattern.slice(0, -1))) {
+              this.#pushHandlerSets(handlerSets, child, method, node.#params);
+              if (pattern === "*") {
+                child.#params = params;
+                tempNodes.push(child);
+              }
+            }
+            continue;
+          }
+          const [, name, matcher] = pattern;
+          if (!part && matcher === true)
+            continue;
+          if (matcher !== true) {
+            if (!partOffsets) {
+              partOffsets = [];
+              let offset = path[0] === "/" ? 1 : 0;
+              for (let p2 = 0;p2 < len; p2++) {
+                partOffsets[p2] = offset;
+                offset += parts[p2].length + 1;
+              }
+            }
+            const restPathString = path.slice(partOffsets[i]);
+            const m = matcher.exec(restPathString);
+            if (m) {
+              if (!Object.hasOwn(params, name))
+                params[name] = m[0];
+              this.#pushHandlerSets(handlerSets, child, method, node.#params, params);
+              if (m[0].length === restPathString.length && child.#children["*"])
+                this.#pushHandlerSets(handlerSets, child.#children["*"], method, node.#params, params);
+              for (const _ in child.#children) {
+                child.#params = params;
+                const componentCount = m[0].match(/\//g)?.length ?? 0;
+                (curNodesQueue[componentCount] ||= []).push(child);
+                break;
+              }
+              continue;
+            }
+          }
+          if (matcher === true || matcher.test(part)) {
+            if (!Object.hasOwn(params, name))
+              params[name] = part;
+            if (isLast) {
+              this.#pushHandlerSets(handlerSets, child, method, params, node.#params);
+              if (child.#children["*"])
+                this.#pushHandlerSets(handlerSets, child.#children["*"], method, params, node.#params);
+            } else {
+              child.#params = params;
+              tempNodes.push(child);
+            }
+          }
+        }
+      }
+      const shifted = curNodesQueue.shift();
+      curNodes = shifted ? tempNodes.concat(shifted) : tempNodes;
+    }
+    if (handlerSets[1])
+      handlerSets.sort((a2, b2) => {
+        return a2.score - b2.score;
+      });
+    return [handlerSets.map(({ handler, params }) => [handler, params])];
+  }
+};
+
+// node_modules/hono/dist/router/trie-router/router.js
+var TrieRouter = class {
+  name = "TrieRouter";
+  #node = new Node3;
+  add(method, path, handler) {
+    for (const result of checkOptionalParameter(path) || [path])
+      this.#node.insert(method, result, handler);
+  }
+  match(method, path) {
+    return this.#node.search(method, path);
+  }
+};
+
+// node_modules/hono/dist/hono.js
+var Hono3 = class extends Hono {
+  constructor(options = {}) {
+    super(options);
+    this.router = options.router ?? new SmartRouter({ routers: [new RegExpRouter, new TrieRouter] });
+  }
+};
+
+// server/app.ts
+import { randomBytes as randomBytes4, randomUUID as randomUUID6 } from "node:crypto";
+
+// node_modules/viem/_esm/index.js
+init_exports();
+// node_modules/viem/_esm/utils/uid.js
+var size = 256;
+var index = size;
+var buffer;
+function uid(length = 11) {
+  if (!buffer || index + length > size * 2) {
+    buffer = "";
+    index = 0;
+    for (let i = 0;i < size; i++) {
+      buffer += (256 + Math.random() * 256 | 0).toString(16).substring(1);
+    }
+  }
+  return buffer.substring(index, index++ + length);
+}
+
+// node_modules/viem/_esm/clients/createClient.js
+function createClient(parameters) {
+  const { batch: batch2, chain, ccipRead, dataSuffix, key: key2 = "base", name = "Base Client", tokens, type = "base" } = parameters;
+  const experimental_blockTag = parameters.experimental_blockTag ?? (typeof chain?.experimental_preconfirmationTime === "number" ? "pending" : undefined);
+  const blockTime = chain?.blockTime ?? 12000;
+  const defaultPollingInterval = Math.min(Math.max(Math.floor(blockTime / 2), 500), 4000);
+  const pollingInterval = parameters.pollingInterval ?? defaultPollingInterval;
+  const cacheTime = parameters.cacheTime ?? pollingInterval;
+  const account = parameters.account ? parseAccount(parameters.account) : undefined;
+  const { config, request, value } = parameters.transport({
+    account,
+    chain,
+    pollingInterval
+  });
+  const transport = { ...config, ...value };
+  const client2 = {
+    account,
+    batch: batch2,
+    cacheTime,
+    ccipRead,
+    chain,
+    dataSuffix,
+    key: key2,
+    name,
+    pollingInterval,
+    request,
+    tokens,
+    transport,
+    type,
+    uid: uid(),
+    ...experimental_blockTag ? { experimental_blockTag } : {}
+  };
+  function extend(base) {
+    return (extendFn) => {
+      const extended = extendFn(base);
+      for (const key3 in client2)
+        delete extended[key3];
+      const combined = { ...base, ...extended };
+      for (const key3 in extended) {
+        const a2 = base[key3];
+        const b2 = extended[key3];
+        if (isPlainObject(a2) && isPlainObject(b2))
+          combined[key3] = { ...a2, ...b2 };
+      }
+      return Object.assign(combined, { extend: extend(combined) });
+    };
+  }
+  return Object.assign(client2, { extend: extend(client2) });
+}
+function isPlainObject(value) {
+  if (typeof value !== "object" || value === null)
+    return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+function bindActionDecorators(client2, action) {
+  const wrapped = (parameters = {}) => action(client2, parameters);
+  for (const key2 of [
+    "call",
+    "calls",
+    "callWithPeriod",
+    "estimateGas",
+    "prepare",
+    "prepareRecipient",
+    "predict",
+    "simulate"
+  ])
+    if (Object.hasOwn(action, key2)) {
+      const helper = action[key2];
+      wrapped[key2] = (args = {}) => {
+        if (helper.length === 1)
+          return helper(args);
+        return helper(client2, args);
+      };
+    }
+  for (const key2 of ["extractEvent", "extractEvents"])
+    if (Object.hasOwn(action, key2))
+      wrapped[key2] = action[key2];
+  return wrapped;
+}
+
+// node_modules/viem/_esm/actions/ens/getEnsAddress.js
+init_abis();
+init_decodeFunctionResult();
+init_encodeFunctionData();
+init_getAddress();
+init_getChainContractAddress();
+init_size();
+init_toHex();
+
+// node_modules/viem/_esm/utils/ens/errors.js
+init_base();
+init_contract();
+function isNullUniversalResolverError(err) {
+  if (!(err instanceof BaseError3))
+    return false;
+  const cause = err.walk((e) => e instanceof ContractFunctionRevertedError);
+  if (!(cause instanceof ContractFunctionRevertedError))
+    return false;
+  if (cause.data?.errorName === "HttpError")
+    return true;
+  if (cause.data?.errorName === "ResolverError")
+    return true;
+  if (cause.data?.errorName === "ResolverNotContract")
+    return true;
+  if (cause.data?.errorName === "ResolverNotFound")
+    return true;
+  if (cause.data?.errorName === "ReverseAddressMismatch")
+    return true;
+  if (cause.data?.errorName === "UnsupportedResolverProfile")
+    return true;
+  return false;
+}
+
+// node_modules/viem/_esm/actions/ens/getEnsAddress.js
+init_localBatchGatewayRequest();
+
+// node_modules/viem/_esm/utils/ens/namehash.js
+init_toBytes();
+init_toHex();
+init_keccak256();
+
+// node_modules/viem/_esm/utils/ens/encodedLabelToLabelhash.js
+function encodedLabelToLabelhash(label) {
+  if (label.length !== 66)
+    return null;
+  if (label.indexOf("[") !== 0)
+    return null;
+  if (label.indexOf("]") !== 65)
+    return null;
+  const hash2 = `0x${label.slice(1, 65)}`;
+  if (!isHex(hash2))
+    return null;
+  return hash2;
+}
+
+// node_modules/viem/_esm/utils/ens/namehash.js
+function namehash(name) {
+  let result = new Uint8Array(32).fill(0);
+  if (!name)
+    return bytesToHex(result);
+  const labels = name.split(".");
+  for (let i = labels.length - 1;i >= 0; i -= 1) {
+    const hashFromEncodedLabel = encodedLabelToLabelhash(labels[i]);
+    const hashed = hashFromEncodedLabel ? toBytes(hashFromEncodedLabel) : keccak256(stringToBytes(labels[i]), "bytes");
+    result = keccak256(concat([result, hashed]), "bytes");
+  }
+  return bytesToHex(result);
+}
+
+// node_modules/viem/_esm/utils/ens/packetToBytes.js
+init_toBytes();
+
+// node_modules/viem/_esm/utils/ens/encodeLabelhash.js
+function encodeLabelhash(hash2) {
+  return `[${hash2.slice(2)}]`;
+}
+
+// node_modules/viem/_esm/utils/ens/labelhash.js
+init_toBytes();
+init_toHex();
+init_keccak256();
+function labelhash(label) {
+  const result = new Uint8Array(32).fill(0);
+  if (!label)
+    return bytesToHex(result);
+  return encodedLabelToLabelhash(label) || keccak256(stringToBytes(label));
+}
+
+// node_modules/viem/_esm/utils/ens/packetToBytes.js
+function packetToBytes(packet) {
+  const value = packet.replace(/^\.|\.$/gm, "");
+  if (value.length === 0)
+    return new Uint8Array(1);
+  const bytes = new Uint8Array(stringToBytes(value).byteLength + 2);
+  let offset = 0;
+  const list = value.split(".");
+  for (let i = 0;i < list.length; i++) {
+    let encoded = stringToBytes(list[i]);
+    if (encoded.byteLength > 255)
+      encoded = stringToBytes(encodeLabelhash(labelhash(list[i])));
+    bytes[offset] = encoded.length;
+    bytes.set(encoded, offset + 1);
+    offset += encoded.length + 1;
+  }
+  if (bytes.byteLength !== offset + 1)
+    return bytes.slice(0, offset + 1);
+  return bytes;
+}
+
+// node_modules/viem/_esm/utils/getAction.js
+function getAction(client2, actionFn, name) {
+  const action_implicit = client2[actionFn.name];
+  if (typeof action_implicit === "function")
+    return action_implicit;
+  const action_explicit = client2[name];
+  if (typeof action_explicit === "function")
+    return action_explicit;
+  return (params) => actionFn(client2, params);
+}
+
+// node_modules/viem/_esm/actions/public/readContract.js
+init_decodeFunctionResult();
+init_encodeFunctionData();
+
+// node_modules/viem/_esm/utils/errors/getContractError.js
+init_abi();
+init_base();
+init_contract();
+init_request();
+init_rpc();
+var EXECUTION_REVERTED_ERROR_CODE = 3;
+function getContractError(err, { abi, address, args, docsPath: docsPath5, functionName, sender }) {
+  const error = err instanceof RawContractError ? err : err instanceof BaseError3 ? err.walk((err2) => typeof err2 === "object" && err2 !== null && ("data" in err2)) || err.walk() : {};
+  const { code, data, details, message, shortMessage } = error;
+  const cause = (() => {
+    if (err instanceof AbiDecodingZeroDataError)
+      return new ContractFunctionZeroDataError({ functionName, cause: err });
+    if ([EXECUTION_REVERTED_ERROR_CODE, InternalRpcError.code].includes(code) && (data || details || message || shortMessage) || code === InvalidInputRpcError.code && details === "execution reverted" && data) {
+      return new ContractFunctionRevertedError({
+        abi,
+        data: typeof data === "object" ? data.data : data,
+        functionName,
+        message: error instanceof RpcRequestError ? details : shortMessage ?? message,
+        cause: err
+      });
+    }
+    return err;
+  })();
+  return new ContractFunctionExecutionError(cause, {
+    abi,
+    args,
+    contractAddress: address,
+    docsPath: docsPath5,
+    functionName,
+    sender
+  });
+}
+
+// node_modules/viem/_esm/actions/public/readContract.js
+init_call();
+async function readContract(client2, parameters) {
+  const { abi, address, args, functionName, ...rest } = parameters;
+  const calldata = encodeFunctionData({
+    abi,
+    args,
+    functionName
+  });
+  try {
+    const { data } = await getAction(client2, call, "call")({
+      ...rest,
+      data: calldata,
+      to: address
+    });
+    return decodeFunctionResult({
+      abi,
+      args,
+      functionName,
+      data: data || "0x"
+    });
+  } catch (error) {
+    throw getContractError(error, {
+      abi,
+      address,
+      args,
+      docsPath: "/docs/contract/readContract",
+      functionName
+    });
+  }
+}
+
+// node_modules/viem/_esm/actions/ens/getEnsAddress.js
+async function getEnsAddress(client2, parameters) {
+  const { blockNumber, blockTag, coinType, name, gatewayUrls, strict } = parameters;
+  const { chain } = client2;
+  const universalResolverAddress = (() => {
+    if (parameters.universalResolverAddress)
+      return parameters.universalResolverAddress;
+    if (!chain)
+      throw new Error("client chain not configured. universalResolverAddress is required.");
+    return getChainContractAddress({
+      blockNumber,
+      chain,
+      contract: "ensUniversalResolver"
+    });
+  })();
+  const tlds = chain?.ensTlds;
+  if (tlds && !tlds.some((tld) => name.endsWith(tld)))
+    return null;
+  const args = (() => {
+    if (coinType != null)
+      return [namehash(name), BigInt(coinType)];
+    return [namehash(name)];
+  })();
+  try {
+    const functionData = encodeFunctionData({
+      abi: addressResolverAbi,
+      functionName: "addr",
+      args
+    });
+    const readContractParameters = {
+      address: universalResolverAddress,
+      abi: universalResolverResolveAbi,
+      functionName: "resolveWithGateways",
+      args: [
+        toHex(packetToBytes(name)),
+        functionData,
+        gatewayUrls ?? [localBatchGatewayUrl]
+      ],
+      blockNumber,
+      blockTag
+    };
+    const readContractAction = getAction(client2, readContract, "readContract");
+    const res = await readContractAction(readContractParameters);
+    if (res[0] === "0x")
+      return null;
+    const address = decodeAddress2({ coinType, data: res[0], args });
+    if (address === "0x")
+      return null;
+    if (trim(address) === "0x00")
+      return null;
+    return address;
+  } catch (err) {
+    if (strict)
+      throw err;
+    if (isNullUniversalResolverError(err))
+      return null;
+    throw err;
+  }
+}
+function decodeAddress2({ coinType, data, args }) {
+  try {
+    return decodeFunctionResult({
+      abi: addressResolverAbi,
+      args,
+      functionName: "addr",
+      data
+    });
+  } catch (err) {
+    if (coinType == null)
+      throw err;
+    const address = trim(data);
+    if (size2(address) === 20)
+      return getAddress(address);
+    throw err;
+  }
+}
+
+// node_modules/viem/_esm/errors/ens.js
+init_base();
+
+class EnsAvatarInvalidMetadataError extends BaseError3 {
+  constructor({ data }) {
+    super("Unable to extract image from metadata. The metadata may be malformed or invalid.", {
+      metaMessages: [
+        "- Metadata must be a JSON object with at least an `image`, `image_url` or `image_data` property.",
+        "",
+        `Provided data: ${JSON.stringify(data)}`
+      ],
+      name: "EnsAvatarInvalidMetadataError"
+    });
+  }
+}
+
+class EnsAvatarInvalidNftUriError extends BaseError3 {
+  constructor({ reason }) {
+    super(`ENS NFT avatar URI is invalid. ${reason}`, {
+      name: "EnsAvatarInvalidNftUriError"
+    });
+  }
+}
+
+class EnsAvatarUriResolutionError extends BaseError3 {
+  constructor({ uri }) {
+    super(`Unable to resolve ENS avatar URI "${uri}". The URI may be malformed, invalid, or does not respond with a valid image.`, { name: "EnsAvatarUriResolutionError" });
+  }
+}
+
+class EnsAvatarUnsupportedNamespaceError extends BaseError3 {
+  constructor({ namespace }) {
+    super(`ENS NFT avatar namespace "${namespace}" is not supported. Must be "erc721" or "erc1155".`, { name: "EnsAvatarUnsupportedNamespaceError" });
+  }
+}
+
+// node_modules/viem/_esm/utils/ens/avatar/utils.js
+var networkRegex = /(?<protocol>https?:\/\/[^/]*|ipfs:\/|ipns:\/|ar:\/)?(?<root>\/)?(?<subpath>ipfs\/|ipns\/)?(?<target>[\w\-.]+)(?<subtarget>\/.*)?/;
+var ipfsHashRegex = /^(Qm[1-9A-HJ-NP-Za-km-z]{44,}|b[A-Za-z2-7]{58,}|B[A-Z2-7]{58,}|z[1-9A-HJ-NP-Za-km-z]{48,}|F[0-9A-F]{50,})(\/(?<target>[\w\-.]+))?(?<subtarget>\/.*)?$/;
+var base64Regex = /^data:([a-zA-Z\-/+]*);base64,([^"].*)/;
+var dataURIRegex = /^data:([a-zA-Z\-/+]*)?(;[a-zA-Z0-9].*?)?(,)/;
+async function isImageUri(uri) {
+  try {
+    const res = await fetch(uri, { method: "HEAD" });
+    if (res.status === 200) {
+      const contentType2 = res.headers.get("content-type");
+      return contentType2?.startsWith("image/");
+    }
+    return false;
+  } catch (error) {
+    if (typeof error === "object" && typeof error.response !== "undefined") {
+      return false;
+    }
+    if (!Object.hasOwn(globalThis, "Image"))
+      return false;
+    return new Promise((resolve) => {
+      const img = new Image;
+      img.onload = () => {
+        resolve(true);
+      };
+      img.onerror = () => {
+        resolve(false);
+      };
+      img.src = uri;
+    });
+  }
+}
+function getGateway(custom, defaultGateway) {
+  if (!custom)
+    return defaultGateway;
+  if (custom.endsWith("/"))
+    return custom.slice(0, -1);
+  return custom;
+}
+function resolveAvatarUri({ uri, gatewayUrls }) {
+  const isEncoded = base64Regex.test(uri);
+  if (isEncoded)
+    return { uri, isOnChain: true, isEncoded };
+  const ipfsGateway = getGateway(gatewayUrls?.ipfs, "https://ipfs.io");
+  const arweaveGateway = getGateway(gatewayUrls?.arweave, "https://arweave.net");
+  const networkRegexMatch = uri.match(networkRegex);
+  const { protocol, subpath, target, subtarget = "" } = networkRegexMatch?.groups || {};
+  const isIPNS = protocol === "ipns:/" || subpath === "ipns/";
+  const isIPFS = protocol === "ipfs:/" || subpath === "ipfs/" || ipfsHashRegex.test(uri);
+  if (uri.startsWith("http") && !isIPNS && !isIPFS) {
+    let replacedUri = uri;
+    if (gatewayUrls?.arweave)
+      replacedUri = uri.replace(/https:\/\/arweave.net/g, gatewayUrls?.arweave);
+    return { uri: replacedUri, isOnChain: false, isEncoded: false };
+  }
+  if ((isIPNS || isIPFS) && target) {
+    return {
+      uri: `${ipfsGateway}/${isIPNS ? "ipns" : "ipfs"}/${target}${subtarget}`,
+      isOnChain: false,
+      isEncoded: false
+    };
+  }
+  if (protocol === "ar:/" && target) {
+    return {
+      uri: `${arweaveGateway}/${target}${subtarget || ""}`,
+      isOnChain: false,
+      isEncoded: false
+    };
+  }
+  let parsedUri = uri.replace(dataURIRegex, "");
+  if (parsedUri.startsWith("<svg")) {
+    parsedUri = `data:image/svg+xml;base64,${btoa(parsedUri)}`;
+  }
+  if (parsedUri.startsWith("data:") || parsedUri.startsWith("{")) {
+    return {
+      uri: parsedUri,
+      isOnChain: true,
+      isEncoded: false
+    };
+  }
+  throw new EnsAvatarUriResolutionError({ uri });
+}
+function getJsonImage(data) {
+  if (typeof data !== "object" || !("image" in data) && !("image_url" in data) && !("image_data" in data)) {
+    throw new EnsAvatarInvalidMetadataError({ data });
+  }
+  return data.image || data.image_url || data.image_data;
+}
+async function getMetadataAvatarUri({ gatewayUrls, uri }) {
+  try {
+    const res = await fetch(uri).then((res2) => res2.json());
+    const image = await parseAvatarUri({
+      gatewayUrls,
+      uri: getJsonImage(res)
+    });
+    return image;
+  } catch {
+    throw new EnsAvatarUriResolutionError({ uri });
+  }
+}
+async function parseAvatarUri({ gatewayUrls, uri }) {
+  const { uri: resolvedURI, isOnChain } = resolveAvatarUri({ uri, gatewayUrls });
+  if (isOnChain)
+    return resolvedURI;
+  const isImage = await isImageUri(resolvedURI);
+  if (isImage)
+    return resolvedURI;
+  throw new EnsAvatarUriResolutionError({ uri });
+}
+function parseNftUri(uri_) {
+  let uri = uri_;
+  if (uri.startsWith("did:nft:")) {
+    uri = uri.replace("did:nft:", "").replace(/_/g, "/");
+  }
+  const [reference, asset_namespace, tokenID] = uri.split("/");
+  const [eip_namespace, chainID] = reference.split(":");
+  const [erc_namespace, contractAddress] = asset_namespace.split(":");
+  if (!eip_namespace || eip_namespace.toLowerCase() !== "eip155")
+    throw new EnsAvatarInvalidNftUriError({ reason: "Only EIP-155 supported" });
+  if (!chainID)
+    throw new EnsAvatarInvalidNftUriError({ reason: "Chain ID not found" });
+  if (!contractAddress)
+    throw new EnsAvatarInvalidNftUriError({
+      reason: "Contract address not found"
+    });
+  if (!tokenID)
+    throw new EnsAvatarInvalidNftUriError({ reason: "Token ID not found" });
+  if (!erc_namespace)
+    throw new EnsAvatarInvalidNftUriError({ reason: "ERC namespace not found" });
+  return {
+    chainID: Number.parseInt(chainID, 10),
+    namespace: erc_namespace.toLowerCase(),
+    contractAddress,
+    tokenID
+  };
+}
+async function getNftTokenUri(client2, { nft }) {
+  if (nft.namespace === "erc721") {
+    return readContract(client2, {
+      address: nft.contractAddress,
+      abi: [
+        {
+          name: "tokenURI",
+          type: "function",
+          stateMutability: "view",
+          inputs: [{ name: "tokenId", type: "uint256" }],
+          outputs: [{ name: "", type: "string" }]
+        }
+      ],
+      functionName: "tokenURI",
+      args: [BigInt(nft.tokenID)]
+    });
+  }
+  if (nft.namespace === "erc1155") {
+    return readContract(client2, {
+      address: nft.contractAddress,
+      abi: [
+        {
+          name: "uri",
+          type: "function",
+          stateMutability: "view",
+          inputs: [{ name: "_id", type: "uint256" }],
+          outputs: [{ name: "", type: "string" }]
+        }
+      ],
+      functionName: "uri",
+      args: [BigInt(nft.tokenID)]
+    });
+  }
+  throw new EnsAvatarUnsupportedNamespaceError({ namespace: nft.namespace });
+}
+
+// node_modules/viem/_esm/utils/ens/avatar/parseAvatarRecord.js
+async function parseAvatarRecord(client2, { gatewayUrls, record }) {
+  if (/eip155:/i.test(record))
+    return parseNftAvatarUri(client2, { gatewayUrls, record });
+  return parseAvatarUri({ uri: record, gatewayUrls });
+}
+async function parseNftAvatarUri(client2, { gatewayUrls, record }) {
+  const nft = parseNftUri(record);
+  const nftUri = await getNftTokenUri(client2, { nft });
+  const { uri: resolvedNftUri, isOnChain, isEncoded } = resolveAvatarUri({ uri: nftUri, gatewayUrls });
+  if (isOnChain && (resolvedNftUri.includes("data:application/json;base64,") || resolvedNftUri.startsWith("{"))) {
+    const encodedJson = isEncoded ? atob(resolvedNftUri.replace("data:application/json;base64,", "")) : resolvedNftUri;
+    const decoded = JSON.parse(encodedJson);
+    return parseAvatarUri({ uri: getJsonImage(decoded), gatewayUrls });
+  }
+  let uriTokenId = nft.tokenID;
+  if (nft.namespace === "erc1155")
+    uriTokenId = uriTokenId.replace("0x", "").padStart(64, "0");
+  return getMetadataAvatarUri({
+    gatewayUrls,
+    uri: resolvedNftUri.replace(/(?:0x)?{id}/, uriTokenId)
+  });
+}
+
+// node_modules/viem/_esm/actions/ens/getEnsText.js
+init_abis();
+init_decodeFunctionResult();
+init_encodeFunctionData();
+init_getChainContractAddress();
+init_toHex();
+init_localBatchGatewayRequest();
+async function getEnsText(client2, parameters) {
+  const { blockNumber, blockTag, key: key2, name, gatewayUrls, strict } = parameters;
+  const { chain } = client2;
+  const universalResolverAddress = (() => {
+    if (parameters.universalResolverAddress)
+      return parameters.universalResolverAddress;
+    if (!chain)
+      throw new Error("client chain not configured. universalResolverAddress is required.");
+    return getChainContractAddress({
+      blockNumber,
+      chain,
+      contract: "ensUniversalResolver"
+    });
+  })();
+  const tlds = chain?.ensTlds;
+  if (tlds && !tlds.some((tld) => name.endsWith(tld)))
+    return null;
+  try {
+    const readContractParameters = {
+      address: universalResolverAddress,
+      abi: universalResolverResolveAbi,
+      args: [
+        toHex(packetToBytes(name)),
+        encodeFunctionData({
+          abi: textResolverAbi,
+          functionName: "text",
+          args: [namehash(name), key2]
+        }),
+        gatewayUrls ?? [localBatchGatewayUrl]
+      ],
+      functionName: "resolveWithGateways",
+      blockNumber,
+      blockTag
+    };
+    const readContractAction = getAction(client2, readContract, "readContract");
+    const res = await readContractAction(readContractParameters);
+    if (res[0] === "0x")
+      return null;
+    const record = decodeFunctionResult({
+      abi: textResolverAbi,
+      functionName: "text",
+      data: res[0]
+    });
+    return record === "" ? null : record;
+  } catch (err) {
+    if (strict)
+      throw err;
+    if (isNullUniversalResolverError(err))
+      return null;
+    throw err;
+  }
+}
+
+// node_modules/viem/_esm/actions/ens/getEnsAvatar.js
+async function getEnsAvatar(client2, { blockNumber, blockTag, assetGatewayUrls, name, gatewayUrls, strict, universalResolverAddress }) {
+  const record = await getAction(client2, getEnsText, "getEnsText")({
+    blockNumber,
+    blockTag,
+    key: "avatar",
+    name,
+    universalResolverAddress,
+    gatewayUrls,
+    strict
+  });
+  if (!record)
+    return null;
+  try {
+    return await parseAvatarRecord(client2, {
+      record,
+      gatewayUrls: assetGatewayUrls
+    });
+  } catch {
+    return null;
+  }
+}
+
+// node_modules/viem/_esm/actions/ens/getEnsName.js
+init_abis();
+init_getChainContractAddress();
+init_localBatchGatewayRequest();
+async function getEnsName(client2, parameters) {
+  const { address, blockNumber, blockTag, coinType = 60n, gatewayUrls, strict } = parameters;
+  const { chain } = client2;
+  const universalResolverAddress = (() => {
+    if (parameters.universalResolverAddress)
+      return parameters.universalResolverAddress;
+    if (!chain)
+      throw new Error("client chain not configured. universalResolverAddress is required.");
+    return getChainContractAddress({
+      blockNumber,
+      chain,
+      contract: "ensUniversalResolver"
+    });
+  })();
+  try {
+    const readContractParameters = {
+      address: universalResolverAddress,
+      abi: universalResolverReverseAbi,
+      args: [address, coinType, gatewayUrls ?? [localBatchGatewayUrl]],
+      functionName: "reverseWithGateways",
+      blockNumber,
+      blockTag
+    };
+    const readContractAction = getAction(client2, readContract, "readContract");
+    const [name] = await readContractAction(readContractParameters);
+    return name || null;
+  } catch (err) {
+    if (strict)
+      throw err;
+    if (isNullUniversalResolverError(err))
+      return null;
+    throw err;
+  }
+}
+
+// node_modules/viem/_esm/actions/ens/getEnsResolver.js
+init_getChainContractAddress();
+init_toHex();
+async function getEnsResolver(client2, parameters) {
+  const { blockNumber, blockTag, name } = parameters;
+  const { chain } = client2;
+  const universalResolverAddress = (() => {
+    if (parameters.universalResolverAddress)
+      return parameters.universalResolverAddress;
+    if (!chain)
+      throw new Error("client chain not configured. universalResolverAddress is required.");
+    return getChainContractAddress({
+      blockNumber,
+      chain,
+      contract: "ensUniversalResolver"
+    });
+  })();
+  const tlds = chain?.ensTlds;
+  if (tlds && !tlds.some((tld) => name.endsWith(tld)))
+    throw new Error(`${name} is not a valid ENS TLD (${tlds?.join(", ")}) for chain "${chain.name}" (id: ${chain.id}).`);
+  const [resolverAddress] = await getAction(client2, readContract, "readContract")({
+    address: universalResolverAddress,
+    abi: [
+      {
+        inputs: [{ type: "bytes" }],
+        name: "findResolver",
+        outputs: [
+          { type: "address" },
+          { type: "bytes32" },
+          { type: "uint256" }
+        ],
+        stateMutability: "view",
+        type: "function"
+      }
+    ],
+    functionName: "findResolver",
+    args: [toHex(packetToBytes(name))],
+    blockNumber,
+    blockTag
+  });
+  return resolverAddress;
+}
+
+// node_modules/viem/_esm/clients/decorators/public.js
+init_call();
+
+// node_modules/viem/_esm/actions/public/createAccessList.js
+init_base();
+init_toHex();
+init_getCallError();
+init_transactionRequest();
+init_assertRequest();
+async function createAccessList(client2, args) {
+  const { account: account_ = client2.account, blockNumber, blockTag = "latest", blobs, data, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, to: to2, value, ...rest } = args;
+  const account = account_ ? parseAccount(account_) : undefined;
+  try {
+    assertRequest(args);
+    const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
+    const block = blockNumberHex || blockTag;
+    const chainFormat = client2.chain?.formatters?.transactionRequest?.format;
+    const format2 = chainFormat || formatTransactionRequest;
+    const request = format2({
+      ...extract(rest, { format: chainFormat }),
+      account,
+      blobs,
+      data,
+      gas,
+      gasPrice,
+      maxFeePerBlobGas,
+      maxFeePerGas,
+      maxPriorityFeePerGas,
+      to: to2,
+      value
+    }, "createAccessList");
+    const response = await client2.request({
+      method: "eth_createAccessList",
+      params: [request, block]
+    });
+    if (response.error)
+      throw new BaseError3(response.error, { details: response.error });
+    return {
+      accessList: response.accessList,
+      gasUsed: BigInt(response.gasUsed)
+    };
+  } catch (err) {
+    throw getCallError(err, {
+      ...args,
+      account,
+      chain: client2.chain
+    });
+  }
+}
+
+// node_modules/viem/_esm/utils/filters/createFilterRequestScope.js
+function createFilterRequestScope(client2, { method }) {
+  const requestMap = {};
+  if (client2.transport.type === "fallback")
+    client2.transport.onResponse?.(({ method: method_, response: id, status, transport }) => {
+      if (status === "success" && method === method_)
+        requestMap[id] = transport.request;
+    });
+  return (id) => requestMap[id] || client2.request;
+}
+
+// node_modules/viem/_esm/actions/public/createBlockFilter.js
+async function createBlockFilter(client2) {
+  const getRequest = createFilterRequestScope(client2, {
+    method: "eth_newBlockFilter"
+  });
+  const id = await client2.request({
+    method: "eth_newBlockFilter"
+  });
+  return { id, request: getRequest(id), type: "block" };
+}
+
+// node_modules/viem/_esm/utils/abi/encodeEventTopics.js
+init_abi();
+
+// node_modules/viem/_esm/errors/log.js
+init_base();
+
+class FilterTypeNotSupportedError extends BaseError3 {
+  constructor(type) {
+    super(`Filter type "${type}" is not supported.`, {
+      name: "FilterTypeNotSupportedError"
+    });
+  }
+}
+
+// node_modules/viem/_esm/utils/abi/encodeEventTopics.js
+init_toBytes();
+init_keccak256();
+init_toEventSelector();
+init_encodeAbiParameters();
+init_formatAbiItem2();
+init_getAbiItem();
+var docsPath6 = "/docs/contract/encodeEventTopics";
+function encodeEventTopics(parameters) {
+  const { abi, eventName, args } = parameters;
+  let abiItem = abi[0];
+  if (eventName) {
+    const item = getAbiItem({ abi, name: eventName });
+    if (!item)
+      throw new AbiEventNotFoundError(eventName, { docsPath: docsPath6 });
+    abiItem = item;
+  }
+  if (abiItem.type !== "event")
+    throw new AbiEventNotFoundError(undefined, { docsPath: docsPath6 });
+  let topics = [];
+  if (args && "inputs" in abiItem) {
+    const indexedInputs = abiItem.inputs?.filter((param) => ("indexed" in param) && param.indexed);
+    const args_ = Array.isArray(args) ? args : Object.values(args).length > 0 ? indexedInputs?.map((x2) => args[x2.name]) ?? [] : [];
+    if (args_.length > 0) {
+      topics = indexedInputs?.map((param, i) => {
+        if (Array.isArray(args_[i]))
+          return args_[i].map((_, j) => encodeArg({ param, value: args_[i][j] }));
+        return typeof args_[i] !== "undefined" && args_[i] !== null ? encodeArg({ param, value: args_[i] }) : null;
+      }) ?? [];
+    }
+  }
+  if (abiItem.anonymous)
+    return topics;
+  const definition = formatAbiItem2(abiItem);
+  const signature = toEventSelector(definition);
+  return [signature, ...topics];
+}
+function encodeArg({ param, value }) {
+  if (param.type === "string" || param.type === "bytes")
+    return keccak256(toBytes(value));
+  if (param.type === "tuple" || param.type.match(/^(.*)\[(\d+)?\]$/))
+    throw new FilterTypeNotSupportedError(param.type);
+  return encodeAbiParameters([param], [value]);
+}
+
+// node_modules/viem/_esm/actions/public/createContractEventFilter.js
+init_toHex();
+async function createContractEventFilter(client2, parameters) {
+  const { address, abi, args, eventName, fromBlock, strict, toBlock } = parameters;
+  const getRequest = createFilterRequestScope(client2, {
+    method: "eth_newFilter"
+  });
+  const topics = eventName ? encodeEventTopics({
+    abi,
+    args,
+    eventName
+  }) : undefined;
+  const id = await client2.request({
+    method: "eth_newFilter",
+    params: [
+      {
+        address,
+        fromBlock: typeof fromBlock === "bigint" ? numberToHex(fromBlock) : fromBlock,
+        toBlock: typeof toBlock === "bigint" ? numberToHex(toBlock) : toBlock,
+        topics
+      }
+    ]
+  });
+  return {
+    abi,
+    args,
+    eventName,
+    id,
+    request: getRequest(id),
+    strict: Boolean(strict),
+    type: "event"
+  };
+}
+
+// node_modules/viem/_esm/actions/public/createEventFilter.js
+init_toHex();
+async function createEventFilter(client2, { address, args, event, events: events_, fromBlock, strict, toBlock } = {}) {
+  const events = events_ ?? (event ? [event] : undefined);
+  const getRequest = createFilterRequestScope(client2, {
+    method: "eth_newFilter"
+  });
+  let topics = [];
+  if (events) {
+    const encoded = events.flatMap((event2) => encodeEventTopics({
+      abi: [event2],
+      eventName: event2.name,
+      args
+    }));
+    topics = [encoded];
+    if (event)
+      topics = topics[0];
+  }
+  const id = await client2.request({
+    method: "eth_newFilter",
+    params: [
+      {
+        address,
+        fromBlock: typeof fromBlock === "bigint" ? numberToHex(fromBlock) : fromBlock,
+        toBlock: typeof toBlock === "bigint" ? numberToHex(toBlock) : toBlock,
+        ...topics.length ? { topics } : {}
+      }
+    ]
+  });
+  return {
+    abi: events,
+    args,
+    eventName: event ? event.name : undefined,
+    fromBlock,
+    id,
+    request: getRequest(id),
+    strict: Boolean(strict),
+    toBlock,
+    type: "event"
+  };
+}
+
+// node_modules/viem/_esm/actions/public/createPendingTransactionFilter.js
+async function createPendingTransactionFilter(client2) {
+  const getRequest = createFilterRequestScope(client2, {
+    method: "eth_newPendingTransactionFilter"
+  });
+  const id = await client2.request({
+    method: "eth_newPendingTransactionFilter"
+  });
+  return { id, request: getRequest(id), type: "transaction" };
+}
+
+// node_modules/viem/_esm/actions/public/estimateContractGas.js
+init_encodeFunctionData();
+
+// node_modules/viem/_esm/actions/public/estimateGas.js
+init_base();
+
+// node_modules/viem/_esm/accounts/utils/publicKeyToAddress.js
+init_getAddress();
+init_keccak256();
+function publicKeyToAddress(publicKey) {
+  const address = keccak256(`0x${publicKey.substring(4)}`).substring(26);
+  return checksumAddress(`0x${address}`);
+}
+
+// node_modules/viem/_esm/utils/signature/recoverPublicKey.js
+init_size();
+init_fromHex();
+init_toHex();
+async function recoverPublicKey({ hash: hash2, signature }) {
+  const hashHex = isHex(hash2) ? hash2 : toHex(hash2);
+  const { secp256k1: secp256k12 } = await Promise.resolve().then(() => (init_secp256k1(), exports_secp256k1));
+  const signature_ = (() => {
+    if (typeof signature === "object" && "r" in signature && "s" in signature) {
+      const { r, s, v: v2, yParity } = signature;
+      const yParityOrV2 = Number(yParity ?? v2);
+      const recoveryBit2 = toRecoveryBit(yParityOrV2);
+      return new secp256k12.Signature(hexToBigInt(r), hexToBigInt(s)).addRecoveryBit(recoveryBit2);
+    }
+    const signatureHex = isHex(signature) ? signature : toHex(signature);
+    if (size2(signatureHex) !== 65)
+      throw new Error("invalid signature length");
+    const yParityOrV = hexToNumber(`0x${signatureHex.slice(130)}`);
+    const recoveryBit = toRecoveryBit(yParityOrV);
+    return secp256k12.Signature.fromCompact(signatureHex.substring(2, 130)).addRecoveryBit(recoveryBit);
+  })();
+  const publicKey = signature_.recoverPublicKey(hashHex.substring(2)).toHex(false);
+  return `0x${publicKey}`;
+}
+function toRecoveryBit(yParityOrV) {
+  if (yParityOrV === 0 || yParityOrV === 1)
+    return yParityOrV;
+  if (yParityOrV === 27)
+    return 0;
+  if (yParityOrV === 28)
+    return 1;
+  throw new Error("Invalid yParityOrV value");
+}
+
+// node_modules/viem/_esm/utils/signature/recoverAddress.js
+async function recoverAddress({ hash: hash2, signature }) {
+  return publicKeyToAddress(await recoverPublicKey({ hash: hash2, signature }));
+}
+
+// node_modules/viem/_esm/utils/authorization/hashAuthorization.js
+init_toBytes();
+init_toHex();
+
+// node_modules/viem/_esm/utils/encoding/toRlp.js
+init_base();
+init_cursor2();
+init_toBytes();
+init_toHex();
+function toRlp(bytes, to2 = "hex") {
+  const encodable = getEncodable(bytes);
+  const cursor = createCursor(new Uint8Array(encodable.length));
+  encodable.encode(cursor);
+  if (to2 === "hex")
+    return bytesToHex(cursor.bytes);
+  return cursor.bytes;
+}
+function getEncodable(bytes) {
+  if (Array.isArray(bytes))
+    return getEncodableList(bytes.map((x2) => getEncodable(x2)));
+  return getEncodableBytes(bytes);
+}
+function getEncodableList(list) {
+  const bodyLength = list.reduce((acc, x2) => acc + x2.length, 0);
+  const sizeOfBodyLength = getSizeOfLength(bodyLength);
+  const length = (() => {
+    if (bodyLength <= 55)
+      return 1 + bodyLength;
+    return 1 + sizeOfBodyLength + bodyLength;
+  })();
+  return {
+    length,
+    encode(cursor) {
+      if (bodyLength <= 55) {
+        cursor.pushByte(192 + bodyLength);
+      } else {
+        cursor.pushByte(192 + 55 + sizeOfBodyLength);
+        if (sizeOfBodyLength === 1)
+          cursor.pushUint8(bodyLength);
+        else if (sizeOfBodyLength === 2)
+          cursor.pushUint16(bodyLength);
+        else if (sizeOfBodyLength === 3)
+          cursor.pushUint24(bodyLength);
+        else
+          cursor.pushUint32(bodyLength);
+      }
+      for (const { encode } of list) {
+        encode(cursor);
+      }
+    }
+  };
+}
+function getEncodableBytes(bytesOrHex) {
+  const bytes = typeof bytesOrHex === "string" ? hexToBytes(bytesOrHex) : bytesOrHex;
+  const sizeOfBytesLength = getSizeOfLength(bytes.length);
+  const length = (() => {
+    if (bytes.length === 1 && bytes[0] < 128)
+      return 1;
+    if (bytes.length <= 55)
+      return 1 + bytes.length;
+    return 1 + sizeOfBytesLength + bytes.length;
+  })();
+  return {
+    length,
+    encode(cursor) {
+      if (bytes.length === 1 && bytes[0] < 128) {
+        cursor.pushBytes(bytes);
+      } else if (bytes.length <= 55) {
+        cursor.pushByte(128 + bytes.length);
+        cursor.pushBytes(bytes);
+      } else {
+        cursor.pushByte(128 + 55 + sizeOfBytesLength);
+        if (sizeOfBytesLength === 1)
+          cursor.pushUint8(bytes.length);
+        else if (sizeOfBytesLength === 2)
+          cursor.pushUint16(bytes.length);
+        else if (sizeOfBytesLength === 3)
+          cursor.pushUint24(bytes.length);
+        else
+          cursor.pushUint32(bytes.length);
+        cursor.pushBytes(bytes);
+      }
+    }
+  };
+}
+function getSizeOfLength(length) {
+  if (length < 2 ** 8)
+    return 1;
+  if (length < 2 ** 16)
+    return 2;
+  if (length < 2 ** 24)
+    return 3;
+  if (length < 2 ** 32)
+    return 4;
+  throw new BaseError3("Length is too large.");
+}
+
+// node_modules/viem/_esm/utils/authorization/hashAuthorization.js
+init_keccak256();
+function hashAuthorization(parameters) {
+  const { chainId, nonce, to: to2 } = parameters;
+  const address = parameters.contractAddress ?? parameters.address;
+  const hash2 = keccak256(concatHex([
+    "0x05",
+    toRlp([
+      chainId ? numberToHex(chainId) : "0x",
+      address,
+      nonce ? numberToHex(nonce) : "0x"
+    ])
+  ]));
+  if (to2 === "bytes")
+    return hexToBytes(hash2);
+  return hash2;
+}
+
+// node_modules/viem/_esm/utils/authorization/recoverAuthorizationAddress.js
+async function recoverAuthorizationAddress(parameters) {
+  const { authorization, signature } = parameters;
+  return recoverAddress({
+    hash: hashAuthorization(authorization),
+    signature: signature ?? authorization
+  });
+}
+
+// node_modules/viem/_esm/actions/public/estimateGas.js
+init_toHex();
+
+// node_modules/viem/_esm/errors/estimateGas.js
+init_formatEther();
+init_formatGwei();
+init_base();
+init_transaction();
+
+class EstimateGasExecutionError extends BaseError3 {
+  constructor(cause, { account, docsPath: docsPath7, chain, data, gas, gasPrice, maxFeePerGas, maxPriorityFeePerGas, nonce, to: to2, value }) {
+    const prettyArgs = prettyPrint({
+      from: account?.address,
+      to: to2,
+      value: typeof value !== "undefined" && `${formatEther2(value)} ${chain?.nativeCurrency?.symbol || "ETH"}`,
+      data,
+      gas,
+      gasPrice: typeof gasPrice !== "undefined" && `${formatGwei2(gasPrice)} gwei`,
+      maxFeePerGas: typeof maxFeePerGas !== "undefined" && `${formatGwei2(maxFeePerGas)} gwei`,
+      maxPriorityFeePerGas: typeof maxPriorityFeePerGas !== "undefined" && `${formatGwei2(maxPriorityFeePerGas)} gwei`,
+      nonce
+    });
+    super(cause.shortMessage, {
+      cause,
+      docsPath: docsPath7,
+      metaMessages: [
+        ...cause.metaMessages ? [...cause.metaMessages, " "] : [],
+        "Estimate Gas Arguments:",
+        prettyArgs
+      ].filter(Boolean),
+      name: "EstimateGasExecutionError"
+    });
+    Object.defineProperty(this, "cause", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: undefined
+    });
+    this.cause = cause;
+  }
+}
+
+// node_modules/viem/_esm/utils/errors/getEstimateGasError.js
+init_node();
+init_getNodeError();
+function getEstimateGasError(err, { docsPath: docsPath7, ...args }) {
+  const cause = (() => {
+    const cause2 = getNodeError(err, args);
+    if (cause2 instanceof UnknownNodeError)
+      return err;
+    return cause2;
+  })();
+  return new EstimateGasExecutionError(cause, {
+    docsPath: docsPath7,
+    ...args
+  });
+}
+
+// node_modules/viem/_esm/actions/public/estimateGas.js
+init_transactionRequest();
+init_stateOverride2();
+init_assertRequest();
+// node_modules/viem/_esm/errors/fee.js
+init_formatGwei();
+init_base();
+
+class BaseFeeScalarError extends BaseError3 {
+  constructor() {
+    super("`baseFeeMultiplier` must be greater than 1.", {
+      name: "BaseFeeScalarError"
+    });
+  }
+}
+
+class Eip1559FeesNotSupportedError extends BaseError3 {
+  constructor() {
+    super("Chain does not support EIP-1559 fees.", {
+      name: "Eip1559FeesNotSupportedError"
+    });
+  }
+}
+
+class MaxFeePerGasTooLowError extends BaseError3 {
+  constructor({ maxPriorityFeePerGas }) {
+    super(`\`maxFeePerGas\` cannot be less than the \`maxPriorityFeePerGas\` (${formatGwei2(maxPriorityFeePerGas)} gwei).`, { name: "MaxFeePerGasTooLowError" });
+  }
+}
+
+// node_modules/viem/_esm/actions/public/estimateMaxPriorityFeePerGas.js
+init_fromHex();
+
+// node_modules/viem/_esm/errors/block.js
+init_base();
+
+class BlockNotFoundError extends BaseError3 {
+  constructor({ blockHash, blockNumber }) {
+    let identifier = "Block";
+    if (blockHash)
+      identifier = `Block at hash "${blockHash}"`;
+    if (blockNumber)
+      identifier = `Block at number "${blockNumber}"`;
+    super(`${identifier} could not be found.`, { name: "BlockNotFoundError" });
+  }
+}
+
+// node_modules/viem/_esm/actions/public/getBlock.js
+init_toHex();
+
+// node_modules/viem/_esm/utils/formatters/transaction.js
+init_fromHex();
+var transactionType = {
+  "0x0": "legacy",
+  "0x1": "eip2930",
+  "0x2": "eip1559",
+  "0x3": "eip4844",
+  "0x4": "eip7702"
+};
+function formatTransaction(transaction, _) {
+  const transaction_ = {
+    ...transaction,
+    blockHash: transaction.blockHash ? transaction.blockHash : null,
+    blockNumber: transaction.blockNumber ? BigInt(transaction.blockNumber) : null,
+    ...transaction.blockTimestamp != null && {
+      blockTimestamp: BigInt(transaction.blockTimestamp)
+    },
+    chainId: transaction.chainId ? hexToNumber(transaction.chainId) : undefined,
+    gas: transaction.gas ? BigInt(transaction.gas) : undefined,
+    gasPrice: transaction.gasPrice ? BigInt(transaction.gasPrice) : undefined,
+    maxFeePerBlobGas: transaction.maxFeePerBlobGas ? BigInt(transaction.maxFeePerBlobGas) : undefined,
+    maxFeePerGas: transaction.maxFeePerGas ? BigInt(transaction.maxFeePerGas) : undefined,
+    maxPriorityFeePerGas: transaction.maxPriorityFeePerGas ? BigInt(transaction.maxPriorityFeePerGas) : undefined,
+    nonce: transaction.nonce ? hexToNumber(transaction.nonce) : undefined,
+    to: transaction.to ? transaction.to : null,
+    transactionIndex: transaction.transactionIndex ? Number(transaction.transactionIndex) : null,
+    type: transaction.type ? transactionType[transaction.type] : undefined,
+    typeHex: transaction.type ? transaction.type : undefined,
+    value: transaction.value ? BigInt(transaction.value) : undefined,
+    v: transaction.v ? BigInt(transaction.v) : undefined
+  };
+  if (transaction.authorizationList)
+    transaction_.authorizationList = formatAuthorizationList2(transaction.authorizationList);
+  transaction_.yParity = (() => {
+    if (transaction.yParity)
+      return Number(transaction.yParity);
+    if (typeof transaction_.v === "bigint") {
+      if (transaction_.v === 0n || transaction_.v === 27n)
+        return 0;
+      if (transaction_.v === 1n || transaction_.v === 28n)
+        return 1;
+      if (transaction_.v >= 35n)
+        return transaction_.v % 2n === 0n ? 1 : 0;
+    }
+    return;
+  })();
+  if (transaction_.type === "legacy") {
+    delete transaction_.accessList;
+    delete transaction_.maxFeePerBlobGas;
+    delete transaction_.maxFeePerGas;
+    delete transaction_.maxPriorityFeePerGas;
+    delete transaction_.yParity;
+  }
+  if (transaction_.type === "eip2930") {
+    delete transaction_.maxFeePerBlobGas;
+    delete transaction_.maxFeePerGas;
+    delete transaction_.maxPriorityFeePerGas;
+  }
+  if (transaction_.type === "eip1559")
+    delete transaction_.maxFeePerBlobGas;
+  return transaction_;
+}
+function formatAuthorizationList2(authorizationList) {
+  return authorizationList.map((authorization) => ({
+    address: authorization.address,
+    chainId: Number(authorization.chainId),
+    nonce: Number(authorization.nonce),
+    r: authorization.r,
+    s: authorization.s,
+    yParity: Number(authorization.yParity)
+  }));
+}
+
+// node_modules/viem/_esm/utils/formatters/block.js
+function formatBlock(block, _) {
+  const transactions = (block.transactions ?? []).map((transaction) => {
+    if (typeof transaction === "string")
+      return transaction;
+    return formatTransaction(transaction);
+  });
+  return {
+    ...block,
+    baseFeePerGas: block.baseFeePerGas ? BigInt(block.baseFeePerGas) : null,
+    blobGasUsed: block.blobGasUsed ? BigInt(block.blobGasUsed) : undefined,
+    difficulty: block.difficulty ? BigInt(block.difficulty) : undefined,
+    excessBlobGas: block.excessBlobGas ? BigInt(block.excessBlobGas) : undefined,
+    gasLimit: block.gasLimit ? BigInt(block.gasLimit) : undefined,
+    gasUsed: block.gasUsed ? BigInt(block.gasUsed) : undefined,
+    hash: block.hash ? block.hash : null,
+    logsBloom: block.logsBloom ? block.logsBloom : null,
+    nonce: block.nonce ? block.nonce : null,
+    number: block.number ? BigInt(block.number) : null,
+    size: block.size ? BigInt(block.size) : undefined,
+    timestamp: block.timestamp ? BigInt(block.timestamp) : undefined,
+    transactions,
+    totalDifficulty: block.totalDifficulty ? BigInt(block.totalDifficulty) : null
+  };
+}
+
+// node_modules/viem/_esm/actions/public/getBlock.js
+async function getBlock(client2, { blockHash, blockNumber, blockTag = client2.experimental_blockTag ?? "latest", includeTransactions: includeTransactions_ } = {}) {
+  const includeTransactions = includeTransactions_ ?? false;
+  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
+  let block = null;
+  if (blockHash) {
+    block = await client2.request({
+      method: "eth_getBlockByHash",
+      params: [blockHash, includeTransactions]
+    }, { dedupe: true });
+  } else {
+    block = await client2.request({
+      method: "eth_getBlockByNumber",
+      params: [blockNumberHex || blockTag, includeTransactions]
+    }, { dedupe: Boolean(blockNumberHex) });
+  }
+  if (!block)
+    throw new BlockNotFoundError({ blockHash, blockNumber });
+  const format2 = client2.chain?.formatters?.block?.format || formatBlock;
+  return format2(block, "getBlock");
+}
+
+// node_modules/viem/_esm/actions/public/getGasPrice.js
+async function getGasPrice(client2) {
+  const gasPrice = await client2.request({
+    method: "eth_gasPrice"
+  });
+  return BigInt(gasPrice);
+}
+
+// node_modules/viem/_esm/actions/public/estimateMaxPriorityFeePerGas.js
+async function estimateMaxPriorityFeePerGas(client2, args) {
+  return internal_estimateMaxPriorityFeePerGas(client2, args);
+}
+async function internal_estimateMaxPriorityFeePerGas(client2, args) {
+  const { block: block_, chain = client2.chain, request } = args || {};
+  try {
+    const maxPriorityFeePerGas = chain?.fees?.maxPriorityFeePerGas ?? chain?.fees?.defaultPriorityFee;
+    if (typeof maxPriorityFeePerGas === "function") {
+      const block = block_ || await getAction(client2, getBlock, "getBlock")({});
+      const maxPriorityFeePerGas_ = await maxPriorityFeePerGas({
+        block,
+        client: client2,
+        request
+      });
+      if (maxPriorityFeePerGas_ === null)
+        throw new Error;
+      return maxPriorityFeePerGas_;
+    }
+    if (typeof maxPriorityFeePerGas !== "undefined")
+      return maxPriorityFeePerGas;
+    const maxPriorityFeePerGasHex = await client2.request({
+      method: "eth_maxPriorityFeePerGas"
+    });
+    return hexToBigInt(maxPriorityFeePerGasHex);
+  } catch {
+    const [block, gasPrice] = await Promise.all([
+      block_ ? Promise.resolve(block_) : getAction(client2, getBlock, "getBlock")({}),
+      getAction(client2, getGasPrice, "getGasPrice")({})
+    ]);
+    if (typeof block.baseFeePerGas !== "bigint")
+      throw new Eip1559FeesNotSupportedError;
+    const maxPriorityFeePerGas = gasPrice - block.baseFeePerGas;
+    if (maxPriorityFeePerGas < 0n)
+      return 0n;
+    return maxPriorityFeePerGas;
+  }
+}
+
+// node_modules/viem/_esm/actions/public/estimateFeesPerGas.js
+async function estimateFeesPerGas(client2, args) {
+  return internal_estimateFeesPerGas(client2, args);
+}
+async function internal_estimateFeesPerGas(client2, args) {
+  const { block: block_, chain = client2.chain, request, type = "eip1559" } = args || {};
+  const baseFeeMultiplier = await (async () => {
+    if (typeof chain?.fees?.baseFeeMultiplier === "function")
+      return chain.fees.baseFeeMultiplier({
+        block: block_,
+        client: client2,
+        request
+      });
+    return chain?.fees?.baseFeeMultiplier ?? 1.2;
+  })();
+  if (baseFeeMultiplier < 1)
+    throw new BaseFeeScalarError;
+  const decimals = baseFeeMultiplier.toString().split(".")[1]?.length ?? 0;
+  const denominator = 10 ** decimals;
+  const multiply = (base) => base * BigInt(Math.round(baseFeeMultiplier * denominator)) / BigInt(denominator);
+  const block = block_ ? block_ : await getAction(client2, getBlock, "getBlock")({});
+  if (typeof chain?.fees?.estimateFeesPerGas === "function") {
+    const fees = await chain.fees.estimateFeesPerGas({
+      block: block_,
+      client: client2,
+      multiply,
+      request,
+      type
+    });
+    if (fees !== null)
+      return fees;
+  }
+  if (type === "eip1559") {
+    if (typeof block.baseFeePerGas !== "bigint")
+      throw new Eip1559FeesNotSupportedError;
+    const maxPriorityFeePerGas = typeof request?.maxPriorityFeePerGas === "bigint" ? request.maxPriorityFeePerGas : await internal_estimateMaxPriorityFeePerGas(client2, {
+      block,
+      chain,
+      request
+    });
+    const baseFeePerGas = multiply(block.baseFeePerGas);
+    const maxFeePerGas = request?.maxFeePerGas ?? baseFeePerGas + maxPriorityFeePerGas;
+    return {
+      maxFeePerGas,
+      maxPriorityFeePerGas
+    };
+  }
+  const gasPrice = request?.gasPrice ?? multiply(await getAction(client2, getGasPrice, "getGasPrice")({}));
+  return {
+    gasPrice
+  };
+}
+
+// node_modules/viem/_esm/actions/public/getTransactionCount.js
+init_formatBlockParameter();
+init_fromHex();
+async function getTransactionCount(client2, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical }) {
+  const block = formatBlockParameter({
+    blockHash,
+    blockNumber,
+    blockTag,
+    requireCanonical
+  });
+  const count = await client2.request({
+    method: "eth_getTransactionCount",
+    params: [address, block]
+  }, {
+    dedupe: typeof blockNumber === "bigint" || blockHash !== undefined
+  });
+  return hexToNumber(count);
+}
+
+// node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js
+init_transaction();
+
+// node_modules/viem/_esm/utils/blob/blobsToCommitments.js
+init_toBytes();
+init_toHex();
+function blobsToCommitments(parameters) {
+  const { kzg } = parameters;
+  const to2 = parameters.to ?? (typeof parameters.blobs[0] === "string" ? "hex" : "bytes");
+  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x2) => hexToBytes(x2)) : parameters.blobs;
+  const commitments = [];
+  for (const blob of blobs)
+    commitments.push(Uint8Array.from(kzg.blobToKzgCommitment(blob)));
+  return to2 === "bytes" ? commitments : commitments.map((x2) => bytesToHex(x2));
+}
+
+// node_modules/viem/_esm/utils/blob/blobsToProofs.js
+init_toBytes();
+init_toHex();
+function blobsToProofs(parameters) {
+  const { kzg } = parameters;
+  const to2 = parameters.to ?? (typeof parameters.blobs[0] === "string" ? "hex" : "bytes");
+  const blobs = typeof parameters.blobs[0] === "string" ? parameters.blobs.map((x2) => hexToBytes(x2)) : parameters.blobs;
+  const commitments = typeof parameters.commitments[0] === "string" ? parameters.commitments.map((x2) => hexToBytes(x2)) : parameters.commitments;
+  const proofs = [];
+  for (let i = 0;i < blobs.length; i++) {
+    const blob = blobs[i];
+    const commitment = commitments[i];
+    proofs.push(Uint8Array.from(kzg.computeBlobKzgProof(blob, commitment)));
+  }
+  return to2 === "bytes" ? proofs : proofs.map((x2) => bytesToHex(x2));
+}
+
+// node_modules/viem/_esm/utils/blob/commitmentToVersionedHash.js
+init_toHex();
+
+// node_modules/@noble/hashes/esm/sha256.js
+init_sha2();
+var sha2563 = sha2562;
+
+// node_modules/viem/_esm/utils/hash/sha256.js
+init_toBytes();
+init_toHex();
+function sha2564(value, to_) {
+  const to2 = to_ || "hex";
+  const bytes = sha2563(isHex(value, { strict: false }) ? toBytes(value) : value);
+  if (to2 === "bytes")
+    return bytes;
+  return toHex(bytes);
+}
+
+// node_modules/viem/_esm/utils/blob/commitmentToVersionedHash.js
+function commitmentToVersionedHash(parameters) {
+  const { commitment, version: version4 = 1 } = parameters;
+  const to2 = parameters.to ?? (typeof commitment === "string" ? "hex" : "bytes");
+  const versionedHash = sha2564(commitment, "bytes");
+  versionedHash.set([version4], 0);
+  return to2 === "bytes" ? versionedHash : bytesToHex(versionedHash);
+}
+
+// node_modules/viem/_esm/utils/blob/commitmentsToVersionedHashes.js
+function commitmentsToVersionedHashes(parameters) {
+  const { commitments, version: version4 } = parameters;
+  const to2 = parameters.to ?? (typeof commitments[0] === "string" ? "hex" : "bytes");
+  const hashes = [];
+  for (const commitment of commitments) {
+    hashes.push(commitmentToVersionedHash({
+      commitment,
+      to: to2,
+      version: version4
+    }));
+  }
+  return hashes;
+}
+
+// node_modules/viem/_esm/constants/blob.js
+var blobsPerTransaction = 6;
+var bytesPerFieldElement = 32;
+var fieldElementsPerBlob = 4096;
+var bytesPerBlob = bytesPerFieldElement * fieldElementsPerBlob;
+var maxBytesPerTransaction = bytesPerBlob * blobsPerTransaction - 1 - 1 * fieldElementsPerBlob * blobsPerTransaction;
+
+// node_modules/viem/_esm/errors/blob.js
+init_base();
+
+class BlobSizeTooLargeError extends BaseError3 {
+  constructor({ maxSize, size: size5 }) {
+    super("Blob size is too large.", {
+      metaMessages: [`Max: ${maxSize} bytes`, `Given: ${size5} bytes`],
+      name: "BlobSizeTooLargeError"
+    });
+  }
+}
+
+class EmptyBlobError extends BaseError3 {
+  constructor() {
+    super("Blob data must not be empty.", { name: "EmptyBlobError" });
+  }
+}
+
+// node_modules/viem/_esm/utils/blob/toBlobs.js
+init_cursor2();
+init_size();
+init_toBytes();
+init_toHex();
+function toBlobs(parameters) {
+  const to2 = parameters.to ?? (typeof parameters.data === "string" ? "hex" : "bytes");
+  const data = typeof parameters.data === "string" ? hexToBytes(parameters.data) : parameters.data;
+  const size_ = size2(data);
+  if (!size_)
+    throw new EmptyBlobError;
+  if (size_ > maxBytesPerTransaction)
+    throw new BlobSizeTooLargeError({
+      maxSize: maxBytesPerTransaction,
+      size: size_
+    });
+  const blobs = [];
+  let active = true;
+  let position = 0;
+  while (active) {
+    const blob = createCursor(new Uint8Array(bytesPerBlob));
+    let size5 = 0;
+    while (size5 < fieldElementsPerBlob) {
+      const bytes = data.slice(position, position + (bytesPerFieldElement - 1));
+      blob.pushByte(0);
+      blob.pushBytes(bytes);
+      if (bytes.length < 31) {
+        blob.pushByte(128);
+        active = false;
+        break;
+      }
+      size5++;
+      position += 31;
+    }
+    blobs.push(blob);
+  }
+  return to2 === "bytes" ? blobs.map((x2) => x2.bytes) : blobs.map((x2) => bytesToHex(x2.bytes));
+}
+
+// node_modules/viem/_esm/utils/blob/toBlobSidecars.js
+function toBlobSidecars(parameters) {
+  const { data, kzg, to: to2 } = parameters;
+  const blobs = parameters.blobs ?? toBlobs({ data, to: to2 });
+  const commitments = parameters.commitments ?? blobsToCommitments({ blobs, kzg, to: to2 });
+  const proofs = parameters.proofs ?? blobsToProofs({ blobs, commitments, kzg, to: to2 });
+  const sidecars = [];
+  for (let i = 0;i < blobs.length; i++)
+    sidecars.push({
+      blob: blobs[i],
+      commitment: commitments[i],
+      proof: proofs[i]
+    });
+  return sidecars;
+}
+
+// node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js
+init_lru();
+init_assertRequest();
+
+// node_modules/viem/_esm/utils/transaction/getTransactionType.js
+init_transaction();
+function getTransactionType(transaction) {
+  if (transaction.type)
+    return transaction.type;
+  if (typeof transaction.authorizationList !== "undefined")
+    return "eip7702";
+  if (typeof transaction.blobs !== "undefined" || typeof transaction.blobVersionedHashes !== "undefined" || typeof transaction.maxFeePerBlobGas !== "undefined" || typeof transaction.sidecars !== "undefined")
+    return "eip4844";
+  if (typeof transaction.maxFeePerGas !== "undefined" || typeof transaction.maxPriorityFeePerGas !== "undefined") {
+    return "eip1559";
+  }
+  if (typeof transaction.gasPrice !== "undefined") {
+    if (typeof transaction.accessList !== "undefined")
+      return "eip2930";
+    return "legacy";
+  }
+  throw new InvalidSerializableTransactionError({ transaction });
+}
+// node_modules/viem/_esm/actions/public/fillTransaction.js
+init_transaction();
+
+// node_modules/viem/_esm/utils/errors/getTransactionError.js
+init_node();
+init_transaction();
+init_getNodeError();
+function getTransactionError(err, { docsPath: docsPath7, ...args }) {
+  const cause = (() => {
+    const cause2 = getNodeError(err, args);
+    if (cause2 instanceof UnknownNodeError)
+      return err;
+    return cause2;
+  })();
+  return new TransactionExecutionError(cause, {
+    docsPath: docsPath7,
+    ...args
+  });
+}
+// node_modules/viem/_esm/actions/public/fillTransaction.js
+init_transactionRequest();
+init_assertRequest();
+
+// node_modules/viem/_esm/actions/public/getChainId.js
+init_fromHex();
+async function getChainId(client2) {
+  const chainIdHex = await client2.request({
+    method: "eth_chainId"
+  }, { dedupe: true });
+  return hexToNumber(chainIdHex);
+}
+
+// node_modules/viem/_esm/actions/public/fillTransaction.js
+async function fillTransaction(client2, parameters) {
+  const { account = client2.account, accessList, authorizationList, chain = client2.chain, blobVersionedHashes, blobs, data, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, nonce: nonce_, nonceManager, to: to2, type, value, ...rest } = parameters;
+  const nonce = await (async () => {
+    if (!account)
+      return nonce_;
+    if (!nonceManager)
+      return nonce_;
+    if (typeof nonce_ !== "undefined")
+      return nonce_;
+    const account_ = parseAccount(account);
+    const chainId = chain ? chain.id : await getAction(client2, getChainId, "getChainId")({});
+    return await nonceManager.consume({
+      address: account_.address,
+      chainId,
+      client: client2
+    });
+  })();
+  assertRequest(parameters);
+  const chainFormat = chain?.formatters?.transactionRequest?.format;
+  const format2 = chainFormat || formatTransactionRequest;
+  const request = format2({
+    ...extract(rest, { format: chainFormat }),
+    account: account ? parseAccount(account) : undefined,
+    accessList,
+    authorizationList,
+    blobs,
+    blobVersionedHashes,
+    data,
+    gas,
+    gasPrice,
+    maxFeePerBlobGas,
+    maxFeePerGas,
+    maxPriorityFeePerGas,
+    nonce,
+    to: to2,
+    type,
+    value
+  }, "fillTransaction");
+  try {
+    const response = await client2.request({
+      method: "eth_fillTransaction",
+      params: [request]
+    });
+    const format3 = chain?.formatters?.transaction?.format || formatTransaction;
+    const transaction = format3(response.tx);
+    delete transaction.blockHash;
+    delete transaction.blockNumber;
+    delete transaction.r;
+    delete transaction.s;
+    delete transaction.transactionIndex;
+    delete transaction.v;
+    delete transaction.yParity;
+    transaction.data = transaction.input;
+    const hasFeePayerSignature = typeof transaction.feePayerSignature !== "undefined" && transaction.feePayerSignature !== null;
+    if (hasFeePayerSignature && typeof nonce !== "undefined" && transaction.nonce !== nonce)
+      throw new FeePayerNonceMismatchError({
+        filledNonce: transaction.nonce,
+        requestedNonce: nonce
+      });
+    if (!hasFeePayerSignature) {
+      if (transaction.gas)
+        transaction.gas = parameters.gas ?? transaction.gas;
+      if (transaction.gasPrice)
+        transaction.gasPrice = parameters.gasPrice ?? transaction.gasPrice;
+      if (transaction.maxFeePerBlobGas)
+        transaction.maxFeePerBlobGas = parameters.maxFeePerBlobGas ?? transaction.maxFeePerBlobGas;
+      if (transaction.maxFeePerGas)
+        transaction.maxFeePerGas = parameters.maxFeePerGas ?? transaction.maxFeePerGas;
+      if (transaction.maxPriorityFeePerGas)
+        transaction.maxPriorityFeePerGas = parameters.maxPriorityFeePerGas ?? transaction.maxPriorityFeePerGas;
+      if (typeof transaction.nonce !== "undefined")
+        transaction.nonce = parameters.nonce ?? transaction.nonce;
+      const feeMultiplier = await (async () => {
+        if (typeof chain?.fees?.baseFeeMultiplier === "function") {
+          const block = await getAction(client2, getBlock, "getBlock")({});
+          return chain.fees.baseFeeMultiplier({
+            block,
+            client: client2,
+            request: parameters
+          });
+        }
+        return chain?.fees?.baseFeeMultiplier ?? 1.2;
+      })();
+      if (feeMultiplier < 1)
+        throw new BaseFeeScalarError;
+      const decimals = feeMultiplier.toString().split(".")[1]?.length ?? 0;
+      const denominator = 10 ** decimals;
+      const multiplyFee = (base) => base * BigInt(Math.round(feeMultiplier * denominator)) / BigInt(denominator);
+      if (transaction.maxFeePerGas && !parameters.maxFeePerGas)
+        transaction.maxFeePerGas = multiplyFee(transaction.maxFeePerGas);
+      if (transaction.gasPrice && !parameters.gasPrice)
+        transaction.gasPrice = multiplyFee(transaction.gasPrice);
+    }
+    return {
+      raw: response.raw,
+      transaction: {
+        from: request.from,
+        ...transaction
+      },
+      ...response.capabilities ? { capabilities: response.capabilities } : {}
+    };
+  } catch (err) {
+    throw getTransactionError(err, {
+      ...parameters,
+      chain: client2.chain
+    });
+  }
+}
+
+// node_modules/viem/_esm/actions/wallet/prepareTransactionRequest.js
+var defaultParameters = [
+  "blobVersionedHashes",
+  "chainId",
+  "fees",
+  "gas",
+  "nonce",
+  "type"
+];
+var eip1559NetworkCache = /* @__PURE__ */ new Map;
+var supportsFillTransaction = /* @__PURE__ */ new LruMap(128);
+async function prepareTransactionRequest(client2, args) {
+  let request = args;
+  request.account ??= client2.account;
+  request.parameters ??= defaultParameters;
+  const { account: account_, chain = client2.chain, nonceManager, parameters } = request;
+  const prepareTransactionRequest2 = (() => {
+    if (typeof chain?.prepareTransactionRequest === "function")
+      return {
+        fn: chain.prepareTransactionRequest,
+        runAt: ["beforeFillTransaction"]
+      };
+    if (Array.isArray(chain?.prepareTransactionRequest))
+      return {
+        fn: chain.prepareTransactionRequest[0],
+        runAt: chain.prepareTransactionRequest[1].runAt
+      };
+    return;
+  })();
+  let chainId;
+  async function getChainId2() {
+    if (chainId)
+      return chainId;
+    if (typeof request.chainId !== "undefined")
+      return request.chainId;
+    if (chain)
+      return chain.id;
+    const chainId_ = await getAction(client2, getChainId, "getChainId")({});
+    chainId = chainId_;
+    return chainId;
+  }
+  let account = account_ ? parseAccount(account_) : account_;
+  let nonce = request.nonce;
+  if (prepareTransactionRequest2?.fn && prepareTransactionRequest2.runAt?.includes("beforeFillTransaction")) {
+    request = await prepareTransactionRequest2.fn({ ...request, chain }, {
+      client: client2,
+      phase: "beforeFillTransaction"
+    });
+    nonce ??= request.nonce;
+    const sender = request.account ?? request.from;
+    account = sender ? parseAccount(sender) : undefined;
+  }
+  if (parameters.includes("nonce") && typeof nonce === "undefined" && account && nonceManager) {
+    const chainId2 = await getChainId2();
+    nonce = await nonceManager.consume({
+      address: account.address,
+      chainId: chainId2,
+      client: client2
+    });
+  }
+  const attemptFill = (() => {
+    if ((parameters.includes("blobVersionedHashes") || parameters.includes("sidecars")) && request.kzg && request.blobs)
+      return false;
+    if (parameters.length > 0 && "feePayer" in request && request.feePayer && !(("feePayerSignature" in request) && request.feePayerSignature))
+      return true;
+    if (supportsFillTransaction.get(client2.uid) === false)
+      return false;
+    const shouldAttempt = ["fees", "gas"].some((parameter) => parameters.includes(parameter));
+    if (!shouldAttempt)
+      return false;
+    if (parameters.includes("chainId") && typeof request.chainId !== "number")
+      return true;
+    if (parameters.includes("nonce") && typeof nonce !== "number")
+      return true;
+    if (parameters.includes("fees") && typeof request.gasPrice !== "bigint" && (typeof request.maxFeePerGas !== "bigint" || typeof request.maxPriorityFeePerGas !== "bigint"))
+      return true;
+    if (parameters.includes("gas") && typeof request.gas !== "bigint")
+      return true;
+    return false;
+  })();
+  const fillResult = attemptFill ? await getAction(client2, fillTransaction, "fillTransaction")({ ...request, nonce }).then((result) => {
+    const { chainId: chainId2, from: from4, gas: gas2, gasPrice, nonce: nonce2, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, type: type2, ...rest } = result.transaction;
+    const feeToken = "feeToken" in rest ? rest.feeToken : undefined;
+    const hasFilledFeePayerSignature = "feePayerSignature" in rest && rest.feePayerSignature !== null && typeof rest.feePayerSignature !== "undefined";
+    const shouldUseFilledFeeToken = typeof feeToken !== "undefined" && feeToken !== null && (!("feeToken" in request) || hasFilledFeePayerSignature);
+    supportsFillTransaction.set(client2.uid, true);
+    return {
+      ...request,
+      ...from4 ? { from: from4 } : {},
+      ...type2 && !request.type ? { type: type2 } : {},
+      ...typeof chainId2 !== "undefined" ? { chainId: chainId2 } : {},
+      ...typeof gas2 !== "undefined" ? { gas: gas2 } : {},
+      ...typeof gasPrice !== "undefined" ? { gasPrice } : {},
+      ...typeof nonce2 !== "undefined" ? { nonce: nonce2 } : {},
+      ...typeof maxFeePerBlobGas !== "undefined" && request.type !== "legacy" && request.type !== "eip2930" ? { maxFeePerBlobGas } : {},
+      ...typeof maxFeePerGas !== "undefined" && request.type !== "legacy" && request.type !== "eip2930" ? { maxFeePerGas } : {},
+      ...typeof maxPriorityFeePerGas !== "undefined" && request.type !== "legacy" && request.type !== "eip2930" ? { maxPriorityFeePerGas } : {},
+      ..."nonceKey" in rest && typeof rest.nonceKey !== "undefined" ? { nonceKey: rest.nonceKey } : {},
+      ..."keyAuthorization" in rest && typeof rest.keyAuthorization !== "undefined" && rest.keyAuthorization !== null && !("keyAuthorization" in request) ? { keyAuthorization: rest.keyAuthorization } : {},
+      ..."feePayerSignature" in rest && typeof rest.feePayerSignature !== "undefined" && rest.feePayerSignature !== null ? { feePayerSignature: rest.feePayerSignature } : {},
+      ...shouldUseFilledFeeToken ? { feeToken } : {},
+      ...result.capabilities ? { _capabilities: result.capabilities } : {}
+    };
+  }).catch((e) => {
+    const error = e;
+    if (error.name !== "TransactionExecutionError")
+      return request;
+    const nonceMismatch = error.walk?.((error2) => error2 instanceof FeePayerNonceMismatchError);
+    if (nonceMismatch)
+      throw e;
+    const executionReverted = error.walk?.((e2) => {
+      const error2 = e2;
+      return error2.name === "ExecutionRevertedError";
+    });
+    if (executionReverted)
+      throw e;
+    const unsupported = error.walk?.((e2) => {
+      const error2 = e2;
+      return error2.name === "MethodNotFoundRpcError" || error2.name === "MethodNotSupportedRpcError" || error2.message?.includes("eth_fillTransaction is not available");
+    });
+    if (unsupported)
+      supportsFillTransaction.set(client2.uid, false);
+    return request;
+  }) : request;
+  nonce ??= fillResult.nonce;
+  request = {
+    ...fillResult,
+    ...account ? { from: account?.address } : {},
+    ...typeof nonce !== "undefined" ? { nonce } : {}
+  };
+  const { blobs, gas, kzg, type } = request;
+  if (prepareTransactionRequest2?.fn && prepareTransactionRequest2.runAt?.includes("beforeFillParameters")) {
+    request = await prepareTransactionRequest2.fn({ ...request, chain }, {
+      client: client2,
+      phase: "beforeFillParameters"
+    });
+  }
+  let block;
+  async function getBlock2() {
+    if (block)
+      return block;
+    block = await getAction(client2, getBlock, "getBlock")({ blockTag: "latest" });
+    return block;
+  }
+  if (parameters.includes("nonce") && typeof nonce === "undefined" && account && !nonceManager)
+    request.nonce = await getAction(client2, getTransactionCount, "getTransactionCount")({
+      address: account.address,
+      blockTag: "pending"
+    });
+  if ((parameters.includes("blobVersionedHashes") || parameters.includes("sidecars")) && blobs && kzg) {
+    const commitments = blobsToCommitments({ blobs, kzg });
+    if (parameters.includes("blobVersionedHashes")) {
+      const versionedHashes = commitmentsToVersionedHashes({
+        commitments,
+        to: "hex"
+      });
+      request.blobVersionedHashes = versionedHashes;
+    }
+    if (parameters.includes("sidecars")) {
+      const proofs = blobsToProofs({ blobs, commitments, kzg });
+      const sidecars = toBlobSidecars({
+        blobs,
+        commitments,
+        proofs,
+        to: "hex"
+      });
+      request.sidecars = sidecars;
+    }
+  }
+  if (parameters.includes("chainId"))
+    request.chainId = await getChainId2();
+  if ((parameters.includes("fees") || parameters.includes("type")) && typeof type === "undefined") {
+    try {
+      request.type = getTransactionType(request);
+    } catch {
+      let isEip1559Network = eip1559NetworkCache.get(client2.uid);
+      if (typeof isEip1559Network === "undefined") {
+        const block2 = await getBlock2();
+        isEip1559Network = typeof block2?.baseFeePerGas === "bigint";
+        eip1559NetworkCache.set(client2.uid, isEip1559Network);
+      }
+      request.type = isEip1559Network ? "eip1559" : "legacy";
+    }
+  }
+  if (parameters.includes("fees")) {
+    if (request.type !== "legacy" && request.type !== "eip2930") {
+      if (typeof request.maxFeePerGas === "undefined" || typeof request.maxPriorityFeePerGas === "undefined") {
+        const block2 = await getBlock2();
+        const { maxFeePerGas, maxPriorityFeePerGas } = await internal_estimateFeesPerGas(client2, {
+          block: block2,
+          chain,
+          request
+        });
+        if (typeof request.maxPriorityFeePerGas === "undefined" && request.maxFeePerGas && request.maxFeePerGas < maxPriorityFeePerGas)
+          throw new MaxFeePerGasTooLowError({
+            maxPriorityFeePerGas
+          });
+        request.maxPriorityFeePerGas = maxPriorityFeePerGas;
+        request.maxFeePerGas = maxFeePerGas;
+      }
+    } else {
+      if (typeof request.maxFeePerGas !== "undefined" || typeof request.maxPriorityFeePerGas !== "undefined")
+        throw new Eip1559FeesNotSupportedError;
+      if (typeof request.gasPrice === "undefined") {
+        const block2 = await getBlock2();
+        const { gasPrice: gasPrice_ } = await internal_estimateFeesPerGas(client2, {
+          block: block2,
+          chain,
+          request,
+          type: "legacy"
+        });
+        request.gasPrice = gasPrice_;
+      }
+    }
+  }
+  if (parameters.includes("gas") && typeof gas === "undefined")
+    request.gas = await getAction(client2, estimateGas, "estimateGas")({
+      ...request,
+      account,
+      prepare: account?.type === "local" ? [] : ["blobVersionedHashes"]
+    });
+  if (prepareTransactionRequest2?.fn && prepareTransactionRequest2.runAt?.includes("afterFillParameters"))
+    request = await prepareTransactionRequest2.fn({ ...request, chain }, {
+      client: client2,
+      phase: "afterFillParameters"
+    });
+  assertRequest(request);
+  delete request.parameters;
+  return request;
+}
+
+// node_modules/viem/_esm/actions/public/estimateGas.js
+async function estimateGas(client2, args) {
+  const { account: account_ = client2.account, prepare = true } = args;
+  const account = account_ ? parseAccount(account_) : undefined;
+  const parameters = (() => {
+    if (Array.isArray(prepare))
+      return prepare;
+    if (account?.type !== "local")
+      return ["blobVersionedHashes"];
+    return;
+  })();
+  try {
+    const to2 = await (async () => {
+      if (args.to)
+        return args.to;
+      if (args.authorizationList && args.authorizationList.length > 0)
+        return await recoverAuthorizationAddress({
+          authorization: args.authorizationList[0]
+        }).catch(() => {
+          throw new BaseError3("`to` is required. Could not infer from `authorizationList`");
+        });
+      return;
+    })();
+    const { accessList, authorizationList, blobs, blobVersionedHashes, blockNumber, blockTag, data, gas, gasPrice, maxFeePerBlobGas, maxFeePerGas, maxPriorityFeePerGas, nonce, value, stateOverride, ...rest } = prepare ? await prepareTransactionRequest(client2, {
+      ...args,
+      parameters,
+      to: to2
+    }) : args;
+    if (gas && args.gas !== gas)
+      return gas;
+    const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
+    const block = blockNumberHex || blockTag;
+    const rpcStateOverride = serializeStateOverride(stateOverride);
+    assertRequest(args);
+    const chainFormat = client2.chain?.formatters?.transactionRequest?.format;
+    const format2 = chainFormat || formatTransactionRequest;
+    const request = format2({
+      ...extract(rest, { format: chainFormat }),
+      account,
+      accessList,
+      authorizationList,
+      blobs,
+      blobVersionedHashes,
+      data,
+      gasPrice,
+      maxFeePerBlobGas,
+      maxFeePerGas,
+      maxPriorityFeePerGas,
+      nonce,
+      to: to2,
+      value
+    }, "estimateGas");
+    return BigInt(await client2.request({
+      method: "eth_estimateGas",
+      params: rpcStateOverride ? [
+        request,
+        block ?? client2.experimental_blockTag ?? "latest",
+        rpcStateOverride
+      ] : block ? [request, block] : [request]
+    }));
+  } catch (err) {
+    throw getEstimateGasError(err, {
+      ...args,
+      account,
+      chain: client2.chain
+    });
+  }
+}
+
+// node_modules/viem/_esm/actions/public/estimateContractGas.js
+async function estimateContractGas(client2, parameters) {
+  const { abi, address, args, functionName, dataSuffix = typeof client2.dataSuffix === "string" ? client2.dataSuffix : client2.dataSuffix?.value, ...request } = parameters;
+  const data = encodeFunctionData({
+    abi,
+    args,
+    functionName
+  });
+  try {
+    const gas = await getAction(client2, estimateGas, "estimateGas")({
+      data: `${data}${dataSuffix ? dataSuffix.replace("0x", "") : ""}`,
+      to: address,
+      ...request
+    });
+    return gas;
+  } catch (error) {
+    const account = request.account ? parseAccount(request.account) : undefined;
+    throw getContractError(error, {
+      abi,
+      address,
+      args,
+      docsPath: "/docs/contract/estimateContractGas",
+      functionName,
+      sender: account?.address
+    });
+  }
+}
+
+// node_modules/viem/_esm/actions/public/getBalance.js
+init_abis();
+init_decodeFunctionResult();
+init_encodeFunctionData();
+init_formatBlockParameter();
+init_call();
+async function getBalance(client2, { address, blockHash, blockNumber, blockTag = client2.experimental_blockTag ?? "latest", requireCanonical }) {
+  const block = formatBlockParameter({
+    blockHash,
+    blockNumber,
+    blockTag,
+    requireCanonical
+  });
+  if (client2.batch?.multicall && client2.chain?.contracts?.multicall3) {
+    const multicall3Address = client2.chain.contracts.multicall3.address;
+    const calldata = encodeFunctionData({
+      abi: multicall3Abi,
+      functionName: "getEthBalance",
+      args: [address]
+    });
+    const { data } = await getAction(client2, call, "call")({
+      to: multicall3Address,
+      data: calldata,
+      blockHash,
+      blockNumber,
+      blockTag,
+      requireCanonical
+    });
+    return decodeFunctionResult({
+      abi: multicall3Abi,
+      functionName: "getEthBalance",
+      args: [address],
+      data: data || "0x"
+    });
+  }
+  const balance = await client2.request({
+    method: "eth_getBalance",
+    params: [address, block]
+  });
+  return BigInt(balance);
+}
+
+// node_modules/viem/_esm/actions/public/getBlobBaseFee.js
+async function getBlobBaseFee(client2) {
+  const baseFee = await client2.request({
+    method: "eth_blobBaseFee"
+  });
+  return BigInt(baseFee);
+}
+
+// node_modules/viem/_esm/utils/promise/withCache.js
+var promiseCache = /* @__PURE__ */ new Map;
+var responseCache2 = /* @__PURE__ */ new Map;
+function getCache(cacheKey2) {
+  const buildCache = (cacheKey3, cache) => ({
+    clear: () => cache.delete(cacheKey3),
+    get: () => cache.get(cacheKey3),
+    set: (data) => cache.set(cacheKey3, data)
+  });
+  const promise = buildCache(cacheKey2, promiseCache);
+  const response = buildCache(cacheKey2, responseCache2);
+  return {
+    clear: () => {
+      promise.clear();
+      response.clear();
+    },
+    promise,
+    response
+  };
+}
+async function withCache(fn, { cacheKey: cacheKey2, cacheTime = Number.POSITIVE_INFINITY }) {
+  const cache = getCache(cacheKey2);
+  const response = cache.response.get();
+  if (response && cacheTime > 0) {
+    const age = Date.now() - response.created.getTime();
+    if (age < cacheTime)
+      return response.data;
+  }
+  let promise = cache.promise.get();
+  if (!promise) {
+    promise = fn();
+    cache.promise.set(promise);
+  }
+  try {
+    const data = await promise;
+    cache.response.set({ created: new Date, data });
+    return data;
+  } finally {
+    cache.promise.clear();
+  }
+}
+
+// node_modules/viem/_esm/actions/public/getBlockNumber.js
+var cacheKey2 = (id) => `blockNumber.${id}`;
+async function getBlockNumber(client2, { cacheTime = client2.cacheTime } = {}) {
+  const blockNumberHex = await withCache(() => client2.request({
+    method: "eth_blockNumber"
+  }), { cacheKey: cacheKey2(client2.uid), cacheTime });
+  return BigInt(blockNumberHex);
+}
+
+// node_modules/viem/_esm/actions/public/getBlockReceipts.js
+init_toHex();
+
+// node_modules/viem/_esm/utils/formatters/transactionReceipt.js
+init_fromHex();
+
+// node_modules/viem/_esm/utils/formatters/log.js
+function formatLog(log, { args, eventName } = {}) {
+  return {
+    ...log,
+    blockHash: log.blockHash ? log.blockHash : null,
+    blockNumber: log.blockNumber ? BigInt(log.blockNumber) : null,
+    blockTimestamp: log.blockTimestamp ? BigInt(log.blockTimestamp) : log.blockTimestamp === null ? null : undefined,
+    logIndex: log.logIndex ? Number(log.logIndex) : null,
+    transactionHash: log.transactionHash ? log.transactionHash : null,
+    transactionIndex: log.transactionIndex ? Number(log.transactionIndex) : null,
+    ...eventName ? { args, eventName } : {}
+  };
+}
+
+// node_modules/viem/_esm/utils/formatters/transactionReceipt.js
+var receiptStatuses = {
+  "0x0": "reverted",
+  "0x1": "success"
+};
+function formatTransactionReceipt(transactionReceipt, _) {
+  const receipt = {
+    ...transactionReceipt,
+    blockNumber: transactionReceipt.blockNumber ? BigInt(transactionReceipt.blockNumber) : null,
+    contractAddress: transactionReceipt.contractAddress ? transactionReceipt.contractAddress : null,
+    cumulativeGasUsed: transactionReceipt.cumulativeGasUsed ? BigInt(transactionReceipt.cumulativeGasUsed) : null,
+    effectiveGasPrice: transactionReceipt.effectiveGasPrice ? BigInt(transactionReceipt.effectiveGasPrice) : null,
+    gasUsed: transactionReceipt.gasUsed ? BigInt(transactionReceipt.gasUsed) : null,
+    logs: transactionReceipt.logs ? transactionReceipt.logs.map((log) => formatLog(log)) : null,
+    to: transactionReceipt.to ? transactionReceipt.to : null,
+    transactionIndex: transactionReceipt.transactionIndex ? hexToNumber(transactionReceipt.transactionIndex) : null,
+    status: transactionReceipt.status ? receiptStatuses[transactionReceipt.status] : null,
+    type: transactionReceipt.type ? transactionType[transactionReceipt.type] || transactionReceipt.type : null
+  };
+  if (transactionReceipt.blobGasPrice)
+    receipt.blobGasPrice = BigInt(transactionReceipt.blobGasPrice);
+  if (transactionReceipt.blobGasUsed)
+    receipt.blobGasUsed = BigInt(transactionReceipt.blobGasUsed);
+  return receipt;
+}
+
+// node_modules/viem/_esm/actions/public/getBlockReceipts.js
+async function getBlockReceipts(client2, { blockHash, blockNumber, blockTag = client2.experimental_blockTag ?? "latest" } = {}) {
+  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
+  const receipts = await client2.request({
+    method: "eth_getBlockReceipts",
+    params: [blockHash || blockNumberHex || blockTag]
+  }, { dedupe: Boolean(blockHash || blockNumberHex) });
+  if (!receipts)
+    throw new BlockNotFoundError({ blockHash, blockNumber });
+  const format2 = client2.chain?.formatters?.transactionReceipt?.format || formatTransactionReceipt;
+  return receipts.map((receipt) => format2(receipt, "getBlockReceipts"));
+}
+
+// node_modules/viem/_esm/actions/public/getBlockTransactionCount.js
+init_fromHex();
+init_toHex();
+async function getBlockTransactionCount(client2, { blockHash, blockNumber, blockTag = "latest" } = {}) {
+  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
+  let count;
+  if (blockHash) {
+    count = await client2.request({
+      method: "eth_getBlockTransactionCountByHash",
+      params: [blockHash]
+    }, { dedupe: true });
+  } else {
+    count = await client2.request({
+      method: "eth_getBlockTransactionCountByNumber",
+      params: [blockNumberHex || blockTag]
+    }, { dedupe: Boolean(blockNumberHex) });
+  }
+  return hexToNumber(count);
+}
+
+// node_modules/viem/_esm/actions/public/getCode.js
+init_formatBlockParameter();
+async function getCode(client2, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical }) {
+  const block = formatBlockParameter({
+    blockHash,
+    blockNumber,
+    blockTag,
+    requireCanonical
+  });
+  const hex = await client2.request({
+    method: "eth_getCode",
+    params: [address, block]
+  }, {
+    dedupe: typeof blockNumber === "bigint" || blockHash !== undefined
+  });
+  if (hex === "0x")
+    return;
+  return hex;
+}
+
+// node_modules/viem/_esm/actions/public/getContractEvents.js
+init_getAbiItem();
+
+// node_modules/viem/_esm/utils/abi/parseEventLogs.js
+init_isAddressEqual();
+init_toBytes();
+init_keccak256();
+init_toEventSelector();
+
+// node_modules/viem/_esm/utils/abi/decodeEventLog.js
+init_abi();
+init_cursor();
+init_size();
+init_toEventSelector();
+init_decodeAbiParameters();
+init_formatAbiItem2();
+var docsPath7 = "/docs/contract/decodeEventLog";
+function decodeEventLog(parameters) {
+  const { abi, data, strict: strict_, topics } = parameters;
+  const strict = strict_ ?? true;
+  const [signature, ...argTopics] = topics;
+  if (!signature)
+    throw new AbiEventSignatureEmptyTopicsError({ docsPath: docsPath7 });
+  const abiItem = abi.find((x2) => x2.type === "event" && signature === toEventSelector(formatAbiItem2(x2)));
+  if (!(abiItem && ("name" in abiItem)) || abiItem.type !== "event")
+    throw new AbiEventSignatureNotFoundError(signature, { docsPath: docsPath7 });
+  const { name, inputs } = abiItem;
+  const isUnnamed = inputs?.some((x2) => !(("name" in x2) && x2.name));
+  const args = isUnnamed ? [] : {};
+  const indexedInputs = inputs.map((x2, i) => [x2, i]).filter(([x2]) => ("indexed" in x2) && x2.indexed);
+  const missingIndexedInputs = [];
+  for (let i = 0;i < indexedInputs.length; i++) {
+    const [param, argIndex] = indexedInputs[i];
+    const topic = argTopics[i];
+    if (!topic) {
+      if (strict)
+        throw new DecodeLogTopicsMismatch({
+          abiItem,
+          param
+        });
+      missingIndexedInputs.push([param, argIndex]);
+      continue;
+    }
+    args[isUnnamed ? argIndex : param.name || argIndex] = decodeTopic({
+      param,
+      value: topic
+    });
+  }
+  const nonIndexedInputs = inputs.filter((x2) => !(("indexed" in x2) && x2.indexed));
+  const inputsToDecode = strict ? nonIndexedInputs : [...missingIndexedInputs.map(([param]) => param), ...nonIndexedInputs];
+  if (inputsToDecode.length > 0) {
+    if (data && data !== "0x") {
+      try {
+        const decodedData = decodeAbiParameters(inputsToDecode, data);
+        if (decodedData) {
+          let dataIndex = 0;
+          if (!strict) {
+            for (const [param, argIndex] of missingIndexedInputs) {
+              args[isUnnamed ? argIndex : param.name || argIndex] = decodedData[dataIndex++];
+            }
+          }
+          if (isUnnamed) {
+            for (let i = 0;i < inputs.length; i++)
+              if (args[i] === undefined && dataIndex < decodedData.length)
+                args[i] = decodedData[dataIndex++];
+          } else
+            for (let i = 0;i < nonIndexedInputs.length; i++)
+              args[nonIndexedInputs[i].name] = decodedData[dataIndex++];
+        }
+      } catch (err) {
+        if (strict) {
+          if (err instanceof AbiDecodingDataSizeTooSmallError || err instanceof PositionOutOfBoundsError)
+            throw new DecodeLogDataMismatch({
+              abiItem,
+              data,
+              params: inputsToDecode,
+              size: size2(data)
+            });
+          throw err;
+        }
+      }
+    } else if (strict) {
+      throw new DecodeLogDataMismatch({
+        abiItem,
+        data: "0x",
+        params: inputsToDecode,
+        size: 0
+      });
+    }
+  }
+  return {
+    eventName: name,
+    args: Object.values(args).length > 0 ? args : undefined
+  };
+}
+function decodeTopic({ param, value }) {
+  if (param.type === "string" || param.type === "bytes" || param.type === "tuple" || param.type.match(/^(.*)\[(\d+)?\]$/))
+    return value;
+  const decodedArg = decodeAbiParameters([param], value) || [];
+  return decodedArg[0];
+}
+
+// node_modules/viem/_esm/utils/abi/parseEventLogs.js
+function parseEventLogs(parameters) {
+  const { abi, args, logs, strict = true } = parameters;
+  const eventName = (() => {
+    if (!parameters.eventName)
+      return;
+    if (Array.isArray(parameters.eventName))
+      return parameters.eventName;
+    return [parameters.eventName];
+  })();
+  const abiTopics = abi.filter((abiItem) => abiItem.type === "event").map((abiItem) => ({
+    abi: abiItem,
+    selector: toEventSelector(abiItem)
+  }));
+  return logs.map((log) => {
+    const formattedLog = typeof log.blockNumber === "string" ? formatLog(log) : log;
+    const abiItems = abiTopics.filter((abiTopic) => formattedLog.topics[0] === abiTopic.selector);
+    if (abiItems.length === 0)
+      return null;
+    let event;
+    let abiItem;
+    for (const item of abiItems) {
+      try {
+        event = decodeEventLog({
+          ...formattedLog,
+          abi: [item.abi],
+          strict: true
+        });
+        abiItem = item;
+        break;
+      } catch {}
+    }
+    if (!event && !strict) {
+      abiItem = abiItems[0];
+      try {
+        event = decodeEventLog({
+          data: formattedLog.data,
+          topics: formattedLog.topics,
+          abi: [abiItem.abi],
+          strict: false
+        });
+      } catch {
+        const isUnnamed = abiItem.abi.inputs?.some((x2) => !(("name" in x2) && x2.name));
+        return {
+          ...formattedLog,
+          args: isUnnamed ? [] : {},
+          eventName: abiItem.abi.name
+        };
+      }
+    }
+    if (!event || !abiItem)
+      return null;
+    if (eventName && !eventName.includes(event.eventName))
+      return null;
+    if (!includesArgs({
+      args: event.args,
+      inputs: abiItem.abi.inputs,
+      matchArgs: args
+    }))
+      return null;
+    return { ...event, ...formattedLog };
+  }).filter(Boolean);
+}
+function includesArgs(parameters) {
+  const { args, inputs, matchArgs } = parameters;
+  if (!matchArgs)
+    return true;
+  if (!args)
+    return false;
+  function isEqual(input, value, arg) {
+    try {
+      if (input.type === "address")
+        return isAddressEqual(value, arg);
+      if (input.type === "string" || input.type === "bytes")
+        return keccak256(toBytes(value)) === arg;
+      return value === arg;
+    } catch {
+      return false;
+    }
+  }
+  if (Array.isArray(args) && Array.isArray(matchArgs)) {
+    return matchArgs.every((value, index2) => {
+      if (value === null || value === undefined)
+        return true;
+      const input = inputs[index2];
+      if (!input)
+        return false;
+      const value_ = Array.isArray(value) ? value : [value];
+      return value_.some((value2) => isEqual(input, value2, args[index2]));
+    });
+  }
+  if (typeof args === "object" && !Array.isArray(args) && typeof matchArgs === "object" && !Array.isArray(matchArgs))
+    return Object.entries(matchArgs).every(([key2, value]) => {
+      if (value === null || value === undefined)
+        return true;
+      const input = inputs.find((input2) => input2.name === key2);
+      if (!input)
+        return false;
+      const value_ = Array.isArray(value) ? value : [value];
+      return value_.some((value2) => isEqual(input, value2, args[key2]));
+    });
+  return false;
+}
+
+// node_modules/viem/_esm/actions/public/getLogs.js
+init_toHex();
+async function getLogs(client2, { address, blockHash, fromBlock, toBlock, event, events: events_, args, strict: strict_ } = {}) {
+  const strict = strict_ ?? false;
+  const events = events_ ?? (event ? [event] : undefined);
+  let topics = [];
+  if (events) {
+    const encoded = events.flatMap((event2) => encodeEventTopics({
+      abi: [event2],
+      eventName: event2.name,
+      args: events_ ? undefined : args
+    }));
+    topics = [encoded];
+    if (event)
+      topics = topics[0];
+  }
+  let logs;
+  if (blockHash) {
+    logs = await client2.request({
+      method: "eth_getLogs",
+      params: [{ address, topics, blockHash }]
+    });
+  } else {
+    logs = await client2.request({
+      method: "eth_getLogs",
+      params: [
+        {
+          address,
+          topics,
+          fromBlock: typeof fromBlock === "bigint" ? numberToHex(fromBlock) : fromBlock,
+          toBlock: typeof toBlock === "bigint" ? numberToHex(toBlock) : toBlock
+        }
+      ]
+    });
+  }
+  const formattedLogs = logs.map((log) => formatLog(log));
+  if (!events)
+    return formattedLogs;
+  return parseEventLogs({
+    abi: events,
+    args,
+    logs: formattedLogs,
+    strict
+  });
+}
+
+// node_modules/viem/_esm/actions/public/getContractEvents.js
+async function getContractEvents(client2, parameters) {
+  const { abi, address, args, blockHash, eventName, fromBlock, toBlock, strict } = parameters;
+  const event = eventName ? getAbiItem({ abi, name: eventName }) : undefined;
+  const events = !event ? abi.filter((x2) => x2.type === "event") : undefined;
+  return getAction(client2, getLogs, "getLogs")({
+    address,
+    args,
+    blockHash,
+    event,
+    events,
+    fromBlock,
+    toBlock,
+    strict
+  });
+}
+
+// node_modules/viem/_esm/actions/public/getDelegation.js
+init_getAddress();
+init_size();
+init_slice();
+async function getDelegation(client2, { address, blockNumber, blockTag = "latest" }) {
+  const code = await getCode(client2, {
+    address,
+    ...blockNumber !== undefined ? { blockNumber } : { blockTag }
+  });
+  if (!code)
+    return;
+  if (size2(code) !== 23)
+    return;
+  if (!code.startsWith("0xef0100"))
+    return;
+  return getAddress(slice(code, 3, 23));
+}
+
+// node_modules/viem/_esm/errors/eip712.js
+init_base();
+
+class Eip712DomainNotFoundError extends BaseError3 {
+  constructor({ address }) {
+    super(`No EIP-712 domain found on contract "${address}".`, {
+      metaMessages: [
+        "Ensure that:",
+        `- The contract is deployed at the address "${address}".`,
+        "- `eip712Domain()` function exists on the contract.",
+        "- `eip712Domain()` function matches signature to ERC-5267 specification."
+      ],
+      name: "Eip712DomainNotFoundError"
+    });
+  }
+}
+
+// node_modules/viem/_esm/actions/public/getEip712Domain.js
+async function getEip712Domain(client2, parameters) {
+  const { address, factory, factoryData } = parameters;
+  try {
+    const [fields, name, version4, chainId, verifyingContract, salt, extensions] = await getAction(client2, readContract, "readContract")({
+      abi,
+      address,
+      functionName: "eip712Domain",
+      factory,
+      factoryData
+    });
+    return {
+      domain: {
+        name,
+        version: version4,
+        chainId: Number(chainId),
+        verifyingContract,
+        salt
+      },
+      extensions,
+      fields
+    };
+  } catch (e) {
+    const error = e;
+    if (error.name === "ContractFunctionExecutionError" && error.cause.name === "ContractFunctionZeroDataError") {
+      throw new Eip712DomainNotFoundError({ address });
+    }
+    throw error;
+  }
+}
+var abi = [
+  {
+    inputs: [],
+    name: "eip712Domain",
+    outputs: [
+      { name: "fields", type: "bytes1" },
+      { name: "name", type: "string" },
+      { name: "version", type: "string" },
+      { name: "chainId", type: "uint256" },
+      { name: "verifyingContract", type: "address" },
+      { name: "salt", type: "bytes32" },
+      { name: "extensions", type: "uint256[]" }
+    ],
+    stateMutability: "view",
+    type: "function"
+  }
+];
+
+// node_modules/viem/_esm/actions/public/getFeeHistory.js
+init_toHex();
+
+// node_modules/viem/_esm/utils/formatters/feeHistory.js
+function formatFeeHistory(feeHistory) {
+  return {
+    baseFeePerGas: feeHistory.baseFeePerGas.map((value) => BigInt(value)),
+    gasUsedRatio: feeHistory.gasUsedRatio,
+    oldestBlock: BigInt(feeHistory.oldestBlock),
+    reward: feeHistory.reward?.map((reward) => reward.map((value) => BigInt(value)))
+  };
+}
+
+// node_modules/viem/_esm/actions/public/getFeeHistory.js
+async function getFeeHistory(client2, { blockCount, blockNumber, blockTag = "latest", rewardPercentiles }) {
+  const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
+  const feeHistory = await client2.request({
+    method: "eth_feeHistory",
+    params: [
+      numberToHex(blockCount),
+      blockNumberHex || blockTag,
+      rewardPercentiles
+    ]
+  }, { dedupe: Boolean(blockNumberHex) });
+  return formatFeeHistory(feeHistory);
+}
+
+// node_modules/viem/_esm/actions/public/getFilterChanges.js
+async function getFilterChanges(_client, { filter }) {
+  const strict = "strict" in filter && filter.strict;
+  const logs = await filter.request({
+    method: "eth_getFilterChanges",
+    params: [filter.id]
+  });
+  if (typeof logs[0] === "string")
+    return logs;
+  const formattedLogs = logs.map((log) => formatLog(log));
+  if (!("abi" in filter) || !filter.abi)
+    return formattedLogs;
+  return parseEventLogs({
+    abi: filter.abi,
+    logs: formattedLogs,
+    strict
+  });
+}
+
+// node_modules/viem/_esm/actions/public/getFilterLogs.js
+async function getFilterLogs(_client, { filter }) {
+  const strict = filter.strict ?? false;
+  const logs = await filter.request({
+    method: "eth_getFilterLogs",
+    params: [filter.id]
+  });
+  const formattedLogs = logs.map((log) => formatLog(log));
+  if (!filter.abi)
+    return formattedLogs;
+  return parseEventLogs({
+    abi: filter.abi,
+    logs: formattedLogs,
+    strict
+  });
+}
+
+// node_modules/viem/_esm/actions/public/getProof.js
+init_formatBlockParameter();
+
+// node_modules/viem/_esm/utils/index.js
+init_encodeFunctionData();
+init_fromHex();
+
+// node_modules/viem/_esm/utils/formatters/proof.js
+function formatStorageProof(storageProof) {
+  return storageProof.map((proof) => ({
+    ...proof,
+    value: BigInt(proof.value)
+  }));
+}
+function formatProof(proof) {
+  return {
+    ...proof,
+    balance: proof.balance ? BigInt(proof.balance) : undefined,
+    nonce: proof.nonce ? hexToNumber(proof.nonce) : undefined,
+    storageProof: proof.storageProof ? formatStorageProof(proof.storageProof) : undefined
+  };
+}
+
+// node_modules/viem/_esm/actions/public/getProof.js
+async function getProof(client2, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical, storageKeys }) {
+  const block = formatBlockParameter({
+    blockHash,
+    blockNumber,
+    blockTag,
+    requireCanonical
+  });
+  const proof = await client2.request({
+    method: "eth_getProof",
+    params: [address, storageKeys, block]
+  });
+  return formatProof(proof);
+}
+
+// node_modules/viem/_esm/actions/public/getRawTransaction.js
+init_transaction();
+async function getRawTransaction(client2, { hash: hash2 }) {
+  const rawTransaction = await client2.request({
+    method: "eth_getRawTransactionByHash",
+    params: [hash2]
+  }, { dedupe: true });
+  if (!rawTransaction)
+    throw new TransactionNotFoundError({ hash: hash2 });
+  return rawTransaction;
+}
+
+// node_modules/viem/_esm/actions/public/getStorageAt.js
+init_formatBlockParameter();
+async function getStorageAt(client2, { address, blockHash, blockNumber, blockTag = "latest", requireCanonical, slot }) {
+  const block = formatBlockParameter({
+    blockHash,
+    blockNumber,
+    blockTag,
+    requireCanonical
+  });
+  const data = await client2.request({
+    method: "eth_getStorageAt",
+    params: [address, slot, block]
+  });
+  return data;
+}
+
+// node_modules/viem/_esm/actions/public/getStorageValues.js
+init_formatBlockParameter();
+async function getStorageValues(client2, { blockHash, blockNumber, blockTag = "latest", requireCanonical, requests }) {
+  const block = formatBlockParameter({
+    blockHash,
+    blockNumber,
+    blockTag,
+    requireCanonical
+  });
+  return client2.request({
+    method: "eth_getStorageValues",
+    params: [requests, block]
+  });
+}
+
+// node_modules/viem/_esm/actions/public/getTransaction.js
+init_transaction();
+init_toHex();
+async function getTransaction(client2, { blockHash, blockNumber, blockTag: blockTag_, hash: hash2, index: index2, sender, nonce }) {
+  const blockTag = blockTag_ || "latest";
+  const blockNumberHex = blockNumber !== undefined ? numberToHex(blockNumber) : undefined;
+  let transaction = null;
+  if (hash2) {
+    transaction = await client2.request({
+      method: "eth_getTransactionByHash",
+      params: [hash2]
+    }, { dedupe: true });
+  } else if (blockHash) {
+    transaction = await client2.request({
+      method: "eth_getTransactionByBlockHashAndIndex",
+      params: [blockHash, numberToHex(index2)]
+    }, { dedupe: true });
+  } else if ((blockNumberHex || blockTag) && typeof index2 === "number") {
+    transaction = await client2.request({
+      method: "eth_getTransactionByBlockNumberAndIndex",
+      params: [blockNumberHex || blockTag, numberToHex(index2)]
+    }, { dedupe: Boolean(blockNumberHex) });
+  } else if (sender && typeof nonce === "number") {
+    transaction = await client2.request({
+      method: "eth_getTransactionBySenderAndNonce",
+      params: [sender, numberToHex(nonce)]
+    }, { dedupe: true });
+  }
+  if (!transaction)
+    throw new TransactionNotFoundError({
+      blockHash,
+      blockNumber,
+      blockTag,
+      hash: hash2,
+      index: index2
+    });
+  const format2 = client2.chain?.formatters?.transaction?.format || formatTransaction;
+  return format2(transaction, "getTransaction");
+}
+
+// node_modules/viem/_esm/actions/public/getTransactionConfirmations.js
+async function getTransactionConfirmations(client2, { hash: hash2, transactionReceipt }) {
+  const [blockNumber, transaction] = await Promise.all([
+    getAction(client2, getBlockNumber, "getBlockNumber")({}),
+    hash2 ? getAction(client2, getTransaction, "getTransaction")({ hash: hash2 }) : undefined
+  ]);
+  const transactionBlockNumber = transactionReceipt?.blockNumber || transaction?.blockNumber;
+  if (!transactionBlockNumber)
+    return 0n;
+  return blockNumber - transactionBlockNumber + 1n;
+}
+
+// node_modules/viem/_esm/actions/public/getTransactionReceipt.js
+init_transaction();
+async function getTransactionReceipt(client2, { hash: hash2 }) {
+  const receipt = await client2.request({
+    method: "eth_getTransactionReceipt",
+    params: [hash2]
+  }, { dedupe: true });
+  if (!receipt)
+    throw new TransactionReceiptNotFoundError({ hash: hash2 });
+  const format2 = client2.chain?.formatters?.transactionReceipt?.format || formatTransactionReceipt;
+  return format2(receipt, "getTransactionReceipt");
+}
+
+// node_modules/viem/_esm/actions/public/multicall.js
+init_abis();
+init_abi();
+init_base();
+init_contract();
+init_decodeFunctionResult();
+init_encodeFunctionData();
+init_getChainContractAddress();
+init_createBatchScheduler();
+async function multicall(client2, parameters) {
+  const { account, authorizationList, allowFailure = true, blockHash, blockNumber, blockOverrides, blockTag, requireCanonical, stateOverride } = parameters;
+  const contracts = parameters.contracts;
+  const batch2 = typeof client2.batch?.multicall === "object" ? client2.batch.multicall : {};
+  const batchSize = parameters.batchSize ?? batch2.batchSize ?? 1024;
+  const deployless = parameters.deployless ?? batch2.deployless ?? false;
+  const multicallAddress = (() => {
+    if (parameters.multicallAddress)
+      return parameters.multicallAddress;
+    if (deployless)
+      return null;
+    if (client2.chain) {
+      return getChainContractAddress({
+        blockNumber,
+        chain: client2.chain,
+        contract: "multicall3"
+      });
+    }
+    throw new Error("client chain not configured. multicallAddress is required.");
+  })();
+  const chunkedCalls = [[]];
+  let currentChunk = 0;
+  let currentChunkSize = 0;
+  for (let i = 0;i < contracts.length; i++) {
+    const { abi: abi2, address, args, functionName } = contracts[i];
+    try {
+      const callData = encodeFunctionData({ abi: abi2, args, functionName });
+      currentChunkSize += (callData.length - 2) / 2;
+      if (batchSize > 0 && currentChunkSize > batchSize && chunkedCalls[currentChunk].length > 0) {
+        currentChunk++;
+        currentChunkSize = (callData.length - 2) / 2;
+        chunkedCalls[currentChunk] = [];
+      }
+      chunkedCalls[currentChunk] = [
+        ...chunkedCalls[currentChunk],
+        {
+          allowFailure: true,
+          callData,
+          target: address
+        }
+      ];
+    } catch (err) {
+      const error = getContractError(err, {
+        abi: abi2,
+        address,
+        args,
+        docsPath: "/docs/contract/multicall",
+        functionName,
+        sender: account
+      });
+      if (!allowFailure)
+        throw error;
+      chunkedCalls[currentChunk] = [
+        ...chunkedCalls[currentChunk],
+        {
+          allowFailure: true,
+          callData: "0x",
+          target: address
+        }
+      ];
+    }
+  }
+  const batching = Boolean(client2.batch?.multicall);
+  const batches = batching ? chunkedCalls.flatMap((calls) => calls.map((call2) => [call2])) : chunkedCalls;
+  const aggregate3Results = await Promise.allSettled(batches.map((calls) => {
+    if (batching)
+      return scheduleMulticall2(client2, {
+        account,
+        authorizationList,
+        batchSize,
+        blockHash,
+        blockNumber,
+        blockOverrides,
+        blockTag,
+        call: calls[0],
+        multicallAddress,
+        requireCanonical,
+        stateOverride
+      }).then((result) => [result]);
+    return getAction(client2, readContract, "readContract")({
+      ...multicallAddress === null ? { code: multicall3Bytecode } : { address: multicallAddress },
+      abi: multicall3Abi,
+      account,
+      args: [calls],
+      authorizationList,
+      blockHash,
+      blockNumber,
+      blockOverrides,
+      blockTag,
+      functionName: "aggregate3",
+      requireCanonical,
+      stateOverride
+    });
+  }));
+  const results = [];
+  for (let i = 0;i < aggregate3Results.length; i++) {
+    const result = aggregate3Results[i];
+    if (result.status === "rejected") {
+      if (!allowFailure)
+        throw result.reason;
+      for (let j = 0;j < batches[i].length; j++) {
+        results.push({
+          status: "failure",
+          error: result.reason,
+          result: undefined
+        });
+      }
+      continue;
+    }
+    const aggregate3Result = result.value;
+    for (let j = 0;j < aggregate3Result.length; j++) {
+      const { returnData, success } = aggregate3Result[j];
+      const { callData } = batches[i][j];
+      const { abi: abi2, address, functionName, args } = contracts[results.length];
+      try {
+        if (callData === "0x")
+          throw new AbiDecodingZeroDataError;
+        if (!success)
+          throw new RawContractError({ data: returnData });
+        const result2 = decodeFunctionResult({
+          abi: abi2,
+          args,
+          data: returnData,
+          functionName
+        });
+        results.push(allowFailure ? { result: result2, status: "success" } : result2);
+      } catch (err) {
+        const error = getContractError(err, {
+          abi: abi2,
+          address,
+          args,
+          docsPath: "/docs/contract/multicall",
+          functionName
+        });
+        if (!allowFailure)
+          throw error;
+        results.push({ error, result: undefined, status: "failure" });
+      }
+    }
+  }
+  if (results.length !== contracts.length)
+    throw new BaseError3("multicall results mismatch");
+  return results;
+}
+async function scheduleMulticall2(client2, parameters) {
+  const { batchSize, call: call2, multicallAddress, ...rest } = parameters;
+  const { wait = 0 } = typeof client2.batch?.multicall === "object" ? client2.batch.multicall : {};
+  const { schedule } = createBatchScheduler({
+    id: stringify(["multicall", client2.uid, batchSize, multicallAddress, rest]),
+    wait,
+    shouldSplitBatch(calls) {
+      if (batchSize === 0)
+        return false;
+      const size6 = calls.reduce((size7, { callData }) => size7 + (callData.length - 2) / 2, 0);
+      return size6 > batchSize;
+    },
+    fn: (calls) => getAction(client2, readContract, "readContract")({
+      ...multicallAddress === null ? { code: multicall3Bytecode } : { address: multicallAddress },
+      ...rest,
+      abi: multicall3Abi,
+      args: [calls],
+      functionName: "aggregate3"
+    })
+  });
+  const [result] = await schedule(call2);
+  return result;
+}
+
+// node_modules/viem/_esm/actions/public/simulateBlocks.js
+init_BlockOverrides();
+init_abi();
+init_contract();
+init_node();
+init_decodeFunctionResult();
+init_encodeFunctionData();
+init_toHex();
+init_getNodeError();
+init_transactionRequest();
+init_stateOverride2();
+init_assertRequest();
+async function simulateBlocks(client2, parameters) {
+  const { blockNumber, blockTag = client2.experimental_blockTag ?? "latest", blocks, returnFullTransactions, traceTransfers, validation } = parameters;
+  try {
+    const blockStateCalls = [];
+    for (const block2 of blocks) {
+      const blockOverrides = block2.blockOverrides ? toRpc2(block2.blockOverrides) : undefined;
+      const calls = block2.calls.map((call_) => {
+        const call2 = call_;
+        const account = call2.account ? parseAccount(call2.account) : undefined;
+        const data = call2.abi ? encodeFunctionData(call2) : call2.data;
+        const request = {
+          ...call2,
+          account,
+          data: call2.dataSuffix ? concat([data || "0x", call2.dataSuffix]) : data,
+          from: call2.from ?? account?.address
+        };
+        assertRequest(request);
+        return formatTransactionRequest(request);
+      });
+      const stateOverrides = block2.stateOverrides ? serializeStateOverride(block2.stateOverrides) : undefined;
+      blockStateCalls.push({
+        blockOverrides,
+        calls,
+        stateOverrides
+      });
+    }
+    const blockNumberHex = typeof blockNumber === "bigint" ? numberToHex(blockNumber) : undefined;
+    const block = blockNumberHex || blockTag;
+    const result = await client2.request({
+      method: "eth_simulateV1",
+      params: [
+        { blockStateCalls, returnFullTransactions, traceTransfers, validation },
+        block
+      ]
+    });
+    return result.map((block2, i) => ({
+      ...formatBlock(block2),
+      calls: block2.calls.map((call2, j) => {
+        const { abi: abi2, args, functionName, to: to2 } = blocks[i].calls[j];
+        const data = call2.error?.data ?? call2.returnData;
+        const gasUsed = BigInt(call2.gasUsed);
+        const maxUsedGas = call2.maxUsedGas === undefined ? undefined : BigInt(call2.maxUsedGas);
+        const logs = call2.logs?.map((log) => formatLog(log));
+        const status = call2.status === "0x1" ? "success" : "failure";
+        const result2 = abi2 && status === "success" && data !== "0x" ? decodeFunctionResult({
+          abi: abi2,
+          data,
+          functionName
+        }) : null;
+        const error = (() => {
+          if (status === "success")
+            return;
+          let error2;
+          if (data === "0x")
+            error2 = new AbiDecodingZeroDataError;
+          else if (data)
+            error2 = new RawContractError({ data });
+          if (!error2)
+            return;
+          return getContractError(error2, {
+            abi: abi2 ?? [],
+            address: to2 ?? "0x",
+            args,
+            functionName: functionName ?? "<unknown>"
+          });
+        })();
+        return {
+          data,
+          gasUsed,
+          logs,
+          ...maxUsedGas === undefined ? {} : { maxUsedGas },
+          status,
+          ...status === "success" ? {
+            result: result2
+          } : {
+            error
+          }
+        };
+      })
+    }));
+  } catch (e) {
+    const cause = e;
+    const error = getNodeError(cause, {});
+    if (error instanceof UnknownNodeError)
+      throw cause;
+    throw error;
+  }
+}
+
+// node_modules/abitype/dist/esm/version.js
+var version4 = "1.3.0";
+
+// node_modules/abitype/dist/esm/errors.js
+class BaseError5 extends Error {
+  constructor(shortMessage, args = {}) {
+    const details = args.cause instanceof BaseError5 ? args.cause.details : args.cause?.message ? args.cause.message : args.details;
+    const docsPath8 = args.cause instanceof BaseError5 ? args.cause.docsPath || args.docsPath : args.docsPath;
+    const message = [
+      shortMessage || "An error occurred.",
+      "",
+      ...args.metaMessages ? [...args.metaMessages, ""] : [],
+      ...docsPath8 ? [`Docs: https://abitype.dev${docsPath8}`] : [],
+      ...details ? [`Details: ${details}`] : [],
+      `Version: abitype@${version4}`
+    ].join(`
+`);
+    super(message);
+    Object.defineProperty(this, "details", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: undefined
+    });
+    Object.defineProperty(this, "docsPath", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: undefined
+    });
+    Object.defineProperty(this, "metaMessages", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: undefined
+    });
+    Object.defineProperty(this, "shortMessage", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: undefined
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiTypeError"
+    });
+    if (args.cause)
+      this.cause = args.cause;
+    this.details = details;
+    this.docsPath = docsPath8;
+    this.metaMessages = args.metaMessages;
+    this.shortMessage = shortMessage;
+  }
+}
+
+// node_modules/abitype/dist/esm/regex.js
+function execTyped2(regex, string) {
+  const match2 = regex.exec(string);
+  return match2?.groups;
+}
+var bytesRegex4 = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
+var integerRegex4 = /^u?int(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
+var isTupleRegex2 = /^\(.+?\).*?$/;
+
+// node_modules/abitype/dist/esm/human-readable/formatAbiParameter.js
+var tupleRegex2 = /^tuple(?<array>(\[(\d*)\])*)$/;
+function formatAbiParameter3(abiParameter) {
+  let type = abiParameter.type;
+  if (tupleRegex2.test(abiParameter.type) && "components" in abiParameter) {
+    type = "(";
+    const length = abiParameter.components.length;
+    for (let i = 0;i < length; i++) {
+      const component = abiParameter.components[i];
+      type += formatAbiParameter3(component);
+      if (i < length - 1)
+        type += ", ";
+    }
+    const result = execTyped2(tupleRegex2, abiParameter.type);
+    type += `)${result?.array || ""}`;
+    return formatAbiParameter3({
+      ...abiParameter,
+      type
+    });
+  }
+  if ("indexed" in abiParameter && abiParameter.indexed)
+    type = `${type} indexed`;
+  if (abiParameter.name)
+    return `${type} ${abiParameter.name}`;
+  return type;
+}
+
+// node_modules/abitype/dist/esm/human-readable/formatAbiParameters.js
+function formatAbiParameters3(abiParameters) {
+  let params = "";
+  const length = abiParameters.length;
+  for (let i = 0;i < length; i++) {
+    const abiParameter = abiParameters[i];
+    params += formatAbiParameter3(abiParameter);
+    if (i !== length - 1)
+      params += ", ";
+  }
+  return params;
+}
+
+// node_modules/abitype/dist/esm/human-readable/formatAbiItem.js
+function formatAbiItem4(abiItem) {
+  if (abiItem.type === "function")
+    return `function ${abiItem.name}(${formatAbiParameters3(abiItem.inputs)})${abiItem.stateMutability && abiItem.stateMutability !== "nonpayable" ? ` ${abiItem.stateMutability}` : ""}${abiItem.outputs?.length ? ` returns (${formatAbiParameters3(abiItem.outputs)})` : ""}`;
+  if (abiItem.type === "event")
+    return `event ${abiItem.name}(${formatAbiParameters3(abiItem.inputs)})`;
+  if (abiItem.type === "error")
+    return `error ${abiItem.name}(${formatAbiParameters3(abiItem.inputs)})`;
+  if (abiItem.type === "constructor")
+    return `constructor(${formatAbiParameters3(abiItem.inputs)})${abiItem.stateMutability === "payable" ? " payable" : ""}`;
+  if (abiItem.type === "fallback")
+    return `fallback() external${abiItem.stateMutability === "payable" ? " payable" : ""}`;
+  return "receive() external payable";
+}
+// node_modules/abitype/dist/esm/human-readable/runtime/signatures.js
+var errorSignatureRegex2 = /^error (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
+function isErrorSignature2(signature) {
+  return errorSignatureRegex2.test(signature);
+}
+function execErrorSignature2(signature) {
+  return execTyped2(errorSignatureRegex2, signature);
+}
+var eventSignatureRegex2 = /^event (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)$/;
+function isEventSignature2(signature) {
+  return eventSignatureRegex2.test(signature);
+}
+function execEventSignature2(signature) {
+  return execTyped2(eventSignatureRegex2, signature);
+}
+var functionSignatureRegex2 = /^function (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*)\((?<parameters>.*?)\)(?: (?<scope>external|public{1}))?(?: (?<stateMutability>pure|view|nonpayable|payable{1}))?(?: returns\s?\((?<returns>.*?)\))?$/;
+function isFunctionSignature2(signature) {
+  return functionSignatureRegex2.test(signature);
+}
+function execFunctionSignature2(signature) {
+  return execTyped2(functionSignatureRegex2, signature);
+}
+var structSignatureRegex2 = /^struct (?<name>[a-zA-Z$_][a-zA-Z0-9$_]*) \{(?<properties>.*?)\}$/;
+function isStructSignature2(signature) {
+  return structSignatureRegex2.test(signature);
+}
+function execStructSignature2(signature) {
+  return execTyped2(structSignatureRegex2, signature);
+}
+var constructorSignatureRegex2 = /^constructor\((?<parameters>.*?)\)(?:\s(?<stateMutability>payable{1}))?$/;
+function isConstructorSignature2(signature) {
+  return constructorSignatureRegex2.test(signature);
+}
+function execConstructorSignature2(signature) {
+  return execTyped2(constructorSignatureRegex2, signature);
+}
+var fallbackSignatureRegex2 = /^fallback\(\) external(?:\s(?<stateMutability>payable{1}))?$/;
+function isFallbackSignature2(signature) {
+  return fallbackSignatureRegex2.test(signature);
+}
+function execFallbackSignature2(signature) {
+  return execTyped2(fallbackSignatureRegex2, signature);
+}
+var receiveSignatureRegex2 = /^receive\(\) external payable$/;
+function isReceiveSignature2(signature) {
+  return receiveSignatureRegex2.test(signature);
+}
+var modifiers2 = new Set([
+  "memory",
+  "indexed",
+  "storage",
+  "calldata"
+]);
+var eventModifiers2 = new Set(["indexed"]);
+var functionModifiers2 = new Set([
+  "calldata",
+  "memory",
+  "storage"
+]);
+
+// node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
+class InvalidAbiItemError2 extends BaseError5 {
+  constructor({ signature }) {
+    super("Failed to parse ABI item.", {
+      details: `parseAbiItem(${JSON.stringify(signature, null, 2)})`,
+      docsPath: "/api/human#parseabiitem-1"
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidAbiItemError"
+    });
+  }
+}
+
+class UnknownTypeError3 extends BaseError5 {
+  constructor({ type }) {
+    super("Unknown type.", {
+      metaMessages: [
+        `Type "${type}" is not a valid ABI type. Perhaps you forgot to include a struct signature?`
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "UnknownTypeError"
+    });
+  }
+}
+
+class UnknownSolidityTypeError3 extends BaseError5 {
+  constructor({ type }) {
+    super("Unknown type.", {
+      metaMessages: [`Type "${type}" is not a valid ABI type.`]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "UnknownSolidityTypeError"
+    });
+  }
+}
+
+// node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
+class InvalidAbiParametersError2 extends BaseError5 {
+  constructor({ params }) {
+    super("Failed to parse ABI parameters.", {
+      details: `parseAbiParameters(${JSON.stringify(params, null, 2)})`,
+      docsPath: "/api/human#parseabiparameters-1"
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidAbiParametersError"
+    });
+  }
+}
+
+class InvalidParameterError3 extends BaseError5 {
+  constructor({ param }) {
+    super("Invalid ABI parameter.", {
+      details: param
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidParameterError"
+    });
+  }
+}
+
+class SolidityProtectedKeywordError3 extends BaseError5 {
+  constructor({ param, name }) {
+    super("Invalid ABI parameter.", {
+      details: param,
+      metaMessages: [
+        `"${name}" is a protected Solidity keyword. More info: https://docs.soliditylang.org/en/latest/cheatsheet.html`
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "SolidityProtectedKeywordError"
+    });
+  }
+}
+
+class InvalidModifierError3 extends BaseError5 {
+  constructor({ param, type, modifier }) {
+    super("Invalid ABI parameter.", {
+      details: param,
+      metaMessages: [
+        `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidModifierError"
+    });
+  }
+}
+
+class InvalidFunctionModifierError3 extends BaseError5 {
+  constructor({ param, type, modifier }) {
+    super("Invalid ABI parameter.", {
+      details: param,
+      metaMessages: [
+        `Modifier "${modifier}" not allowed${type ? ` in "${type}" type` : ""}.`,
+        `Data location can only be specified for array, struct, or mapping types, but "${modifier}" was given.`
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidFunctionModifierError"
+    });
+  }
+}
+
+class InvalidAbiTypeParameterError3 extends BaseError5 {
+  constructor({ abiParameter }) {
+    super("Invalid ABI parameter.", {
+      details: JSON.stringify(abiParameter, null, 2),
+      metaMessages: ["ABI parameter type is invalid."]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidAbiTypeParameterError"
+    });
+  }
+}
+
+// node_modules/abitype/dist/esm/human-readable/errors/signature.js
+class InvalidSignatureError3 extends BaseError5 {
+  constructor({ signature, type }) {
+    super(`Invalid ${type} signature.`, {
+      details: signature
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidSignatureError"
+    });
+  }
+}
+
+class UnknownSignatureError3 extends BaseError5 {
+  constructor({ signature }) {
+    super("Unknown signature.", {
+      details: signature
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "UnknownSignatureError"
+    });
+  }
+}
+
+class InvalidStructSignatureError3 extends BaseError5 {
+  constructor({ signature }) {
+    super("Invalid struct signature.", {
+      details: signature,
+      metaMessages: ["No properties exist."]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidStructSignatureError"
+    });
+  }
+}
+
+// node_modules/abitype/dist/esm/human-readable/errors/struct.js
+class CircularReferenceError3 extends BaseError5 {
+  constructor({ type }) {
+    super("Circular reference detected.", {
+      metaMessages: [`Struct "${type}" is a circular reference.`]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "CircularReferenceError"
+    });
+  }
+}
+
+// node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
+class InvalidParenthesisError3 extends BaseError5 {
+  constructor({ current, depth }) {
+    super("Unbalanced parentheses.", {
+      metaMessages: [
+        `"${current.trim()}" has too many ${depth > 0 ? "opening" : "closing"} parentheses.`
+      ],
+      details: `Depth "${depth}"`
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "InvalidParenthesisError"
+    });
+  }
+}
+
+// node_modules/abitype/dist/esm/human-readable/runtime/cache.js
+function getParameterCacheKey2(param, type, structs) {
+  let structKey = "";
+  if (structs)
+    for (const struct of Object.entries(structs)) {
+      if (!struct)
+        continue;
+      let propertyKey = "";
+      for (const property of struct[1]) {
+        propertyKey += `[${property.type}${property.name ? `:${property.name}` : ""}]`;
+      }
+      structKey += `(${struct[0]}{${propertyKey}})`;
+    }
+  if (type)
+    return `${type}:${param}${structKey}`;
+  return `${param}${structKey}`;
+}
+var parameterCache2 = new Map([
+  ["address", { type: "address" }],
+  ["bool", { type: "bool" }],
+  ["bytes", { type: "bytes" }],
+  ["bytes32", { type: "bytes32" }],
+  ["int", { type: "int256" }],
+  ["int256", { type: "int256" }],
+  ["string", { type: "string" }],
+  ["uint", { type: "uint256" }],
+  ["uint8", { type: "uint8" }],
+  ["uint16", { type: "uint16" }],
+  ["uint24", { type: "uint24" }],
+  ["uint32", { type: "uint32" }],
+  ["uint64", { type: "uint64" }],
+  ["uint96", { type: "uint96" }],
+  ["uint112", { type: "uint112" }],
+  ["uint160", { type: "uint160" }],
+  ["uint192", { type: "uint192" }],
+  ["uint256", { type: "uint256" }],
+  ["address owner", { type: "address", name: "owner" }],
+  ["address to", { type: "address", name: "to" }],
+  ["bool approved", { type: "bool", name: "approved" }],
+  ["bytes _data", { type: "bytes", name: "_data" }],
+  ["bytes data", { type: "bytes", name: "data" }],
+  ["bytes signature", { type: "bytes", name: "signature" }],
+  ["bytes32 hash", { type: "bytes32", name: "hash" }],
+  ["bytes32 r", { type: "bytes32", name: "r" }],
+  ["bytes32 root", { type: "bytes32", name: "root" }],
+  ["bytes32 s", { type: "bytes32", name: "s" }],
+  ["string name", { type: "string", name: "name" }],
+  ["string symbol", { type: "string", name: "symbol" }],
+  ["string tokenURI", { type: "string", name: "tokenURI" }],
+  ["uint tokenId", { type: "uint256", name: "tokenId" }],
+  ["uint8 v", { type: "uint8", name: "v" }],
+  ["uint256 balance", { type: "uint256", name: "balance" }],
+  ["uint256 tokenId", { type: "uint256", name: "tokenId" }],
+  ["uint256 value", { type: "uint256", name: "value" }],
+  [
+    "event:address indexed from",
+    { type: "address", name: "from", indexed: true }
+  ],
+  ["event:address indexed to", { type: "address", name: "to", indexed: true }],
+  [
+    "event:uint indexed tokenId",
+    { type: "uint256", name: "tokenId", indexed: true }
+  ],
+  [
+    "event:uint256 indexed tokenId",
+    { type: "uint256", name: "tokenId", indexed: true }
+  ]
+]);
+
+// node_modules/abitype/dist/esm/human-readable/runtime/utils.js
+function parseSignature2(signature, structs = {}) {
+  if (isFunctionSignature2(signature))
+    return parseFunctionSignature2(signature, structs);
+  if (isEventSignature2(signature))
+    return parseEventSignature2(signature, structs);
+  if (isErrorSignature2(signature))
+    return parseErrorSignature2(signature, structs);
+  if (isConstructorSignature2(signature))
+    return parseConstructorSignature2(signature, structs);
+  if (isFallbackSignature2(signature))
+    return parseFallbackSignature2(signature);
+  if (isReceiveSignature2(signature))
+    return {
+      type: "receive",
+      stateMutability: "payable"
+    };
+  throw new UnknownSignatureError3({ signature });
+}
+function parseFunctionSignature2(signature, structs = {}) {
+  const match2 = execFunctionSignature2(signature);
+  if (!match2)
+    throw new InvalidSignatureError3({ signature, type: "function" });
+  const inputParams = splitParameters2(match2.parameters);
+  const inputs = [];
+  const inputLength = inputParams.length;
+  for (let i = 0;i < inputLength; i++) {
+    inputs.push(parseAbiParameter4(inputParams[i], {
+      modifiers: functionModifiers2,
+      structs,
+      type: "function"
+    }));
+  }
+  const outputs = [];
+  if (match2.returns) {
+    const outputParams = splitParameters2(match2.returns);
+    const outputLength = outputParams.length;
+    for (let i = 0;i < outputLength; i++) {
+      outputs.push(parseAbiParameter4(outputParams[i], {
+        modifiers: functionModifiers2,
+        structs,
+        type: "function"
+      }));
+    }
+  }
+  return {
+    name: match2.name,
+    type: "function",
+    stateMutability: match2.stateMutability ?? "nonpayable",
+    inputs,
+    outputs
+  };
+}
+function parseEventSignature2(signature, structs = {}) {
+  const match2 = execEventSignature2(signature);
+  if (!match2)
+    throw new InvalidSignatureError3({ signature, type: "event" });
+  const params = splitParameters2(match2.parameters);
+  const abiParameters = [];
+  const length = params.length;
+  for (let i = 0;i < length; i++)
+    abiParameters.push(parseAbiParameter4(params[i], {
+      modifiers: eventModifiers2,
+      structs,
+      type: "event"
+    }));
+  return { name: match2.name, type: "event", inputs: abiParameters };
+}
+function parseErrorSignature2(signature, structs = {}) {
+  const match2 = execErrorSignature2(signature);
+  if (!match2)
+    throw new InvalidSignatureError3({ signature, type: "error" });
+  const params = splitParameters2(match2.parameters);
+  const abiParameters = [];
+  const length = params.length;
+  for (let i = 0;i < length; i++)
+    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "error" }));
+  return { name: match2.name, type: "error", inputs: abiParameters };
+}
+function parseConstructorSignature2(signature, structs = {}) {
+  const match2 = execConstructorSignature2(signature);
+  if (!match2)
+    throw new InvalidSignatureError3({ signature, type: "constructor" });
+  const params = splitParameters2(match2.parameters);
+  const abiParameters = [];
+  const length = params.length;
+  for (let i = 0;i < length; i++)
+    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "constructor" }));
+  return {
+    type: "constructor",
+    stateMutability: match2.stateMutability ?? "nonpayable",
+    inputs: abiParameters
+  };
+}
+function parseFallbackSignature2(signature) {
+  const match2 = execFallbackSignature2(signature);
+  if (!match2)
+    throw new InvalidSignatureError3({ signature, type: "fallback" });
+  return {
+    type: "fallback",
+    stateMutability: match2.stateMutability ?? "nonpayable"
+  };
+}
+var abiParameterWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
+var abiParameterWithTupleRegex2 = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
+var dynamicIntegerRegex2 = /^u?int$/;
+function parseAbiParameter4(param, options) {
+  const parameterCacheKey = getParameterCacheKey2(param, options?.type, options?.structs);
+  if (parameterCache2.has(parameterCacheKey))
+    return parameterCache2.get(parameterCacheKey);
+  const isTuple = isTupleRegex2.test(param);
+  const match2 = execTyped2(isTuple ? abiParameterWithTupleRegex2 : abiParameterWithoutTupleRegex2, param);
+  if (!match2)
+    throw new InvalidParameterError3({ param });
+  if (match2.name && isSolidityKeyword2(match2.name))
+    throw new SolidityProtectedKeywordError3({ param, name: match2.name });
+  const name = match2.name ? { name: match2.name } : {};
+  const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
+  const structs = options?.structs ?? {};
+  let type;
+  let components = {};
+  if (isTuple) {
+    type = "tuple";
+    const params = splitParameters2(match2.type);
+    const components_ = [];
+    const length = params.length;
+    for (let i = 0;i < length; i++) {
+      components_.push(parseAbiParameter4(params[i], { structs }));
+    }
+    components = { components: components_ };
+  } else if (match2.type in structs) {
+    type = "tuple";
+    components = { components: structs[match2.type] };
+  } else if (dynamicIntegerRegex2.test(match2.type)) {
+    type = `${match2.type}256`;
+  } else if (match2.type === "address payable") {
+    type = "address";
+  } else {
+    type = match2.type;
+    if (!(options?.type === "struct") && !isSolidityType2(type))
+      throw new UnknownSolidityTypeError3({ type });
+  }
+  if (match2.modifier) {
+    if (!options?.modifiers?.has?.(match2.modifier))
+      throw new InvalidModifierError3({
+        param,
+        type: options?.type,
+        modifier: match2.modifier
+      });
+    if (functionModifiers2.has(match2.modifier) && !isValidDataLocation2(type, !!match2.array))
+      throw new InvalidFunctionModifierError3({
+        param,
+        type: options?.type,
+        modifier: match2.modifier
+      });
+  }
+  const abiParameter = {
+    type: `${type}${match2.array ?? ""}`,
+    ...name,
+    ...indexed,
+    ...components
+  };
+  parameterCache2.set(parameterCacheKey, abiParameter);
+  return abiParameter;
+}
+function splitParameters2(params, result = [], current = "", depth = 0) {
+  const length = params.trim().length;
+  for (let i = 0;i < length; i++) {
+    const char = params[i];
+    const tail = params.slice(i + 1);
+    switch (char) {
+      case ",":
+        return depth === 0 ? splitParameters2(tail, [...result, current.trim()]) : splitParameters2(tail, result, `${current}${char}`, depth);
+      case "(":
+        return splitParameters2(tail, result, `${current}${char}`, depth + 1);
+      case ")":
+        return splitParameters2(tail, result, `${current}${char}`, depth - 1);
+      default:
+        return splitParameters2(tail, result, `${current}${char}`, depth);
+    }
+  }
+  if (current === "")
+    return result;
+  if (depth !== 0)
+    throw new InvalidParenthesisError3({ current, depth });
+  result.push(current.trim());
+  return result;
+}
+function isSolidityType2(type) {
+  return type === "address" || type === "bool" || type === "function" || type === "string" || bytesRegex4.test(type) || integerRegex4.test(type);
+}
+var protectedKeywordsRegex2 = /^(?:after|alias|anonymous|apply|auto|byte|calldata|case|catch|constant|copyof|default|defined|error|event|external|false|final|function|immutable|implements|in|indexed|inline|internal|let|mapping|match|memory|mutable|null|of|override|partial|private|promise|public|pure|reference|relocatable|return|returns|sizeof|static|storage|struct|super|supports|switch|this|true|try|typedef|typeof|var|view|virtual)$/;
+function isSolidityKeyword2(name) {
+  return name === "address" || name === "bool" || name === "function" || name === "string" || name === "tuple" || bytesRegex4.test(name) || integerRegex4.test(name) || protectedKeywordsRegex2.test(name);
+}
+function isValidDataLocation2(type, isArray) {
+  return isArray || type === "bytes" || type === "string" || type === "tuple";
+}
+
+// node_modules/abitype/dist/esm/human-readable/runtime/structs.js
+function parseStructs2(signatures) {
+  const shallowStructs = {};
+  const signaturesLength = signatures.length;
+  for (let i = 0;i < signaturesLength; i++) {
+    const signature = signatures[i];
+    if (!isStructSignature2(signature))
+      continue;
+    const match2 = execStructSignature2(signature);
+    if (!match2)
+      throw new InvalidSignatureError3({ signature, type: "struct" });
+    const properties = match2.properties.split(";");
+    const components = [];
+    const propertiesLength = properties.length;
+    for (let k = 0;k < propertiesLength; k++) {
+      const property = properties[k];
+      const trimmed = property.trim();
+      if (!trimmed)
+        continue;
+      const abiParameter = parseAbiParameter4(trimmed, {
+        type: "struct"
+      });
+      components.push(abiParameter);
+    }
+    if (!components.length)
+      throw new InvalidStructSignatureError3({ signature });
+    shallowStructs[match2.name] = components;
+  }
+  const resolvedStructs = {};
+  const entries = Object.entries(shallowStructs);
+  const entriesLength = entries.length;
+  for (let i = 0;i < entriesLength; i++) {
+    const [name, parameters] = entries[i];
+    resolvedStructs[name] = resolveStructs2(parameters, shallowStructs);
+  }
+  return resolvedStructs;
+}
+var typeWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*)(?<array>(?:\[\d*?\])+?)?$/;
+function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) {
+  const components = [];
+  const length = abiParameters.length;
+  for (let i = 0;i < length; i++) {
+    const abiParameter = abiParameters[i];
+    const isTuple = isTupleRegex2.test(abiParameter.type);
+    if (isTuple)
+      components.push(abiParameter);
+    else {
+      const match2 = execTyped2(typeWithoutTupleRegex2, abiParameter.type);
+      if (!match2?.type)
+        throw new InvalidAbiTypeParameterError3({ abiParameter });
+      const { array, type } = match2;
+      if (type in structs) {
+        if (ancestors.has(type))
+          throw new CircularReferenceError3({ type });
+        components.push({
+          ...abiParameter,
+          type: `tuple${array ?? ""}`,
+          components: resolveStructs2(structs[type], structs, new Set([...ancestors, type]))
+        });
+      } else {
+        if (isSolidityType2(type))
+          components.push(abiParameter);
+        else
+          throw new UnknownTypeError3({ type });
+      }
+    }
+  }
+  return components;
+}
+
+// node_modules/abitype/dist/esm/human-readable/parseAbiItem.js
+function parseAbiItem3(signature) {
+  let abiItem;
+  if (typeof signature === "string")
+    abiItem = parseSignature2(signature);
+  else {
+    const structs = parseStructs2(signature);
+    const length = signature.length;
+    for (let i = 0;i < length; i++) {
+      const signature_ = signature[i];
+      if (isStructSignature2(signature_))
+        continue;
+      abiItem = parseSignature2(signature_, structs);
+      break;
+    }
+  }
+  if (!abiItem)
+    throw new InvalidAbiItemError2({ signature });
+  return abiItem;
+}
+// node_modules/abitype/dist/esm/human-readable/parseAbiParameters.js
+function parseAbiParameters3(params) {
+  const abiParameters = [];
+  if (typeof params === "string") {
+    const parameters = splitParameters2(params);
+    const length = parameters.length;
+    for (let i = 0;i < length; i++) {
+      abiParameters.push(parseAbiParameter4(parameters[i], { modifiers: modifiers2 }));
+    }
+  } else {
+    const structs = parseStructs2(params);
+    const length = params.length;
+    for (let i = 0;i < length; i++) {
+      const signature = params[i];
+      if (isStructSignature2(signature))
+        continue;
+      const parameters = splitParameters2(signature);
+      const length2 = parameters.length;
+      for (let k = 0;k < length2; k++) {
+        abiParameters.push(parseAbiParameter4(parameters[k], { modifiers: modifiers2, structs }));
+      }
+    }
+  }
+  if (abiParameters.length === 0)
+    throw new InvalidAbiParametersError2({ params });
+  return abiParameters;
+}
+// node_modules/ox/_esm/core/AbiItem.js
+init_Errors();
+
+// node_modules/ox/_esm/core/Hash.js
+init_sha3();
+init_Bytes();
+init_Hex();
+function keccak2563(value, options = {}) {
+  const { as: as2 = typeof value === "string" ? "Hex" : "Bytes" } = options;
+  const bytes = keccak_256(from2(value));
+  if (as2 === "Bytes")
+    return bytes;
+  return fromBytes(bytes);
+}
+
+// node_modules/ox/_esm/core/AbiItem.js
+init_Hex();
+
+// node_modules/ox/_esm/core/Address.js
+init_Bytes();
+
+// node_modules/ox/_esm/core/internal/lru.js
+class LruMap2 extends Map {
+  constructor(size6) {
+    super();
+    Object.defineProperty(this, "maxSize", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: undefined
+    });
+    this.maxSize = size6;
+  }
+  get(key2) {
+    const value = super.get(key2);
+    if (super.has(key2) && value !== undefined) {
+      this.delete(key2);
+      super.set(key2, value);
+    }
+    return value;
+  }
+  set(key2, value) {
+    super.set(key2, value);
+    if (this.maxSize && this.size > this.maxSize) {
+      const firstKey = this.keys().next().value;
+      if (firstKey)
+        this.delete(firstKey);
+    }
+    return this;
+  }
+}
+
+// node_modules/ox/_esm/core/Caches.js
+var caches = {
+  checksum: /* @__PURE__ */ new LruMap2(8192)
+};
+var checksum = caches.checksum;
+
+// node_modules/ox/_esm/core/Address.js
+init_Errors();
+
+// node_modules/ox/_esm/core/PublicKey.js
+init_Bytes();
+init_Errors();
+init_Hex();
+function assert3(publicKey, options = {}) {
+  const { compressed } = options;
+  const { prefix, x: x2, y: y2 } = publicKey;
+  if (compressed === false || typeof x2 === "bigint" && typeof y2 === "bigint") {
+    if (prefix !== 4)
+      throw new InvalidPrefixError({
+        prefix,
+        cause: new InvalidUncompressedPrefixError
+      });
+    return;
+  }
+  if (compressed === true || typeof x2 === "bigint" && typeof y2 === "undefined") {
+    if (prefix !== 3 && prefix !== 2)
+      throw new InvalidPrefixError({
+        prefix,
+        cause: new InvalidCompressedPrefixError
+      });
+    return;
+  }
+  throw new InvalidError({ publicKey });
+}
+function from4(value) {
+  const publicKey = (() => {
+    if (validate2(value))
+      return fromHex3(value);
+    if (validate(value))
+      return fromBytes3(value);
+    const { prefix, x: x2, y: y2 } = value;
+    if (typeof x2 === "bigint" && typeof y2 === "bigint")
+      return { prefix: prefix ?? 4, x: x2, y: y2 };
+    return { prefix, x: x2 };
+  })();
+  assert3(publicKey);
+  return publicKey;
+}
+function fromBytes3(publicKey) {
+  return fromHex3(fromBytes(publicKey));
+}
+function fromHex3(publicKey) {
+  if (publicKey.length !== 132 && publicKey.length !== 130 && publicKey.length !== 68)
+    throw new InvalidSerializedSizeError({ publicKey });
+  if (publicKey.length === 130) {
+    const x3 = BigInt(slice3(publicKey, 0, 32));
+    const y2 = BigInt(slice3(publicKey, 32, 64));
+    return {
+      prefix: 4,
+      x: x3,
+      y: y2
+    };
+  }
+  if (publicKey.length === 132) {
+    const prefix2 = Number(slice3(publicKey, 0, 1));
+    const x3 = BigInt(slice3(publicKey, 1, 33));
+    const y2 = BigInt(slice3(publicKey, 33, 65));
+    return {
+      prefix: prefix2,
+      x: x3,
+      y: y2
+    };
+  }
+  const prefix = Number(slice3(publicKey, 0, 1));
+  const x2 = BigInt(slice3(publicKey, 1, 33));
+  return {
+    prefix,
+    x: x2
+  };
+}
+function toHex3(publicKey, options = {}) {
+  assert3(publicKey);
+  const { prefix, x: x2, y: y2 } = publicKey;
+  const { includePrefix = true } = options;
+  const publicKey_ = concat2(includePrefix ? fromNumber(prefix, { size: 1 }) : "0x", fromNumber(x2, { size: 32 }), typeof y2 === "bigint" ? fromNumber(y2, { size: 32 }) : "0x");
+  return publicKey_;
+}
+class InvalidError extends BaseError4 {
+  constructor({ publicKey }) {
+    super(`Value \`${stringify2(publicKey)}\` is not a valid public key.`, {
+      metaMessages: [
+        "Public key must contain:",
+        "- an `x` and `prefix` value (compressed)",
+        "- an `x`, `y`, and `prefix` value (uncompressed)"
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "PublicKey.InvalidError"
+    });
+  }
+}
+
+class InvalidPrefixError extends BaseError4 {
+  constructor({ prefix, cause }) {
+    super(`Prefix "${prefix}" is invalid.`, {
+      cause
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "PublicKey.InvalidPrefixError"
+    });
+  }
+}
+
+class InvalidCompressedPrefixError extends BaseError4 {
+  constructor() {
+    super("Prefix must be 2 or 3 for compressed public keys.");
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "PublicKey.InvalidCompressedPrefixError"
+    });
+  }
+}
+
+class InvalidUncompressedPrefixError extends BaseError4 {
+  constructor() {
+    super("Prefix must be 4 for uncompressed public keys.");
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "PublicKey.InvalidUncompressedPrefixError"
+    });
+  }
+}
+
+class InvalidSerializedSizeError extends BaseError4 {
+  constructor({ publicKey }) {
+    super(`Value \`${publicKey}\` is an invalid public key size.`, {
+      metaMessages: [
+        "Expected: 33 bytes (compressed + prefix), 64 bytes (uncompressed) or 65 bytes (uncompressed + prefix).",
+        `Received ${size4(from3(publicKey))} bytes.`
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "PublicKey.InvalidSerializedSizeError"
+    });
+  }
+}
+
+// node_modules/ox/_esm/core/Address.js
+var addressRegex2 = /^0x[a-fA-F0-9]{40}$/;
+function assert4(value, options = {}) {
+  const { strict = true } = options;
+  if (!addressRegex2.test(value))
+    throw new InvalidAddressError2({
+      address: value,
+      cause: new InvalidInputError
+    });
+  if (strict) {
+    if (value.toLowerCase() === value)
+      return;
+    if (checksum2(value) !== value)
+      throw new InvalidAddressError2({
+        address: value,
+        cause: new InvalidChecksumError
+      });
+  }
+}
+function checksum2(address) {
+  if (checksum.has(address))
+    return checksum.get(address);
+  assert4(address, { strict: false });
+  const hexAddress = address.substring(2).toLowerCase();
+  const hash2 = keccak2563(fromString(hexAddress), { as: "Bytes" });
+  const characters = hexAddress.split("");
+  for (let i = 0;i < 40; i += 2) {
+    if (hash2[i >> 1] >> 4 >= 8 && characters[i]) {
+      characters[i] = characters[i].toUpperCase();
+    }
+    if ((hash2[i >> 1] & 15) >= 8 && characters[i + 1]) {
+      characters[i + 1] = characters[i + 1].toUpperCase();
+    }
+  }
+  const result = `0x${characters.join("")}`;
+  checksum.set(address, result);
+  return result;
+}
+function from5(address, options = {}) {
+  const { checksum: checksumVal = false } = options;
+  assert4(address);
+  if (checksumVal)
+    return checksum2(address);
+  return address;
+}
+function fromPublicKey(publicKey, options = {}) {
+  const address = keccak2563(`0x${toHex3(publicKey).slice(4)}`).substring(26);
+  return from5(`0x${address}`, options);
+}
+function validate3(address, options = {}) {
+  const { strict = true } = options ?? {};
+  try {
+    assert4(address, { strict });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+class InvalidAddressError2 extends BaseError4 {
+  constructor({ address, cause }) {
+    super(`Address "${address}" is invalid.`, {
+      cause
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Address.InvalidAddressError"
+    });
+  }
+}
+
+class InvalidInputError extends BaseError4 {
+  constructor() {
+    super("Address is not a 20 byte (40 hexadecimal character) value.");
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Address.InvalidInputError"
+    });
+  }
+}
+
+class InvalidChecksumError extends BaseError4 {
+  constructor() {
+    super("Address does not match its checksum counterpart.");
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Address.InvalidChecksumError"
+    });
+  }
+}
+
+// node_modules/ox/_esm/core/internal/abiItem.js
+init_Errors();
+function normalizeSignature2(signature) {
+  let active = true;
+  let current = "";
+  let level = 0;
+  let result = "";
+  let valid = false;
+  for (let i = 0;i < signature.length; i++) {
+    const char = signature[i];
+    if (["(", ")", ","].includes(char))
+      active = true;
+    if (char === "(")
+      level++;
+    if (char === ")")
+      level--;
+    if (!active)
+      continue;
+    if (level === 0) {
+      if (char === " " && ["event", "function", "error", ""].includes(result))
+        result = "";
+      else {
+        result += char;
+        if (char === ")") {
+          valid = true;
+          break;
+        }
+      }
+      continue;
+    }
+    if (char === " ") {
+      if (signature[i - 1] !== "," && current !== "," && current !== ",(") {
+        current = "";
+        active = false;
+      }
+      continue;
+    }
+    result += char;
+    current += char;
+  }
+  if (!valid)
+    throw new BaseError4("Unable to normalize signature.");
+  return result;
+}
+function isArgOfType2(arg, abiParameter) {
+  const argType = typeof arg;
+  const abiParameterType = abiParameter.type;
+  switch (abiParameterType) {
+    case "address":
+      return validate3(arg, { strict: false });
+    case "bool":
+      return argType === "boolean";
+    case "function":
+      return argType === "string";
+    case "string":
+      return argType === "string";
+    default: {
+      if (abiParameterType === "tuple" && "components" in abiParameter)
+        return Object.values(abiParameter.components).every((component, index2) => {
+          return isArgOfType2(Object.values(arg)[index2], component);
+        });
+      if (/^u?int(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/.test(abiParameterType))
+        return argType === "number" || argType === "bigint";
+      if (/^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/.test(abiParameterType))
+        return argType === "string" || arg instanceof Uint8Array;
+      if (/[a-z]+[1-9]{0,3}(\[[0-9]{0,}\])+$/.test(abiParameterType)) {
+        return Array.isArray(arg) && arg.every((x2) => isArgOfType2(x2, {
+          ...abiParameter,
+          type: abiParameterType.replace(/(\[[0-9]{0,}\])$/, "")
+        }));
+      }
+      return false;
+    }
+  }
+}
+function getAmbiguousTypes2(sourceParameters, targetParameters, args) {
+  for (const parameterIndex in sourceParameters) {
+    const sourceParameter = sourceParameters[parameterIndex];
+    const targetParameter = targetParameters[parameterIndex];
+    if (sourceParameter.type === "tuple" && targetParameter.type === "tuple" && "components" in sourceParameter && "components" in targetParameter)
+      return getAmbiguousTypes2(sourceParameter.components, targetParameter.components, args[parameterIndex]);
+    const types = [sourceParameter.type, targetParameter.type];
+    const ambiguous = (() => {
+      if (types.includes("address") && types.includes("bytes20"))
+        return true;
+      if (types.includes("address") && types.includes("string"))
+        return validate3(args[parameterIndex], {
+          strict: false
+        });
+      if (types.includes("address") && types.includes("bytes"))
+        return validate3(args[parameterIndex], {
+          strict: false
+        });
+      return false;
+    })();
+    if (ambiguous)
+      return types;
+  }
+  return;
+}
+
+// node_modules/ox/_esm/core/AbiItem.js
+function from6(abiItem, options = {}) {
+  const { prepare = true } = options;
+  const item = (() => {
+    if (Array.isArray(abiItem))
+      return parseAbiItem3(abiItem);
+    if (typeof abiItem === "string")
+      return parseAbiItem3(abiItem);
+    return abiItem;
+  })();
+  return {
+    ...item,
+    ...prepare ? { hash: getSignatureHash(item) } : {}
+  };
+}
+function fromAbi(abi2, name, options) {
+  const { args = [], prepare = true } = options ?? {};
+  const isSelector = validate2(name, { strict: false });
+  const abiItems = abi2.filter((abiItem2) => {
+    if (isSelector) {
+      if (abiItem2.type === "function" || abiItem2.type === "error")
+        return getSelector(abiItem2) === slice3(name, 0, 4);
+      if (abiItem2.type === "event")
+        return getSignatureHash(abiItem2) === name;
+      return false;
+    }
+    return "name" in abiItem2 && abiItem2.name === name;
+  });
+  if (abiItems.length === 0)
+    throw new NotFoundError({ name });
+  if (abiItems.length === 1)
+    return {
+      ...abiItems[0],
+      ...prepare ? { hash: getSignatureHash(abiItems[0]) } : {}
+    };
+  let matchedAbiItem;
+  for (const abiItem2 of abiItems) {
+    if (!("inputs" in abiItem2))
+      continue;
+    if (!args || args.length === 0) {
+      if (!abiItem2.inputs || abiItem2.inputs.length === 0)
+        return {
+          ...abiItem2,
+          ...prepare ? { hash: getSignatureHash(abiItem2) } : {}
+        };
+      continue;
+    }
+    if (!abiItem2.inputs)
+      continue;
+    if (abiItem2.inputs.length === 0)
+      continue;
+    if (abiItem2.inputs.length !== args.length)
+      continue;
+    const matched = args.every((arg, index2) => {
+      const abiParameter = "inputs" in abiItem2 && abiItem2.inputs[index2];
+      if (!abiParameter)
+        return false;
+      return isArgOfType2(arg, abiParameter);
+    });
+    if (matched) {
+      if (matchedAbiItem && "inputs" in matchedAbiItem && matchedAbiItem.inputs) {
+        const ambiguousTypes = getAmbiguousTypes2(abiItem2.inputs, matchedAbiItem.inputs, args);
+        if (ambiguousTypes)
+          throw new AmbiguityError({
+            abiItem: abiItem2,
+            type: ambiguousTypes[0]
+          }, {
+            abiItem: matchedAbiItem,
+            type: ambiguousTypes[1]
+          });
+      }
+      matchedAbiItem = abiItem2;
+    }
+  }
+  const abiItem = (() => {
+    if (matchedAbiItem)
+      return matchedAbiItem;
+    const [abiItem2, ...overloads] = abiItems;
+    return { ...abiItem2, overloads };
+  })();
+  if (!abiItem)
+    throw new NotFoundError({ name });
+  return {
+    ...abiItem,
+    ...prepare ? { hash: getSignatureHash(abiItem) } : {}
+  };
+}
+function getSelector(...parameters) {
+  const abiItem = (() => {
+    if (Array.isArray(parameters[0])) {
+      const [abi2, name] = parameters;
+      return fromAbi(abi2, name);
+    }
+    return parameters[0];
+  })();
+  return slice3(getSignatureHash(abiItem), 0, 4);
+}
+function getSignature(...parameters) {
+  const abiItem = (() => {
+    if (Array.isArray(parameters[0])) {
+      const [abi2, name] = parameters;
+      return fromAbi(abi2, name);
+    }
+    return parameters[0];
+  })();
+  const signature = (() => {
+    if (typeof abiItem === "string")
+      return abiItem;
+    return formatAbiItem4(abiItem);
+  })();
+  return normalizeSignature2(signature);
+}
+function getSignatureHash(...parameters) {
+  const abiItem = (() => {
+    if (Array.isArray(parameters[0])) {
+      const [abi2, name] = parameters;
+      return fromAbi(abi2, name);
+    }
+    return parameters[0];
+  })();
+  if (typeof abiItem !== "string" && "hash" in abiItem && abiItem.hash)
+    return abiItem.hash;
+  return keccak2563(fromString2(getSignature(abiItem)));
+}
+
+class AmbiguityError extends BaseError4 {
+  constructor(x2, y2) {
+    super("Found ambiguous types in overloaded ABI Items.", {
+      metaMessages: [
+        `\`${x2.type}\` in \`${normalizeSignature2(formatAbiItem4(x2.abiItem))}\`, and`,
+        `\`${y2.type}\` in \`${normalizeSignature2(formatAbiItem4(y2.abiItem))}\``,
+        "",
+        "These types encode differently and cannot be distinguished at runtime.",
+        "Remove one of the ambiguous items in the ABI."
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiItem.AmbiguityError"
+    });
+  }
+}
+
+class NotFoundError extends BaseError4 {
+  constructor({ name, data, type = "item" }) {
+    const selector = (() => {
+      if (name)
+        return ` with name "${name}"`;
+      if (data)
+        return ` with data "${data}"`;
+      return "";
+    })();
+    super(`ABI ${type}${selector} not found.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiItem.NotFoundError"
+    });
+  }
+}
+
+// node_modules/ox/_esm/core/AbiParameters.js
+init_Bytes();
+init_Errors();
+init_Hex();
+
+// node_modules/ox/_esm/core/internal/abiParameters.js
+init_Bytes();
+init_Errors();
+init_Hex();
+
+// node_modules/ox/_esm/core/Solidity.js
+var arrayRegex2 = /^(.*)\[([0-9]*)\]$/;
+var bytesRegex5 = /^bytes([1-9]|1[0-9]|2[0-9]|3[0-2])?$/;
+var integerRegex5 = /^(u?int)(8|16|24|32|40|48|56|64|72|80|88|96|104|112|120|128|136|144|152|160|168|176|184|192|200|208|216|224|232|240|248|256)?$/;
+var maxInt82 = 2n ** (8n - 1n) - 1n;
+var maxInt162 = 2n ** (16n - 1n) - 1n;
+var maxInt242 = 2n ** (24n - 1n) - 1n;
+var maxInt322 = 2n ** (32n - 1n) - 1n;
+var maxInt402 = 2n ** (40n - 1n) - 1n;
+var maxInt482 = 2n ** (48n - 1n) - 1n;
+var maxInt562 = 2n ** (56n - 1n) - 1n;
+var maxInt642 = 2n ** (64n - 1n) - 1n;
+var maxInt722 = 2n ** (72n - 1n) - 1n;
+var maxInt802 = 2n ** (80n - 1n) - 1n;
+var maxInt882 = 2n ** (88n - 1n) - 1n;
+var maxInt962 = 2n ** (96n - 1n) - 1n;
+var maxInt1042 = 2n ** (104n - 1n) - 1n;
+var maxInt1122 = 2n ** (112n - 1n) - 1n;
+var maxInt1202 = 2n ** (120n - 1n) - 1n;
+var maxInt1282 = 2n ** (128n - 1n) - 1n;
+var maxInt1362 = 2n ** (136n - 1n) - 1n;
+var maxInt1442 = 2n ** (144n - 1n) - 1n;
+var maxInt1522 = 2n ** (152n - 1n) - 1n;
+var maxInt1602 = 2n ** (160n - 1n) - 1n;
+var maxInt1682 = 2n ** (168n - 1n) - 1n;
+var maxInt1762 = 2n ** (176n - 1n) - 1n;
+var maxInt1842 = 2n ** (184n - 1n) - 1n;
+var maxInt1922 = 2n ** (192n - 1n) - 1n;
+var maxInt2002 = 2n ** (200n - 1n) - 1n;
+var maxInt2082 = 2n ** (208n - 1n) - 1n;
+var maxInt2162 = 2n ** (216n - 1n) - 1n;
+var maxInt2242 = 2n ** (224n - 1n) - 1n;
+var maxInt2322 = 2n ** (232n - 1n) - 1n;
+var maxInt2402 = 2n ** (240n - 1n) - 1n;
+var maxInt2482 = 2n ** (248n - 1n) - 1n;
+var maxInt2562 = 2n ** (256n - 1n) - 1n;
+var minInt82 = -(2n ** (8n - 1n));
+var minInt162 = -(2n ** (16n - 1n));
+var minInt242 = -(2n ** (24n - 1n));
+var minInt322 = -(2n ** (32n - 1n));
+var minInt402 = -(2n ** (40n - 1n));
+var minInt482 = -(2n ** (48n - 1n));
+var minInt562 = -(2n ** (56n - 1n));
+var minInt642 = -(2n ** (64n - 1n));
+var minInt722 = -(2n ** (72n - 1n));
+var minInt802 = -(2n ** (80n - 1n));
+var minInt882 = -(2n ** (88n - 1n));
+var minInt962 = -(2n ** (96n - 1n));
+var minInt1042 = -(2n ** (104n - 1n));
+var minInt1122 = -(2n ** (112n - 1n));
+var minInt1202 = -(2n ** (120n - 1n));
+var minInt1282 = -(2n ** (128n - 1n));
+var minInt1362 = -(2n ** (136n - 1n));
+var minInt1442 = -(2n ** (144n - 1n));
+var minInt1522 = -(2n ** (152n - 1n));
+var minInt1602 = -(2n ** (160n - 1n));
+var minInt1682 = -(2n ** (168n - 1n));
+var minInt1762 = -(2n ** (176n - 1n));
+var minInt1842 = -(2n ** (184n - 1n));
+var minInt1922 = -(2n ** (192n - 1n));
+var minInt2002 = -(2n ** (200n - 1n));
+var minInt2082 = -(2n ** (208n - 1n));
+var minInt2162 = -(2n ** (216n - 1n));
+var minInt2242 = -(2n ** (224n - 1n));
+var minInt2322 = -(2n ** (232n - 1n));
+var minInt2402 = -(2n ** (240n - 1n));
+var minInt2482 = -(2n ** (248n - 1n));
+var minInt2562 = -(2n ** (256n - 1n));
+var maxUint82 = 2n ** 8n - 1n;
+var maxUint162 = 2n ** 16n - 1n;
+var maxUint242 = 2n ** 24n - 1n;
+var maxUint322 = 2n ** 32n - 1n;
+var maxUint402 = 2n ** 40n - 1n;
+var maxUint482 = 2n ** 48n - 1n;
+var maxUint562 = 2n ** 56n - 1n;
+var maxUint642 = 2n ** 64n - 1n;
+var maxUint722 = 2n ** 72n - 1n;
+var maxUint802 = 2n ** 80n - 1n;
+var maxUint882 = 2n ** 88n - 1n;
+var maxUint962 = 2n ** 96n - 1n;
+var maxUint1042 = 2n ** 104n - 1n;
+var maxUint1122 = 2n ** 112n - 1n;
+var maxUint1202 = 2n ** 120n - 1n;
+var maxUint1282 = 2n ** 128n - 1n;
+var maxUint1362 = 2n ** 136n - 1n;
+var maxUint1442 = 2n ** 144n - 1n;
+var maxUint1522 = 2n ** 152n - 1n;
+var maxUint1602 = 2n ** 160n - 1n;
+var maxUint1682 = 2n ** 168n - 1n;
+var maxUint1762 = 2n ** 176n - 1n;
+var maxUint1842 = 2n ** 184n - 1n;
+var maxUint1922 = 2n ** 192n - 1n;
+var maxUint2002 = 2n ** 200n - 1n;
+var maxUint2082 = 2n ** 208n - 1n;
+var maxUint2162 = 2n ** 216n - 1n;
+var maxUint2242 = 2n ** 224n - 1n;
+var maxUint2322 = 2n ** 232n - 1n;
+var maxUint2402 = 2n ** 240n - 1n;
+var maxUint2482 = 2n ** 248n - 1n;
+var maxUint2562 = 2n ** 256n - 1n;
+
+// node_modules/ox/_esm/core/internal/abiParameters.js
+function decodeParameter2(cursor, param, options) {
+  const { checksumAddress: checksumAddress2, staticPosition } = options;
+  const arrayComponents = getArrayComponents2(param.type);
+  if (arrayComponents) {
+    const [length, type] = arrayComponents;
+    return decodeArray2(cursor, { ...param, type }, { checksumAddress: checksumAddress2, length, staticPosition });
+  }
+  if (param.type === "tuple")
+    return decodeTuple2(cursor, param, {
+      checksumAddress: checksumAddress2,
+      staticPosition
+    });
+  if (param.type === "address")
+    return decodeAddress3(cursor, { checksum: checksumAddress2 });
+  if (param.type === "bool")
+    return decodeBool2(cursor);
+  if (param.type.startsWith("bytes"))
+    return decodeBytes2(cursor, param, { staticPosition });
+  if (param.type.startsWith("uint") || param.type.startsWith("int"))
+    return decodeNumber2(cursor, param);
+  if (param.type === "string")
+    return decodeString2(cursor, { staticPosition });
+  throw new InvalidTypeError(param.type);
+}
+var sizeOfLength2 = 32;
+var sizeOfOffset2 = 32;
+function decodeAddress3(cursor, options = {}) {
+  const { checksum: checksum3 = false } = options;
+  const value = cursor.readBytes(32);
+  const wrap = (address) => checksum3 ? checksum2(address) : address;
+  return [wrap(fromBytes(slice2(value, -20))), 32];
+}
+function decodeArray2(cursor, param, options) {
+  const { checksumAddress: checksumAddress2, length, staticPosition } = options;
+  if (length === null) {
+    const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
+    const start = staticPosition + offset;
+    const startOfData = start + sizeOfLength2;
+    cursor.setPosition(start);
+    const length2 = toNumber2(cursor.readBytes(sizeOfLength2));
+    const dynamicChild = hasDynamicChild2(param);
+    let consumed2 = 0;
+    const value2 = [];
+    for (let i = 0;i < length2; ++i) {
+      cursor.setPosition(startOfData + (dynamicChild ? i * 32 : consumed2));
+      const [data, consumed_] = decodeParameter2(cursor, param, {
+        checksumAddress: checksumAddress2,
+        staticPosition: startOfData
+      });
+      consumed2 += consumed_;
+      value2.push(data);
+      if (consumed_ === 0) {
+        cursor.assertReadLimit();
+        cursor._touch();
+      }
+    }
+    cursor.setPosition(staticPosition + 32);
+    return [value2, 32];
+  }
+  if (hasDynamicChild2(param)) {
+    const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
+    const start = staticPosition + offset;
+    const value2 = [];
+    for (let i = 0;i < length; ++i) {
+      cursor.setPosition(start + i * 32);
+      const [data] = decodeParameter2(cursor, param, {
+        checksumAddress: checksumAddress2,
+        staticPosition: start
+      });
+      value2.push(data);
+    }
+    cursor.setPosition(staticPosition + 32);
+    return [value2, 32];
+  }
+  let consumed = 0;
+  const value = [];
+  for (let i = 0;i < length; ++i) {
+    const [data, consumed_] = decodeParameter2(cursor, param, {
+      checksumAddress: checksumAddress2,
+      staticPosition: staticPosition + consumed
+    });
+    consumed += consumed_;
+    value.push(data);
+    if (consumed_ === 0) {
+      cursor.assertReadLimit();
+      cursor._touch();
+    }
+  }
+  return [value, consumed];
+}
+function decodeBool2(cursor) {
+  return [toBoolean(cursor.readBytes(32), { size: 32 }), 32];
+}
+function decodeBytes2(cursor, param, { staticPosition }) {
+  const [_, size6] = param.type.split("bytes");
+  if (!size6) {
+    const offset = toNumber2(cursor.readBytes(32));
+    cursor.setPosition(staticPosition + offset);
+    const length = toNumber2(cursor.readBytes(32));
+    if (length === 0) {
+      cursor.setPosition(staticPosition + 32);
+      return ["0x", 32];
+    }
+    const data = cursor.readBytes(length);
+    cursor.setPosition(staticPosition + 32);
+    return [fromBytes(data), 32];
+  }
+  const value = fromBytes(cursor.readBytes(Number.parseInt(size6, 10), 32));
+  return [value, 32];
+}
+function decodeNumber2(cursor, param) {
+  const signed = param.type.startsWith("int");
+  const size6 = Number.parseInt(param.type.split("int")[1] || "256", 10);
+  const value = cursor.readBytes(32);
+  return [
+    size6 > 48 ? toBigInt2(value, { signed }) : toNumber2(value, { signed }),
+    32
+  ];
+}
+function decodeTuple2(cursor, param, options) {
+  const { checksumAddress: checksumAddress2, staticPosition } = options;
+  const hasUnnamedChild = param.components.length === 0 || param.components.some(({ name }) => !name);
+  const value = hasUnnamedChild ? [] : {};
+  let consumed = 0;
+  if (hasDynamicChild2(param)) {
+    const offset = toNumber2(cursor.readBytes(sizeOfOffset2));
+    const start = staticPosition + offset;
+    for (let i = 0;i < param.components.length; ++i) {
+      const component = param.components[i];
+      cursor.setPosition(start + consumed);
+      const [data, consumed_] = decodeParameter2(cursor, component, {
+        checksumAddress: checksumAddress2,
+        staticPosition: start
+      });
+      consumed += consumed_;
+      value[hasUnnamedChild ? i : component?.name] = data;
+    }
+    cursor.setPosition(staticPosition + 32);
+    return [value, 32];
+  }
+  for (let i = 0;i < param.components.length; ++i) {
+    const component = param.components[i];
+    const [data, consumed_] = decodeParameter2(cursor, component, {
+      checksumAddress: checksumAddress2,
+      staticPosition
+    });
+    value[hasUnnamedChild ? i : component?.name] = data;
+    consumed += consumed_;
+  }
+  return [value, consumed];
+}
+function decodeString2(cursor, { staticPosition }) {
+  const offset = toNumber2(cursor.readBytes(32));
+  const start = staticPosition + offset;
+  cursor.setPosition(start);
+  const length = toNumber2(cursor.readBytes(32));
+  if (length === 0) {
+    cursor.setPosition(staticPosition + 32);
+    return ["", 32];
+  }
+  const data = cursor.readBytes(length, 32);
+  const value = toString(trimLeft(data));
+  cursor.setPosition(staticPosition + 32);
+  return [value, 32];
+}
+function prepareParameters({ checksumAddress: checksumAddress2, parameters, values }) {
+  const preparedParameters = [];
+  for (let i = 0;i < parameters.length; i++) {
+    preparedParameters.push(prepareParameter({
+      checksumAddress: checksumAddress2,
+      parameter: parameters[i],
+      value: values[i]
+    }));
+  }
+  return preparedParameters;
+}
+function prepareParameter({ checksumAddress: checksumAddress2 = false, parameter: parameter_, value }) {
+  const parameter = parameter_;
+  const arrayComponents = getArrayComponents2(parameter.type);
+  if (arrayComponents) {
+    const [length, type] = arrayComponents;
+    return encodeArray2(value, {
+      checksumAddress: checksumAddress2,
+      length,
+      parameter: {
+        ...parameter,
+        type
+      }
+    });
+  }
+  if (parameter.type === "tuple") {
+    return encodeTuple2(value, {
+      checksumAddress: checksumAddress2,
+      parameter
+    });
+  }
+  if (parameter.type === "address") {
+    return encodeAddress2(value, {
+      checksum: checksumAddress2
+    });
+  }
+  if (parameter.type === "bool") {
+    return encodeBoolean(value);
+  }
+  if (parameter.type.startsWith("uint") || parameter.type.startsWith("int")) {
+    const signed = parameter.type.startsWith("int");
+    const [, , size6 = "256"] = integerRegex5.exec(parameter.type) ?? [];
+    return encodeNumber2(value, {
+      signed,
+      size: Number(size6)
+    });
+  }
+  if (parameter.type.startsWith("bytes")) {
+    return encodeBytes2(value, { type: parameter.type });
+  }
+  if (parameter.type === "string") {
+    return encodeString2(value);
+  }
+  throw new InvalidTypeError(parameter.type);
+}
+function encode(preparedParameters) {
+  let staticSize = 0;
+  for (let i = 0;i < preparedParameters.length; i++) {
+    const { dynamic, encoded } = preparedParameters[i];
+    if (dynamic)
+      staticSize += 32;
+    else
+      staticSize += size4(encoded);
+  }
+  const staticParameters = [];
+  const dynamicParameters = [];
+  let dynamicSize = 0;
+  for (let i = 0;i < preparedParameters.length; i++) {
+    const { dynamic, encoded } = preparedParameters[i];
+    if (dynamic) {
+      staticParameters.push(fromNumber(staticSize + dynamicSize, { size: 32 }));
+      dynamicParameters.push(encoded);
+      dynamicSize += size4(encoded);
+    } else {
+      staticParameters.push(encoded);
+    }
+  }
+  return concat2(...staticParameters, ...dynamicParameters);
+}
+function encodeAddress2(value, options) {
+  const { checksum: checksum3 = false } = options;
+  assert4(value, { strict: checksum3 });
+  return {
+    dynamic: false,
+    encoded: padLeft(value.toLowerCase())
+  };
+}
+function encodeArray2(value, options) {
+  const { checksumAddress: checksumAddress2, length, parameter } = options;
+  const dynamic = length === null;
+  if (!Array.isArray(value))
+    throw new InvalidArrayError2(value);
+  if (!dynamic && value.length !== length)
+    throw new ArrayLengthMismatchError({
+      expectedLength: length,
+      givenLength: value.length,
+      type: `${parameter.type}[${length}]`
+    });
+  let dynamicChild = value.length === 0 && hasDynamicChild2(parameter);
+  const preparedParameters = [];
+  for (let i = 0;i < value.length; i++) {
+    const preparedParam = prepareParameter({
+      checksumAddress: checksumAddress2,
+      parameter,
+      value: value[i]
+    });
+    if (preparedParam.dynamic)
+      dynamicChild = true;
+    preparedParameters.push(preparedParam);
+  }
+  if (dynamic || dynamicChild) {
+    const data = encode(preparedParameters);
+    if (dynamic) {
+      const length2 = fromNumber(preparedParameters.length, { size: 32 });
+      return {
+        dynamic: true,
+        encoded: preparedParameters.length > 0 ? concat2(length2, data) : length2
+      };
+    }
+    if (dynamicChild)
+      return { dynamic: true, encoded: data };
+  }
+  return {
+    dynamic: false,
+    encoded: concat2(...preparedParameters.map(({ encoded }) => encoded))
+  };
+}
+function encodeBytes2(value, { type }) {
+  const [, parametersize] = type.split("bytes");
+  const bytesSize = size4(value);
+  if (!parametersize) {
+    let value_ = value;
+    if (bytesSize % 32 !== 0)
+      value_ = padRight(value_, Math.ceil((value.length - 2) / 2 / 32) * 32);
+    return {
+      dynamic: true,
+      encoded: concat2(padLeft(fromNumber(bytesSize, { size: 32 })), value_)
+    };
+  }
+  if (bytesSize !== Number.parseInt(parametersize, 10))
+    throw new BytesSizeMismatchError2({
+      expectedSize: Number.parseInt(parametersize, 10),
+      value
+    });
+  return { dynamic: false, encoded: padRight(value) };
+}
+function encodeBoolean(value) {
+  if (typeof value !== "boolean")
+    throw new BaseError4(`Invalid boolean value: "${value}" (type: ${typeof value}). Expected: \`true\` or \`false\`.`);
+  return { dynamic: false, encoded: padLeft(fromBoolean(value)) };
+}
+function encodeNumber2(value, { signed, size: size6 }) {
+  if (typeof size6 === "number") {
+    const max = 2n ** (BigInt(size6) - (signed ? 1n : 0n)) - 1n;
+    const min = signed ? -max - 1n : 0n;
+    if (value > max || value < min)
+      throw new IntegerOutOfRangeError2({
+        max: max.toString(),
+        min: min.toString(),
+        signed,
+        size: size6 / 8,
+        value: value.toString()
+      });
+  }
+  return {
+    dynamic: false,
+    encoded: fromNumber(value, {
+      size: 32,
+      signed
+    })
+  };
+}
+function encodeString2(value) {
+  const hexValue = fromString2(value);
+  const partsLength = Math.ceil(size4(hexValue) / 32);
+  const parts = [];
+  for (let i = 0;i < partsLength; i++) {
+    parts.push(padRight(slice3(hexValue, i * 32, (i + 1) * 32)));
+  }
+  return {
+    dynamic: true,
+    encoded: concat2(padRight(fromNumber(size4(hexValue), { size: 32 })), ...parts)
+  };
+}
+function encodeTuple2(value, options) {
+  const { checksumAddress: checksumAddress2, parameter } = options;
+  let dynamic = false;
+  const preparedParameters = [];
+  for (let i = 0;i < parameter.components.length; i++) {
+    const param_ = parameter.components[i];
+    const index2 = Array.isArray(value) ? i : param_.name;
+    const preparedParam = prepareParameter({
+      checksumAddress: checksumAddress2,
+      parameter: param_,
+      value: value[index2]
+    });
+    preparedParameters.push(preparedParam);
+    if (preparedParam.dynamic)
+      dynamic = true;
+  }
+  return {
+    dynamic,
+    encoded: dynamic ? encode(preparedParameters) : concat2(...preparedParameters.map(({ encoded }) => encoded))
+  };
+}
+function getArrayComponents2(type) {
+  const matches = type.match(/^(.*)\[(\d+)?\]$/);
+  return matches ? [matches[2] ? Number(matches[2]) : null, matches[1]] : undefined;
+}
+function hasDynamicChild2(param) {
+  const { type } = param;
+  if (type === "string")
+    return true;
+  if (type === "bytes")
+    return true;
+  if (type.endsWith("[]"))
+    return true;
+  if (type === "tuple")
+    return param.components?.some(hasDynamicChild2);
+  const arrayComponents = getArrayComponents2(param.type);
+  if (arrayComponents && hasDynamicChild2({
+    ...param,
+    type: arrayComponents[1]
+  }))
+    return true;
+  return false;
+}
+
+// node_modules/ox/_esm/core/internal/cursor.js
+init_Errors();
+var staticCursor2 = {
+  bytes: new Uint8Array,
+  dataView: new DataView(new ArrayBuffer(0)),
+  position: 0,
+  positionReadCount: new Map,
+  recursiveReadCount: 0,
+  recursiveReadLimit: Number.POSITIVE_INFINITY,
+  assertReadLimit() {
+    if (this.recursiveReadCount >= this.recursiveReadLimit)
+      throw new RecursiveReadLimitExceededError2({
+        count: this.recursiveReadCount + 1,
+        limit: this.recursiveReadLimit
+      });
+  },
+  assertPosition(position) {
+    if (position < 0 || position > this.bytes.length - 1)
+      throw new PositionOutOfBoundsError2({
+        length: this.bytes.length,
+        position
+      });
+  },
+  decrementPosition(offset) {
+    if (offset < 0)
+      throw new NegativeOffsetError2({ offset });
+    const position = this.position - offset;
+    this.assertPosition(position);
+    this.position = position;
+  },
+  getReadCount(position) {
+    return this.positionReadCount.get(position || this.position) || 0;
+  },
+  incrementPosition(offset) {
+    if (offset < 0)
+      throw new NegativeOffsetError2({ offset });
+    const position = this.position + offset;
+    this.assertPosition(position);
+    this.position = position;
+  },
+  inspectByte(position_) {
+    const position = position_ ?? this.position;
+    this.assertPosition(position);
+    return this.bytes[position];
+  },
+  inspectBytes(length, position_) {
+    const position = position_ ?? this.position;
+    this.assertPosition(position + length - 1);
+    return this.bytes.subarray(position, position + length);
+  },
+  inspectUint8(position_) {
+    const position = position_ ?? this.position;
+    this.assertPosition(position);
+    return this.bytes[position];
+  },
+  inspectUint16(position_) {
+    const position = position_ ?? this.position;
+    this.assertPosition(position + 1);
+    return this.dataView.getUint16(position);
+  },
+  inspectUint24(position_) {
+    const position = position_ ?? this.position;
+    this.assertPosition(position + 2);
+    return (this.dataView.getUint16(position) << 8) + this.dataView.getUint8(position + 2);
+  },
+  inspectUint32(position_) {
+    const position = position_ ?? this.position;
+    this.assertPosition(position + 3);
+    return this.dataView.getUint32(position);
+  },
+  pushByte(byte) {
+    this.assertPosition(this.position);
+    this.bytes[this.position] = byte;
+    this.position++;
+  },
+  pushBytes(bytes) {
+    this.assertPosition(this.position + bytes.length - 1);
+    this.bytes.set(bytes, this.position);
+    this.position += bytes.length;
+  },
+  pushUint8(value) {
+    this.assertPosition(this.position);
+    this.bytes[this.position] = value;
+    this.position++;
+  },
+  pushUint16(value) {
+    this.assertPosition(this.position + 1);
+    this.dataView.setUint16(this.position, value);
+    this.position += 2;
+  },
+  pushUint24(value) {
+    this.assertPosition(this.position + 2);
+    this.dataView.setUint16(this.position, value >> 8);
+    this.dataView.setUint8(this.position + 2, value & ~4294967040);
+    this.position += 3;
+  },
+  pushUint32(value) {
+    this.assertPosition(this.position + 3);
+    this.dataView.setUint32(this.position, value);
+    this.position += 4;
+  },
+  readByte() {
+    this.assertReadLimit();
+    this._touch();
+    const value = this.inspectByte();
+    this.position++;
+    return value;
+  },
+  readBytes(length, size6) {
+    this.assertReadLimit();
+    this._touch();
+    const value = this.inspectBytes(length);
+    this.position += size6 ?? length;
+    return value;
+  },
+  readUint8() {
+    this.assertReadLimit();
+    this._touch();
+    const value = this.inspectUint8();
+    this.position += 1;
+    return value;
+  },
+  readUint16() {
+    this.assertReadLimit();
+    this._touch();
+    const value = this.inspectUint16();
+    this.position += 2;
+    return value;
+  },
+  readUint24() {
+    this.assertReadLimit();
+    this._touch();
+    const value = this.inspectUint24();
+    this.position += 3;
+    return value;
+  },
+  readUint32() {
+    this.assertReadLimit();
+    this._touch();
+    const value = this.inspectUint32();
+    this.position += 4;
+    return value;
+  },
+  get remaining() {
+    return this.bytes.length - this.position;
+  },
+  setPosition(position) {
+    const oldPosition = this.position;
+    this.assertPosition(position);
+    this.position = position;
+    return () => this.position = oldPosition;
+  },
+  _touch() {
+    if (this.recursiveReadLimit === Number.POSITIVE_INFINITY)
+      return;
+    const count = this.getReadCount();
+    this.positionReadCount.set(this.position, count + 1);
+    if (count > 0)
+      this.recursiveReadCount++;
+  }
+};
+function create(bytes, { recursiveReadLimit = 8192 } = {}) {
+  const cursor = Object.create(staticCursor2);
+  cursor.bytes = bytes;
+  cursor.dataView = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  cursor.positionReadCount = new Map;
+  cursor.recursiveReadLimit = recursiveReadLimit;
+  return cursor;
+}
+
+class NegativeOffsetError2 extends BaseError4 {
+  constructor({ offset }) {
+    super(`Offset \`${offset}\` cannot be negative.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Cursor.NegativeOffsetError"
+    });
+  }
+}
+
+class PositionOutOfBoundsError2 extends BaseError4 {
+  constructor({ length, position }) {
+    super(`Position \`${position}\` is out of bounds (\`0 < position < ${length}\`).`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Cursor.PositionOutOfBoundsError"
+    });
+  }
+}
+
+class RecursiveReadLimitExceededError2 extends BaseError4 {
+  constructor({ count, limit }) {
+    super(`Recursive read limit of \`${limit}\` exceeded (recursive read count: \`${count}\`).`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Cursor.RecursiveReadLimitExceededError"
+    });
+  }
+}
+
+// node_modules/ox/_esm/core/AbiParameters.js
+function decode(parameters, data, options = {}) {
+  const { as: as2 = "Array", checksumAddress: checksumAddress2 = false } = options;
+  const bytes = typeof data === "string" ? fromHex(data) : data;
+  const cursor = create(bytes);
+  if (size3(bytes) === 0 && parameters.length > 0)
+    throw new ZeroDataError;
+  if (size3(bytes) && size3(bytes) < 32)
+    throw new DataSizeTooSmallError({
+      data: typeof data === "string" ? data : fromBytes(data),
+      parameters,
+      size: size3(bytes)
+    });
+  let consumed = 0;
+  const values = as2 === "Array" ? [] : {};
+  for (let i = 0;i < parameters.length; ++i) {
+    const param = parameters[i];
+    if (consumed < bytes.length)
+      cursor.setPosition(consumed);
+    const [data2, consumed_] = decodeParameter2(cursor, param, {
+      checksumAddress: checksumAddress2,
+      staticPosition: 0
+    });
+    consumed += consumed_;
+    if (as2 === "Array")
+      values.push(data2);
+    else
+      values[param.name ?? i] = data2;
+  }
+  return values;
+}
+function encode2(parameters, values, options) {
+  const { checksumAddress: checksumAddress2 = false } = options ?? {};
+  if (parameters.length !== values.length)
+    throw new LengthMismatchError({
+      expectedLength: parameters.length,
+      givenLength: values.length
+    });
+  const preparedParameters = prepareParameters({
+    checksumAddress: checksumAddress2,
+    parameters,
+    values
+  });
+  const data = encode(preparedParameters);
+  if (data.length === 0)
+    return "0x";
+  return data;
+}
+function encodePacked2(types, values) {
+  if (types.length !== values.length)
+    throw new LengthMismatchError({
+      expectedLength: types.length,
+      givenLength: values.length
+    });
+  const data = [];
+  for (let i = 0;i < types.length; i++) {
+    const type = types[i];
+    const value = values[i];
+    data.push(encodePacked2.encode(type, value));
+  }
+  return concat2(...data);
+}
+(function(encodePacked3) {
+  function encode3(type, value, isArray = false) {
+    if (type === "address") {
+      const address = value;
+      assert4(address);
+      return padLeft(address.toLowerCase(), isArray ? 32 : 0);
+    }
+    if (type === "string")
+      return fromString2(value);
+    if (type === "bytes")
+      return value;
+    if (type === "bool")
+      return padLeft(fromBoolean(value), isArray ? 32 : 1);
+    const intMatch = type.match(integerRegex5);
+    if (intMatch) {
+      const [_type, baseType, bits = "256"] = intMatch;
+      const size6 = Number.parseInt(bits, 10) / 8;
+      return fromNumber(value, {
+        size: isArray ? 32 : size6,
+        signed: baseType === "int"
+      });
+    }
+    const bytesMatch = type.match(bytesRegex5);
+    if (bytesMatch) {
+      const [_type, size6] = bytesMatch;
+      if (Number.parseInt(size6, 10) !== (value.length - 2) / 2)
+        throw new BytesSizeMismatchError2({
+          expectedSize: Number.parseInt(size6, 10),
+          value
+        });
+      return padRight(value, isArray ? 32 : 0);
+    }
+    const arrayMatch = type.match(arrayRegex2);
+    if (arrayMatch && Array.isArray(value)) {
+      const [_type, childType] = arrayMatch;
+      const data = [];
+      for (let i = 0;i < value.length; i++) {
+        data.push(encode3(childType, value[i], true));
+      }
+      if (data.length === 0)
+        return "0x";
+      return concat2(...data);
+    }
+    throw new InvalidTypeError(type);
+  }
+  encodePacked3.encode = encode3;
+})(encodePacked2 || (encodePacked2 = {}));
+function from7(parameters) {
+  if (Array.isArray(parameters) && typeof parameters[0] === "string")
+    return parseAbiParameters3(parameters);
+  if (typeof parameters === "string")
+    return parseAbiParameters3(parameters);
+  return parameters;
+}
+
+class DataSizeTooSmallError extends BaseError4 {
+  constructor({ data, parameters, size: size6 }) {
+    super(`Data size of ${size6} bytes is too small for given parameters.`, {
+      metaMessages: [
+        `Params: (${formatAbiParameters3(parameters)})`,
+        `Data:   ${data} (${size6} bytes)`
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiParameters.DataSizeTooSmallError"
+    });
+  }
+}
+
+class ZeroDataError extends BaseError4 {
+  constructor() {
+    super('Cannot decode zero data ("0x") with ABI parameters.');
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiParameters.ZeroDataError"
+    });
+  }
+}
+
+class ArrayLengthMismatchError extends BaseError4 {
+  constructor({ expectedLength, givenLength, type }) {
+    super(`Array length mismatch for type \`${type}\`. Expected: \`${expectedLength}\`. Given: \`${givenLength}\`.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiParameters.ArrayLengthMismatchError"
+    });
+  }
+}
+
+class BytesSizeMismatchError2 extends BaseError4 {
+  constructor({ expectedSize, value }) {
+    super(`Size of bytes "${value}" (bytes${size4(value)}) does not match expected size (bytes${expectedSize}).`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiParameters.BytesSizeMismatchError"
+    });
+  }
+}
+
+class LengthMismatchError extends BaseError4 {
+  constructor({ expectedLength, givenLength }) {
+    super([
+      "ABI encoding parameters/values length mismatch.",
+      `Expected length (parameters): ${expectedLength}`,
+      `Given length (values): ${givenLength}`
+    ].join(`
+`));
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiParameters.LengthMismatchError"
+    });
+  }
+}
+
+class InvalidArrayError2 extends BaseError4 {
+  constructor(value) {
+    super(`Value \`${value}\` is not a valid array.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiParameters.InvalidArrayError"
+    });
+  }
+}
+
+class InvalidTypeError extends BaseError4 {
+  constructor(type) {
+    super(`Type \`${type}\` is not a valid ABI Type.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "AbiParameters.InvalidTypeError"
+    });
+  }
+}
+
+// node_modules/ox/_esm/core/AbiConstructor.js
+init_Hex();
+function encode3(...parameters) {
+  const [abiConstructor, options] = (() => {
+    if (Array.isArray(parameters[0])) {
+      const [abi2, options2] = parameters;
+      return [fromAbi2(abi2), options2];
+    }
+    return parameters;
+  })();
+  const { bytecode, args } = options;
+  return concat2(bytecode, abiConstructor.inputs?.length && args?.length ? encode2(abiConstructor.inputs, args) : "0x");
+}
+function from8(abiConstructor) {
+  return from6(abiConstructor);
+}
+function fromAbi2(abi2) {
+  const item = abi2.find((item2) => item2.type === "constructor");
+  if (!item)
+    throw new NotFoundError({ name: "constructor" });
+  return item;
+}
+
+// node_modules/ox/_esm/core/AbiEvent.js
+function from9(abiEvent, options = {}) {
+  return from6(abiEvent, options);
+}
+function getSelector2(abiItem) {
+  return getSignatureHash(abiItem);
+}
+
+// node_modules/ox/_esm/core/AbiFunction.js
+init_Hex();
+function decodeResult(...parameters) {
+  const [abiFunction, data, options = {}] = (() => {
+    if (Array.isArray(parameters[0])) {
+      const [abi2, name, data2, options2] = parameters;
+      return [fromAbi3(abi2, name), data2, options2];
+    }
+    return parameters;
+  })();
+  const values = decode(abiFunction.outputs, data, options);
+  if (values && Object.keys(values).length === 0)
+    return;
+  if (values && Object.keys(values).length === 1) {
+    if (Array.isArray(values))
+      return values[0];
+    return Object.values(values)[0];
+  }
+  return values;
+}
+function encodeData(...parameters) {
+  const [abiFunction, args = []] = (() => {
+    if (Array.isArray(parameters[0])) {
+      const [abi2, name, args3] = parameters;
+      return [fromAbi3(abi2, name, { args: args3 }), args3];
+    }
+    const [abiFunction2, args2] = parameters;
+    return [abiFunction2, args2];
+  })();
+  const { overloads } = abiFunction;
+  const item = overloads ? fromAbi3([abiFunction, ...overloads], abiFunction.name, {
+    args
+  }) : abiFunction;
+  const selector = getSelector3(item);
+  const data = args.length > 0 ? encode2(item.inputs, args) : undefined;
+  return data ? concat2(selector, data) : selector;
+}
+function from10(abiFunction, options = {}) {
+  return from6(abiFunction, options);
+}
+function fromAbi3(abi2, name, options) {
+  const item = fromAbi(abi2, name, options);
+  if (item.type !== "function")
+    throw new NotFoundError({ name, type: "function" });
+  return item;
+}
+function getSelector3(abiItem) {
+  return getSelector(abiItem);
+}
+// node_modules/viem/_esm/constants/address.js
+var ethAddress = "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee";
+var zeroAddress = "0x0000000000000000000000000000000000000000";
+
+// node_modules/viem/_esm/actions/public/simulateCalls.js
+init_base();
+init_contract();
+init_node();
+init_pad();
+init_fromHex();
+init_call();
+var getBalanceCode = "0x6080604052348015600e575f80fd5b5061016d8061001c5f395ff3fe608060405234801561000f575f80fd5b5060043610610029575f3560e01c8063f8b2cb4f1461002d575b5f80fd5b610047600480360381019061004291906100db565b61005d565b604051610054919061011e565b60405180910390f35b5f8173ffffffffffffffffffffffffffffffffffffffff16319050919050565b5f80fd5b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f6100aa82610081565b9050919050565b6100ba816100a0565b81146100c4575f80fd5b50565b5f813590506100d5816100b1565b92915050565b5f602082840312156100f0576100ef61007d565b5b5f6100fd848285016100c7565b91505092915050565b5f819050919050565b61011881610106565b82525050565b5f6020820190506101315f83018461010f565b9291505056fea26469706673582212203b9fe929fe995c7cf9887f0bdba8a36dd78e8b73f149b17d2d9ad7cd09d2dc6264736f6c634300081a0033";
+var staticCallCode = "0x608060405234801561000f575f5ffd5b5060043610610029575f3560e01c8063fd00430c1461002d575b5f5ffd5b6100476004803603810190610042919061012b565b610049565b005b80825f375f5f825f865afa610060573d5f5f3e3d5ffd5b3d5f5f3e3d5ff35b5f5ffd5b5f5ffd5b5f73ffffffffffffffffffffffffffffffffffffffff82169050919050565b5f61009982610070565b9050919050565b6100a98161008f565b81146100b3575f5ffd5b50565b5f813590506100c4816100a0565b92915050565b5f5ffd5b5f5ffd5b5f5ffd5b5f5f83601f8401126100eb576100ea6100ca565b5b8235905067ffffffffffffffff811115610108576101076100ce565b5b602083019150836001820283011115610124576101236100d2565b5b9250929050565b5f5f5f6040848603121561014257610141610068565b5b5f61014f868287016100b6565b935050602084013567ffffffffffffffff8111156101705761016f61006c565b5b61017c868287016100d6565b9250925050925092509256fea2646970667358221220635ed99185cacf3f2acba6921f23687c969cec2bbaf5f9ad599f507e6e105e6964736f6c63430008230033";
+var assetProbeGas = 1000000n;
+var staticCallAddressBase = 0x00000000000000000000000000000000deadbeefn;
+var transferEventSelector = getSelector2(from9("event Transfer(address indexed from, address indexed to, uint256 value)"));
+var balanceOfFunction = from10("function balanceOf(address) returns (uint256)");
+var decimalsFunction = from10("function decimals() returns (uint256)");
+var tokenUriFunction = from10("function tokenURI(uint256) returns (string)");
+var symbolFunction = from10("function symbol() returns (string)");
+var staticCallFunction = from10("function query(address target, bytes data)");
+async function simulateCalls(client2, parameters) {
+  const { blockNumber, blockTag, calls, stateOverrides, traceAssetChanges, traceTransfers, validation } = parameters;
+  const account = parameters.account ? parseAccount(parameters.account) : undefined;
+  if (traceAssetChanges && !account)
+    throw new BaseError3("`account` is required when `traceAssetChanges` is true");
+  const getBalanceData = account ? encode3(from8("constructor(bytes, bytes)"), {
+    bytecode: deploylessCallViaBytecodeBytecode,
+    args: [
+      getBalanceCode,
+      encodeData(from10("function getBalance(address)"), [account.address])
+    ]
+  }) : undefined;
+  const blockTag_ = blockTag ?? client2.experimental_blockTag ?? "latest";
+  let baseBlockNumber = blockNumber;
+  if (traceAssetChanges && typeof baseBlockNumber !== "bigint" && blockTag_ !== "earliest" && blockTag_ !== "pending") {
+    if (blockTag_ === "latest")
+      baseBlockNumber = await getBlockNumber(client2, { cacheTime: 0 });
+    else {
+      const block2 = await getBlock(client2, { blockTag: blockTag_ });
+      if (typeof block2.number !== "bigint")
+        throw new BaseError3(`Block tag \`${blockTag_}\` did not resolve to a number.`);
+      baseBlockNumber = block2.number;
+    }
+  }
+  const block_ = typeof baseBlockNumber === "bigint" ? { blockNumber: baseBlockNumber } : { blockTag: blockTag_ };
+  const discovery = traceAssetChanges ? await simulateBlocks(client2, {
+    ...block_,
+    blocks: [
+      {
+        calls: calls.map((call2) => ({
+          ...call2,
+          from: account.address
+        })),
+        stateOverrides
+      }
+    ],
+    traceTransfers,
+    validation
+  }) : undefined;
+  const assetAddresses = discovery ? [
+    ...new Set([
+      ...tokensFromLogs(discovery[0].calls.flatMap((call2) => call2.logs ?? []), account.address),
+      ...parameters.calls.map((call2) => call2.to?.toLowerCase())
+    ])
+  ].filter((address) => Boolean(address) && address !== ethAddress && address !== zeroAddress) : [];
+  const staticCallAddress = getStaticCallAddress([
+    ...account ? [account.address] : [],
+    ...assetAddresses,
+    ...stateOverrides?.map(({ address }) => address) ?? []
+  ]);
+  const staticCallStateOverrides = [
+    { address: staticCallAddress, code: staticCallCode }
+  ];
+  const [balanceCallsPre, blocks] = await Promise.all([
+    traceAssetChanges ? Promise.all([
+      readBalance(client2, {
+        account: account.address,
+        ...block_,
+        data: getBalanceData,
+        stateOverride: stateOverrides
+      }),
+      ...assetAddresses.map((address) => readBalance(client2, {
+        account: account.address,
+        address,
+        ...block_,
+        data: encodeData(balanceOfFunction, [
+          account.address
+        ]),
+        staticCallAddress,
+        stateOverride: stateOverrides
+      }))
+    ]) : [],
+    simulateBlocks(client2, {
+      ...block_,
+      blocks: [
+        {
+          calls: [...calls, { to: zeroAddress }].map((call2) => ({
+            ...call2,
+            from: account?.address
+          })),
+          stateOverrides
+        },
+        ...traceAssetChanges ? [
+          {
+            calls: [{ data: getBalanceData }]
+          },
+          {
+            calls: assetAddresses.map((address) => ({
+              to: staticCallAddress,
+              gas: assetProbeGas,
+              data: encodeStaticCall(address, encodeData(balanceOfFunction, [
+                account.address
+              ]))
+            })),
+            stateOverrides: staticCallStateOverrides
+          },
+          {
+            calls: assetAddresses.map((address) => ({
+              to: staticCallAddress,
+              gas: assetProbeGas,
+              data: encodeStaticCall(address, encodeData(decimalsFunction))
+            })),
+            stateOverrides: staticCallStateOverrides
+          },
+          {
+            calls: assetAddresses.map((address) => ({
+              to: staticCallAddress,
+              gas: assetProbeGas,
+              data: encodeStaticCall(address, encodeData(tokenUriFunction, [0n]))
+            })),
+            stateOverrides: staticCallStateOverrides
+          },
+          {
+            calls: assetAddresses.map((address) => ({
+              to: staticCallAddress,
+              gas: assetProbeGas,
+              data: encodeStaticCall(address, encodeData(symbolFunction))
+            })),
+            stateOverrides: staticCallStateOverrides
+          }
+        ] : []
+      ],
+      traceTransfers,
+      validation
+    })
+  ]);
+  const block_results = blocks[0];
+  const [block_ethPost, block_assetsPost, block_decimals, block_tokenURI, block_symbols] = traceAssetChanges ? blocks.slice(1) : [];
+  const { calls: block_calls, ...block } = block_results;
+  const results = block_calls.slice(0, -1);
+  const balancesPre = balanceCallsPre.map((call2) => isBalance(call2) ? hexToBigInt(call2.data) : null);
+  const ethPost = block_ethPost?.calls ?? [];
+  const assetsPost = block_assetsPost?.calls ?? [];
+  const balanceCallsPost = [...ethPost, ...assetsPost];
+  const balancesPost = balanceCallsPost.map((call2) => isBalance(call2) ? hexToBigInt(call2.data) : null);
+  const decimals = (block_decimals?.calls ?? []).map((call2) => decodeAssetResult(call2, decimalsFunction));
+  const symbols = (block_symbols?.calls ?? []).map((call2) => decodeAssetResult(call2, symbolFunction));
+  const tokenURI = (block_tokenURI?.calls ?? []).map((call2) => decodeAssetResult(call2, tokenUriFunction));
+  const changes = [];
+  for (const [i, balancePost] of balancesPost.entries()) {
+    const balancePre_ = balancesPre[i];
+    const preCall = balanceCallsPre[i];
+    const balancePre = typeof balancePre_ === "bigint" ? balancePre_ : i > 0 && preCall?.status === "success" && preCall.data === "0x" ? 0n : null;
+    if (typeof balancePost !== "bigint")
+      continue;
+    if (typeof balancePre !== "bigint")
+      continue;
+    const decimals_ = decimals[i - 1];
+    const symbol_ = symbols[i - 1];
+    const tokenURI_ = tokenURI[i - 1];
+    const token = (() => {
+      if (i === 0)
+        return {
+          address: ethAddress,
+          decimals: 18,
+          symbol: "ETH"
+        };
+      return {
+        address: assetAddresses[i - 1],
+        decimals: tokenURI_ || decimals_ ? Number(decimals_ ?? 1) : undefined,
+        symbol: symbol_ ?? undefined
+      };
+    })();
+    changes.push({
+      token,
+      value: {
+        pre: balancePre,
+        post: balancePost,
+        diff: balancePost - balancePre
+      }
+    });
+  }
+  return {
+    assetChanges: changes,
+    block,
+    results
+  };
+}
+function encodeStaticCall(address, data) {
+  return encodeData(staticCallFunction, [address, data]);
+}
+function tokensFromLogs(logs, account) {
+  const account_ = pad(account.toLowerCase(), { size: 32 });
+  return logs.filter((log) => {
+    if (log.topics[0]?.toLowerCase() !== transferEventSelector)
+      return false;
+    if (log.address.toLowerCase() === ethAddress)
+      return false;
+    return log.topics[1]?.toLowerCase() === account_ || log.topics[2]?.toLowerCase() === account_;
+  }).map((log) => log.address.toLowerCase());
+}
+function isBalance(call2) {
+  return call2.status === "success" && /^0x[\da-f]{64}$/i.test(call2.data);
+}
+function decodeAssetResult(call2, abiFunction) {
+  if (call2.status === "failure" || call2.data === "0x")
+    return null;
+  try {
+    return decodeResult(abiFunction, call2.data);
+  } catch {
+    return null;
+  }
+}
+async function readBalance(client2, parameters) {
+  const { account, address, blockNumber, blockTag, data, staticCallAddress, stateOverride } = parameters;
+  try {
+    const result = await call({ ...client2, ccipRead: false }, {
+      account: address ? zeroAddress : account,
+      data: address ? encodeStaticCall(address, data) : data,
+      stateOverride: address && staticCallAddress ? [
+        ...stateOverride ?? [],
+        { address: staticCallAddress, code: staticCallCode }
+      ] : stateOverride,
+      ...address ? { gas: assetProbeGas, to: staticCallAddress } : {},
+      ...typeof blockNumber === "bigint" ? { blockNumber } : { blockTag }
+    });
+    return { data: result.data ?? "0x", status: "success" };
+  } catch (error) {
+    if (!(error instanceof CallExecutionError) || !(error.cause instanceof ExecutionRevertedError))
+      throw error;
+    return { data: "0x", status: "failure" };
+  }
+}
+function getStaticCallAddress(addresses) {
+  const occupied = new Set(addresses.map((address) => address.toLowerCase()));
+  let value = staticCallAddressBase;
+  while (occupied.has(`0x${value.toString(16).padStart(40, "0")}`))
+    value++;
+  return `0x${value.toString(16).padStart(40, "0")}`;
+}
+
+// node_modules/viem/_esm/actions/public/simulateContract.js
+init_decodeFunctionResult();
+init_encodeFunctionData();
+init_call();
+async function simulateContract(client2, parameters) {
+  const { abi: abi2, address, args, functionName, dataSuffix = typeof client2.dataSuffix === "string" ? client2.dataSuffix : client2.dataSuffix?.value, ...callRequest } = parameters;
+  const account = callRequest.account ? parseAccount(callRequest.account) : client2.account;
+  const calldata = encodeFunctionData({ abi: abi2, args, functionName });
+  try {
+    const { data } = await getAction(client2, call, "call")({
+      batch: false,
+      data: `${calldata}${dataSuffix ? dataSuffix.replace("0x", "") : ""}`,
+      to: address,
+      ...callRequest,
+      account
+    });
+    const result = decodeFunctionResult({
+      abi: abi2,
+      args,
+      functionName,
+      data: data || "0x"
+    });
+    const minimizedAbi = abi2.filter((abiItem) => ("name" in abiItem) && abiItem.name === parameters.functionName);
+    return {
+      result,
+      request: {
+        abi: minimizedAbi,
+        address,
+        args,
+        dataSuffix,
+        functionName,
+        ...callRequest,
+        account
+      }
+    };
+  } catch (error) {
+    throw getContractError(error, {
+      abi: abi2,
+      address,
+      args,
+      docsPath: "/docs/contract/simulateContract",
+      functionName,
+      sender: account?.address
+    });
+  }
+}
+
+// node_modules/viem/_esm/actions/public/uninstallFilter.js
+async function uninstallFilter(_client, { filter }) {
+  return filter.request({
+    method: "eth_uninstallFilter",
+    params: [filter.id]
+  });
+}
+
+// node_modules/ox/_esm/erc6492/SignatureErc6492.js
+var exports_SignatureErc6492 = {};
+__export(exports_SignatureErc6492, {
+  wrap: () => wrap,
+  validate: () => validate4,
+  unwrap: () => unwrap,
+  universalSignatureValidatorBytecode: () => universalSignatureValidatorBytecode,
+  universalSignatureValidatorAbi: () => universalSignatureValidatorAbi,
+  magicBytes: () => magicBytes,
+  from: () => from11,
+  assert: () => assert5,
+  InvalidWrappedSignatureError: () => InvalidWrappedSignatureError
+});
+init_Errors();
+init_Hex();
+var magicBytes = "0x6492649264926492649264926492649264926492649264926492649264926492";
+var universalSignatureValidatorBytecode = "0x608060405234801561001057600080fd5b5060405161069438038061069483398101604081905261002f9161051e565b600061003c848484610048565b9050806000526001601ff35b60007f64926492649264926492649264926492649264926492649264926492649264926100748361040c565b036101e7576000606080848060200190518101906100929190610577565b60405192955090935091506000906001600160a01b038516906100b69085906105dd565b6000604051808303816000865af19150503d80600081146100f3576040519150601f19603f3d011682016040523d82523d6000602084013e6100f8565b606091505b50509050876001600160a01b03163b60000361016057806101605760405162461bcd60e51b815260206004820152601e60248201527f5369676e617475726556616c696461746f723a206465706c6f796d656e74000060448201526064015b60405180910390fd5b604051630b135d3f60e11b808252906001600160a01b038a1690631626ba7e90610190908b9087906004016105f9565b602060405180830381865afa1580156101ad573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906101d19190610633565b6001600160e01b03191614945050505050610405565b6001600160a01b0384163b1561027a57604051630b135d3f60e11b808252906001600160a01b03861690631626ba7e9061022790879087906004016105f9565b602060405180830381865afa158015610244573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906102689190610633565b6001600160e01b031916149050610405565b81516041146102df5760405162461bcd60e51b815260206004820152603a602482015260008051602061067483398151915260448201527f3a20696e76616c6964207369676e6174757265206c656e6774680000000000006064820152608401610157565b6102e7610425565b5060208201516040808401518451859392600091859190811061030c5761030c61065d565b016020015160f81c9050601b811480159061032b57508060ff16601c14155b1561038c5760405162461bcd60e51b815260206004820152603b602482015260008051602061067483398151915260448201527f3a20696e76616c6964207369676e617475726520762076616c756500000000006064820152608401610157565b60408051600081526020810180835289905260ff83169181019190915260608101849052608081018390526001600160a01b0389169060019060a0016020604051602081039080840390855afa1580156103ea573d6000803e3d6000fd5b505050602060405103516001600160a01b0316149450505050505b9392505050565b600060208251101561041d57600080fd5b508051015190565b60405180606001604052806003906020820280368337509192915050565b6001600160a01b038116811461045857600080fd5b50565b634e487b7160e01b600052604160045260246000fd5b60005b8381101561048c578181015183820152602001610474565b50506000910152565b600082601f8301126104a657600080fd5b81516001600160401b038111156104bf576104bf61045b565b604051601f8201601f19908116603f011681016001600160401b03811182821017156104ed576104ed61045b565b60405281815283820160200185101561050557600080fd5b610516826020830160208701610471565b949350505050565b60008060006060848603121561053357600080fd5b835161053e81610443565b6020850151604086015191945092506001600160401b0381111561056157600080fd5b61056d86828701610495565b9150509250925092565b60008060006060848603121561058c57600080fd5b835161059781610443565b60208501519093506001600160401b038111156105b357600080fd5b6105bf86828701610495565b604086015190935090506001600160401b0381111561056157600080fd5b600082516105ef818460208701610471565b9190910192915050565b828152604060208201526000825180604084015261061e816060850160208701610471565b601f01601f1916919091016060019392505050565b60006020828403121561064557600080fd5b81516001600160e01b03198116811461040557600080fd5b634e487b7160e01b600052603260045260246000fdfe5369676e617475726556616c696461746f72237265636f7665725369676e6572";
+var universalSignatureValidatorAbi = [
+  {
+    inputs: [
+      {
+        name: "_signer",
+        type: "address"
+      },
+      {
+        name: "_hash",
+        type: "bytes32"
+      },
+      {
+        name: "_signature",
+        type: "bytes"
+      }
+    ],
+    stateMutability: "nonpayable",
+    type: "constructor"
+  },
+  {
+    inputs: [
+      {
+        name: "_signer",
+        type: "address"
+      },
+      {
+        name: "_hash",
+        type: "bytes32"
+      },
+      {
+        name: "_signature",
+        type: "bytes"
+      }
+    ],
+    outputs: [
+      {
+        type: "bool"
+      }
+    ],
+    stateMutability: "nonpayable",
+    type: "function",
+    name: "isValidSig"
+  }
+];
+function assert5(wrapped) {
+  if (slice3(wrapped, -32) !== magicBytes)
+    throw new InvalidWrappedSignatureError(wrapped);
+}
+function from11(wrapped) {
+  if (typeof wrapped === "string")
+    return unwrap(wrapped);
+  return wrapped;
+}
+function unwrap(wrapped) {
+  assert5(wrapped);
+  const [to2, data, signature] = decode(from7("address, bytes, bytes"), wrapped);
+  return { data, signature, to: to2 };
+}
+function wrap(value) {
+  const { data, signature, to: to2 } = value;
+  return concat2(encode2(from7("address, bytes, bytes"), [
+    to2,
+    data,
+    signature
+  ]), magicBytes);
+}
+function validate4(wrapped) {
+  try {
+    assert5(wrapped);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+class InvalidWrappedSignatureError extends BaseError4 {
+  constructor(wrapped) {
+    super(`Value \`${wrapped}\` is an invalid ERC-6492 wrapped signature.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "SignatureErc6492.InvalidWrappedSignatureError"
+    });
+  }
+}
+// node_modules/ox/_esm/erc8010/SignatureErc8010.js
+var exports_SignatureErc8010 = {};
+__export(exports_SignatureErc8010, {
+  wrap: () => wrap2,
+  validate: () => validate5,
+  unwrap: () => unwrap2,
+  suffixParameters: () => suffixParameters,
+  magicBytes: () => magicBytes2,
+  from: () => from15,
+  assert: () => assert7,
+  InvalidWrappedSignatureError: () => InvalidWrappedSignatureError2
+});
+
+// node_modules/ox/_esm/core/Authorization.js
+init_Hex();
+
+// node_modules/ox/_esm/core/Rlp.js
+init_Bytes();
+init_Errors();
+init_Hex();
+function from12(value, options) {
+  const { as: as2 } = options;
+  const encodable = getEncodable2(value);
+  const cursor = create(new Uint8Array(encodable.length));
+  encodable.encode(cursor);
+  if (as2 === "Hex")
+    return fromBytes(cursor.bytes);
+  return cursor.bytes;
+}
+function fromHex4(hex, options = {}) {
+  const { as: as2 = "Hex" } = options;
+  return from12(hex, { as: as2 });
+}
+function getEncodable2(bytes) {
+  if (Array.isArray(bytes))
+    return getEncodableList2(bytes.map((x2) => getEncodable2(x2)));
+  return getEncodableBytes2(bytes);
+}
+function getEncodableList2(list) {
+  const bodyLength = list.reduce((acc, x2) => acc + x2.length, 0);
+  const sizeOfBodyLength = getSizeOfLength2(bodyLength);
+  const length = (() => {
+    if (bodyLength <= 55)
+      return 1 + bodyLength;
+    return 1 + sizeOfBodyLength + bodyLength;
+  })();
+  return {
+    length,
+    encode(cursor) {
+      if (bodyLength <= 55) {
+        cursor.pushByte(192 + bodyLength);
+      } else {
+        cursor.pushByte(192 + 55 + sizeOfBodyLength);
+        if (sizeOfBodyLength === 1)
+          cursor.pushUint8(bodyLength);
+        else if (sizeOfBodyLength === 2)
+          cursor.pushUint16(bodyLength);
+        else if (sizeOfBodyLength === 3)
+          cursor.pushUint24(bodyLength);
+        else
+          cursor.pushUint32(bodyLength);
+      }
+      for (const { encode: encode4 } of list) {
+        encode4(cursor);
+      }
+    }
+  };
+}
+function getEncodableBytes2(bytesOrHex) {
+  const bytes = typeof bytesOrHex === "string" ? fromHex(bytesOrHex) : bytesOrHex;
+  const sizeOfBytesLength = getSizeOfLength2(bytes.length);
+  const length = (() => {
+    if (bytes.length === 1 && bytes[0] < 128)
+      return 1;
+    if (bytes.length <= 55)
+      return 1 + bytes.length;
+    return 1 + sizeOfBytesLength + bytes.length;
+  })();
+  return {
+    length,
+    encode(cursor) {
+      if (bytes.length === 1 && bytes[0] < 128) {
+        cursor.pushBytes(bytes);
+      } else if (bytes.length <= 55) {
+        cursor.pushByte(128 + bytes.length);
+        cursor.pushBytes(bytes);
+      } else {
+        cursor.pushByte(128 + 55 + sizeOfBytesLength);
+        if (sizeOfBytesLength === 1)
+          cursor.pushUint8(bytes.length);
+        else if (sizeOfBytesLength === 2)
+          cursor.pushUint16(bytes.length);
+        else if (sizeOfBytesLength === 3)
+          cursor.pushUint24(bytes.length);
+        else
+          cursor.pushUint32(bytes.length);
+        cursor.pushBytes(bytes);
+      }
+    }
+  };
+}
+function getSizeOfLength2(length) {
+  if (length <= 255)
+    return 1;
+  if (length <= 65535)
+    return 2;
+  if (length <= 16777215)
+    return 3;
+  if (length <= 4294967295)
+    return 4;
+  throw new BaseError4("Length is too large.");
+}
+
+// node_modules/ox/node_modules/@noble/curves/esm/secp256k1.js
+init_sha2();
+
+// node_modules/ox/node_modules/@noble/curves/esm/_shortw_utils.js
+init_hmac();
+init_utils2();
+
+// node_modules/ox/node_modules/@noble/curves/esm/abstract/modular.js
+init_utils2();
+init_utils3();
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+var _0n8 = BigInt(0);
+var _1n8 = BigInt(1);
+var _2n5 = /* @__PURE__ */ BigInt(2);
+var _3n3 = /* @__PURE__ */ BigInt(3);
+var _4n3 = /* @__PURE__ */ BigInt(4);
+var _5n2 = /* @__PURE__ */ BigInt(5);
+var _8n2 = /* @__PURE__ */ BigInt(8);
+function mod2(a2, b2) {
+  const result = a2 % b2;
+  return result >= _0n8 ? result : b2 + result;
+}
+function pow22(x2, power, modulo) {
+  let res = x2;
+  while (power-- > _0n8) {
+    res *= res;
+    res %= modulo;
+  }
+  return res;
+}
+function invert2(number, modulo) {
+  if (number === _0n8)
+    throw new Error("invert: expected non-zero number");
+  if (modulo <= _0n8)
+    throw new Error("invert: expected positive modulus, got " + modulo);
+  let a2 = mod2(number, modulo);
+  let b2 = modulo;
+  let x2 = _0n8, y2 = _1n8, u = _1n8, v2 = _0n8;
+  while (a2 !== _0n8) {
+    const q2 = b2 / a2;
+    const r = b2 % a2;
+    const m = x2 - u * q2;
+    const n = y2 - v2 * q2;
+    b2 = a2, a2 = r, x2 = u, y2 = v2, u = m, v2 = n;
+  }
+  const gcd = b2;
+  if (gcd !== _1n8)
+    throw new Error("invert: does not exist");
+  return mod2(x2, modulo);
+}
+function sqrt3mod42(Fp, n) {
+  const p1div4 = (Fp.ORDER + _1n8) / _4n3;
+  const root = Fp.pow(n, p1div4);
+  if (!Fp.eql(Fp.sqr(root), n))
+    throw new Error("Cannot find square root");
+  return root;
+}
+function sqrt5mod82(Fp, n) {
+  const p5div8 = (Fp.ORDER - _5n2) / _8n2;
+  const n2 = Fp.mul(n, _2n5);
+  const v2 = Fp.pow(n2, p5div8);
+  const nv = Fp.mul(n, v2);
+  const i = Fp.mul(Fp.mul(nv, _2n5), v2);
+  const root = Fp.mul(nv, Fp.sub(i, Fp.ONE));
+  if (!Fp.eql(Fp.sqr(root), n))
+    throw new Error("Cannot find square root");
+  return root;
+}
+function tonelliShanks2(P) {
+  if (P < BigInt(3))
+    throw new Error("sqrt is not defined for small field");
+  let Q = P - _1n8;
+  let S = 0;
+  while (Q % _2n5 === _0n8) {
+    Q /= _2n5;
+    S++;
+  }
+  let Z = _2n5;
+  const _Fp = Field2(P);
+  while (FpLegendre2(_Fp, Z) === 1) {
+    if (Z++ > 1000)
+      throw new Error("Cannot find square root: probably non-prime P");
+  }
+  if (S === 1)
+    return sqrt3mod42;
+  let cc = _Fp.pow(Z, Q);
+  const Q1div2 = (Q + _1n8) / _2n5;
+  return function tonelliSlow(Fp, n) {
+    if (Fp.is0(n))
+      return n;
+    if (FpLegendre2(Fp, n) !== 1)
+      throw new Error("Cannot find square root");
+    let M2 = S;
+    let c = Fp.mul(Fp.ONE, cc);
+    let t = Fp.pow(n, Q);
+    let R = Fp.pow(n, Q1div2);
+    while (!Fp.eql(t, Fp.ONE)) {
+      if (Fp.is0(t))
+        return Fp.ZERO;
+      let i = 1;
+      let t_tmp = Fp.sqr(t);
+      while (!Fp.eql(t_tmp, Fp.ONE)) {
+        i++;
+        t_tmp = Fp.sqr(t_tmp);
+        if (i === M2)
+          throw new Error("Cannot find square root");
+      }
+      const exponent = _1n8 << BigInt(M2 - i - 1);
+      const b2 = Fp.pow(c, exponent);
+      M2 = i;
+      c = Fp.sqr(b2);
+      t = Fp.mul(t, c);
+      R = Fp.mul(R, b2);
+    }
+    return R;
+  };
+}
+function FpSqrt2(P) {
+  if (P % _4n3 === _3n3)
+    return sqrt3mod42;
+  if (P % _8n2 === _5n2)
+    return sqrt5mod82;
+  return tonelliShanks2(P);
+}
+var FIELD_FIELDS2 = [
+  "create",
+  "isValid",
+  "is0",
+  "neg",
+  "inv",
+  "sqrt",
+  "sqr",
+  "eql",
+  "add",
+  "sub",
+  "mul",
+  "pow",
+  "div",
+  "addN",
+  "subN",
+  "mulN",
+  "sqrN"
+];
+function validateField2(field) {
+  const initial = {
+    ORDER: "bigint",
+    MASK: "bigint",
+    BYTES: "isSafeInteger",
+    BITS: "isSafeInteger"
+  };
+  const opts = FIELD_FIELDS2.reduce((map, val) => {
+    map[val] = "function";
+    return map;
+  }, initial);
+  return validateObject(field, opts);
+}
+function FpPow2(Fp, num2, power) {
+  if (power < _0n8)
+    throw new Error("invalid exponent, negatives unsupported");
+  if (power === _0n8)
+    return Fp.ONE;
+  if (power === _1n8)
+    return num2;
+  let p2 = Fp.ONE;
+  let d = num2;
+  while (power > _0n8) {
+    if (power & _1n8)
+      p2 = Fp.mul(p2, d);
+    d = Fp.sqr(d);
+    power >>= _1n8;
+  }
+  return p2;
+}
+function FpInvertBatch2(Fp, nums, passZero = false) {
+  const inverted = new Array(nums.length).fill(passZero ? Fp.ZERO : undefined);
+  const multipliedAcc = nums.reduce((acc, num2, i) => {
+    if (Fp.is0(num2))
+      return acc;
+    inverted[i] = acc;
+    return Fp.mul(acc, num2);
+  }, Fp.ONE);
+  const invertedAcc = Fp.inv(multipliedAcc);
+  nums.reduceRight((acc, num2, i) => {
+    if (Fp.is0(num2))
+      return acc;
+    inverted[i] = Fp.mul(acc, inverted[i]);
+    return Fp.mul(acc, num2);
+  }, invertedAcc);
+  return inverted;
+}
+function FpLegendre2(Fp, n) {
+  const p1mod2 = (Fp.ORDER - _1n8) / _2n5;
+  const powered = Fp.pow(n, p1mod2);
+  const yes = Fp.eql(powered, Fp.ONE);
+  const zero = Fp.eql(powered, Fp.ZERO);
+  const no = Fp.eql(powered, Fp.neg(Fp.ONE));
+  if (!yes && !zero && !no)
+    throw new Error("invalid Legendre symbol result");
+  return yes ? 1 : zero ? 0 : -1;
+}
+function nLength2(n, nBitLength) {
+  if (nBitLength !== undefined)
+    anumber(nBitLength);
+  const _nBitLength = nBitLength !== undefined ? nBitLength : n.toString(2).length;
+  const nByteLength = Math.ceil(_nBitLength / 8);
+  return { nBitLength: _nBitLength, nByteLength };
+}
+function Field2(ORDER, bitLen3, isLE2 = false, redef = {}) {
+  if (ORDER <= _0n8)
+    throw new Error("invalid field: expected ORDER > 0, got " + ORDER);
+  const { nBitLength: BITS, nByteLength: BYTES } = nLength2(ORDER, bitLen3);
+  if (BYTES > 2048)
+    throw new Error("invalid field: expected ORDER of <= 2048 bytes");
+  let sqrtP;
+  const f = Object.freeze({
+    ORDER,
+    isLE: isLE2,
+    BITS,
+    BYTES,
+    MASK: bitMask(BITS),
+    ZERO: _0n8,
+    ONE: _1n8,
+    create: (num2) => mod2(num2, ORDER),
+    isValid: (num2) => {
+      if (typeof num2 !== "bigint")
+        throw new Error("invalid field element: expected bigint, got " + typeof num2);
+      return _0n8 <= num2 && num2 < ORDER;
+    },
+    is0: (num2) => num2 === _0n8,
+    isOdd: (num2) => (num2 & _1n8) === _1n8,
+    neg: (num2) => mod2(-num2, ORDER),
+    eql: (lhs, rhs) => lhs === rhs,
+    sqr: (num2) => mod2(num2 * num2, ORDER),
+    add: (lhs, rhs) => mod2(lhs + rhs, ORDER),
+    sub: (lhs, rhs) => mod2(lhs - rhs, ORDER),
+    mul: (lhs, rhs) => mod2(lhs * rhs, ORDER),
+    pow: (num2, power) => FpPow2(f, num2, power),
+    div: (lhs, rhs) => mod2(lhs * invert2(rhs, ORDER), ORDER),
+    sqrN: (num2) => num2 * num2,
+    addN: (lhs, rhs) => lhs + rhs,
+    subN: (lhs, rhs) => lhs - rhs,
+    mulN: (lhs, rhs) => lhs * rhs,
+    inv: (num2) => invert2(num2, ORDER),
+    sqrt: redef.sqrt || ((n) => {
+      if (!sqrtP)
+        sqrtP = FpSqrt2(ORDER);
+      return sqrtP(f, n);
+    }),
+    toBytes: (num2) => isLE2 ? numberToBytesLE(num2, BYTES) : numberToBytesBE(num2, BYTES),
+    fromBytes: (bytes) => {
+      if (bytes.length !== BYTES)
+        throw new Error("Field.fromBytes: expected " + BYTES + " bytes, got " + bytes.length);
+      return isLE2 ? bytesToNumberLE(bytes) : bytesToNumberBE(bytes);
+    },
+    invertBatch: (lst) => FpInvertBatch2(f, lst),
+    cmov: (a2, b2, c) => c ? b2 : a2
+  });
+  return Object.freeze(f);
+}
+function getFieldBytesLength2(fieldOrder) {
+  if (typeof fieldOrder !== "bigint")
+    throw new Error("field order must be bigint");
+  const bitLength = fieldOrder.toString(2).length;
+  return Math.ceil(bitLength / 8);
+}
+function getMinHashLength2(fieldOrder) {
+  const length = getFieldBytesLength2(fieldOrder);
+  return length + Math.ceil(length / 2);
+}
+function mapHashToField2(key2, fieldOrder, isLE2 = false) {
+  const len = key2.length;
+  const fieldLen = getFieldBytesLength2(fieldOrder);
+  const minLen = getMinHashLength2(fieldOrder);
+  if (len < 16 || len < minLen || len > 1024)
+    throw new Error("expected " + minLen + "-1024 bytes of input, got " + len);
+  const num2 = isLE2 ? bytesToNumberLE(key2) : bytesToNumberBE(key2);
+  const reduced = mod2(num2, fieldOrder - _1n8) + _1n8;
+  return isLE2 ? numberToBytesLE(reduced, fieldLen) : numberToBytesBE(reduced, fieldLen);
+}
+
+// node_modules/ox/node_modules/@noble/curves/esm/abstract/curve.js
+init_utils3();
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+var _0n9 = BigInt(0);
+var _1n9 = BigInt(1);
+function constTimeNegate2(condition, item) {
+  const neg = item.negate();
+  return condition ? neg : item;
+}
+function validateW2(W, bits) {
+  if (!Number.isSafeInteger(W) || W <= 0 || W > bits)
+    throw new Error("invalid window size, expected [1.." + bits + "], got W=" + W);
+}
+function calcWOpts2(W, scalarBits) {
+  validateW2(W, scalarBits);
+  const windows = Math.ceil(scalarBits / W) + 1;
+  const windowSize = 2 ** (W - 1);
+  const maxNumber = 2 ** W;
+  const mask = bitMask(W);
+  const shiftBy = BigInt(W);
+  return { windows, windowSize, mask, maxNumber, shiftBy };
+}
+function calcOffsets2(n, window2, wOpts) {
+  const { windowSize, mask, maxNumber, shiftBy } = wOpts;
+  let wbits = Number(n & mask);
+  let nextN = n >> shiftBy;
+  if (wbits > windowSize) {
+    wbits -= maxNumber;
+    nextN += _1n9;
+  }
+  const offsetStart = window2 * windowSize;
+  const offset = offsetStart + Math.abs(wbits) - 1;
+  const isZero = wbits === 0;
+  const isNeg = wbits < 0;
+  const isNegF = window2 % 2 !== 0;
+  const offsetF = offsetStart;
+  return { nextN, offset, isZero, isNeg, isNegF, offsetF };
+}
+function validateMSMPoints2(points, c) {
+  if (!Array.isArray(points))
+    throw new Error("array expected");
+  points.forEach((p2, i) => {
+    if (!(p2 instanceof c))
+      throw new Error("invalid point at index " + i);
+  });
+}
+function validateMSMScalars2(scalars, field) {
+  if (!Array.isArray(scalars))
+    throw new Error("array of scalars expected");
+  scalars.forEach((s, i) => {
+    if (!field.isValid(s))
+      throw new Error("invalid scalar at index " + i);
+  });
+}
+var pointPrecomputes2 = new WeakMap;
+var pointWindowSizes2 = new WeakMap;
+function getW2(P) {
+  return pointWindowSizes2.get(P) || 1;
+}
+function wNAF2(c, bits) {
+  return {
+    constTimeNegate: constTimeNegate2,
+    hasPrecomputes(elm) {
+      return getW2(elm) !== 1;
+    },
+    unsafeLadder(elm, n, p2 = c.ZERO) {
+      let d = elm;
+      while (n > _0n9) {
+        if (n & _1n9)
+          p2 = p2.add(d);
+        d = d.double();
+        n >>= _1n9;
+      }
+      return p2;
+    },
+    precomputeWindow(elm, W) {
+      const { windows, windowSize } = calcWOpts2(W, bits);
+      const points = [];
+      let p2 = elm;
+      let base = p2;
+      for (let window2 = 0;window2 < windows; window2++) {
+        base = p2;
+        points.push(base);
+        for (let i = 1;i < windowSize; i++) {
+          base = base.add(p2);
+          points.push(base);
+        }
+        p2 = base.double();
+      }
+      return points;
+    },
+    wNAF(W, precomputes, n) {
+      let p2 = c.ZERO;
+      let f = c.BASE;
+      const wo2 = calcWOpts2(W, bits);
+      for (let window2 = 0;window2 < wo2.windows; window2++) {
+        const { nextN, offset, isZero, isNeg, isNegF, offsetF } = calcOffsets2(n, window2, wo2);
+        n = nextN;
+        if (isZero) {
+          f = f.add(constTimeNegate2(isNegF, precomputes[offsetF]));
+        } else {
+          p2 = p2.add(constTimeNegate2(isNeg, precomputes[offset]));
+        }
+      }
+      return { p: p2, f };
+    },
+    wNAFUnsafe(W, precomputes, n, acc = c.ZERO) {
+      const wo2 = calcWOpts2(W, bits);
+      for (let window2 = 0;window2 < wo2.windows; window2++) {
+        if (n === _0n9)
+          break;
+        const { nextN, offset, isZero, isNeg } = calcOffsets2(n, window2, wo2);
+        n = nextN;
+        if (isZero) {
+          continue;
+        } else {
+          const item = precomputes[offset];
+          acc = acc.add(isNeg ? item.negate() : item);
+        }
+      }
+      return acc;
+    },
+    getPrecomputes(W, P, transform) {
+      let comp = pointPrecomputes2.get(P);
+      if (!comp) {
+        comp = this.precomputeWindow(P, W);
+        if (W !== 1)
+          pointPrecomputes2.set(P, transform(comp));
+      }
+      return comp;
+    },
+    wNAFCached(P, n, transform) {
+      const W = getW2(P);
+      return this.wNAF(W, this.getPrecomputes(W, P, transform), n);
+    },
+    wNAFCachedUnsafe(P, n, transform, prev) {
+      const W = getW2(P);
+      if (W === 1)
+        return this.unsafeLadder(P, n, prev);
+      return this.wNAFUnsafe(W, this.getPrecomputes(W, P, transform), n, prev);
+    },
+    setWindowSize(P, W) {
+      validateW2(W, bits);
+      pointWindowSizes2.set(P, W);
+      pointPrecomputes2.delete(P);
+    }
+  };
+}
+function pippenger2(c, fieldN, points, scalars) {
+  validateMSMPoints2(points, c);
+  validateMSMScalars2(scalars, fieldN);
+  const plength = points.length;
+  const slength = scalars.length;
+  if (plength !== slength)
+    throw new Error("arrays of points and scalars must have equal length");
+  const zero = c.ZERO;
+  const wbits = bitLen(BigInt(plength));
+  let windowSize = 1;
+  if (wbits > 12)
+    windowSize = wbits - 3;
+  else if (wbits > 4)
+    windowSize = wbits - 2;
+  else if (wbits > 0)
+    windowSize = 2;
+  const MASK = bitMask(windowSize);
+  const buckets = new Array(Number(MASK) + 1).fill(zero);
+  const lastBits = Math.floor((fieldN.BITS - 1) / windowSize) * windowSize;
+  let sum = zero;
+  for (let i = lastBits;i >= 0; i -= windowSize) {
+    buckets.fill(zero);
+    for (let j = 0;j < slength; j++) {
+      const scalar = scalars[j];
+      const wbits2 = Number(scalar >> BigInt(i) & MASK);
+      buckets[wbits2] = buckets[wbits2].add(points[j]);
+    }
+    let resI = zero;
+    for (let j = buckets.length - 1, sumI = zero;j > 0; j--) {
+      sumI = sumI.add(buckets[j]);
+      resI = resI.add(sumI);
+    }
+    sum = sum.add(resI);
+    if (i !== 0)
+      for (let j = 0;j < windowSize; j++)
+        sum = sum.double();
+  }
+  return sum;
+}
+function validateBasic2(curve) {
+  validateField2(curve.Fp);
+  validateObject(curve, {
+    n: "bigint",
+    h: "bigint",
+    Gx: "field",
+    Gy: "field"
+  }, {
+    nBitLength: "isSafeInteger",
+    nByteLength: "isSafeInteger"
+  });
+  return Object.freeze({
+    ...nLength2(curve.n, curve.nBitLength),
+    ...curve,
+    ...{ p: curve.Fp.ORDER }
+  });
+}
+
+// node_modules/ox/node_modules/@noble/curves/esm/abstract/weierstrass.js
+init_utils3();
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+function validateSigVerOpts2(opts) {
+  if (opts.lowS !== undefined)
+    abool("lowS", opts.lowS);
+  if (opts.prehash !== undefined)
+    abool("prehash", opts.prehash);
+}
+function validatePointOpts2(curve) {
+  const opts = validateBasic2(curve);
+  validateObject(opts, {
+    a: "field",
+    b: "field"
+  }, {
+    allowInfinityPoint: "boolean",
+    allowedPrivateKeyLengths: "array",
+    clearCofactor: "function",
+    fromBytes: "function",
+    isTorsionFree: "function",
+    toBytes: "function",
+    wrapPrivateKey: "boolean"
+  });
+  const { endo, Fp, a: a2 } = opts;
+  if (endo) {
+    if (!Fp.eql(a2, Fp.ZERO)) {
+      throw new Error("invalid endo: CURVE.a must be 0");
+    }
+    if (typeof endo !== "object" || typeof endo.beta !== "bigint" || typeof endo.splitScalar !== "function") {
+      throw new Error('invalid endo: expected "beta": bigint and "splitScalar": function');
+    }
+  }
+  return Object.freeze({ ...opts });
+}
+
+class DERErr2 extends Error {
+  constructor(m = "") {
+    super(m);
+  }
+}
+var DER2 = {
+  Err: DERErr2,
+  _tlv: {
+    encode: (tag, data) => {
+      const { Err: E2 } = DER2;
+      if (tag < 0 || tag > 256)
+        throw new E2("tlv.encode: wrong tag");
+      if (data.length & 1)
+        throw new E2("tlv.encode: unpadded data");
+      const dataLen = data.length / 2;
+      const len = numberToHexUnpadded(dataLen);
+      if (len.length / 2 & 128)
+        throw new E2("tlv.encode: long form length too big");
+      const lenLen = dataLen > 127 ? numberToHexUnpadded(len.length / 2 | 128) : "";
+      const t = numberToHexUnpadded(tag);
+      return t + lenLen + len + data;
+    },
+    decode(tag, data) {
+      const { Err: E2 } = DER2;
+      let pos = 0;
+      if (tag < 0 || tag > 256)
+        throw new E2("tlv.encode: wrong tag");
+      if (data.length < 2 || data[pos++] !== tag)
+        throw new E2("tlv.decode: wrong tlv");
+      const first = data[pos++];
+      const isLong = !!(first & 128);
+      let length = 0;
+      if (!isLong)
+        length = first;
+      else {
+        const lenLen = first & 127;
+        if (!lenLen)
+          throw new E2("tlv.decode(long): indefinite length not supported");
+        if (lenLen > 4)
+          throw new E2("tlv.decode(long): byte length is too big");
+        const lengthBytes = data.subarray(pos, pos + lenLen);
+        if (lengthBytes.length !== lenLen)
+          throw new E2("tlv.decode: length bytes not complete");
+        if (lengthBytes[0] === 0)
+          throw new E2("tlv.decode(long): zero leftmost byte");
+        for (const b2 of lengthBytes)
+          length = length << 8 | b2;
+        pos += lenLen;
+        if (length < 128)
+          throw new E2("tlv.decode(long): not minimal encoding");
+      }
+      const v2 = data.subarray(pos, pos + length);
+      if (v2.length !== length)
+        throw new E2("tlv.decode: wrong value length");
+      return { v: v2, l: data.subarray(pos + length) };
+    }
+  },
+  _int: {
+    encode(num2) {
+      const { Err: E2 } = DER2;
+      if (num2 < _0n10)
+        throw new E2("integer: negative integers are not allowed");
+      let hex = numberToHexUnpadded(num2);
+      if (Number.parseInt(hex[0], 16) & 8)
+        hex = "00" + hex;
+      if (hex.length & 1)
+        throw new E2("unexpected DER parsing assertion: unpadded hex");
+      return hex;
+    },
+    decode(data) {
+      const { Err: E2 } = DER2;
+      if (data[0] & 128)
+        throw new E2("invalid signature integer: negative");
+      if (data[0] === 0 && !(data[1] & 128))
+        throw new E2("invalid signature integer: unnecessary leading zero");
+      return bytesToNumberBE(data);
+    }
+  },
+  toSig(hex) {
+    const { Err: E2, _int: int, _tlv: tlv } = DER2;
+    const data = ensureBytes("signature", hex);
+    const { v: seqBytes, l: seqLeftBytes } = tlv.decode(48, data);
+    if (seqLeftBytes.length)
+      throw new E2("invalid signature: left bytes after parsing");
+    const { v: rBytes, l: rLeftBytes } = tlv.decode(2, seqBytes);
+    const { v: sBytes, l: sLeftBytes } = tlv.decode(2, rLeftBytes);
+    if (sLeftBytes.length)
+      throw new E2("invalid signature: left bytes after parsing");
+    return { r: int.decode(rBytes), s: int.decode(sBytes) };
+  },
+  hexFromSig(sig) {
+    const { _tlv: tlv, _int: int } = DER2;
+    const rs = tlv.encode(2, int.encode(sig.r));
+    const ss = tlv.encode(2, int.encode(sig.s));
+    const seq = rs + ss;
+    return tlv.encode(48, seq);
+  }
+};
+function numToSizedHex2(num2, size6) {
+  return bytesToHex2(numberToBytesBE(num2, size6));
+}
+var _0n10 = BigInt(0);
+var _1n10 = BigInt(1);
+var _2n6 = BigInt(2);
+var _3n4 = BigInt(3);
+var _4n4 = BigInt(4);
+function weierstrassPoints2(opts) {
+  const CURVE = validatePointOpts2(opts);
+  const { Fp } = CURVE;
+  const Fn = Field2(CURVE.n, CURVE.nBitLength);
+  const toBytes4 = CURVE.toBytes || ((_c, point, _isCompressed) => {
+    const a2 = point.toAffine();
+    return concatBytes3(Uint8Array.from([4]), Fp.toBytes(a2.x), Fp.toBytes(a2.y));
+  });
+  const fromBytes4 = CURVE.fromBytes || ((bytes) => {
+    const tail = bytes.subarray(1);
+    const x2 = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
+    const y2 = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
+    return { x: x2, y: y2 };
+  });
+  function weierstrassEquation(x2) {
+    const { a: a2, b: b2 } = CURVE;
+    const x22 = Fp.sqr(x2);
+    const x3 = Fp.mul(x22, x2);
+    return Fp.add(Fp.add(x3, Fp.mul(x2, a2)), b2);
+  }
+  function isValidXY(x2, y2) {
+    const left = Fp.sqr(y2);
+    const right = weierstrassEquation(x2);
+    return Fp.eql(left, right);
+  }
+  if (!isValidXY(CURVE.Gx, CURVE.Gy))
+    throw new Error("bad curve params: generator point");
+  const _4a3 = Fp.mul(Fp.pow(CURVE.a, _3n4), _4n4);
+  const _27b2 = Fp.mul(Fp.sqr(CURVE.b), BigInt(27));
+  if (Fp.is0(Fp.add(_4a3, _27b2)))
+    throw new Error("bad curve params: a or b");
+  function isWithinCurveOrder(num2) {
+    return inRange(num2, _1n10, CURVE.n);
+  }
+  function normPrivateKeyToScalar(key2) {
+    const { allowedPrivateKeyLengths: lengths, nByteLength, wrapPrivateKey, n: N2 } = CURVE;
+    if (lengths && typeof key2 !== "bigint") {
+      if (isBytes2(key2))
+        key2 = bytesToHex2(key2);
+      if (typeof key2 !== "string" || !lengths.includes(key2.length))
+        throw new Error("invalid private key");
+      key2 = key2.padStart(nByteLength * 2, "0");
+    }
+    let num2;
+    try {
+      num2 = typeof key2 === "bigint" ? key2 : bytesToNumberBE(ensureBytes("private key", key2, nByteLength));
+    } catch (error) {
+      throw new Error("invalid private key, expected hex or " + nByteLength + " bytes, got " + typeof key2);
+    }
+    if (wrapPrivateKey)
+      num2 = mod2(num2, N2);
+    aInRange("private key", num2, _1n10, N2);
+    return num2;
+  }
+  function aprjpoint(other) {
+    if (!(other instanceof Point2))
+      throw new Error("ProjectivePoint expected");
+  }
+  const toAffineMemo = memoized((p2, iz) => {
+    const { px: x2, py: y2, pz: z } = p2;
+    if (Fp.eql(z, Fp.ONE))
+      return { x: x2, y: y2 };
+    const is0 = p2.is0();
+    if (iz == null)
+      iz = is0 ? Fp.ONE : Fp.inv(z);
+    const ax = Fp.mul(x2, iz);
+    const ay = Fp.mul(y2, iz);
+    const zz = Fp.mul(z, iz);
+    if (is0)
+      return { x: Fp.ZERO, y: Fp.ZERO };
+    if (!Fp.eql(zz, Fp.ONE))
+      throw new Error("invZ was invalid");
+    return { x: ax, y: ay };
+  });
+  const assertValidMemo = memoized((p2) => {
+    if (p2.is0()) {
+      if (CURVE.allowInfinityPoint && !Fp.is0(p2.py))
+        return;
+      throw new Error("bad point: ZERO");
+    }
+    const { x: x2, y: y2 } = p2.toAffine();
+    if (!Fp.isValid(x2) || !Fp.isValid(y2))
+      throw new Error("bad point: x or y not FE");
+    if (!isValidXY(x2, y2))
+      throw new Error("bad point: equation left != right");
+    if (!p2.isTorsionFree())
+      throw new Error("bad point: not in prime-order subgroup");
+    return true;
+  });
+
+  class Point2 {
+    constructor(px, py, pz) {
+      if (px == null || !Fp.isValid(px))
+        throw new Error("x required");
+      if (py == null || !Fp.isValid(py) || Fp.is0(py))
+        throw new Error("y required");
+      if (pz == null || !Fp.isValid(pz))
+        throw new Error("z required");
+      this.px = px;
+      this.py = py;
+      this.pz = pz;
+      Object.freeze(this);
+    }
+    static fromAffine(p2) {
+      const { x: x2, y: y2 } = p2 || {};
+      if (!p2 || !Fp.isValid(x2) || !Fp.isValid(y2))
+        throw new Error("invalid affine point");
+      if (p2 instanceof Point2)
+        throw new Error("projective point not allowed");
+      const is0 = (i) => Fp.eql(i, Fp.ZERO);
+      if (is0(x2) && is0(y2))
+        return Point2.ZERO;
+      return new Point2(x2, y2, Fp.ONE);
+    }
+    get x() {
+      return this.toAffine().x;
+    }
+    get y() {
+      return this.toAffine().y;
+    }
+    static normalizeZ(points) {
+      const toInv = FpInvertBatch2(Fp, points.map((p2) => p2.pz));
+      return points.map((p2, i) => p2.toAffine(toInv[i])).map(Point2.fromAffine);
+    }
+    static fromHex(hex) {
+      const P = Point2.fromAffine(fromBytes4(ensureBytes("pointHex", hex)));
+      P.assertValidity();
+      return P;
+    }
+    static fromPrivateKey(privateKey) {
+      return Point2.BASE.multiply(normPrivateKeyToScalar(privateKey));
+    }
+    static msm(points, scalars) {
+      return pippenger2(Point2, Fn, points, scalars);
+    }
+    _setWindowSize(windowSize) {
+      wnaf.setWindowSize(this, windowSize);
+    }
+    assertValidity() {
+      assertValidMemo(this);
+    }
+    hasEvenY() {
+      const { y: y2 } = this.toAffine();
+      if (Fp.isOdd)
+        return !Fp.isOdd(y2);
+      throw new Error("Field doesn't support isOdd");
+    }
+    equals(other) {
+      aprjpoint(other);
+      const { px: X1, py: Y1, pz: Z1 } = this;
+      const { px: X2, py: Y2, pz: Z2 } = other;
+      const U1 = Fp.eql(Fp.mul(X1, Z2), Fp.mul(X2, Z1));
+      const U2 = Fp.eql(Fp.mul(Y1, Z2), Fp.mul(Y2, Z1));
+      return U1 && U2;
+    }
+    negate() {
+      return new Point2(this.px, Fp.neg(this.py), this.pz);
+    }
+    double() {
+      const { a: a2, b: b2 } = CURVE;
+      const b3 = Fp.mul(b2, _3n4);
+      const { px: X1, py: Y1, pz: Z1 } = this;
+      let { ZERO: X3, ZERO: Y3, ZERO: Z3 } = Fp;
+      let t0 = Fp.mul(X1, X1);
+      let t1 = Fp.mul(Y1, Y1);
+      let t2 = Fp.mul(Z1, Z1);
+      let t3 = Fp.mul(X1, Y1);
+      t3 = Fp.add(t3, t3);
+      Z3 = Fp.mul(X1, Z1);
+      Z3 = Fp.add(Z3, Z3);
+      X3 = Fp.mul(a2, Z3);
+      Y3 = Fp.mul(b3, t2);
+      Y3 = Fp.add(X3, Y3);
+      X3 = Fp.sub(t1, Y3);
+      Y3 = Fp.add(t1, Y3);
+      Y3 = Fp.mul(X3, Y3);
+      X3 = Fp.mul(t3, X3);
+      Z3 = Fp.mul(b3, Z3);
+      t2 = Fp.mul(a2, t2);
+      t3 = Fp.sub(t0, t2);
+      t3 = Fp.mul(a2, t3);
+      t3 = Fp.add(t3, Z3);
+      Z3 = Fp.add(t0, t0);
+      t0 = Fp.add(Z3, t0);
+      t0 = Fp.add(t0, t2);
+      t0 = Fp.mul(t0, t3);
+      Y3 = Fp.add(Y3, t0);
+      t2 = Fp.mul(Y1, Z1);
+      t2 = Fp.add(t2, t2);
+      t0 = Fp.mul(t2, t3);
+      X3 = Fp.sub(X3, t0);
+      Z3 = Fp.mul(t2, t1);
+      Z3 = Fp.add(Z3, Z3);
+      Z3 = Fp.add(Z3, Z3);
+      return new Point2(X3, Y3, Z3);
+    }
+    add(other) {
+      aprjpoint(other);
+      const { px: X1, py: Y1, pz: Z1 } = this;
+      const { px: X2, py: Y2, pz: Z2 } = other;
+      let { ZERO: X3, ZERO: Y3, ZERO: Z3 } = Fp;
+      const a2 = CURVE.a;
+      const b3 = Fp.mul(CURVE.b, _3n4);
+      let t0 = Fp.mul(X1, X2);
+      let t1 = Fp.mul(Y1, Y2);
+      let t2 = Fp.mul(Z1, Z2);
+      let t3 = Fp.add(X1, Y1);
+      let t4 = Fp.add(X2, Y2);
+      t3 = Fp.mul(t3, t4);
+      t4 = Fp.add(t0, t1);
+      t3 = Fp.sub(t3, t4);
+      t4 = Fp.add(X1, Z1);
+      let t5 = Fp.add(X2, Z2);
+      t4 = Fp.mul(t4, t5);
+      t5 = Fp.add(t0, t2);
+      t4 = Fp.sub(t4, t5);
+      t5 = Fp.add(Y1, Z1);
+      X3 = Fp.add(Y2, Z2);
+      t5 = Fp.mul(t5, X3);
+      X3 = Fp.add(t1, t2);
+      t5 = Fp.sub(t5, X3);
+      Z3 = Fp.mul(a2, t4);
+      X3 = Fp.mul(b3, t2);
+      Z3 = Fp.add(X3, Z3);
+      X3 = Fp.sub(t1, Z3);
+      Z3 = Fp.add(t1, Z3);
+      Y3 = Fp.mul(X3, Z3);
+      t1 = Fp.add(t0, t0);
+      t1 = Fp.add(t1, t0);
+      t2 = Fp.mul(a2, t2);
+      t4 = Fp.mul(b3, t4);
+      t1 = Fp.add(t1, t2);
+      t2 = Fp.sub(t0, t2);
+      t2 = Fp.mul(a2, t2);
+      t4 = Fp.add(t4, t2);
+      t0 = Fp.mul(t1, t4);
+      Y3 = Fp.add(Y3, t0);
+      t0 = Fp.mul(t5, t4);
+      X3 = Fp.mul(t3, X3);
+      X3 = Fp.sub(X3, t0);
+      t0 = Fp.mul(t3, t1);
+      Z3 = Fp.mul(t5, Z3);
+      Z3 = Fp.add(Z3, t0);
+      return new Point2(X3, Y3, Z3);
+    }
+    subtract(other) {
+      return this.add(other.negate());
+    }
+    is0() {
+      return this.equals(Point2.ZERO);
+    }
+    wNAF(n) {
+      return wnaf.wNAFCached(this, n, Point2.normalizeZ);
+    }
+    multiplyUnsafe(sc) {
+      const { endo: endo2, n: N2 } = CURVE;
+      aInRange("scalar", sc, _0n10, N2);
+      const I = Point2.ZERO;
+      if (sc === _0n10)
+        return I;
+      if (this.is0() || sc === _1n10)
+        return this;
+      if (!endo2 || wnaf.hasPrecomputes(this))
+        return wnaf.wNAFCachedUnsafe(this, sc, Point2.normalizeZ);
+      let { k1neg, k1, k2neg, k2 } = endo2.splitScalar(sc);
+      let k1p = I;
+      let k2p = I;
+      let d = this;
+      while (k1 > _0n10 || k2 > _0n10) {
+        if (k1 & _1n10)
+          k1p = k1p.add(d);
+        if (k2 & _1n10)
+          k2p = k2p.add(d);
+        d = d.double();
+        k1 >>= _1n10;
+        k2 >>= _1n10;
+      }
+      if (k1neg)
+        k1p = k1p.negate();
+      if (k2neg)
+        k2p = k2p.negate();
+      k2p = new Point2(Fp.mul(k2p.px, endo2.beta), k2p.py, k2p.pz);
+      return k1p.add(k2p);
+    }
+    multiply(scalar) {
+      const { endo: endo2, n: N2 } = CURVE;
+      aInRange("scalar", scalar, _1n10, N2);
+      let point, fake;
+      if (endo2) {
+        const { k1neg, k1, k2neg, k2 } = endo2.splitScalar(scalar);
+        let { p: k1p, f: f1p } = this.wNAF(k1);
+        let { p: k2p, f: f2p } = this.wNAF(k2);
+        k1p = wnaf.constTimeNegate(k1neg, k1p);
+        k2p = wnaf.constTimeNegate(k2neg, k2p);
+        k2p = new Point2(Fp.mul(k2p.px, endo2.beta), k2p.py, k2p.pz);
+        point = k1p.add(k2p);
+        fake = f1p.add(f2p);
+      } else {
+        const { p: p2, f } = this.wNAF(scalar);
+        point = p2;
+        fake = f;
+      }
+      return Point2.normalizeZ([point, fake])[0];
+    }
+    multiplyAndAddUnsafe(Q, a2, b2) {
+      const G = Point2.BASE;
+      const mul = (P, a3) => a3 === _0n10 || a3 === _1n10 || !P.equals(G) ? P.multiplyUnsafe(a3) : P.multiply(a3);
+      const sum = mul(this, a2).add(mul(Q, b2));
+      return sum.is0() ? undefined : sum;
+    }
+    toAffine(iz) {
+      return toAffineMemo(this, iz);
+    }
+    isTorsionFree() {
+      const { h: cofactor, isTorsionFree } = CURVE;
+      if (cofactor === _1n10)
+        return true;
+      if (isTorsionFree)
+        return isTorsionFree(Point2, this);
+      throw new Error("isTorsionFree() has not been declared for the elliptic curve");
+    }
+    clearCofactor() {
+      const { h: cofactor, clearCofactor } = CURVE;
+      if (cofactor === _1n10)
+        return this;
+      if (clearCofactor)
+        return clearCofactor(Point2, this);
+      return this.multiplyUnsafe(CURVE.h);
+    }
+    toRawBytes(isCompressed = true) {
+      abool("isCompressed", isCompressed);
+      this.assertValidity();
+      return toBytes4(Point2, this, isCompressed);
+    }
+    toHex(isCompressed = true) {
+      abool("isCompressed", isCompressed);
+      return bytesToHex2(this.toRawBytes(isCompressed));
+    }
+  }
+  Point2.BASE = new Point2(CURVE.Gx, CURVE.Gy, Fp.ONE);
+  Point2.ZERO = new Point2(Fp.ZERO, Fp.ONE, Fp.ZERO);
+  const { endo, nBitLength } = CURVE;
+  const wnaf = wNAF2(Point2, endo ? Math.ceil(nBitLength / 2) : nBitLength);
+  return {
+    CURVE,
+    ProjectivePoint: Point2,
+    normPrivateKeyToScalar,
+    weierstrassEquation,
+    isWithinCurveOrder
+  };
+}
+function validateOpts2(curve) {
+  const opts = validateBasic2(curve);
+  validateObject(opts, {
+    hash: "hash",
+    hmac: "function",
+    randomBytes: "function"
+  }, {
+    bits2int: "function",
+    bits2int_modN: "function",
+    lowS: "boolean"
+  });
+  return Object.freeze({ lowS: true, ...opts });
+}
+function weierstrass2(curveDef) {
+  const CURVE = validateOpts2(curveDef);
+  const { Fp, n: CURVE_ORDER, nByteLength, nBitLength } = CURVE;
+  const compressedLen = Fp.BYTES + 1;
+  const uncompressedLen = 2 * Fp.BYTES + 1;
+  function modN2(a2) {
+    return mod2(a2, CURVE_ORDER);
+  }
+  function invN(a2) {
+    return invert2(a2, CURVE_ORDER);
+  }
+  const { ProjectivePoint: Point2, normPrivateKeyToScalar, weierstrassEquation, isWithinCurveOrder } = weierstrassPoints2({
+    ...CURVE,
+    toBytes(_c, point, isCompressed) {
+      const a2 = point.toAffine();
+      const x2 = Fp.toBytes(a2.x);
+      const cat = concatBytes3;
+      abool("isCompressed", isCompressed);
+      if (isCompressed) {
+        return cat(Uint8Array.from([point.hasEvenY() ? 2 : 3]), x2);
+      } else {
+        return cat(Uint8Array.from([4]), x2, Fp.toBytes(a2.y));
+      }
+    },
+    fromBytes(bytes) {
+      const len = bytes.length;
+      const head = bytes[0];
+      const tail = bytes.subarray(1);
+      if (len === compressedLen && (head === 2 || head === 3)) {
+        const x2 = bytesToNumberBE(tail);
+        if (!inRange(x2, _1n10, Fp.ORDER))
+          throw new Error("Point is not on curve");
+        const y2 = weierstrassEquation(x2);
+        let y3;
+        try {
+          y3 = Fp.sqrt(y2);
+        } catch (sqrtError) {
+          const suffix = sqrtError instanceof Error ? ": " + sqrtError.message : "";
+          throw new Error("Point is not on curve" + suffix);
+        }
+        const isYOdd = (y3 & _1n10) === _1n10;
+        const isHeadOdd = (head & 1) === 1;
+        if (isHeadOdd !== isYOdd)
+          y3 = Fp.neg(y3);
+        return { x: x2, y: y3 };
+      } else if (len === uncompressedLen && head === 4) {
+        const x2 = Fp.fromBytes(tail.subarray(0, Fp.BYTES));
+        const y2 = Fp.fromBytes(tail.subarray(Fp.BYTES, 2 * Fp.BYTES));
+        return { x: x2, y: y2 };
+      } else {
+        const cl = compressedLen;
+        const ul = uncompressedLen;
+        throw new Error("invalid Point, expected length of " + cl + ", or uncompressed " + ul + ", got " + len);
+      }
+    }
+  });
+  function isBiggerThanHalfOrder(number) {
+    const HALF = CURVE_ORDER >> _1n10;
+    return number > HALF;
+  }
+  function normalizeS(s) {
+    return isBiggerThanHalfOrder(s) ? modN2(-s) : s;
+  }
+  const slcNum = (b2, from13, to2) => bytesToNumberBE(b2.slice(from13, to2));
+
+  class Signature {
+    constructor(r, s, recovery) {
+      aInRange("r", r, _1n10, CURVE_ORDER);
+      aInRange("s", s, _1n10, CURVE_ORDER);
+      this.r = r;
+      this.s = s;
+      if (recovery != null)
+        this.recovery = recovery;
+      Object.freeze(this);
+    }
+    static fromCompact(hex) {
+      const l = nByteLength;
+      hex = ensureBytes("compactSignature", hex, l * 2);
+      return new Signature(slcNum(hex, 0, l), slcNum(hex, l, 2 * l));
+    }
+    static fromDER(hex) {
+      const { r, s } = DER2.toSig(ensureBytes("DER", hex));
+      return new Signature(r, s);
+    }
+    assertValidity() {}
+    addRecoveryBit(recovery) {
+      return new Signature(this.r, this.s, recovery);
+    }
+    recoverPublicKey(msgHash) {
+      const { r, s, recovery: rec } = this;
+      const h2 = bits2int_modN(ensureBytes("msgHash", msgHash));
+      if (rec == null || ![0, 1, 2, 3].includes(rec))
+        throw new Error("recovery id invalid");
+      const radj = rec === 2 || rec === 3 ? r + CURVE.n : r;
+      if (radj >= Fp.ORDER)
+        throw new Error("recovery id 2 or 3 invalid");
+      const prefix = (rec & 1) === 0 ? "02" : "03";
+      const R = Point2.fromHex(prefix + numToSizedHex2(radj, Fp.BYTES));
+      const ir = invN(radj);
+      const u1 = modN2(-h2 * ir);
+      const u2 = modN2(s * ir);
+      const Q = Point2.BASE.multiplyAndAddUnsafe(R, u1, u2);
+      if (!Q)
+        throw new Error("point at infinify");
+      Q.assertValidity();
+      return Q;
+    }
+    hasHighS() {
+      return isBiggerThanHalfOrder(this.s);
+    }
+    normalizeS() {
+      return this.hasHighS() ? new Signature(this.r, modN2(-this.s), this.recovery) : this;
+    }
+    toDERRawBytes() {
+      return hexToBytes2(this.toDERHex());
+    }
+    toDERHex() {
+      return DER2.hexFromSig(this);
+    }
+    toCompactRawBytes() {
+      return hexToBytes2(this.toCompactHex());
+    }
+    toCompactHex() {
+      const l = nByteLength;
+      return numToSizedHex2(this.r, l) + numToSizedHex2(this.s, l);
+    }
+  }
+  const utils = {
+    isValidPrivateKey(privateKey) {
+      try {
+        normPrivateKeyToScalar(privateKey);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    },
+    normPrivateKeyToScalar,
+    randomPrivateKey: () => {
+      const length = getMinHashLength2(CURVE.n);
+      return mapHashToField2(CURVE.randomBytes(length), CURVE.n);
+    },
+    precompute(windowSize = 8, point = Point2.BASE) {
+      point._setWindowSize(windowSize);
+      point.multiply(BigInt(3));
+      return point;
+    }
+  };
+  function getPublicKey(privateKey, isCompressed = true) {
+    return Point2.fromPrivateKey(privateKey).toRawBytes(isCompressed);
+  }
+  function isProbPub(item) {
+    if (typeof item === "bigint")
+      return false;
+    if (item instanceof Point2)
+      return true;
+    const arr = ensureBytes("key", item);
+    const len = arr.length;
+    const fpl = Fp.BYTES;
+    const compLen = fpl + 1;
+    const uncompLen = 2 * fpl + 1;
+    if (CURVE.allowedPrivateKeyLengths || nByteLength === compLen) {
+      return;
+    } else {
+      return len === compLen || len === uncompLen;
+    }
+  }
+  function getSharedSecret(privateA, publicB, isCompressed = true) {
+    if (isProbPub(privateA) === true)
+      throw new Error("first arg must be private key");
+    if (isProbPub(publicB) === false)
+      throw new Error("second arg must be public key");
+    const b2 = Point2.fromHex(publicB);
+    return b2.multiply(normPrivateKeyToScalar(privateA)).toRawBytes(isCompressed);
+  }
+  const bits2int = CURVE.bits2int || function(bytes) {
+    if (bytes.length > 8192)
+      throw new Error("input is too large");
+    const num2 = bytesToNumberBE(bytes);
+    const delta = bytes.length * 8 - nBitLength;
+    return delta > 0 ? num2 >> BigInt(delta) : num2;
+  };
+  const bits2int_modN = CURVE.bits2int_modN || function(bytes) {
+    return modN2(bits2int(bytes));
+  };
+  const ORDER_MASK = bitMask(nBitLength);
+  function int2octets(num2) {
+    aInRange("num < 2^" + nBitLength, num2, _0n10, ORDER_MASK);
+    return numberToBytesBE(num2, nByteLength);
+  }
+  function prepSig(msgHash, privateKey, opts = defaultSigOpts) {
+    if (["recovered", "canonical"].some((k) => (k in opts)))
+      throw new Error("sign() legacy options not supported");
+    const { hash: hash2, randomBytes: randomBytes3 } = CURVE;
+    let { lowS, prehash, extraEntropy: ent } = opts;
+    if (lowS == null)
+      lowS = true;
+    msgHash = ensureBytes("msgHash", msgHash);
+    validateSigVerOpts2(opts);
+    if (prehash)
+      msgHash = ensureBytes("prehashed msgHash", hash2(msgHash));
+    const h1int = bits2int_modN(msgHash);
+    const d = normPrivateKeyToScalar(privateKey);
+    const seedArgs = [int2octets(d), int2octets(h1int)];
+    if (ent != null && ent !== false) {
+      const e = ent === true ? randomBytes3(Fp.BYTES) : ent;
+      seedArgs.push(ensureBytes("extraEntropy", e));
+    }
+    const seed = concatBytes3(...seedArgs);
+    const m = h1int;
+    function k2sig(kBytes) {
+      const k = bits2int(kBytes);
+      if (!isWithinCurveOrder(k))
+        return;
+      const ik = invN(k);
+      const q2 = Point2.BASE.multiply(k).toAffine();
+      const r = modN2(q2.x);
+      if (r === _0n10)
+        return;
+      const s = modN2(ik * modN2(m + r * d));
+      if (s === _0n10)
+        return;
+      let recovery = (q2.x === r ? 0 : 2) | Number(q2.y & _1n10);
+      let normS = s;
+      if (lowS && isBiggerThanHalfOrder(s)) {
+        normS = normalizeS(s);
+        recovery ^= 1;
+      }
+      return new Signature(r, normS, recovery);
+    }
+    return { seed, k2sig };
+  }
+  const defaultSigOpts = { lowS: CURVE.lowS, prehash: false };
+  const defaultVerOpts = { lowS: CURVE.lowS, prehash: false };
+  function sign2(msgHash, privKey, opts = defaultSigOpts) {
+    const { seed, k2sig } = prepSig(msgHash, privKey, opts);
+    const C = CURVE;
+    const drbg = createHmacDrbg(C.hash.outputLen, C.nByteLength, C.hmac);
+    return drbg(seed, k2sig);
+  }
+  Point2.BASE._setWindowSize(8);
+  function verify(signature, msgHash, publicKey, opts = defaultVerOpts) {
+    const sg = signature;
+    msgHash = ensureBytes("msgHash", msgHash);
+    publicKey = ensureBytes("publicKey", publicKey);
+    const { lowS, prehash, format: format2 } = opts;
+    validateSigVerOpts2(opts);
+    if ("strict" in opts)
+      throw new Error("options.strict was renamed to lowS");
+    if (format2 !== undefined && format2 !== "compact" && format2 !== "der")
+      throw new Error("format must be compact or der");
+    const isHex3 = typeof sg === "string" || isBytes2(sg);
+    const isObj = !isHex3 && !format2 && typeof sg === "object" && sg !== null && typeof sg.r === "bigint" && typeof sg.s === "bigint";
+    if (!isHex3 && !isObj)
+      throw new Error("invalid signature, expected Uint8Array, hex string or Signature instance");
+    let _sig = undefined;
+    let P;
+    try {
+      if (isObj)
+        _sig = new Signature(sg.r, sg.s);
+      if (isHex3) {
+        try {
+          if (format2 !== "compact")
+            _sig = Signature.fromDER(sg);
+        } catch (derError) {
+          if (!(derError instanceof DER2.Err))
+            throw derError;
+        }
+        if (!_sig && format2 !== "der")
+          _sig = Signature.fromCompact(sg);
+      }
+      P = Point2.fromHex(publicKey);
+    } catch (error) {
+      return false;
+    }
+    if (!_sig)
+      return false;
+    if (lowS && _sig.hasHighS())
+      return false;
+    if (prehash)
+      msgHash = CURVE.hash(msgHash);
+    const { r, s } = _sig;
+    const h2 = bits2int_modN(msgHash);
+    const is = invN(s);
+    const u1 = modN2(h2 * is);
+    const u2 = modN2(r * is);
+    const R = Point2.BASE.multiplyAndAddUnsafe(P, u1, u2)?.toAffine();
+    if (!R)
+      return false;
+    const v2 = modN2(R.x);
+    return v2 === r;
+  }
+  return {
+    CURVE,
+    getPublicKey,
+    getSharedSecret,
+    sign: sign2,
+    verify,
+    ProjectivePoint: Point2,
+    Signature,
+    utils
+  };
+}
+
+// node_modules/ox/node_modules/@noble/curves/esm/_shortw_utils.js
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+function getHash2(hash2) {
+  return {
+    hash: hash2,
+    hmac: (key2, ...msgs) => hmac(hash2, key2, concatBytes(...msgs)),
+    randomBytes: randomBytes2
+  };
+}
+function createCurve2(curveDef, defHash) {
+  const create2 = (hash2) => weierstrass2({ ...curveDef, ...getHash2(hash2) });
+  return { ...create2(defHash), create: create2 };
+}
+
+// node_modules/ox/node_modules/@noble/curves/esm/secp256k1.js
+/*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) */
+var secp256k1P2 = BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
+var secp256k1N2 = BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
+var _0n11 = BigInt(0);
+var _1n11 = BigInt(1);
+var _2n7 = BigInt(2);
+var divNearest2 = (a2, b2) => (a2 + b2 / _2n7) / b2;
+function sqrtMod2(y2) {
+  const P = secp256k1P2;
+  const _3n5 = BigInt(3), _6n = BigInt(6), _11n = BigInt(11), _22n = BigInt(22);
+  const _23n = BigInt(23), _44n = BigInt(44), _88n = BigInt(88);
+  const b2 = y2 * y2 * y2 % P;
+  const b3 = b2 * b2 * y2 % P;
+  const b6 = pow22(b3, _3n5, P) * b3 % P;
+  const b9 = pow22(b6, _3n5, P) * b3 % P;
+  const b11 = pow22(b9, _2n7, P) * b2 % P;
+  const b22 = pow22(b11, _11n, P) * b11 % P;
+  const b44 = pow22(b22, _22n, P) * b22 % P;
+  const b88 = pow22(b44, _44n, P) * b44 % P;
+  const b176 = pow22(b88, _88n, P) * b88 % P;
+  const b220 = pow22(b176, _44n, P) * b44 % P;
+  const b223 = pow22(b220, _3n5, P) * b3 % P;
+  const t1 = pow22(b223, _23n, P) * b22 % P;
+  const t2 = pow22(t1, _6n, P) * b2 % P;
+  const root = pow22(t2, _2n7, P);
+  if (!Fpk12.eql(Fpk12.sqr(root), y2))
+    throw new Error("Cannot find square root");
+  return root;
+}
+var Fpk12 = Field2(secp256k1P2, undefined, undefined, { sqrt: sqrtMod2 });
+var secp256k12 = createCurve2({
+  a: _0n11,
+  b: BigInt(7),
+  Fp: Fpk12,
+  n: secp256k1N2,
+  Gx: BigInt("55066263022277343669578718895168534326250603453777594175500187360389116729240"),
+  Gy: BigInt("32670510020758816978083085130507043184471273380659243275938904335757337482424"),
+  h: BigInt(1),
+  lowS: true,
+  endo: {
+    beta: BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee"),
+    splitScalar: (k) => {
+      const n = secp256k1N2;
+      const a1 = BigInt("0x3086d221a7d46bcde86c90e49284eb15");
+      const b1 = -_1n11 * BigInt("0xe4437ed6010e88286f547fa90abfe4c3");
+      const a2 = BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8");
+      const b2 = a1;
+      const POW_2_128 = BigInt("0x100000000000000000000000000000000");
+      const c1 = divNearest2(b2 * k, n);
+      const c2 = divNearest2(-b1 * k, n);
+      let k1 = mod2(k - c1 * a1 - c2 * a2, n);
+      let k2 = mod2(-c1 * b1 - c2 * b2, n);
+      const k1neg = k1 > POW_2_128;
+      const k2neg = k2 > POW_2_128;
+      if (k1neg)
+        k1 = n - k1;
+      if (k2neg)
+        k2 = n - k2;
+      if (k1 > POW_2_128 || k2 > POW_2_128) {
+        throw new Error("splitScalar: Endomorphism failed, k=" + k);
+      }
+      return { k1neg, k1, k2neg, k2 };
+    }
+  }
+}, sha2562);
+
+// node_modules/ox/_esm/core/Signature.js
+init_Errors();
+init_Hex();
+function assert6(signature, options = {}) {
+  const { recovered } = options;
+  if (typeof signature.r === "undefined")
+    throw new MissingPropertiesError({ signature });
+  if (typeof signature.s === "undefined")
+    throw new MissingPropertiesError({ signature });
+  if (recovered && typeof signature.yParity === "undefined")
+    throw new MissingPropertiesError({ signature });
+  if (signature.r < 0n || signature.r > maxUint2562)
+    throw new InvalidRError({ value: signature.r });
+  if (signature.s < 0n || signature.s > maxUint2562)
+    throw new InvalidSError({ value: signature.s });
+  if (typeof signature.yParity === "number" && signature.yParity !== 0 && signature.yParity !== 1)
+    throw new InvalidYParityError({ value: signature.yParity });
+}
+function fromBytes4(signature) {
+  return fromHex5(fromBytes(signature));
+}
+function fromHex5(signature) {
+  if (signature.length !== 130 && signature.length !== 132)
+    throw new InvalidSerializedSizeError2({ signature });
+  const r = BigInt(slice3(signature, 0, 32));
+  const s = BigInt(slice3(signature, 32, 64));
+  const yParity = (() => {
+    const yParity2 = Number(`0x${signature.slice(130)}`);
+    if (Number.isNaN(yParity2))
+      return;
+    try {
+      return vToYParity(yParity2);
+    } catch {
+      throw new InvalidYParityError({ value: yParity2 });
+    }
+  })();
+  if (typeof yParity === "undefined")
+    return {
+      r,
+      s
+    };
+  return {
+    r,
+    s,
+    yParity
+  };
+}
+function extract3(value) {
+  if (typeof value.r === "undefined")
+    return;
+  if (typeof value.s === "undefined")
+    return;
+  return from13(value);
+}
+function from13(signature) {
+  const signature_ = (() => {
+    if (typeof signature === "string")
+      return fromHex5(signature);
+    if (signature instanceof Uint8Array)
+      return fromBytes4(signature);
+    if (typeof signature.r === "string")
+      return fromRpc2(signature);
+    if (signature.v)
+      return fromLegacy(signature);
+    return {
+      r: signature.r,
+      s: signature.s,
+      ...typeof signature.yParity !== "undefined" ? { yParity: signature.yParity } : {}
+    };
+  })();
+  assert6(signature_);
+  return signature_;
+}
+function fromLegacy(signature) {
+  return {
+    r: signature.r,
+    s: signature.s,
+    yParity: vToYParity(signature.v)
+  };
+}
+function fromRpc2(signature) {
+  const yParity = (() => {
+    const v2 = signature.v ? Number(signature.v) : undefined;
+    let yParity2 = signature.yParity ? Number(signature.yParity) : undefined;
+    if (typeof v2 === "number" && typeof yParity2 !== "number")
+      yParity2 = vToYParity(v2);
+    if (typeof yParity2 !== "number")
+      throw new InvalidYParityError({ value: signature.yParity });
+    return yParity2;
+  })();
+  return {
+    r: BigInt(signature.r),
+    s: BigInt(signature.s),
+    yParity
+  };
+}
+function toTuple(signature) {
+  const { r, s, yParity } = signature;
+  return [
+    yParity ? "0x01" : "0x",
+    r === 0n ? "0x" : trimLeft2(fromNumber(r)),
+    s === 0n ? "0x" : trimLeft2(fromNumber(s))
+  ];
+}
+function vToYParity(v2) {
+  if (v2 === 0 || v2 === 27)
+    return 0;
+  if (v2 === 1 || v2 === 28)
+    return 1;
+  if (v2 >= 35)
+    return v2 % 2 === 0 ? 1 : 0;
+  throw new InvalidVError({ value: v2 });
+}
+class InvalidSerializedSizeError2 extends BaseError4 {
+  constructor({ signature }) {
+    super(`Value \`${signature}\` is an invalid signature size.`, {
+      metaMessages: [
+        "Expected: 64 bytes or 65 bytes.",
+        `Received ${size4(from3(signature))} bytes.`
+      ]
+    });
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Signature.InvalidSerializedSizeError"
+    });
+  }
+}
+
+class MissingPropertiesError extends BaseError4 {
+  constructor({ signature }) {
+    super(`Signature \`${stringify2(signature)}\` is missing either an \`r\`, \`s\`, or \`yParity\` property.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Signature.MissingPropertiesError"
+    });
+  }
+}
+
+class InvalidRError extends BaseError4 {
+  constructor({ value }) {
+    super(`Value \`${value}\` is an invalid r value. r must be a positive integer less than 2^256.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Signature.InvalidRError"
+    });
+  }
+}
+
+class InvalidSError extends BaseError4 {
+  constructor({ value }) {
+    super(`Value \`${value}\` is an invalid s value. s must be a positive integer less than 2^256.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Signature.InvalidSError"
+    });
+  }
+}
+
+class InvalidYParityError extends BaseError4 {
+  constructor({ value }) {
+    super(`Value \`${value}\` is an invalid y-parity value. Y-parity must be 0 or 1.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Signature.InvalidYParityError"
+    });
+  }
+}
+
+class InvalidVError extends BaseError4 {
+  constructor({ value }) {
+    super(`Value \`${value}\` is an invalid v value. v must be 27, 28 or >=35.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "Signature.InvalidVError"
+    });
+  }
+}
+
+// node_modules/ox/_esm/core/Authorization.js
+function from14(authorization, options = {}) {
+  if (typeof authorization.chainId === "string")
+    return fromRpc3(authorization);
+  return { ...authorization, ...options.signature };
+}
+function fromRpc3(authorization) {
+  const { address, chainId, nonce } = authorization;
+  const signature = extract3(authorization);
+  return {
+    address,
+    chainId: Number(chainId),
+    nonce: BigInt(nonce),
+    ...signature
+  };
+}
+function getSignPayload(authorization) {
+  return hash2(authorization, { presign: true });
+}
+function hash2(authorization, options = {}) {
+  const { presign } = options;
+  return keccak2563(concat2("0x05", fromHex4(toTuple2(presign ? {
+    address: authorization.address,
+    chainId: authorization.chainId,
+    nonce: authorization.nonce
+  } : authorization))));
+}
+function toTuple2(authorization) {
+  const { address, chainId, nonce } = authorization;
+  const signature = extract3(authorization);
+  return [
+    chainId ? fromNumber(chainId) : "0x",
+    address,
+    nonce ? fromNumber(nonce) : "0x",
+    ...signature ? toTuple(signature) : []
+  ];
+}
+
+// node_modules/ox/_esm/erc8010/SignatureErc8010.js
+init_Errors();
+init_Hex();
+
+// node_modules/ox/_esm/core/Secp256k1.js
+init_Bytes();
+init_Hex();
+function recoverAddress3(options) {
+  return fromPublicKey(recoverPublicKey3(options));
+}
+function recoverPublicKey3(options) {
+  const { payload, signature } = options;
+  const { r, s, yParity } = signature;
+  const signature_ = new secp256k12.Signature(BigInt(r), BigInt(s)).addRecoveryBit(yParity);
+  const point = signature_.recoverPublicKey(from3(payload).substring(2));
+  return from4(point);
+}
+var fromSeedDomain = fromString("ox.secp256k1.fromSeed.v1");
+
+// node_modules/ox/_esm/erc8010/SignatureErc8010.js
+var magicBytes2 = "0x8010801080108010801080108010801080108010801080108010801080108010";
+var suffixParameters = from7("(uint256 chainId, address delegation, uint256 nonce, uint8 yParity, uint256 r, uint256 s), address to, bytes data");
+function assert7(value) {
+  if (typeof value === "string") {
+    if (slice3(value, -32) !== magicBytes2)
+      throw new InvalidWrappedSignatureError2(value);
+  } else
+    assert6(value.authorization);
+}
+function from15(value) {
+  if (typeof value === "string")
+    return unwrap2(value);
+  return value;
+}
+function unwrap2(wrapped) {
+  assert7(wrapped);
+  const suffixLength = toNumber(slice3(wrapped, -64, -32));
+  const suffix = slice3(wrapped, -suffixLength - 64, -64);
+  const signature = slice3(wrapped, 0, -suffixLength - 64);
+  const [auth, to2, data] = decode(suffixParameters, suffix);
+  const authorization = from14({
+    address: auth.delegation,
+    chainId: Number(auth.chainId),
+    nonce: auth.nonce,
+    yParity: auth.yParity,
+    r: auth.r,
+    s: auth.s
+  });
+  return {
+    authorization,
+    signature,
+    ...data && data !== "0x" ? { data, to: to2 } : {}
+  };
+}
+function wrap2(value) {
+  const { data, signature } = value;
+  assert7(value);
+  const self2 = recoverAddress3({
+    payload: getSignPayload(value.authorization),
+    signature: from13(value.authorization)
+  });
+  const suffix = encode2(suffixParameters, [
+    {
+      ...value.authorization,
+      delegation: value.authorization.address,
+      chainId: BigInt(value.authorization.chainId)
+    },
+    value.to ?? self2,
+    data ?? "0x"
+  ]);
+  const suffixLength = fromNumber(size4(suffix), { size: 32 });
+  return concat2(signature, suffix, suffixLength, magicBytes2);
+}
+function validate5(value) {
+  try {
+    assert7(value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+class InvalidWrappedSignatureError2 extends BaseError4 {
+  constructor(wrapped) {
+    super(`Value \`${wrapped}\` is an invalid ERC-8010 wrapped signature.`);
+    Object.defineProperty(this, "name", {
+      enumerable: true,
+      configurable: true,
+      writable: true,
+      value: "SignatureErc8010.InvalidWrappedSignatureError"
+    });
+  }
+}
+// node_modules/viem/_esm/actions/public/verifyHash.js
+init_abis();
+init_contract();
+init_encodeDeployData();
+init_encodeFunctionData();
+init_getAddress();
+init_isAddressEqual();
+
+// node_modules/viem/_esm/utils/authorization/verifyAuthorization.js
+init_getAddress();
+init_isAddressEqual();
+async function verifyAuthorization2({ address, authorization, signature }) {
+  return isAddressEqual(getAddress(address), await recoverAuthorizationAddress({
+    authorization,
+    signature
+  }));
+}
+
+// node_modules/viem/_esm/actions/public/verifyHash.js
+init_fromHex();
+init_toHex();
+
+// node_modules/viem/_esm/utils/signature/serializeSignature.js
+init_secp256k1();
+init_fromHex();
+init_toBytes();
+function serializeSignature({ r, s, to: to2 = "hex", v: v2, yParity }) {
+  const yParity_ = (() => {
+    if (yParity === 0 || yParity === 1)
+      return yParity;
+    if (v2 && (v2 === 27n || v2 === 28n || v2 >= 35n))
+      return v2 % 2n === 0n ? 1 : 0;
+    throw new Error("Invalid `v` or `yParity` value");
+  })();
+  const signature = `0x${new secp256k1.Signature(hexToBigInt(r), hexToBigInt(s)).toCompactHex()}${yParity_ === 0 ? "1b" : "1c"}`;
+  if (to2 === "hex")
+    return signature;
+  return hexToBytes(signature);
+}
+
+// node_modules/viem/_esm/actions/public/verifyHash.js
+init_call();
+async function verifyHash2(client2, parameters) {
+  const { address, chain = client2.chain, hash: hash3, erc6492VerifierAddress: verifierAddress = parameters.universalSignatureVerifierAddress ?? chain?.contracts?.erc6492Verifier?.address, multicallAddress = parameters.multicallAddress ?? chain?.contracts?.multicall3?.address, mode = "auto" } = parameters;
+  if (chain?.verifyHash)
+    return await chain.verifyHash(client2, parameters);
+  const signature = (() => {
+    const signature2 = parameters.signature;
+    if (isHex(signature2))
+      return signature2;
+    if (typeof signature2 === "object" && "r" in signature2 && "s" in signature2)
+      return serializeSignature(signature2);
+    return bytesToHex(signature2);
+  })();
+  try {
+    if (mode === "eoa") {
+      try {
+        const verified = isAddressEqual(getAddress(address), await recoverAddress({ hash: hash3, signature }));
+        if (verified)
+          return true;
+      } catch {}
+    }
+    if (exports_SignatureErc8010.validate(signature))
+      return await verifyErc8010(client2, {
+        ...parameters,
+        multicallAddress,
+        signature
+      });
+    return await verifyErc6492(client2, {
+      ...parameters,
+      verifierAddress,
+      signature
+    });
+  } catch (error) {
+    if (mode !== "eoa") {
+      try {
+        const verified = isAddressEqual(getAddress(address), await recoverAddress({ hash: hash3, signature }));
+        if (verified)
+          return true;
+      } catch {}
+    }
+    if (error instanceof VerificationError) {
+      return false;
+    }
+    throw error;
+  }
+}
+async function verifyErc8010(client2, parameters) {
+  const { address, blockHash, blockNumber, blockTag, hash: hash3, multicallAddress, requireCanonical } = parameters;
+  const { authorization: authorization_ox, data: initData, signature, to: to2 } = exports_SignatureErc8010.unwrap(parameters.signature);
+  const code = await getCode(client2, {
+    address,
+    blockHash,
+    blockNumber,
+    blockTag,
+    requireCanonical
+  });
+  if (code === concatHex(["0xef0100", authorization_ox.address]))
+    return await verifyErc1271(client2, {
+      ...parameters,
+      signature
+    });
+  const authorization = {
+    address: authorization_ox.address,
+    chainId: Number(authorization_ox.chainId),
+    nonce: Number(authorization_ox.nonce),
+    r: numberToHex(authorization_ox.r, { size: 32 }),
+    s: numberToHex(authorization_ox.s, { size: 32 }),
+    yParity: authorization_ox.yParity
+  };
+  const valid = await verifyAuthorization2({
+    address,
+    authorization
+  });
+  if (!valid)
+    throw new VerificationError;
+  const results = await getAction(client2, readContract, "readContract")({
+    ...multicallAddress ? { address: multicallAddress } : { code: multicall3Bytecode },
+    authorizationList: [authorization],
+    abi: multicall3Abi,
+    blockHash,
+    blockNumber,
+    blockTag: "pending",
+    functionName: "aggregate3",
+    requireCanonical,
+    args: [
+      [
+        ...initData ? [
+          {
+            allowFailure: true,
+            target: to2 ?? address,
+            callData: initData
+          }
+        ] : [],
+        {
+          allowFailure: true,
+          target: address,
+          callData: encodeFunctionData({
+            abi: erc1271Abi,
+            functionName: "isValidSignature",
+            args: [hash3, signature]
+          })
+        }
+      ]
+    ]
+  });
+  const data = results[results.length - 1]?.returnData;
+  if (data?.startsWith("0x1626ba7e"))
+    return true;
+  throw new VerificationError;
+}
+async function verifyErc6492(client2, parameters) {
+  const { address, factory, factoryData, hash: hash3, signature, verifierAddress, ...rest } = parameters;
+  const wrappedSignature = await (async () => {
+    if (!factory && !factoryData)
+      return signature;
+    if (exports_SignatureErc6492.validate(signature))
+      return signature;
+    return exports_SignatureErc6492.wrap({
+      data: factoryData,
+      signature,
+      to: factory
+    });
+  })();
+  const args = verifierAddress ? {
+    to: verifierAddress,
+    data: encodeFunctionData({
+      abi: erc6492SignatureValidatorAbi,
+      functionName: "isValidSig",
+      args: [address, hash3, wrappedSignature]
+    }),
+    ...rest
+  } : {
+    data: encodeDeployData({
+      abi: erc6492SignatureValidatorAbi,
+      args: [address, hash3, wrappedSignature],
+      bytecode: erc6492SignatureValidatorByteCode
+    }),
+    ...rest
+  };
+  const { data } = await getAction(client2, call, "call")(args).catch((error) => {
+    if (error instanceof CallExecutionError)
+      throw new VerificationError;
+    throw error;
+  });
+  if (hexToBool(data ?? "0x0"))
+    return true;
+  throw new VerificationError;
+}
+async function verifyErc1271(client2, parameters) {
+  const { address, blockHash, blockNumber, blockTag, hash: hash3, requireCanonical, signature } = parameters;
+  const result = await getAction(client2, readContract, "readContract")({
+    address,
+    abi: erc1271Abi,
+    args: [hash3, signature],
+    blockHash,
+    blockNumber,
+    blockTag,
+    functionName: "isValidSignature",
+    requireCanonical
+  }).catch((error) => {
+    if (error instanceof ContractFunctionExecutionError)
+      throw new VerificationError;
+    throw error;
+  });
+  if (result.startsWith("0x1626ba7e"))
+    return true;
+  throw new VerificationError;
+}
+
+class VerificationError extends Error {
+}
+
+// node_modules/viem/_esm/utils/signature/hashMessage.js
+init_keccak256();
+
+// node_modules/viem/_esm/constants/strings.js
+var presignMessagePrefix = `\x19Ethereum Signed Message:
+`;
+
+// node_modules/viem/_esm/utils/signature/toPrefixedMessage.js
+init_size();
+init_toHex();
+function toPrefixedMessage(message_) {
+  const message = (() => {
+    if (typeof message_ === "string")
+      return stringToHex(message_);
+    if (typeof message_.raw === "string")
+      return message_.raw;
+    return bytesToHex(message_.raw);
+  })();
+  const prefix = stringToHex(`${presignMessagePrefix}${size2(message)}`);
+  return concat([prefix, message]);
+}
+
+// node_modules/viem/_esm/utils/signature/hashMessage.js
+function hashMessage2(message, to_) {
+  return keccak256(toPrefixedMessage(message), to_);
+}
+
+// node_modules/viem/_esm/actions/public/verifyMessage.js
+async function verifyMessage2(client2, { address, message, factory, factoryData, signature, ...callRequest }) {
+  const hash3 = hashMessage2(message);
+  return getAction(client2, verifyHash2, "verifyHash")({
+    address,
+    factory,
+    factoryData,
+    hash: hash3,
+    signature,
+    ...callRequest
+  });
+}
+
+// node_modules/viem/_esm/utils/signature/hashTypedData.js
+init_encodeAbiParameters();
+init_toHex();
+init_keccak256();
+
+// node_modules/viem/_esm/utils/typedData.js
+init_abi();
+init_address();
+
+// node_modules/viem/_esm/errors/typedData.js
+init_base();
+
+class InvalidDomainError extends BaseError3 {
+  constructor({ domain }) {
+    super(`Invalid domain "${stringify(domain)}".`, {
+      metaMessages: ["Must be a valid EIP-712 domain."]
+    });
+  }
+}
+
+class InvalidPrimaryTypeError extends BaseError3 {
+  constructor({ primaryType, types }) {
+    super(`Invalid primary type \`${primaryType}\` must be one of \`${JSON.stringify(Object.keys(types))}\`.`, {
+      docsPath: "/api/glossary/Errors#typeddatainvalidprimarytypeerror",
+      metaMessages: ["Check that the primary type is a key in `types`."]
+    });
+  }
+}
+
+class InvalidStructTypeError extends BaseError3 {
+  constructor({ type }) {
+    super(`Struct type "${type}" is invalid.`, {
+      metaMessages: ["Struct type must not be a Solidity type."],
+      name: "InvalidStructTypeError"
+    });
+  }
+}
+
+class InvalidTypedDataTypeError extends BaseError3 {
+  constructor({ type }) {
+    const canonicalType = type.replace(/^(u?int)/, "$&256");
+    super(`Type "${type}" is not a valid EIP-712 type.`, {
+      metaMessages: [`Use "${canonicalType}" instead.`],
+      name: "InvalidTypedDataTypeError"
+    });
+  }
+}
+
+// node_modules/viem/_esm/utils/typedData.js
+init_isAddress();
+init_size();
+init_toHex();
+init_regex2();
+function validateTypedData2(parameters) {
+  const { domain, message, primaryType, types } = parameters;
+  const validateData = (struct, data) => {
+    for (const param of struct) {
+      const { name, type } = param;
+      const value = data[name];
+      const baseType = type.replace(/(\[[0-9]*\])+$/, "");
+      if (baseType === "int" || baseType === "uint")
+        throw new InvalidTypedDataTypeError({ type });
+      const integerMatch = type.match(integerRegex2);
+      if (integerMatch && (typeof value === "number" || typeof value === "bigint")) {
+        const [_type, base, size_] = integerMatch;
+        numberToHex(value, {
+          signed: base === "int",
+          size: Number.parseInt(size_, 10) / 8
+        });
+      }
+      if (type === "address" && typeof value === "string" && !isAddress(value))
+        throw new InvalidAddressError({ address: value });
+      const bytesMatch = type.match(bytesRegex2);
+      if (bytesMatch) {
+        const [_type, size_] = bytesMatch;
+        if (size_ && size2(value) !== Number.parseInt(size_, 10))
+          throw new BytesSizeMismatchError({
+            expectedSize: Number.parseInt(size_, 10),
+            givenSize: size2(value)
+          });
+      }
+      const struct2 = types[type];
+      if (struct2) {
+        validateReference(type);
+        validateData(struct2, value);
+      }
+    }
+  };
+  if (types.EIP712Domain && domain) {
+    if (typeof domain !== "object")
+      throw new InvalidDomainError({ domain });
+    validateData(types.EIP712Domain, domain);
+  }
+  if (primaryType !== "EIP712Domain") {
+    if (types[primaryType])
+      validateData(types[primaryType], message);
+    else
+      throw new InvalidPrimaryTypeError({ primaryType, types });
+  }
+}
+function getTypesForEIP712Domain({ domain }) {
+  return [
+    typeof domain?.name === "string" && { name: "name", type: "string" },
+    domain?.version && { name: "version", type: "string" },
+    (typeof domain?.chainId === "number" || typeof domain?.chainId === "bigint") && {
+      name: "chainId",
+      type: "uint256"
+    },
+    domain?.verifyingContract && {
+      name: "verifyingContract",
+      type: "address"
+    },
+    domain?.salt && { name: "salt", type: "bytes32" }
+  ].filter(Boolean);
+}
+function validateReference(type) {
+  if (type === "address" || type === "bool" || type === "string" || type.startsWith("bytes") || type.startsWith("uint") || type.startsWith("int"))
+    throw new InvalidStructTypeError({ type });
+}
+
+// node_modules/viem/_esm/utils/signature/hashTypedData.js
+function hashTypedData2(parameters) {
+  const { domain = {}, message, primaryType } = parameters;
+  const types = {
+    EIP712Domain: getTypesForEIP712Domain({ domain }),
+    ...parameters.types
+  };
+  validateTypedData2({
+    domain,
+    message,
+    primaryType,
+    types
+  });
+  const parts = ["0x1901"];
+  if (domain)
+    parts.push(hashDomain({
+      domain,
+      types
+    }));
+  if (primaryType !== "EIP712Domain")
+    parts.push(hashStruct2({
+      data: message,
+      primaryType,
+      types
+    }));
+  return keccak256(concat(parts));
+}
+function hashDomain({ domain, types }) {
+  return hashStruct2({
+    data: domain,
+    primaryType: "EIP712Domain",
+    types
+  });
+}
+function hashStruct2({ data, primaryType, types }) {
+  const encoded = encodeData2({
+    data,
+    primaryType,
+    types
+  });
+  return keccak256(encoded);
+}
+function encodeData2({ data, primaryType, types }) {
+  const encodedTypes = [{ type: "bytes32" }];
+  const encodedValues = [hashType({ primaryType, types })];
+  for (const field of types[primaryType]) {
+    const [type, value] = encodeField({
+      types,
+      name: field.name,
+      type: field.type,
+      value: data[field.name]
+    });
+    encodedTypes.push(type);
+    encodedValues.push(value);
+  }
+  return encodeAbiParameters(encodedTypes, encodedValues);
+}
+function hashType({ primaryType, types }) {
+  const encodedHashType = toHex(encodeType({ primaryType, types }));
+  return keccak256(encodedHashType);
+}
+function encodeType({ primaryType, types }) {
+  let result = "";
+  const unsortedDeps = findTypeDependencies({ primaryType, types });
+  unsortedDeps.delete(primaryType);
+  const deps = [primaryType, ...Array.from(unsortedDeps).sort()];
+  for (const type of deps) {
+    result += `${type}(${types[type].map(({ name, type: t }) => `${t} ${name}`).join(",")})`;
+  }
+  return result;
+}
+function findTypeDependencies({ primaryType: primaryType_, types }, results = new Set) {
+  const match2 = primaryType_.match(/^\w*/u);
+  const primaryType = match2?.[0];
+  if (results.has(primaryType) || types[primaryType] === undefined) {
+    return results;
+  }
+  results.add(primaryType);
+  for (const field of types[primaryType]) {
+    findTypeDependencies({ primaryType: field.type, types }, results);
+  }
+  return results;
+}
+function encodeField({ types, name, type, value }) {
+  if (types[type] !== undefined) {
+    return [
+      { type: "bytes32" },
+      keccak256(encodeData2({ data: value, primaryType: type, types }))
+    ];
+  }
+  if (type === "bytes")
+    return [{ type: "bytes32" }, keccak256(value)];
+  if (type === "string")
+    return [{ type: "bytes32" }, keccak256(toHex(value))];
+  if (type.lastIndexOf("]") === type.length - 1) {
+    const parsedType = type.slice(0, type.lastIndexOf("["));
+    const typeValuePairs = value.map((item) => encodeField({
+      name,
+      type: parsedType,
+      types,
+      value: item
+    }));
+    return [
+      { type: "bytes32" },
+      keccak256(encodeAbiParameters(typeValuePairs.map(([t]) => t), typeValuePairs.map(([, v2]) => v2)))
+    ];
+  }
+  return [{ type }, value];
+}
+
+// node_modules/viem/_esm/actions/public/verifyTypedData.js
+async function verifyTypedData2(client2, parameters) {
+  const { address, factory, factoryData, signature, message, primaryType, types, domain, ...callRequest } = parameters;
+  const hash3 = hashTypedData2({ message, primaryType, types, domain });
+  return getAction(client2, verifyHash2, "verifyHash")({
+    address,
+    factory,
+    factoryData,
+    hash: hash3,
+    signature,
+    ...callRequest
+  });
+}
+
+// node_modules/viem/_esm/actions/public/waitForTransactionReceipt.js
+init_transaction();
+init_isAddressEqual();
+
+// node_modules/viem/_esm/utils/observe.js
+var listenersCache = /* @__PURE__ */ new Map;
+var cleanupCache = /* @__PURE__ */ new Map;
+var callbackCount = 0;
+function observe(observerId, callbacks, fn) {
+  const callbackId = ++callbackCount;
+  const getListeners = () => listenersCache.get(observerId) || [];
+  const unsubscribe = () => {
+    const listeners2 = getListeners();
+    const nextListeners = listeners2.filter((cb) => cb.id !== callbackId);
+    if (nextListeners.length === 0) {
+      listenersCache.delete(observerId);
+      cleanupCache.delete(observerId);
+      return;
+    }
+    listenersCache.set(observerId, nextListeners);
+  };
+  const unwatch = () => {
+    const listeners2 = getListeners();
+    if (!listeners2.some((cb) => cb.id === callbackId))
+      return;
+    const cleanup2 = cleanupCache.get(observerId);
+    if (listeners2.length === 1 && cleanup2) {
+      const p2 = cleanup2();
+      if (p2 instanceof Promise)
+        p2.catch(() => {});
+    }
+    unsubscribe();
+  };
+  const listeners = getListeners();
+  listenersCache.set(observerId, [
+    ...listeners,
+    { id: callbackId, fns: callbacks }
+  ]);
+  if (listeners && listeners.length > 0)
+    return unwatch;
+  const emit = {};
+  for (const key2 in callbacks) {
+    emit[key2] = (...args) => {
+      const listeners2 = getListeners();
+      if (listeners2.length === 0)
+        return;
+      for (const listener of listeners2)
+        listener.fns[key2]?.(...args);
+    };
+  }
+  const cleanup = fn(emit);
+  if (typeof cleanup === "function")
+    cleanupCache.set(observerId, cleanup);
+  return unwatch;
+}
+// node_modules/viem/_esm/utils/wait.js
+async function wait(time, { signal } = {}) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(getAbortError(signal));
+      return;
+    }
+    const cleanup = () => signal?.removeEventListener("abort", onAbort);
+    const timeout = setTimeout(() => {
+      cleanup();
+      resolve();
+    }, time);
+    const onAbort = () => {
+      clearTimeout(timeout);
+      cleanup();
+      reject(getAbortError(signal));
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+// node_modules/viem/_esm/utils/promise/withRetry.js
+function withRetry(fn, { delay: delay_ = 100, retryCount = 2, shouldRetry = () => true, signal } = {}) {
+  return new Promise((resolve, reject) => {
+    const attemptRetry = async ({ count = 0 } = {}) => {
+      if (signal?.aborted) {
+        reject(getAbortError(signal));
+        return;
+      }
+      const retry = async ({ error }) => {
+        const delay = typeof delay_ === "function" ? delay_({ count, error }) : delay_;
+        if (delay) {
+          try {
+            await wait(delay, { signal });
+          } catch (err) {
+            reject(err);
+            return;
+          }
+        }
+        return attemptRetry({ count: count + 1 });
+      };
+      try {
+        const data = await fn();
+        resolve(data);
+      } catch (err) {
+        if (signal?.aborted) {
+          reject(getAbortError(signal));
+          return;
+        }
+        if (isAbortError(err)) {
+          reject(err);
+          return;
+        }
+        if (count < retryCount && await shouldRetry({ count, error: err }))
+          return retry({ error: err });
+        reject(err);
+      }
+    };
+    attemptRetry().catch(reject);
+  });
+}
+// node_modules/viem/_esm/actions/public/watchBlockNumber.js
+init_fromHex();
+
+// node_modules/viem/_esm/utils/poll.js
+function poll(fn, { emitOnBegin, initialWaitTime, interval }) {
+  let active = true;
+  const unwatch = () => active = false;
+  const watch = async () => {
+    let data;
+    if (emitOnBegin)
+      data = await fn({ unpoll: unwatch });
+    const initialWait = await initialWaitTime?.(data) ?? interval;
+    await wait(initialWait);
+    const poll2 = async () => {
+      if (!active)
+        return;
+      await fn({ unpoll: unwatch });
+      await wait(interval);
+      poll2();
+    };
+    poll2();
+  };
+  watch();
+  return unwatch;
+}
+// node_modules/viem/_esm/actions/public/watchBlockNumber.js
+function watchBlockNumber(client2, { emitOnBegin = false, emitMissed = false, onBlockNumber, onError, poll: poll_, pollingInterval = client2.pollingInterval }) {
+  const enablePolling = (() => {
+    if (typeof poll_ !== "undefined")
+      return poll_;
+    if (client2.transport.type === "webSocket" || client2.transport.type === "ipc")
+      return false;
+    if (client2.transport.type === "fallback" && (client2.transport.transports[0].config.type === "webSocket" || client2.transport.transports[0].config.type === "ipc"))
+      return false;
+    return true;
+  })();
+  let prevBlockNumber;
+  const pollBlockNumber = () => {
+    const observerId = stringify([
+      "watchBlockNumber",
+      client2.uid,
+      emitOnBegin,
+      emitMissed,
+      pollingInterval
+    ]);
+    return observe(observerId, { onBlockNumber, onError }, (emit) => poll(async () => {
+      try {
+        const blockNumber = await getAction(client2, getBlockNumber, "getBlockNumber")({ cacheTime: 0 });
+        if (prevBlockNumber !== undefined) {
+          if (blockNumber === prevBlockNumber)
+            return;
+          if (blockNumber - prevBlockNumber > 1 && emitMissed) {
+            for (let i = prevBlockNumber + 1n;i < blockNumber; i++) {
+              emit.onBlockNumber(i, prevBlockNumber);
+              prevBlockNumber = i;
+            }
+          }
+        }
+        if (prevBlockNumber === undefined || blockNumber > prevBlockNumber) {
+          emit.onBlockNumber(blockNumber, prevBlockNumber);
+          prevBlockNumber = blockNumber;
+        }
+      } catch (err) {
+        emit.onError?.(err);
+      }
+    }, {
+      emitOnBegin,
+      interval: pollingInterval
+    }));
+  };
+  const subscribeBlockNumber = () => {
+    const observerId = stringify([
+      "watchBlockNumber",
+      client2.uid,
+      emitOnBegin,
+      emitMissed
+    ]);
+    return observe(observerId, { onBlockNumber, onError }, (emit) => {
+      let active = true;
+      let unsubscribe = () => active = false;
+      (async () => {
+        try {
+          const transport = (() => {
+            if (client2.transport.type === "fallback") {
+              const transport2 = client2.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
+              if (!transport2)
+                return client2.transport;
+              return transport2.value;
+            }
+            return client2.transport;
+          })();
+          const { unsubscribe: unsubscribe_ } = await transport.subscribe({
+            params: ["newHeads"],
+            onData(data) {
+              if (!active)
+                return;
+              const blockNumber = hexToBigInt(data.result?.number);
+              emit.onBlockNumber(blockNumber, prevBlockNumber);
+              prevBlockNumber = blockNumber;
+            },
+            onError(error) {
+              emit.onError?.(error);
+            }
+          });
+          unsubscribe = unsubscribe_;
+          if (!active)
+            unsubscribe();
+        } catch (err) {
+          onError?.(err);
+        }
+      })();
+      return () => unsubscribe();
+    });
+  };
+  return enablePolling ? pollBlockNumber() : subscribeBlockNumber();
+}
+
+// node_modules/viem/_esm/actions/public/waitForTransactionReceipt.js
+async function waitForTransactionReceipt(client2, parameters) {
+  const {
+    checkReplacement = client2.chain?.supportsTransactionReplacementDetection ?? true,
+    confirmations = 1,
+    hash: hash3,
+    onReplaced,
+    retryCount = 6,
+    retryDelay = ({ count }) => ~~(1 << count) * 200,
+    timeout = 180000
+  } = parameters;
+  const pollingInterval = (() => {
+    if (parameters.pollingInterval)
+      return parameters.pollingInterval;
+    if (client2.chain?.experimental_preconfirmationTime)
+      return client2.chain.experimental_preconfirmationTime;
+    return client2.pollingInterval;
+  })();
+  const observerId = stringify([
+    "waitForTransactionReceipt",
+    client2.uid,
+    hash3,
+    {
+      checkReplacement,
+      confirmations,
+      pollingInterval,
+      retryCount,
+      timeout
+    }
+  ]);
+  let transaction;
+  let replacedTransaction;
+  let receipt;
+  let retrying = false;
+  let _unobserve;
+  let _unwatch;
+  const { promise, resolve, reject } = withResolvers();
+  const timer = timeout ? setTimeout(() => {
+    _unwatch?.();
+    _unobserve?.();
+    reject(new WaitForTransactionReceiptTimeoutError({ hash: hash3 }));
+  }, timeout) : undefined;
+  _unobserve = observe(observerId, { onReplaced, resolve, reject }, async (emit) => {
+    receipt = await getAction(client2, getTransactionReceipt, "getTransactionReceipt")({ hash: hash3 }).catch(() => {
+      return;
+    });
+    if (receipt && confirmations <= 1) {
+      clearTimeout(timer);
+      emit.resolve(receipt);
+      _unobserve?.();
+      return;
+    }
+    _unwatch = getAction(client2, watchBlockNumber, "watchBlockNumber")({
+      emitMissed: true,
+      emitOnBegin: true,
+      poll: true,
+      pollingInterval,
+      async onBlockNumber(blockNumber_) {
+        const done = (fn) => {
+          clearTimeout(timer);
+          _unwatch?.();
+          fn();
+          _unobserve?.();
+        };
+        let blockNumber = blockNumber_;
+        if (retrying)
+          return;
+        try {
+          if (receipt) {
+            if (confirmations > 1 && (!receipt.blockNumber || blockNumber - receipt.blockNumber + 1n < confirmations))
+              return;
+            done(() => emit.resolve(receipt));
+            return;
+          }
+          if (checkReplacement && !transaction) {
+            retrying = true;
+            await withRetry(async () => {
+              transaction = await getAction(client2, getTransaction, "getTransaction")({ hash: hash3 });
+              if (transaction.blockNumber)
+                blockNumber = transaction.blockNumber;
+            }, {
+              delay: retryDelay,
+              retryCount
+            });
+            retrying = false;
+          }
+          receipt = await getAction(client2, getTransactionReceipt, "getTransactionReceipt")({ hash: hash3 });
+          if (confirmations > 1 && (!receipt.blockNumber || blockNumber - receipt.blockNumber + 1n < confirmations))
+            return;
+          done(() => emit.resolve(receipt));
+        } catch (err) {
+          if (err instanceof TransactionNotFoundError || err instanceof TransactionReceiptNotFoundError) {
+            if (!transaction) {
+              retrying = false;
+              return;
+            }
+            try {
+              replacedTransaction = transaction;
+              retrying = true;
+              const block = await withRetry(() => getAction(client2, getBlock, "getBlock")({
+                blockNumber,
+                includeTransactions: true
+              }), {
+                delay: retryDelay,
+                retryCount,
+                shouldRetry: ({ error }) => error instanceof BlockNotFoundError
+              });
+              retrying = false;
+              const replacementTransaction = block.transactions.find(({ from: from16, hash: hash4, nonce }) => isAddressEqual(from16, replacedTransaction.from) && hash4 !== replacedTransaction.hash && nonce === replacedTransaction.nonce);
+              if (!replacementTransaction)
+                return;
+              receipt = await getAction(client2, getTransactionReceipt, "getTransactionReceipt")({
+                hash: replacementTransaction.hash
+              });
+              if (confirmations > 1 && (!receipt.blockNumber || blockNumber - receipt.blockNumber + 1n < confirmations))
+                return;
+              let reason = "replaced";
+              if ((replacementTransaction.to && replacedTransaction.to ? isAddressEqual(replacementTransaction.to, replacedTransaction.to) : replacementTransaction.to === replacedTransaction.to) && replacementTransaction.value === replacedTransaction.value && replacementTransaction.input === replacedTransaction.input) {
+                reason = "repriced";
+              } else if (replacementTransaction.from === replacementTransaction.to && replacementTransaction.value === 0n) {
+                reason = "cancelled";
+              }
+              done(() => {
+                emit.onReplaced?.({
+                  reason,
+                  replacedTransaction,
+                  transaction: replacementTransaction,
+                  transactionReceipt: receipt
+                });
+                emit.resolve(receipt);
+              });
+            } catch (err_) {
+              done(() => emit.reject(err_));
+            }
+          } else {
+            done(() => emit.reject(err));
+          }
+        }
+      }
+    });
+  });
+  return promise;
+}
+
+// node_modules/viem/_esm/actions/public/watchBlockHeaders.js
+var blockFields = [
+  "size",
+  "totalDifficulty",
+  "transactions",
+  "uncles",
+  "withdrawals"
+];
+function watchBlockHeaders(client2, { onBlockHeader, onError }) {
+  let prevBlockHeader;
+  const observerId = stringify(["watchBlockHeaders", client2.uid]);
+  return observe(observerId, { onBlockHeader, onError }, (emit) => {
+    let active = true;
+    let subscribed = false;
+    let unsubscribe = () => active = false;
+    (async () => {
+      try {
+        const transport = (() => {
+          if (client2.transport.type === "fallback") {
+            const transport2 = client2.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
+            if (!transport2)
+              return client2.transport;
+            return transport2.value;
+          }
+          return client2.transport;
+        })();
+        const { unsubscribe: unsubscribe_ } = await transport.subscribe({
+          params: ["newHeads"],
+          onData(data) {
+            if (!active)
+              return;
+            const blockHeader = (client2.chain?.formatters?.block?.format || formatBlock)(data.result, "watchBlockHeaders");
+            for (const field of blockFields)
+              delete blockHeader[field];
+            emit.onBlockHeader(blockHeader, prevBlockHeader);
+            prevBlockHeader = blockHeader;
+          },
+          onError(error) {
+            if (subscribed)
+              emit.onError?.(error);
+          }
+        });
+        subscribed = true;
+        unsubscribe = unsubscribe_;
+        if (!active)
+          unsubscribe();
+      } catch (err) {
+        emit.onError?.(err);
+      }
+    })();
+    return () => unsubscribe();
+  });
+}
+// node_modules/viem/_esm/actions/public/watchBlocks.js
+function watchBlocks(client2, { blockTag = client2.experimental_blockTag ?? "latest", emitMissed = false, emitOnBegin = false, onBlock, onError, includeTransactions: includeTransactions_, poll: poll_, pollingInterval = client2.pollingInterval }) {
+  const enablePolling = (() => {
+    if (typeof poll_ !== "undefined")
+      return poll_;
+    if (client2.transport.type === "webSocket" || client2.transport.type === "ipc")
+      return false;
+    if (client2.transport.type === "fallback" && (client2.transport.transports[0].config.type === "webSocket" || client2.transport.transports[0].config.type === "ipc"))
+      return false;
+    return true;
+  })();
+  const includeTransactions = includeTransactions_ ?? false;
+  let prevBlock;
+  const pollBlocks = () => {
+    const observerId = stringify([
+      "watchBlocks",
+      client2.uid,
+      blockTag,
+      emitMissed,
+      emitOnBegin,
+      includeTransactions,
+      pollingInterval
+    ]);
+    return observe(observerId, { onBlock, onError }, (emit) => poll(async () => {
+      try {
+        const block = await getAction(client2, getBlock, "getBlock")({
+          blockTag,
+          includeTransactions
+        });
+        if (block.number !== null && prevBlock?.number != null) {
+          if (block.number === prevBlock.number)
+            return;
+          if (block.number - prevBlock.number > 1 && emitMissed) {
+            for (let i = prevBlock?.number + 1n;i < block.number; i++) {
+              const block2 = await getAction(client2, getBlock, "getBlock")({
+                blockNumber: i,
+                includeTransactions
+              });
+              emit.onBlock(block2, prevBlock);
+              prevBlock = block2;
+            }
+          }
+        }
+        if (prevBlock?.number == null || blockTag === "pending" && block?.number == null || block.number !== null && block.number > prevBlock.number) {
+          emit.onBlock(block, prevBlock);
+          prevBlock = block;
+        }
+      } catch (err) {
+        emit.onError?.(err);
+      }
+    }, {
+      emitOnBegin,
+      interval: pollingInterval
+    }));
+  };
+  const subscribeBlocks = () => {
+    let active = true;
+    let emitFetched = true;
+    let unsubscribe = () => active = false;
+    (async () => {
+      try {
+        if (emitOnBegin) {
+          getAction(client2, getBlock, "getBlock")({
+            blockTag,
+            includeTransactions
+          }).then((block) => {
+            if (!active)
+              return;
+            if (!emitFetched)
+              return;
+            onBlock(block, undefined);
+            emitFetched = false;
+          }).catch(onError);
+        }
+        const transport = (() => {
+          if (client2.transport.type === "fallback") {
+            const transport2 = client2.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
+            if (!transport2)
+              return client2.transport;
+            return transport2.value;
+          }
+          return client2.transport;
+        })();
+        const { unsubscribe: unsubscribe_ } = await transport.subscribe({
+          params: ["newHeads"],
+          async onData(data) {
+            if (!active)
+              return;
+            const block = await getAction(client2, getBlock, "getBlock")({
+              blockNumber: data.result?.number,
+              includeTransactions
+            }).catch(() => {});
+            if (!active)
+              return;
+            onBlock(block, prevBlock);
+            emitFetched = false;
+            prevBlock = block;
+          },
+          onError(error) {
+            onError?.(error);
+          }
+        });
+        unsubscribe = unsubscribe_;
+        if (!active)
+          unsubscribe();
+      } catch (err) {
+        onError?.(err);
+      }
+    })();
+    return () => unsubscribe();
+  };
+  return enablePolling ? pollBlocks() : subscribeBlocks();
+}
+
+// node_modules/viem/_esm/actions/public/watchContractEvent.js
+init_abi();
+init_rpc();
+function watchContractEvent(client2, parameters) {
+  const { abi: abi2, address, args, batch: batch2 = true, eventName, fromBlock, onError, onLogs, poll: poll_, pollingInterval = client2.pollingInterval, strict: strict_ } = parameters;
+  const enablePolling = (() => {
+    if (typeof poll_ !== "undefined")
+      return poll_;
+    if (typeof fromBlock === "bigint")
+      return true;
+    if (client2.transport.type === "webSocket" || client2.transport.type === "ipc")
+      return false;
+    if (client2.transport.type === "fallback" && (client2.transport.transports[0].config.type === "webSocket" || client2.transport.transports[0].config.type === "ipc"))
+      return false;
+    return true;
+  })();
+  const pollContractEvent = () => {
+    const strict = strict_ ?? false;
+    const observerId = stringify([
+      "watchContractEvent",
+      address,
+      args,
+      batch2,
+      client2.uid,
+      eventName,
+      pollingInterval,
+      strict,
+      fromBlock
+    ]);
+    return observe(observerId, { onLogs, onError }, (emit) => {
+      let previousBlockNumber;
+      if (fromBlock !== undefined)
+        previousBlockNumber = fromBlock - 1n;
+      let filter;
+      let initialized = false;
+      const unwatch = poll(async () => {
+        if (!initialized) {
+          try {
+            filter = await getAction(client2, createContractEventFilter, "createContractEventFilter")({
+              abi: abi2,
+              address,
+              args,
+              eventName,
+              strict,
+              fromBlock
+            });
+          } catch {}
+          initialized = true;
+          return;
+        }
+        try {
+          let logs;
+          if (filter) {
+            logs = await getAction(client2, getFilterChanges, "getFilterChanges")({ filter });
+          } else {
+            const blockNumber = await getAction(client2, getBlockNumber, "getBlockNumber")({});
+            if (previousBlockNumber && previousBlockNumber < blockNumber) {
+              logs = await getAction(client2, getContractEvents, "getContractEvents")({
+                abi: abi2,
+                address,
+                args,
+                eventName,
+                fromBlock: previousBlockNumber + 1n,
+                toBlock: blockNumber,
+                strict
+              });
+            } else {
+              logs = [];
+            }
+            previousBlockNumber = blockNumber;
+          }
+          if (logs.length === 0)
+            return;
+          if (batch2)
+            emit.onLogs(logs);
+          else
+            for (const log of logs)
+              emit.onLogs([log]);
+        } catch (err) {
+          if (filter && err instanceof InvalidInputRpcError)
+            initialized = false;
+          emit.onError?.(err);
+        }
+      }, {
+        emitOnBegin: true,
+        interval: pollingInterval
+      });
+      return async () => {
+        if (filter)
+          await getAction(client2, uninstallFilter, "uninstallFilter")({ filter });
+        unwatch();
+      };
+    });
+  };
+  const subscribeContractEvent = () => {
+    const strict = strict_ ?? false;
+    const observerId = stringify([
+      "watchContractEvent",
+      address,
+      args,
+      batch2,
+      client2.uid,
+      eventName,
+      pollingInterval,
+      strict
+    ]);
+    let active = true;
+    let unsubscribe = () => active = false;
+    return observe(observerId, { onLogs, onError }, (emit) => {
+      (async () => {
+        try {
+          const transport = (() => {
+            if (client2.transport.type === "fallback") {
+              const transport2 = client2.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
+              if (!transport2)
+                return client2.transport;
+              return transport2.value;
+            }
+            return client2.transport;
+          })();
+          const topics = eventName ? encodeEventTopics({
+            abi: abi2,
+            eventName,
+            args
+          }) : [];
+          const { unsubscribe: unsubscribe_ } = await transport.subscribe({
+            params: ["logs", { address, topics }],
+            onData(data) {
+              if (!active)
+                return;
+              const log = data.result;
+              try {
+                const { eventName: eventName2, args: args2 } = decodeEventLog({
+                  abi: abi2,
+                  data: log.data,
+                  topics: log.topics,
+                  strict: strict_
+                });
+                const formatted = formatLog(log, {
+                  args: args2,
+                  eventName: eventName2
+                });
+                emit.onLogs([formatted]);
+              } catch (err) {
+                let eventName2;
+                let isUnnamed;
+                if (err instanceof DecodeLogDataMismatch || err instanceof DecodeLogTopicsMismatch) {
+                  if (strict_)
+                    return;
+                  eventName2 = err.abiItem.name;
+                  isUnnamed = err.abiItem.inputs?.some((x2) => !(("name" in x2) && x2.name));
+                }
+                const formatted = formatLog(log, {
+                  args: isUnnamed ? [] : {},
+                  eventName: eventName2
+                });
+                emit.onLogs([formatted]);
+              }
+            },
+            onError(error) {
+              emit.onError?.(error);
+            }
+          });
+          unsubscribe = unsubscribe_;
+          if (!active)
+            unsubscribe();
+        } catch (err) {
+          onError?.(err);
+        }
+      })();
+      return () => unsubscribe();
+    });
+  };
+  return enablePolling ? pollContractEvent() : subscribeContractEvent();
+}
+
+// node_modules/viem/_esm/actions/public/watchEvent.js
+init_abi();
+init_rpc();
+function watchEvent(client2, { address, args, batch: batch2 = true, event, events, fromBlock, onError, onLogs, poll: poll_, pollingInterval = client2.pollingInterval, strict: strict_ }) {
+  const enablePolling = (() => {
+    if (typeof poll_ !== "undefined")
+      return poll_;
+    if (typeof fromBlock === "bigint")
+      return true;
+    if (client2.transport.type === "webSocket" || client2.transport.type === "ipc")
+      return false;
+    if (client2.transport.type === "fallback" && (client2.transport.transports[0].config.type === "webSocket" || client2.transport.transports[0].config.type === "ipc"))
+      return false;
+    return true;
+  })();
+  const strict = strict_ ?? false;
+  const pollEvent = () => {
+    const observerId = stringify([
+      "watchEvent",
+      address,
+      args,
+      batch2,
+      client2.uid,
+      event,
+      pollingInterval,
+      fromBlock
+    ]);
+    return observe(observerId, { onLogs, onError }, (emit) => {
+      let previousBlockNumber;
+      if (fromBlock !== undefined)
+        previousBlockNumber = fromBlock - 1n;
+      let filter;
+      let initialized = false;
+      const unwatch = poll(async () => {
+        if (!initialized) {
+          try {
+            filter = await getAction(client2, createEventFilter, "createEventFilter")({
+              address,
+              args,
+              event,
+              events,
+              strict,
+              fromBlock
+            });
+          } catch {}
+          initialized = true;
+          return;
+        }
+        try {
+          let logs;
+          if (filter) {
+            logs = await getAction(client2, getFilterChanges, "getFilterChanges")({ filter });
+          } else {
+            const blockNumber = await getAction(client2, getBlockNumber, "getBlockNumber")({});
+            if (previousBlockNumber && previousBlockNumber !== blockNumber) {
+              logs = await getAction(client2, getLogs, "getLogs")({
+                address,
+                args,
+                event,
+                events,
+                fromBlock: previousBlockNumber + 1n,
+                toBlock: blockNumber
+              });
+            } else {
+              logs = [];
+            }
+            previousBlockNumber = blockNumber;
+          }
+          if (logs.length === 0)
+            return;
+          if (batch2)
+            emit.onLogs(logs);
+          else
+            for (const log of logs)
+              emit.onLogs([log]);
+        } catch (err) {
+          if (filter && err instanceof InvalidInputRpcError)
+            initialized = false;
+          emit.onError?.(err);
+        }
+      }, {
+        emitOnBegin: true,
+        interval: pollingInterval
+      });
+      return async () => {
+        if (filter)
+          await getAction(client2, uninstallFilter, "uninstallFilter")({ filter });
+        unwatch();
+      };
+    });
+  };
+  const subscribeEvent = () => {
+    let active = true;
+    let unsubscribe = () => active = false;
+    (async () => {
+      try {
+        const transport = (() => {
+          if (client2.transport.type === "fallback") {
+            const transport2 = client2.transport.transports.find((transport3) => transport3.config.type === "webSocket" || transport3.config.type === "ipc");
+            if (!transport2)
+              return client2.transport;
+            return transport2.value;
+          }
+          return client2.transport;
+        })();
+        const events_ = events ?? (event ? [event] : undefined);
+        let topics = [];
+        if (events_) {
+          const encoded = events_.flatMap((event2) => encodeEventTopics({
+            abi: [event2],
+            eventName: event2.name,
+            args
+          }));
+          topics = [encoded];
+          if (event)
+            topics = topics[0];
+        }
+        const { unsubscribe: unsubscribe_ } = await transport.subscribe({
+          params: ["logs", { address, topics }],
+          onData(data) {
+            if (!active)
+              return;
+            const log = data.result;
+            try {
+              const { eventName, args: args2 } = decodeEventLog({
+                abi: events_ ?? [],
+                data: log.data,
+                topics: log.topics,
+                strict
+              });
+              const formatted = formatLog(log, { args: args2, eventName });
+              onLogs([formatted]);
+            } catch (err) {
+              let eventName;
+              let isUnnamed;
+              if (err instanceof DecodeLogDataMismatch || err instanceof DecodeLogTopicsMismatch) {
+                if (strict_)
+                  return;
+                eventName = err.abiItem.name;
+                isUnnamed = err.abiItem.inputs?.some((x2) => !(("name" in x2) && x2.name));
+              }
+              const formatted = formatLog(log, {
+                args: isUnnamed ? [] : {},
+                eventName
+              });
+              onLogs([formatted]);
+            }
+          },
+          onError(error) {
+            onError?.(error);
+          }
+        });
+        unsubscribe = unsubscribe_;
+        if (!active)
+          unsubscribe();
+      } catch (err) {
+        onError?.(err);
+      }
+    })();
+    return () => unsubscribe();
+  };
+  return enablePolling ? pollEvent() : subscribeEvent();
+}
+// node_modules/viem/_esm/actions/public/watchPendingTransactions.js
+function watchPendingTransactions(client2, { batch: batch2 = true, onError, onTransactions, poll: poll_, pollingInterval = client2.pollingInterval }) {
+  const enablePolling = typeof poll_ !== "undefined" ? poll_ : client2.transport.type !== "webSocket" && client2.transport.type !== "ipc";
+  const pollPendingTransactions = () => {
+    const observerId = stringify([
+      "watchPendingTransactions",
+      client2.uid,
+      batch2,
+      pollingInterval
+    ]);
+    return observe(observerId, { onTransactions, onError }, (emit) => {
+      let filter;
+      const unwatch = poll(async () => {
+        try {
+          if (!filter) {
+            try {
+              filter = await getAction(client2, createPendingTransactionFilter, "createPendingTransactionFilter")({});
+              return;
+            } catch (err) {
+              unwatch();
+              throw err;
+            }
+          }
+          const hashes = await getAction(client2, getFilterChanges, "getFilterChanges")({ filter });
+          if (hashes.length === 0)
+            return;
+          if (batch2)
+            emit.onTransactions(hashes);
+          else
+            for (const hash3 of hashes)
+              emit.onTransactions([hash3]);
+        } catch (err) {
+          emit.onError?.(err);
+        }
+      }, {
+        emitOnBegin: true,
+        interval: pollingInterval
+      });
+      return async () => {
+        if (filter)
+          await getAction(client2, uninstallFilter, "uninstallFilter")({ filter });
+        unwatch();
+      };
+    });
+  };
+  const subscribePendingTransactions = () => {
+    let active = true;
+    let unsubscribe = () => active = false;
+    (async () => {
+      try {
+        const { unsubscribe: unsubscribe_ } = await client2.transport.subscribe({
+          params: ["newPendingTransactions"],
+          onData(data) {
+            if (!active)
+              return;
+            const transaction = data.result;
+            onTransactions([transaction]);
+          },
+          onError(error) {
+            onError?.(error);
+          }
+        });
+        unsubscribe = unsubscribe_;
+        if (!active)
+          unsubscribe();
+      } catch (err) {
+        onError?.(err);
+      }
+    })();
+    return () => unsubscribe();
+  };
+  return enablePolling ? pollPendingTransactions() : subscribePendingTransactions();
+}
+
+// node_modules/viem/_esm/utils/siwe/parseSiweMessage.js
+var siweDateTimeRegex = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
+function isValidSiweDateTime(value) {
+  if (!siweDateTimeRegex.test(value))
+    return false;
+  return !Number.isNaN(new Date(value).getTime());
+}
+function parseSiweDateTime(value) {
+  if (!isValidSiweDateTime(value))
+    return new Date(Number.NaN);
+  return new Date(value);
+}
+function parseSiweMessage(message) {
+  const { scheme, statement, ...prefix } = message.match(prefixRegex)?.groups ?? {};
+  const { chainId, expirationTime, issuedAt, notBefore, requestId, resources: resources_, ...suffix } = message.match(suffixRegex)?.groups ?? {};
+  const resources = resources_?.split(`
+- `).slice(1);
+  return {
+    ...prefix,
+    ...suffix,
+    ...chainId ? { chainId: Number(chainId) } : {},
+    ...expirationTime ? { expirationTime: parseSiweDateTime(expirationTime) } : {},
+    ...issuedAt ? { issuedAt: parseSiweDateTime(issuedAt) } : {},
+    ...notBefore ? { notBefore: parseSiweDateTime(notBefore) } : {},
+    ...requestId ? { requestId } : {},
+    ...resources ? { resources } : {},
+    ...scheme ? { scheme } : {},
+    ...statement ? { statement } : {}
+  };
+}
+var prefixRegex = /^(?:(?<scheme>[a-zA-Z][a-zA-Z0-9+\-.]*):\/\/)?(?<domain>[a-zA-Z0-9+-.]*(?::[0-9]{1,5})?) (?:wants you to sign in with your Ethereum account:\n)(?<address>0x[a-fA-F0-9]{40})\n\n(?:(?<statement>.*)\n\n)?/;
+var suffixRegex = /(?:URI: (?<uri>.+))\n(?:Version: (?<version>.+))\n(?:Chain ID: (?<chainId>\d+))\n(?:Nonce: (?<nonce>[a-zA-Z0-9]+))\n(?:Issued At: (?<issuedAt>.+))(?:\nExpiration Time: (?<expirationTime>.+))?(?:\nNot Before: (?<notBefore>.+))?(?:\nRequest ID: (?<requestId>.*))?(?:\nResources:(?<resources>(?:\n- .+)*))?/;
+
+// node_modules/viem/_esm/utils/siwe/validateSiweMessage.js
+init_isAddress();
+init_isAddressEqual();
+function validateSiweMessage(parameters) {
+  const { address, domain, message, nonce, scheme, time = new Date } = parameters;
+  if (domain && message.domain !== domain)
+    return false;
+  if (nonce && message.nonce !== nonce)
+    return false;
+  if (scheme && message.scheme !== scheme)
+    return false;
+  if (Number.isNaN(time.getTime()))
+    return false;
+  if (message.expirationTime) {
+    if (Number.isNaN(message.expirationTime.getTime()))
+      return false;
+    if (time >= message.expirationTime)
+      return false;
+  }
+  if (message.notBefore) {
+    if (Number.isNaN(message.notBefore.getTime()))
+      return false;
+    if (time < message.notBefore)
+      return false;
+  }
+  try {
+    if (!message.address)
+      return false;
+    if (!isAddress(message.address, { strict: false }))
+      return false;
+    if (address && !isAddressEqual(message.address, address))
+      return false;
+  } catch {
+    return false;
+  }
+  return true;
+}
+
+// node_modules/viem/_esm/actions/siwe/verifySiweMessage.js
+async function verifySiweMessage(client2, parameters) {
+  const { address, domain, message, nonce, scheme, signature, time = new Date, ...callRequest } = parameters;
+  const parsed = parseSiweMessage(message);
+  if (!parsed.address)
+    return false;
+  const isValid = validateSiweMessage({
+    address,
+    domain,
+    message: parsed,
+    nonce,
+    scheme,
+    time
+  });
+  if (!isValid)
+    return false;
+  const hash3 = hashMessage2(message);
+  return verifyHash2(client2, {
+    address: parsed.address,
+    hash: hash3,
+    signature,
+    ...callRequest
+  });
+}
+// node_modules/viem/_esm/actions/token/getAllowance.js
+init_abis();
+
+// node_modules/viem/_esm/actions/token/internal.js
+init_abis();
+init_isAddress();
+init_isAddressEqual();
+
+// node_modules/viem/_esm/utils/unit/formatUnits.js
+init_Value();
+function formatUnits2(value, decimals) {
+  return format(value, decimals);
+}
+
+// node_modules/viem/_esm/utils/unit/parseUnits.js
+init_Value();
+function parseUnits2(value, decimals) {
+  return from(value, decimals);
+}
+
+// node_modules/viem/_esm/actions/token/internal.js
+function toAmount(amount, decimals) {
+  return { amount, decimals, formatted: formatUnits2(amount, decimals) };
+}
+function resolveToken(client2, parameters) {
+  const { decimals, token } = parameters;
+  const declared = findDeclaredToken(client2, token);
+  if (declared)
+    return {
+      address: declared.address,
+      decimals: decimals ?? declared.decimals
+    };
+  if (isAddress(token, { strict: false }))
+    return {
+      address: token,
+      decimals: decimals ?? inferDecimals(client2, token)
+    };
+  throw new Error(`Token "${token}" is not a declared ERC-20 token on the client's \`tokens\` array (with an address for the client's chain), and is not a valid address.`);
+}
+function findDeclaredToken(client2, token) {
+  const tokens = client2.tokens;
+  const chainId = client2.chain?.id;
+  if (!tokens || chainId === undefined)
+    return;
+  const bySymbol = findTokenBySymbol(tokens, token);
+  if (bySymbol)
+    return resolveTokenForChain(bySymbol, chainId);
+  if (isAddress(token, { strict: false }))
+    for (const token_ of tokens) {
+      const resolved = resolveTokenForChain(token_, chainId);
+      if (resolved && isAddressEqual(resolved.address, token))
+        return resolved;
+    }
+  return;
+}
+function resolveTokenForChain(token, chainId) {
+  const address = token.addresses[chainId];
+  if (!address)
+    return;
+  return {
+    address,
+    currency: token.currency,
+    decimals: token.decimals,
+    name: token.name,
+    popular: token.popular,
+    symbol: token.symbol
+  };
+}
+function findTokenBySymbol(tokens, symbol) {
+  const lowerSymbol = symbol.toLowerCase();
+  for (const token of tokens) {
+    if (token.symbol?.toLowerCase() === lowerSymbol)
+      return token;
+  }
+  return;
+}
+function inferDecimals(client2, address) {
+  const tokens = client2.tokens;
+  const chainId = client2.chain?.id;
+  if (tokens && chainId !== undefined)
+    for (const token of tokens) {
+      const resolved = resolveTokenForChain(token, chainId);
+      if (resolved && isAddressEqual(resolved.address, address))
+        return resolved.decimals;
+    }
+  return;
+}
+async function resolveTokenWithDecimals(client2, parameters) {
+  const { address, decimals } = resolveToken(client2, parameters);
+  if (decimals !== undefined)
+    return { address, decimals };
+  return {
+    address,
+    decimals: await readContract(client2, {
+      abi: erc20Abi,
+      address,
+      functionName: "decimals"
+    })
+  };
+}
+function defineCall(call2) {
+  return {
+    ...call2,
+    data: encodeFunctionData(call2),
+    to: call2.address
+  };
+}
+
+// node_modules/viem/_esm/actions/token/getAllowance.js
+async function getAllowance(client2, parameters) {
+  const { account, decimals, spender, token, ...rest } = parameters;
+  const [amount, { decimals: resolved }] = await Promise.all([
+    readContract(client2, {
+      ...rest,
+      ...getAllowance.call(client2, { account, spender, token })
+    }),
+    resolveTokenWithDecimals(client2, {
+      decimals,
+      token
+    })
+  ]);
+  return toAmount(amount, resolved);
+}
+(function(getAllowance2) {
+  function call2(client2, args) {
+    return defineCall({
+      address: resolveToken(client2, args).address,
+      abi: erc20Abi,
+      functionName: "allowance",
+      args: [args.account, args.spender]
+    });
+  }
+  getAllowance2.call = call2;
+})(getAllowance || (getAllowance = {}));
+// node_modules/viem/_esm/actions/token/getBalance.js
+init_abis();
+
+// node_modules/viem/_esm/errors/account.js
+init_base();
+
+class AccountNotFoundError extends BaseError3 {
+  constructor({ docsPath: docsPath8 } = {}) {
+    super([
+      "Could not find an Account to execute with this Action.",
+      "Please provide an Account with the `account` argument on the Action, or by supplying an `account` to the Client."
+    ].join(`
+`), {
+      docsPath: docsPath8,
+      docsSlug: "account",
+      name: "AccountNotFoundError"
+    });
+  }
+}
+
+// node_modules/viem/_esm/actions/token/getBalance.js
+async function getBalance2(client2, parameters) {
+  const { account: account_ = client2.account, decimals, token, ...rest } = parameters;
+  if (!account_)
+    throw new AccountNotFoundError;
+  const account = parseAccount(account_).address;
+  const [amount, { decimals: resolved }] = await Promise.all([
+    readContract(client2, {
+      ...rest,
+      ...getBalance2.call(client2, { account, token })
+    }),
+    resolveTokenWithDecimals(client2, {
+      decimals,
+      token
+    })
+  ]);
+  return toAmount(amount, resolved);
+}
+(function(getBalance3) {
+  function call2(client2, args) {
+    const account_ = args.account ?? client2.account;
+    if (!account_)
+      throw new AccountNotFoundError;
+    const account = parseAccount(account_).address;
+    return defineCall({
+      address: resolveToken(client2, args).address,
+      abi: erc20Abi,
+      functionName: "balanceOf",
+      args: [account]
+    });
+  }
+  getBalance3.call = call2;
+})(getBalance2 || (getBalance2 = {}));
+// node_modules/viem/_esm/actions/token/getMetadata.js
+init_abis();
+async function getMetadata(client2, parameters) {
+  const { token, ...rest } = parameters;
+  const { address } = resolveToken(client2, { token });
+  const declared = findDeclaredToken(client2, token);
+  const [decimals_, name, symbol] = await Promise.all([
+    declared?.decimals ?? readContract(client2, {
+      ...rest,
+      abi: erc20Abi,
+      address,
+      functionName: "decimals"
+    }),
+    declared?.name ?? readContract(client2, {
+      ...rest,
+      abi: erc20Abi,
+      address,
+      functionName: "name"
+    }),
+    declared?.symbol ?? readContract(client2, {
+      ...rest,
+      abi: erc20Abi,
+      address,
+      functionName: "symbol"
+    })
+  ]);
+  return {
+    decimals: decimals_,
+    name,
+    symbol
+  };
+}
+// node_modules/viem/_esm/actions/token/getTotalSupply.js
+init_abis();
+async function getTotalSupply(client2, parameters) {
+  const { decimals, token, ...rest } = parameters;
+  const [amount, { decimals: resolved }] = await Promise.all([
+    readContract(client2, {
+      ...rest,
+      ...getTotalSupply.call(client2, { token })
+    }),
+    resolveTokenWithDecimals(client2, {
+      decimals,
+      token
+    })
+  ]);
+  return toAmount(amount, resolved);
+}
+(function(getTotalSupply2) {
+  function call2(client2, args) {
+    return defineCall({
+      address: resolveToken(client2, args).address,
+      abi: erc20Abi,
+      args: [],
+      functionName: "totalSupply"
+    });
+  }
+  getTotalSupply2.call = call2;
+})(getTotalSupply || (getTotalSupply = {}));
+// node_modules/viem/_esm/actions/wallet/sendRawTransaction.js
+async function sendRawTransaction(client2, { serializedTransaction }) {
+  return client2.request({
+    method: "eth_sendRawTransaction",
+    params: [serializedTransaction]
+  }, { retryCount: 0 });
+}
+
+// node_modules/viem/_esm/actions/wallet/sendRawTransactionSync.js
+init_transaction();
+async function sendRawTransactionSync(client2, { serializedTransaction, throwOnReceiptRevert, timeout }) {
+  const receipt = await client2.request({
+    method: "eth_sendRawTransactionSync",
+    params: timeout ? [serializedTransaction, timeout] : [serializedTransaction]
+  }, { retryCount: 0 });
+  const format2 = client2.chain?.formatters?.transactionReceipt?.format || formatTransactionReceipt;
+  const formatted = format2(receipt);
+  if (formatted.status === "reverted" && throwOnReceiptRevert)
+    throw new TransactionReceiptRevertedError({ receipt: formatted });
+  return formatted;
+}
+
+// node_modules/viem/_esm/clients/decorators/public.js
+function publicActions(client2) {
+  return {
+    call: (args) => call(client2, args),
+    createAccessList: (args) => createAccessList(client2, args),
+    createBlockFilter: () => createBlockFilter(client2),
+    createContractEventFilter: (args) => createContractEventFilter(client2, args),
+    createEventFilter: (args) => createEventFilter(client2, args),
+    createPendingTransactionFilter: () => createPendingTransactionFilter(client2),
+    estimateContractGas: (args) => estimateContractGas(client2, args),
+    estimateGas: (args) => estimateGas(client2, args),
+    getBalance: (args) => getBalance(client2, args),
+    getBlobBaseFee: () => getBlobBaseFee(client2),
+    getBlock: (args) => getBlock(client2, args),
+    getBlockNumber: (args) => getBlockNumber(client2, args),
+    getBlockReceipts: (args) => getBlockReceipts(client2, args),
+    getBlockTransactionCount: (args) => getBlockTransactionCount(client2, args),
+    getBytecode: (args) => getCode(client2, args),
+    getChainId: () => getChainId(client2),
+    getCode: (args) => getCode(client2, args),
+    getContractEvents: (args) => getContractEvents(client2, args),
+    getDelegation: (args) => getDelegation(client2, args),
+    getEip712Domain: (args) => getEip712Domain(client2, args),
+    getEnsAddress: (args) => getEnsAddress(client2, args),
+    getEnsAvatar: (args) => getEnsAvatar(client2, args),
+    getEnsName: (args) => getEnsName(client2, args),
+    getEnsResolver: (args) => getEnsResolver(client2, args),
+    getEnsText: (args) => getEnsText(client2, args),
+    getFeeHistory: (args) => getFeeHistory(client2, args),
+    estimateFeesPerGas: (args) => estimateFeesPerGas(client2, args),
+    getFilterChanges: (args) => getFilterChanges(client2, args),
+    getFilterLogs: (args) => getFilterLogs(client2, args),
+    getGasPrice: () => getGasPrice(client2),
+    getLogs: (args) => getLogs(client2, args),
+    getProof: (args) => getProof(client2, args),
+    estimateMaxPriorityFeePerGas: (args) => estimateMaxPriorityFeePerGas(client2, args),
+    fillTransaction: (args) => fillTransaction(client2, args),
+    getRawTransaction: (args) => getRawTransaction(client2, args),
+    getStorageAt: (args) => getStorageAt(client2, args),
+    getStorageValues: (args) => getStorageValues(client2, args),
+    getTransaction: (args) => getTransaction(client2, args),
+    getTransactionConfirmations: (args) => getTransactionConfirmations(client2, args),
+    getTransactionCount: (args) => getTransactionCount(client2, args),
+    getTransactionReceipt: (args) => getTransactionReceipt(client2, args),
+    multicall: (args) => multicall(client2, args),
+    prepareTransactionRequest: (args) => prepareTransactionRequest(client2, args),
+    readContract: (args) => readContract(client2, args),
+    sendRawTransaction: (args) => sendRawTransaction(client2, args),
+    sendRawTransactionSync: (args) => sendRawTransactionSync(client2, args),
+    simulate: (args) => simulateBlocks(client2, args),
+    simulateBlocks: (args) => simulateBlocks(client2, args),
+    simulateCalls: (args) => simulateCalls(client2, args),
+    simulateContract: (args) => simulateContract(client2, args),
+    verifyHash: (args) => verifyHash2(client2, args),
+    verifyMessage: (args) => verifyMessage2(client2, args),
+    verifySiweMessage: (args) => verifySiweMessage(client2, args),
+    verifyTypedData: (args) => verifyTypedData2(client2, args),
+    uninstallFilter: (args) => uninstallFilter(client2, args),
+    waitForTransactionReceipt: (args) => waitForTransactionReceipt(client2, args),
+    watchBlockHeaders: (args) => watchBlockHeaders(client2, args),
+    watchBlocks: (args) => watchBlocks(client2, args),
+    watchBlockNumber: (args) => watchBlockNumber(client2, args),
+    watchContractEvent: (args) => watchContractEvent(client2, args),
+    watchEvent: (args) => watchEvent(client2, args),
+    watchPendingTransactions: (args) => watchPendingTransactions(client2, args),
+    token: bindPublicToken(client2)
+  };
+}
+function bindPublicToken(client2) {
+  return {
+    getAllowance: bindActionDecorators(client2, getAllowance),
+    getBalance: bindActionDecorators(client2, getBalance2),
+    getMetadata: bindActionDecorators(client2, getMetadata),
+    getTotalSupply: bindActionDecorators(client2, getTotalSupply)
+  };
+}
+
+// node_modules/viem/_esm/clients/createPublicClient.js
+function createPublicClient(parameters) {
+  const { key: key2 = "public", name = "Public Client" } = parameters;
+  const client2 = createClient({
+    ...parameters,
+    key: key2,
+    name,
+    type: "publicClient"
+  });
+  return client2.extend(publicActions);
+}
+// node_modules/viem/_esm/clients/transports/http.js
+init_request();
+
+// node_modules/viem/_esm/errors/transport.js
+init_base();
+
+class UrlRequiredError extends BaseError3 {
+  constructor() {
+    super("No URL was provided to the Transport. Please provide a valid RPC URL to the Transport.", {
+      docsPath: "/docs/clients/intro",
+      name: "UrlRequiredError"
+    });
+  }
+}
+
+// node_modules/viem/_esm/clients/transports/http.js
+init_createBatchScheduler();
+
+// node_modules/viem/_esm/utils/rpc/http.js
+init_request();
+
+// node_modules/viem/_esm/utils/promise/withTimeout.js
+function withTimeout(fn, { errorInstance = new Error("timed out"), timeout, signal }) {
+  return new Promise((resolve, reject) => {
+    (async () => {
+      let timeoutId;
+      const controller = new AbortController;
+      try {
+        if (timeout > 0) {
+          timeoutId = setTimeout(() => {
+            if (signal) {
+              controller.abort();
+            } else {
+              reject(errorInstance);
+            }
+          }, timeout);
+        }
+        resolve(await fn({ signal: controller?.signal || null }));
+      } catch (err) {
+        if (controller?.signal.aborted && isAbortError(err)) {
+          reject(errorInstance);
+          return;
+        }
+        reject(err);
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    })();
+  });
+}
+// node_modules/viem/_esm/utils/rpc/id.js
+function createIdStore() {
+  return {
+    current: 0,
+    take() {
+      return this.current++;
+    },
+    reset() {
+      this.current = 0;
+    }
+  };
+}
+var idCache = /* @__PURE__ */ createIdStore();
+
+// node_modules/viem/_esm/utils/rpc/http.js
+var defaultMaxResponseBodySize = 10485760;
+function getHttpRpcClient2(url_, options = {}) {
+  const { url, headers: headers_url } = parseUrl(url_);
+  return {
+    async request(params) {
+      const { body, fetchFn = options.fetchFn ?? fetch, maxResponseBodySize = options.maxResponseBodySize ?? defaultMaxResponseBodySize, onRequest = options.onRequest, onResponse = options.onResponse, timeout = options.timeout ?? 1e4 } = params;
+      const fetchOptions = {
+        ...options.fetchOptions ?? {},
+        ...params.fetchOptions ?? {}
+      };
+      const { headers, method, signal: signal_ } = fetchOptions;
+      try {
+        const { response, responseBody } = await withTimeout(async ({ signal: timeoutSignal }) => {
+          const { signal, cleanup } = anySignal([
+            signal_,
+            timeout > 0 ? timeoutSignal : null
+          ]);
+          try {
+            const init2 = {
+              ...fetchOptions,
+              body: Array.isArray(body) ? stringify(body.map((body2) => ({
+                jsonrpc: "2.0",
+                id: body2.id ?? idCache.take(),
+                ...body2
+              }))) : stringify({
+                jsonrpc: "2.0",
+                id: body.id ?? idCache.take(),
+                ...body
+              }),
+              headers: {
+                ...headers_url,
+                "Content-Type": "application/json",
+                ...headers
+              },
+              method: method || "POST",
+              signal
+            };
+            const request = new Request(url, init2);
+            const args = await onRequest?.(request, init2) ?? {
+              ...init2,
+              url
+            };
+            const response2 = await fetchFn(args.url ?? url, args);
+            if (onResponse)
+              await onResponse(response2);
+            const responseBody2 = await readResponseBody(response2, {
+              maxResponseBodySize
+            });
+            return { response: response2, responseBody: responseBody2 };
+          } finally {
+            cleanup();
+          }
+        }, {
+          errorInstance: new TimeoutError({ body, url }),
+          timeout,
+          signal: true
+        });
+        let data;
+        if (response.headers.get("Content-Type")?.startsWith("application/json"))
+          data = JSON.parse(responseBody);
+        else {
+          data = responseBody;
+          try {
+            data = JSON.parse(data || "{}");
+          } catch (err) {
+            if (response.ok)
+              throw err;
+            data = { error: data };
+          }
+        }
+        if (!response.ok) {
+          if (typeof data.error?.code === "number" && typeof data.error?.message === "string")
+            return data;
+          throw new HttpRequestError({
+            body,
+            details: stringify(data.error) || response.statusText,
+            headers: response.headers,
+            status: response.status,
+            url
+          });
+        }
+        return data;
+      } catch (err) {
+        if (signal_?.aborted)
+          throw getAbortError(signal_);
+        if (isAbortError(err))
+          throw err;
+        if (err instanceof HttpRequestError)
+          throw err;
+        if (err instanceof ResponseBodyTooLargeError)
+          throw err;
+        if (err instanceof TimeoutError)
+          throw err;
+        throw new HttpRequestError({
+          body,
+          cause: err,
+          url
+        });
+      }
+    }
+  };
+}
+function anySignal(signals) {
+  const signals_ = signals.filter((signal) => !!signal);
+  if (signals_.length < 2)
+    return { signal: signals_[0] ?? null, cleanup: () => {} };
+  const controller = new AbortController;
+  const onAbort = () => {
+    cleanup();
+    controller.abort(signals_.find((signal) => signal.aborted)?.reason);
+  };
+  const cleanup = () => {
+    for (const signal of signals_)
+      signal.removeEventListener("abort", onAbort);
+  };
+  for (const signal of signals_) {
+    if (signal.aborted) {
+      cleanup();
+      controller.abort(signal.reason);
+      break;
+    }
+    signal.addEventListener("abort", onAbort);
+  }
+  return { signal: controller.signal, cleanup };
+}
+async function readResponseBody(response, { maxResponseBodySize }) {
+  if (maxResponseBodySize === false)
+    return response.text();
+  const contentLength = response.headers.get("Content-Length");
+  if (contentLength) {
+    const size7 = Number(contentLength);
+    if (size7 > maxResponseBodySize)
+      throw new ResponseBodyTooLargeError({
+        maxSize: maxResponseBodySize,
+        size: size7
+      });
+  }
+  if (!response.body) {
+    const body2 = await response.text();
+    const size7 = new TextEncoder().encode(body2).length;
+    if (size7 > maxResponseBodySize)
+      throw new ResponseBodyTooLargeError({
+        maxSize: maxResponseBodySize,
+        size: size7
+      });
+    return body2;
+  }
+  const reader = response.body.getReader();
+  const decoder2 = new TextDecoder;
+  let body = "";
+  let size6 = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done)
+        break;
+      size6 += value.byteLength;
+      if (size6 > maxResponseBodySize) {
+        await reader.cancel();
+        throw new ResponseBodyTooLargeError({
+          maxSize: maxResponseBodySize,
+          size: size6
+        });
+      }
+      body += decoder2.decode(value, { stream: true });
+    }
+    body += decoder2.decode();
+    return body;
+  } finally {
+    reader.releaseLock();
+  }
+}
+function parseUrl(url_) {
+  try {
+    const url = new URL(url_);
+    const result = (() => {
+      if (url.username) {
+        const credentials = `${decodeURIComponent(url.username)}:${decodeURIComponent(url.password)}`;
+        url.username = "";
+        url.password = "";
+        return {
+          url: url.toString(),
+          headers: { Authorization: `Basic ${btoa(credentials)}` }
+        };
+      }
+      return;
+    })();
+    return { url: url.toString(), ...result };
+  } catch {
+    return { url: url_ };
+  }
+}
+
+// node_modules/viem/_esm/utils/buildRequest.js
+init_base();
+init_request();
+init_rpc();
+
+// node_modules/viem/_esm/utils/promise/withDedupe.js
+init_lru();
+var promiseCache2 = /* @__PURE__ */ new LruMap(8192);
+function withDedupe(fn, { enabled = true, id }) {
+  if (!enabled || !id)
+    return fn();
+  if (promiseCache2.get(id))
+    return promiseCache2.get(id);
+  const promise = fn().finally(() => promiseCache2.delete(id));
+  promiseCache2.set(id, promise);
+  return promise;
+}
+
+// node_modules/viem/_esm/utils/buildRequest.js
+function buildRequest2(request, options = {}) {
+  return async (args, overrideOptions = {}) => {
+    const { dedupe = false, methods, retryDelay = 150, retryCount = 3, signal, uid: uid2 } = {
+      ...options,
+      ...overrideOptions
+    };
+    const { method } = args;
+    if (methods?.exclude?.includes(method))
+      throw new MethodNotSupportedRpcError(new Error("method not supported"), {
+        method
+      });
+    if (methods?.include && !methods.include.includes(method))
+      throw new MethodNotSupportedRpcError(new Error("method not supported"), {
+        method
+      });
+    if (signal?.aborted)
+      throw getAbortError(signal);
+    const requestId = dedupe ? hashString(`${uid2}.${stringify(args)}`) : undefined;
+    return withDedupe(() => withRetry(async () => {
+      try {
+        return await request(args, signal ? { signal } : undefined);
+      } catch (err_) {
+        if (signal?.aborted)
+          throw getAbortError(signal);
+        if (isAbortError(err_))
+          throw err_;
+        const err = err_;
+        switch (err.code) {
+          case ParseRpcError.code:
+            throw new ParseRpcError(err);
+          case InvalidRequestRpcError.code:
+            throw new InvalidRequestRpcError(err);
+          case MethodNotFoundRpcError.code:
+            throw new MethodNotFoundRpcError(err, { method: args.method });
+          case InvalidParamsRpcError.code:
+            throw new InvalidParamsRpcError(err);
+          case InternalRpcError.code:
+            throw new InternalRpcError(err);
+          case InvalidInputRpcError.code:
+            throw new InvalidInputRpcError(err);
+          case ResourceNotFoundRpcError.code:
+            throw new ResourceNotFoundRpcError(err);
+          case ResourceUnavailableRpcError.code:
+            throw new ResourceUnavailableRpcError(err);
+          case TransactionRejectedRpcError.code:
+            throw new TransactionRejectedRpcError(err);
+          case MethodNotSupportedRpcError.code:
+            throw new MethodNotSupportedRpcError(err, {
+              method: args.method
+            });
+          case LimitExceededRpcError.code:
+            throw new LimitExceededRpcError(err);
+          case JsonRpcVersionUnsupportedError.code:
+            throw new JsonRpcVersionUnsupportedError(err);
+          case UserRejectedRequestError.code:
+            throw new UserRejectedRequestError(err);
+          case UnauthorizedProviderError.code:
+            throw new UnauthorizedProviderError(err);
+          case UnsupportedProviderMethodError.code:
+            throw new UnsupportedProviderMethodError(err);
+          case ProviderDisconnectedError.code:
+            throw new ProviderDisconnectedError(err);
+          case ChainDisconnectedError.code:
+            throw new ChainDisconnectedError(err);
+          case SwitchChainError.code:
+            throw new SwitchChainError(err);
+          case UnsupportedNonOptionalCapabilityError.code:
+            throw new UnsupportedNonOptionalCapabilityError(err);
+          case UnsupportedChainIdError.code:
+            throw new UnsupportedChainIdError(err);
+          case DuplicateIdError.code:
+            throw new DuplicateIdError(err);
+          case UnknownBundleIdError.code:
+            throw new UnknownBundleIdError(err);
+          case BundleTooLargeError.code:
+            throw new BundleTooLargeError(err);
+          case AtomicReadyWalletRejectedUpgradeError.code:
+            throw new AtomicReadyWalletRejectedUpgradeError(err);
+          case AtomicityNotSupportedError.code:
+            throw new AtomicityNotSupportedError(err);
+          case 5000:
+            throw new UserRejectedRequestError(err);
+          case WalletConnectSessionSettlementError.code:
+            throw new WalletConnectSessionSettlementError(err);
+          default:
+            if (err_ instanceof BaseError3)
+              throw err_;
+            throw new UnknownRpcError(err);
+        }
+      }
+    }, {
+      delay: ({ count, error }) => {
+        if (error && error instanceof HttpRequestError) {
+          const retryAfter = error?.headers?.get("Retry-After");
+          if (retryAfter?.match(/\d/))
+            return Number.parseInt(retryAfter, 10) * 1000;
+        }
+        return ~~(1 << count) * retryDelay;
+      },
+      retryCount,
+      signal,
+      shouldRetry: ({ error }) => shouldRetry(error)
+    }), { enabled: dedupe, id: requestId });
+  };
+}
+function shouldRetry(error) {
+  if (isAbortError(error))
+    return false;
+  if ("code" in error && typeof error.code === "number") {
+    if (error.code === -1)
+      return true;
+    if (error.code === LimitExceededRpcError.code)
+      return true;
+    if (error.code === InternalRpcError.code)
+      return true;
+    if (error.code === 429)
+      return true;
+    if (error.code === -32007)
+      return true;
+    return false;
+  }
+  if (error instanceof HttpRequestError && error.status) {
+    if (error.status === 403)
+      return true;
+    if (error.status === 408)
+      return true;
+    if (error.status === 413)
+      return true;
+    if (error.status === 429)
+      return true;
+    if (error.status === 500)
+      return true;
+    if (error.status === 502)
+      return true;
+    if (error.status === 503)
+      return true;
+    if (error.status === 504)
+      return true;
+    return false;
+  }
+  return true;
+}
+function hashString(str, seed = 0) {
+  let h1 = 3735928559 ^ seed;
+  let h2 = 1103547991 ^ seed;
+  for (let i = 0;i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ h1 >>> 16, 2246822507);
+  h1 ^= Math.imul(h2 ^ h2 >>> 16, 3266489909);
+  h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507);
+  h2 ^= Math.imul(h1 ^ h1 >>> 16, 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+
+// node_modules/viem/_esm/clients/transports/createTransport.js
+function createTransport({ key: key2, methods, name, request, retryCount = 3, retryDelay = 150, timeout, type }, value) {
+  const uid2 = uid();
+  return {
+    config: {
+      key: key2,
+      methods,
+      name,
+      request,
+      retryCount,
+      retryDelay,
+      timeout,
+      type
+    },
+    request: buildRequest2(request, { methods, retryCount, retryDelay, uid: uid2 }),
+    value
+  };
+}
+
+// node_modules/viem/_esm/clients/transports/http.js
+var signalId = 0;
+var signalIds = new WeakMap;
+function getSignalId(signal) {
+  if (!signal)
+    return "default";
+  const id = signalIds.get(signal);
+  if (id !== undefined)
+    return id;
+  const nextId = signalId++;
+  signalIds.set(signal, nextId);
+  return nextId;
+}
+function http(url, config = {}) {
+  const { batch: batch2, fetchFn, fetchOptions, key: key2 = "http", maxResponseBodySize, methods, name = "HTTP JSON-RPC", onFetchRequest, onFetchResponse, retryDelay, raw: raw2 } = config;
+  return ({ chain, retryCount: retryCount_, timeout: timeout_ }) => {
+    const { batchSize = 1000, wait: wait2 = 0 } = typeof batch2 === "object" ? batch2 : {};
+    const retryCount = config.retryCount ?? retryCount_;
+    const timeout = timeout_ ?? config.timeout ?? 1e4;
+    const url_ = url || chain?.rpcUrls.default.http[0];
+    if (!url_)
+      throw new UrlRequiredError;
+    const rpcClient = getHttpRpcClient2(url_, {
+      fetchFn,
+      fetchOptions,
+      maxResponseBodySize,
+      onRequest: onFetchRequest,
+      onResponse: onFetchResponse,
+      timeout
+    });
+    return createTransport({
+      key: key2,
+      methods,
+      name,
+      async request({ method, params }, options) {
+        const body = { method, params };
+        const fetchOptions2 = options?.signal ? { signal: options.signal } : undefined;
+        const { schedule } = createBatchScheduler({
+          id: `${url_}.${getSignalId(options?.signal)}`,
+          wait: wait2,
+          shouldSplitBatch(requests) {
+            return requests.length > batchSize;
+          },
+          fn: (body2) => rpcClient.request({
+            body: body2,
+            fetchOptions: fetchOptions2
+          }),
+          sort: (a2, b2) => a2.id - b2.id
+        });
+        const fn = async (body2) => batch2 ? schedule(body2) : [
+          await rpcClient.request({
+            body: body2,
+            fetchOptions: fetchOptions2
+          })
+        ];
+        const [{ error, result }] = await fn(body);
+        if (raw2)
+          return { error, result };
+        if (error)
+          throw new RpcRequestError({
+            body,
+            error,
+            url: url_
+          });
+        return result;
+      },
+      retryCount,
+      retryDelay,
+      timeout,
+      type: "http"
+    }, {
+      fetchOptions,
+      url: url_
+    });
+  };
+}
+
+// node_modules/viem/_esm/index.js
+init_encodeAbiParameters();
+init_isAddress();
+init_toBytes();
+init_keccak256();
+
+// node_modules/viem/_esm/utils/signature/verifyMessage.js
+init_getAddress();
+init_isAddressEqual();
+
+// node_modules/viem/_esm/utils/signature/recoverMessageAddress.js
+async function recoverMessageAddress2({ message, signature }) {
+  return recoverAddress({ hash: hashMessage2(message), signature });
+}
+
+// node_modules/viem/_esm/utils/signature/verifyMessage.js
+async function verifyMessage3({ address, message, signature }) {
+  return isAddressEqual(getAddress(address), await recoverMessageAddress2({ message, signature }));
+}
+// server/auth.ts
+import { createHash as createHash3, randomBytes as randomBytes3 } from "node:crypto";
 
 // server/sec/risk.ts
 import { randomUUID } from "node:crypto";
@@ -47958,13 +48008,13 @@ function countryCode(v2) {
 function rateLimit(name, limit, windowMs) {
   return async (c, next) => {
     const ip = (c.req.header("x-forwarded-for") ?? "local").split(",").pop().trim();
-    const key = `${name}:${ip}`;
+    const key2 = `${name}:${ip}`;
     const now = Date.now();
     const rows = await q(`INSERT INTO rate_limits (key, n, reset_at) VALUES ($1, 1, $2)
        ON CONFLICT (key) DO UPDATE SET
          n = CASE WHEN rate_limits.reset_at < $3 THEN 1 ELSE rate_limits.n + 1 END,
          reset_at = CASE WHEN rate_limits.reset_at < $3 THEN $2 ELSE rate_limits.reset_at END
-       RETURNING n, reset_at`, [key, now + windowMs, now]);
+       RETURNING n, reset_at`, [key2, now + windowMs, now]);
     const row = rows[0];
     if (row && row.n > limit) {
       c.header("Retry-After", String(Math.max(1, Math.ceil((row.reset_at - now) / 1000))));
@@ -48579,11 +48629,11 @@ function units(n) {
 async function readSeller(address) {
   if (!client2 || !marketplace.enabled)
     return null;
-  const key = address.toLowerCase();
-  const hit = cache.get(key);
+  const key2 = address.toLowerCase();
+  const hit = cache.get(key2);
   if (hit && Date.now() - hit.at < 30000)
     return hit.value;
-  const r = await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "sellers", args: [key] });
+  const r = await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "sellers", args: [key2] });
   const [registered, , registeredAt, sales, volume, resolved, open, lost, , ratingSum, ratingCount] = r;
   const value = {
     registered,
@@ -48596,7 +48646,7 @@ async function readSeller(address) {
     rating: ratingCount > 0n ? Math.round(Number(ratingSum * 10n / ratingCount)) / 10 : null,
     registeredAt: registered ? Number(registeredAt) : null
   };
-  cache.set(key, { at: Date.now(), value });
+  cache.set(key2, { at: Date.now(), value });
   if (cache.size > 500)
     cache.clear();
   return value;
@@ -48616,10 +48666,10 @@ function clearSellerCache(address) {
   cache.delete(address.toLowerCase());
 }
 var ORDER_STATUS = { None: 0, Funded: 1, Disputed: 2, Released: 3, ResolvedToSeller: 4, ResolvedToBuyer: 5, Refunded: 6, AutoReleased: 7, ReclaimedAfterDisputeTimeout: 8 };
-async function readOrder(key) {
+async function readOrder(key2) {
   if (!client2)
     return null;
-  const o = await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "getOrder", args: [key] });
+  const o = await client2.readContract({ address: ADDRESS, abi: abi2, functionName: "getOrder", args: [key2] });
   return {
     buyer: o.buyer.toLowerCase(),
     seller: o.seller.toLowerCase(),
@@ -48768,6 +48818,7 @@ wallet.post("/session", async (c) => {
       return c.json({ needsWallet: true });
     const address = w.address.toLowerCase();
     const user = await upsertUser({ address, method: "circle", walletId: w.id });
+    await recordSignIn(address, body.emailTicket, body.via);
     const { token } = await createSession(address, clientMeta(c, body.deviceId));
     return c.json({
       token,
@@ -48903,7 +48954,7 @@ wallet.post("/latest-tx", async (c) => {
 import { randomUUID as randomUUID2 } from "node:crypto";
 
 // server/sec/notifyEmail.ts
-import { createHmac as createHmac3, timingSafeEqual as timingSafeEqual3 } from "node:crypto";
+import { createHmac as createHmac4, timingSafeEqual as timingSafeEqual3 } from "node:crypto";
 
 // server/sec/dashboard.ts
 var EMAIL_GROUPS = ["orders", "disputes", "refunds", "reviews"];
@@ -49280,16 +49331,16 @@ var parse = (input, parseQueryString) => {
   let query;
   if (parseQueryString) {
     const parsed = Object.create(null);
-    u.searchParams.forEach((value, key) => {
-      if (Object.prototype.hasOwnProperty.call(parsed, key)) {
-        const existing = parsed[key];
+    u.searchParams.forEach((value, key2) => {
+      if (Object.prototype.hasOwnProperty.call(parsed, key2)) {
+        const existing = parsed[key2];
         if (Array.isArray(existing)) {
           existing.push(value);
         } else {
-          parsed[key] = [existing, value];
+          parsed[key2] = [existing, value];
         }
       } else {
-        parsed[key] = value;
+        parsed[key2] = value;
       }
     });
     query = parsed;
@@ -49524,13 +49575,13 @@ var isPermanentResponseCode = (responseCode) => responseCode >= 500 && responseC
 var ERR_ACCESS_DENIED = "ERR_ACCESS_DENIED";
 
 // node_modules/nodemailer/dist/esm/shared/objects.js
-var isProtoKey = (key) => key === "__proto__";
+var isProtoKey = (key2) => key2 === "__proto__";
 var copyOwnKeys = (target, source, skip) => {
-  Object.keys(source || {}).forEach((key) => {
-    if (isProtoKey(key) || skip && skip(key)) {
+  Object.keys(source || {}).forEach((key2) => {
+    if (isProtoKey(key2) || skip && skip(key2)) {
       return;
     }
-    target[key] = source[key];
+    target[key2] = source[key2];
   });
   return target;
 };
@@ -49623,11 +49674,11 @@ function nmfetch(url, options) {
     "accept-encoding": "gzip,deflate",
     "user-agent": "nodemailer/" + version5
   };
-  Object.keys(options.headers || {}).forEach((key) => {
-    if (isProtoKey(key.toLowerCase().trim())) {
+  Object.keys(options.headers || {}).forEach((key2) => {
+    if (isProtoKey(key2.toLowerCase().trim())) {
       return;
     }
-    headers[key.toLowerCase().trim()] = options.headers[key];
+    headers[key2.toLowerCase().trim()] = options.headers[key2];
   });
   if (options.userAgent) {
     headers["user-agent"] = options.userAgent;
@@ -49659,9 +49710,9 @@ function nmfetch(url, options) {
         body = options.body;
       } else if (typeof options.body === "object") {
         try {
-          body = Buffer.from(Object.keys(options.body).map((key) => {
-            const value = options.body[key].toString().trim();
-            return encodeURIComponent(key) + "=" + encodeURIComponent(value);
+          body = Buffer.from(Object.keys(options.body).map((key2) => {
+            const value = options.body[key2].toString().trim();
+            return encodeURIComponent(key2) + "=" + encodeURIComponent(value);
           }).join("&"));
         } catch (E2) {
           finished = true;
@@ -49689,9 +49740,9 @@ function nmfetch(url, options) {
     agent: false
   };
   if (options.tls) {
-    Object.keys(options.tls).forEach((key) => {
-      if (TLS_OPTION_KEYS.includes(key)) {
-        reqOptions[key] = options.tls[key];
+    Object.keys(options.tls).forEach((key2) => {
+      if (TLS_OPTION_KEYS.includes(key2)) {
+        reqOptions[key2] = options.tls[key2];
       }
     });
   }
@@ -49780,9 +49831,9 @@ function nmfetch(url, options) {
       const crossOrigin = redirectParsed.protocol !== parsed.protocol || redirectParsed.hostname !== parsed.hostname || fetchPort(redirectParsed) !== fetchPort(parsed);
       if (options.headers && crossOrigin) {
         const sensitive = ["authorization", "cookie", "proxy-authorization"];
-        Object.keys(options.headers).forEach((key) => {
-          if (sensitive.includes(key.toLowerCase().trim())) {
-            delete options.headers[key];
+        Object.keys(options.headers).forEach((key2) => {
+          if (sensitive.includes(key2.toLowerCase().trim())) {
+            delete options.headers[key2];
           }
         });
       }
@@ -49932,7 +49983,7 @@ var resolveHostname = (options, callback) => {
       if (dnsCache.size > MAX_CACHE_SIZE) {
         const toDelete = Math.floor(MAX_CACHE_SIZE * 0.1);
         const keys = Array.from(dnsCache.keys()).slice(0, toDelete);
-        keys.forEach((key) => dnsCache.delete(key));
+        keys.forEach((key2) => dnsCache.delete(key2));
       }
     }
     if (!cached.expires || cached.expires >= now) {
@@ -50089,10 +50140,10 @@ var parseConnectionUrl = (str2) => {
       pass: url.password || ""
     };
   }
-  Object.keys(url.query || {}).forEach((key) => {
+  Object.keys(url.query || {}).forEach((key2) => {
     let obj = options;
-    let lKey = key;
-    let value = url.query[key];
+    let lKey = key2;
+    let value = url.query[key2];
     if (!isNaN(value)) {
       value = Number(value);
     }
@@ -50104,13 +50155,13 @@ var parseConnectionUrl = (str2) => {
         value = false;
         break;
     }
-    if (key.indexOf("tls.") === 0) {
-      lKey = key.substr(4);
+    if (key2.indexOf("tls.") === 0) {
+      lKey = key2.substr(4);
       if (!options.tls) {
         options.tls = {};
       }
       obj = options.tls;
-    } else if (key.indexOf(".") >= 0) {
+    } else if (key2.indexOf(".") >= 0) {
       return;
     }
     if (!isProtoKey(lKey) && !(lKey in obj)) {
@@ -50185,10 +50236,10 @@ var parseDataURI = (uri) => {
     const entry = metaEntries[i];
     const sepPos = entry.indexOf("=");
     if (sepPos > 0) {
-      const key = entry.substring(0, sepPos).trim();
+      const key2 = entry.substring(0, sepPos).trim();
       const value = entry.substring(sepPos + 1).trim();
-      if (key && !isProtoKey(key)) {
-        params[key] = value;
+      if (key2 && !isProtoKey(key2)) {
+        params[key2] = value;
       }
     }
   }
@@ -50213,7 +50264,7 @@ var parseDataURI = (uri) => {
     params
   };
 };
-function resolveContent(data, key, options, callback) {
+function resolveContent(data, key2, options, callback) {
   if (!callback && typeof options === "function") {
     callback = options;
     options = false;
@@ -50225,12 +50276,12 @@ function resolveContent(data, key, options, callback) {
       callback = callbackPromise(resolve3, reject);
     });
   }
-  resolveContentValue(data, key, options, callback);
+  resolveContentValue(data, key2, options, callback);
   return promise;
 }
-function resolveContentValue(data, key, options, callback) {
-  let content = data && data[key] && data[key].content || data[key];
-  const encoding = (typeof data[key] === "object" && data[key].encoding || "utf8").toString().toLowerCase().replace(/[-_\s]/g, "");
+function resolveContentValue(data, key2, options, callback) {
+  let content = data && data[key2] && data[key2].content || data[key2];
+  const encoding = (typeof data[key2] === "object" && data[key2].encoding || "utf8").toString().toLowerCase().replace(/[-_\s]/g, "");
   if (!content) {
     return callback(null, content);
   }
@@ -50240,10 +50291,10 @@ function resolveContentValue(data, key, options, callback) {
         if (err) {
           return callback(err);
         }
-        if (data[key].content) {
-          data[key].content = value;
+        if (data[key2].content) {
+          data[key2].content = value;
         } else {
-          data[key] = value;
+          data[key2] = value;
         }
         callback(null, value);
       });
@@ -50273,22 +50324,22 @@ function resolveContentValue(data, key, options, callback) {
       return resolveStream(fs2.createReadStream(content.path), callback);
     }
   }
-  if (typeof data[key].content === "string" && !["utf8", "usascii", "ascii"].includes(encoding)) {
-    content = Buffer.from(data[key].content, encoding);
+  if (typeof data[key2].content === "string" && !["utf8", "usascii", "ascii"].includes(encoding)) {
+    content = Buffer.from(data[key2].content, encoding);
   }
   setImmediate(() => callback(null, content));
 }
 var assign = function(...args) {
   const target = args.shift() || {};
   args.forEach((source) => {
-    Object.keys(source || {}).forEach((key) => {
-      if (isProtoKey(key)) {
+    Object.keys(source || {}).forEach((key2) => {
+      if (isProtoKey(key2)) {
         return;
       }
-      if (["tls", "auth"].includes(key) && source[key] && typeof source[key] === "object") {
-        target[key] = copyOwnKeys(target[key] || {}, source[key]);
+      if (["tls", "auth"].includes(key2) && source[key2] && typeof source[key2] === "object") {
+        target[key2] = copyOwnKeys(target[key2] || {}, source[key2]);
       } else {
-        target[key] = source[key];
+        target[key2] = source[key2];
       }
     });
   });
@@ -52960,9 +53011,9 @@ function encodeWords(value, mimeWordEncoding, maxLength, encodeAll) {
 }
 function buildHeaderValue(structured) {
   const paramsArray = [];
-  Object.keys(structured.params || {}).forEach((key) => {
-    const value2 = structured.params[key];
-    const param = key.replace(/[\x00-\x1f\x7f]/g, "");
+  Object.keys(structured.params || {}).forEach((key2) => {
+    const value2 = structured.params[key2];
+    const param = key2.replace(/[\x00-\x1f\x7f]/g, "");
     if (!isPlainParamValue(value2) || value2.length >= 75) {
       buildHeaderParam(param, value2, 50).forEach((encodedParam) => {
         if (!/[\s"\\;:/=(),<>@[\]?]|^[-']|'$/.test(encodedParam.value) || encodedParam.key.substr(-1) === "*") {
@@ -52980,7 +53031,7 @@ function buildHeaderValue(structured) {
   const value = typeof structured.value === "string" ? structured.value.replace(/[\x00-\x1f\x7f]/g, "") : structured.value;
   return value + (paramsArray.length ? "; " + paramsArray.join("; ") : "");
 }
-function buildHeaderParam(key, data, maxLength) {
+function buildHeaderParam(key2, data, maxLength) {
   const list = [];
   let encodedStr = typeof data === "string" ? data : (data || "").toString();
   let chr;
@@ -52992,7 +53043,7 @@ function buildHeaderParam(key, data, maxLength) {
     if (encodedStr.length <= maxLength) {
       return [
         {
-          key,
+          key: key2,
           value: encodedStr
         }
       ];
@@ -53072,7 +53123,7 @@ function buildHeaderParam(key, data, maxLength) {
     }
   }
   return list.map((item, i2) => ({
-    key: key + "*" + i2 + (item.encoded ? "*" : ""),
+    key: key2 + "*" + i2 + (item.encoded ? "*" : ""),
     value: item.line
   }));
 }
@@ -53106,7 +53157,7 @@ function parseHeaderValue(str2, options) {
       response.params[name2] = value2;
     }
   };
-  let key = false;
+  let key2 = false;
   let value = "";
   let stage = "value";
   let quote = false;
@@ -53133,10 +53184,10 @@ function parseHeaderValue(str2, options) {
   };
   const storeValue = () => {
     const taken = takeValue();
-    if (key === false) {
+    if (key2 === false) {
       response.value = taken;
     } else {
-      setParam(key, taken);
+      setParam(key2, taken);
     }
   };
   const storeEmptyKey = () => {
@@ -53144,7 +53195,7 @@ function parseHeaderValue(str2, options) {
   };
   for (let i = 0, len = str2.length;i < len; i++) {
     chr = str2.charAt(i);
-    if (stripComments && chr === "(" && !quote && !quoteClosed && !(stage === "value" && key !== false && !pendingSpace)) {
+    if (stripComments && chr === "(" && !quote && !quoteClosed && !(stage === "value" && key2 !== false && !pendingSpace)) {
       let end = _findCommentEnd(str2, i);
       if (end < 0 && str2.indexOf(";", i) < 0) {
         end = len - 1;
@@ -53157,7 +53208,7 @@ function parseHeaderValue(str2, options) {
     }
     if (stage === "key") {
       if (chr === "=") {
-        key = takeValue().trim();
+        key2 = takeValue().trim();
         stage = "value";
         continue;
       }
@@ -53199,16 +53250,16 @@ function parseHeaderValue(str2, options) {
     storeEmptyKey();
   }
   const continuations = new Map;
-  Object.keys(response.params).forEach((key2) => {
-    const match2 = key2.match(/(\*(\d+)|\*(\d+)\*|\*)$/);
+  Object.keys(response.params).forEach((key3) => {
+    const match2 = key3.match(/(\*(\d+)|\*(\d+)\*|\*)$/);
     if (!match2) {
       return;
     }
-    const actualKey = key2.substr(0, match2.index);
+    const actualKey = key3.substr(0, match2.index);
     const nr = Number(match2[2] || match2[3]) || 0;
     const encoded = match2[0].substr(-1) === "*";
-    let value2 = response.params[key2];
-    delete response.params[key2];
+    let value2 = response.params[key3];
+    delete response.params[key3];
     if (!_isParamName(actualKey)) {
       return;
     }
@@ -53224,16 +53275,16 @@ function parseHeaderValue(str2, options) {
     }
     continuation.sections.push({ nr, value: value2, encoded });
   });
-  continuations.forEach((continuation, key2) => {
-    if (Object.prototype.hasOwnProperty.call(response.params, key2)) {
+  continuations.forEach((continuation, key3) => {
+    if (Object.prototype.hasOwnProperty.call(response.params, key3)) {
       return;
     }
     continuation.sections.sort((a2, b2) => a2.nr - b2.nr);
     if (!continuation.charset) {
-      response.params[key2] = continuation.sections.map((section) => section.value).join("");
+      response.params[key3] = continuation.sections.map((section) => section.value).join("");
       return;
     }
-    response.params[key2] = "=?" + continuation.charset + "?Q?" + continuation.sections.map(_encodeContinuationSection).join("") + "?=";
+    response.params[key3] = "=?" + continuation.charset + "?Q?" + continuation.sections.map(_encodeContinuationSection).join("") + "?=";
   });
   return response;
 }
@@ -54370,29 +54421,29 @@ class MimeNode {
       }
     }
   }
-  setHeader(key, value) {
+  setHeader(key2, value) {
     let added = false;
-    if (!value && key && typeof key === "object") {
-      if (key.key && "value" in key) {
-        this.setHeader(key.key, key.value);
-      } else if (Array.isArray(key)) {
-        key.forEach((i) => {
+    if (!value && key2 && typeof key2 === "object") {
+      if (key2.key && "value" in key2) {
+        this.setHeader(key2.key, key2.value);
+      } else if (Array.isArray(key2)) {
+        key2.forEach((i) => {
           this.setHeader(i.key, i.value);
         });
       } else {
-        Object.keys(key).forEach((i) => {
-          this.setHeader(i, key[i]);
+        Object.keys(key2).forEach((i) => {
+          this.setHeader(i, key2[i]);
         });
       }
       return this;
     }
-    key = this._normalizeHeaderKey(key);
+    key2 = this._normalizeHeaderKey(key2);
     const headerValue = {
-      key,
+      key: key2,
       value
     };
     for (let i = 0, len = this._headers.length;i < len; i++) {
-      if (this._headers[i].key === key) {
+      if (this._headers[i].key === key2) {
         if (!added) {
           this._headers[i] = headerValue;
           added = true;
@@ -54408,36 +54459,36 @@ class MimeNode {
     }
     return this;
   }
-  addHeader(key, value) {
-    if (!value && key && typeof key === "object") {
-      if (key.key && key.value) {
-        this.addHeader(key.key, key.value);
-      } else if (Array.isArray(key)) {
-        key.forEach((i) => {
+  addHeader(key2, value) {
+    if (!value && key2 && typeof key2 === "object") {
+      if (key2.key && key2.value) {
+        this.addHeader(key2.key, key2.value);
+      } else if (Array.isArray(key2)) {
+        key2.forEach((i) => {
           this.addHeader(i.key, i.value);
         });
       } else {
-        Object.keys(key).forEach((i) => {
-          this.addHeader(i, key[i]);
+        Object.keys(key2).forEach((i) => {
+          this.addHeader(i, key2[i]);
         });
       }
       return this;
     } else if (Array.isArray(value)) {
       value.forEach((val) => {
-        this.addHeader(key, val);
+        this.addHeader(key2, val);
       });
       return this;
     }
     this._headers.push({
-      key: this._normalizeHeaderKey(key),
+      key: this._normalizeHeaderKey(key2),
       value
     });
     return this;
   }
-  getHeader(key) {
-    key = this._normalizeHeaderKey(key);
+  getHeader(key2) {
+    key2 = this._normalizeHeaderKey(key2);
     for (let i = 0, len = this._headers.length;i < len; i++) {
-      if (this._headers[i].key === key) {
+      if (this._headers[i].key === key2) {
         return this._headers[i].value;
       }
     }
@@ -54540,13 +54591,13 @@ class MimeNode {
       }
     }
     this._headers.forEach((header) => {
-      let key = header.key;
+      let key2 = header.key;
       let value = header.value;
       let structured;
       let param;
       const options = {};
       const formattedHeaders = FORMATTED_HEADERS;
-      if (value && typeof value === "object" && !formattedHeaders.includes(key)) {
+      if (value && typeof value === "object" && !formattedHeaders.includes(key2)) {
         copyOwnKeys(options, value, (optionKey) => optionKey === "value");
         value = (value.value || "").toString();
         if (!value.trim()) {
@@ -54555,9 +54606,9 @@ class MimeNode {
       }
       if (options.prepared) {
         if (options.foldLines) {
-          headers.push(foldLines(key + ": " + value));
+          headers.push(foldLines(key2 + ": " + value));
         } else {
-          headers.push(key + ": " + value);
+          headers.push(key2 + ": " + value);
         }
         return;
       }
@@ -54598,18 +54649,18 @@ class MimeNode {
           }
           break;
       }
-      value = this.encodeHeaderValue(key, value);
+      value = this.encodeHeaderValue(key2, value);
       if (!(value || "").toString().trim()) {
         return;
       }
       if (typeof this.normalizeHeaderKey === "function") {
-        const normalized = this.normalizeHeaderKey(key, value);
+        const normalized = this.normalizeHeaderKey(key2, value);
         const cleaned = typeof normalized === "string" ? normalized.replace(/[\x00-\x1f\x7f]/g, "") : "";
         if (cleaned) {
-          key = cleaned;
+          key2 = cleaned;
         }
       }
-      headers.push(foldLines(key + ": " + value, 76));
+      headers.push(foldLines(key2 + ": " + value, 76));
     });
     return headers.join(`\r
 `);
@@ -54808,27 +54859,27 @@ class MimeNode {
     }
     const seenRecipients = new Set;
     const recipients = [];
-    ["to", "cc", "bcc"].forEach((key) => {
-      if (envelope[key]) {
-        this._convertAddresses(this._parseEnvelopeAddresses(envelope[key]), recipients, seenRecipients);
+    ["to", "cc", "bcc"].forEach((key2) => {
+      if (envelope[key2]) {
+        this._convertAddresses(this._parseEnvelopeAddresses(envelope[key2]), recipients, seenRecipients);
       }
     });
     this._envelope.to = recipients.map((to2) => to2.address).filter((address) => address);
     const standardFields = ["to", "cc", "bcc", "from"];
-    copyOwnKeys(this._envelope, envelope, (key) => standardFields.includes(key));
+    copyOwnKeys(this._envelope, envelope, (key2) => standardFields.includes(key2));
     return this;
   }
   getAddresses() {
     const addresses = {};
     const seenByKey = new Map;
     this._headers.forEach((header) => {
-      const key = header.key.toLowerCase();
-      if (["from", "sender", "reply-to", "to", "cc", "bcc"].includes(key)) {
-        if (!Array.isArray(addresses[key])) {
-          addresses[key] = [];
-          seenByKey.set(key, new Set);
+      const key2 = header.key.toLowerCase();
+      if (["from", "sender", "reply-to", "to", "cc", "bcc"].includes(key2)) {
+        if (!Array.isArray(addresses[key2])) {
+          addresses[key2] = [];
+          seenByKey.set(key2, new Set);
         }
-        this._convertAddresses(this._parseAddresses(header.value), addresses[key], seenByKey.get(key));
+        this._convertAddresses(this._parseAddresses(header.value), addresses[key2], seenByKey.get(key2));
       }
     });
     return addresses;
@@ -55007,9 +55058,9 @@ class MimeNode {
       return { address: this._normalizeAddress(entry.name), name: "" };
     });
   }
-  _normalizeHeaderKey(key) {
-    key = (key || "").toString().replace(/[\s\x00-\x20\x7f:]/g, "").toLowerCase().replace(/^X-SMTPAPI$|^(MIME|DKIM|ARC|BIMI)\b|^OTP(?=-Token$)|^[a-z]|-(SPF|FBL|ID|MD5)$|-[a-z]/gi, (c) => c.toUpperCase()).replace(/^Content-Features$/i, "Content-features");
-    return key;
+  _normalizeHeaderKey(key2) {
+    key2 = (key2 || "").toString().replace(/[\s\x00-\x20\x7f:]/g, "").toLowerCase().replace(/^X-SMTPAPI$|^(MIME|DKIM|ARC|BIMI)\b|^OTP(?=-Token$)|^[a-z]|-(SPF|FBL|ID|MD5)$|-[a-z]/gi, (c) => c.toUpperCase()).replace(/^Content-Features$/i, "Content-features");
+    return key2;
   }
   _handleContentType(structured) {
     this.contentType = structured.value.trim().toLowerCase();
@@ -55024,9 +55075,9 @@ class MimeNode {
   _generateBoundary() {
     return _stripBoundaryControls(this.rootNode.boundaryPrefix + "-" + this.rootNode.baseBoundary) + "-Part_" + this._nodeId;
   }
-  encodeHeaderValue(key, value) {
-    key = this._normalizeHeaderKey(key);
-    switch (key) {
+  encodeHeaderValue(key2, value) {
+    key2 = this._normalizeHeaderKey(key2);
+    switch (key2) {
       case "From":
       case "Sender":
       case "To":
@@ -55077,11 +55128,11 @@ class MimeNode {
         return this._encodeHeaderText(value);
     }
   }
-  static encodeHeaderValue(key, value, options) {
-    return new MimeNode(false, { textEncoding: options?.textEncoding }).encodeHeaderValue(key, value);
+  static encodeHeaderValue(key2, value, options) {
+    return new MimeNode(false, { textEncoding: options?.textEncoding }).encodeHeaderValue(key2, value);
   }
-  _encodeHeaderValue(key, value) {
-    return this.encodeHeaderValue(key, value);
+  _encodeHeaderValue(key2, value) {
+    return this.encodeHeaderValue(key2, value);
   }
   _convertAddresses(addresses, uniqueList, seenAddresses) {
     const values = [];
@@ -55244,9 +55295,9 @@ class MailComposer {
       this.message.setHeader("OTP-Token", formatOtpToken(this.mail.otp));
     }
     ["from", "sender", "to", "cc", "bcc", "reply-to", "in-reply-to", "references", "subject", "message-id", "date"].forEach((header) => {
-      const key = header.replace(/-(\w)/g, (o, c) => c.toUpperCase());
-      if (this.mail[key]) {
-        this.message.setHeader(header, this.mail[key]);
+      const key2 = header.replace(/-(\w)/g, (o, c) => c.toUpperCase());
+      if (this.mail[key2]) {
+        this.message.setHeader(header, this.mail[key2]);
       }
     });
     if (this.mail.envelope) {
@@ -55901,7 +55952,7 @@ function unsupportedHashAlgoError(hashAlgo) {
   err.code = ECONFIG;
   return err;
 }
-function sign(headers, hashAlgo, bodyHash, options) {
+function sign2(headers, hashAlgo, bodyHash, options) {
   options = options || {};
   const defaultFieldNames = "From:Sender:Reply-To:Subject:Date:Message-ID:To:" + "Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:" + "Content-Description:Resent-Date:Resent-From:Resent-Sender:" + "Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:" + "List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:" + "List-Owner:List-Archive:OTP-Token";
   const fieldNames = options.headerFieldNames || defaultFieldNames;
@@ -55924,9 +55975,9 @@ function sign(headers, hashAlgo, bodyHash, options) {
   return dkimHeader + signature.replace(/(^.{73}|.{75}(?!\r?\n|\r))/g, `$&\r
  `).trim();
 }
-sign.relaxedHeaders = relaxedHeaders;
-sign.unsupportedHashAlgoError = unsupportedHashAlgoError;
-var sign_default = sign;
+sign2.relaxedHeaders = relaxedHeaders;
+sign2.unsupportedHashAlgoError = unsupportedHashAlgoError;
+var sign_default = sign2;
 function generateDKIMHeader(domainName, keySelector, fieldNames, hashAlgo, bodyHash) {
   const cleanTagValue = (value) => (value || "").toString().replace(/[\x00-\x1f\x7f;=]/g, "");
   const dkim = [
@@ -56067,13 +56118,13 @@ class DKIMSigner {
         setImmediate(() => this.sendNextChunk());
         return;
       }
-      const key = this.keys[keyPos++];
+      const key2 = this.keys[keyPos++];
       let dkimField;
       try {
         dkimField = sign_default(this.headers, this.hashAlgo, this.bodyHash, {
-          domainName: key.domainName,
-          keySelector: key.keySelector,
-          privateKey: key.privateKey,
+          domainName: key2.domainName,
+          keySelector: key2.keySelector,
+          privateKey: key2.privateKey,
           headerFieldNames: this.options.headerFieldNames,
           skipFields: this.options.skipFields
         });
@@ -56307,7 +56358,7 @@ function httpProxyClient(proxyUrl, destinationPort, destinationHost, tlsOptions,
       reqHeaders["Proxy-Authorization"] = "Basic " + Buffer.from(proxy.auth).toString("base64");
     }
     socket.write("CONNECT " + authority + ` HTTP/1.1\r
-` + Object.keys(reqHeaders).map((key) => key + ": " + reqHeaders[key]).join(`\r
+` + Object.keys(reqHeaders).map((key2) => key2 + ": " + reqHeaders[key2]).join(`\r
 `) + `\r
 \r
 `);
@@ -56327,7 +56378,7 @@ var http_proxy_client_default = httpProxyClient;
 import util2 from "node:util";
 
 // node_modules/nodemailer/dist/esm/mailer/mail-message.js
-var hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+var hasOwn = (obj, key2) => Object.prototype.hasOwnProperty.call(obj, key2);
 
 class MailMessage {
   constructor(mailer, data) {
@@ -56339,20 +56390,20 @@ class MailMessage {
     const defaults = mailer._defaults || {};
     copyOwnKeys(this.data, data);
     this.data.headers = this.data.headers || {};
-    copyOwnKeys(this.data, defaults, (key) => hasOwn(this.data, key));
-    copyOwnKeys(this.data.headers, defaults.headers, (key) => hasOwn(this.data.headers, key));
-    ["disableFileAccess", "disableUrlAccess", "normalizeHeaderKey", "maxRecipients"].forEach((key) => {
-      if (key in options) {
-        this.data[key] = options[key];
+    copyOwnKeys(this.data, defaults, (key2) => hasOwn(this.data, key2));
+    copyOwnKeys(this.data.headers, defaults.headers, (key2) => hasOwn(this.data.headers, key2));
+    ["disableFileAccess", "disableUrlAccess", "normalizeHeaderKey", "maxRecipients"].forEach((key2) => {
+      if (key2 in options) {
+        this.data[key2] = options[key2];
       }
     });
-    ["disableFileAccess", "disableUrlAccess"].forEach((key) => {
-      if (!(key in options) && hasOwn(defaults, key)) {
-        this.data[key] = this.data[key] || defaults[key];
+    ["disableFileAccess", "disableUrlAccess"].forEach((key2) => {
+      if (!(key2 in options) && hasOwn(defaults, key2)) {
+        this.data[key2] = this.data[key2] || defaults[key2];
       }
     });
   }
-  resolveContent(data, key, options, callback) {
+  resolveContent(data, key2, options, callback) {
     if (!callback && typeof options === "function") {
       callback = options;
       options = false;
@@ -56362,7 +56413,7 @@ class MailMessage {
       disableFileAccess: this.data.disableFileAccess || options.disableFileAccess,
       disableUrlAccess: this.data.disableUrlAccess || options.disableUrlAccess
     };
-    return resolveContent(data, key, policy, callback);
+    return resolveContent(data, key2, policy, callback);
   }
   resolveAll(callback) {
     const keys = [
@@ -56429,7 +56480,7 @@ class MailMessage {
           content: value
         };
         if (args[0][args[1]] && typeof args[0][args[1]] === "object" && !Buffer.isBuffer(args[0][args[1]])) {
-          copyOwnKeys(node, args[0][args[1]], (key) => (key in node) || ["content", "path", "href", "raw"].includes(key));
+          copyOwnKeys(node, args[0][args[1]], (key2) => (key2 in node) || ["content", "path", "href", "raw"].includes(key2));
         }
         args[0][args[1]] = node;
         resolveNext();
@@ -56440,9 +56491,9 @@ class MailMessage {
   releaseStreams() {
     const data = this.data;
     const values = [data.html, data.text, data.watchHtml, data.amp, data.raw, data.icalEvent];
-    for (const key of ["attachments", "alternatives"]) {
-      if (Array.isArray(data[key])) {
-        for (const entry of data[key]) {
+    for (const key2 of ["attachments", "alternatives"]) {
+      if (Array.isArray(data[key2])) {
+        for (const entry of data[key2]) {
           values.push(entry);
         }
       }
@@ -56464,12 +56515,12 @@ class MailMessage {
       }
       data.envelope = envelope;
       data.messageId = messageId;
-      ["html", "text", "watchHtml", "amp"].forEach((key) => {
-        if (data[key] && data[key].content) {
-          if (typeof data[key].content === "string") {
-            data[key] = data[key].content;
-          } else if (Buffer.isBuffer(data[key].content)) {
-            data[key] = data[key].content.toString();
+      ["html", "text", "watchHtml", "amp"].forEach((key2) => {
+        if (data[key2] && data[key2].content) {
+          if (typeof data[key2].content === "string") {
+            data[key2] = data[key2].content;
+          } else if (Buffer.isBuffer(data[key2].content)) {
+            data[key2] = data[key2].content.toString();
           }
         }
       });
@@ -56494,17 +56545,17 @@ class MailMessage {
         });
       }
       data.normalizedHeaders = {};
-      Object.keys(data.headers || {}).forEach((key) => {
-        if (isProtoKey(key)) {
+      Object.keys(data.headers || {}).forEach((key2) => {
+        if (isProtoKey(key2)) {
           return;
         }
-        let value = [].concat(data.headers[key] || []).shift();
+        let value = [].concat(data.headers[key2] || []).shift();
         value = value && value.value || value;
         if (value) {
-          if (["references", "in-reply-to", "message-id", "content-id"].includes(key)) {
-            value = this.message.encodeHeaderValue(key, value);
+          if (["references", "in-reply-to", "message-id", "content-id"].includes(key2)) {
+            value = this.message.encodeHeaderValue(key2, value);
           }
-          data.normalizedHeaders[key] = value;
+          data.normalizedHeaders[key2] = value;
         }
       });
       if (data.list && typeof data.list === "object") {
@@ -56557,9 +56608,9 @@ class MailMessage {
     });
   }
   _getListHeaders(listData) {
-    return Object.keys(listData).map((key) => ({
-      key: "list-" + key.toLowerCase().trim(),
-      value: [].concat(listData[key] || []).map((value) => ({
+    return Object.keys(listData).map((key2) => ({
+      key: "list-" + key2.toLowerCase().trim(),
+      value: [].concat(listData[key2] || []).map((value) => ({
         prepared: true,
         foldLines: true,
         value: [].concat(value || []).map((value2) => {
@@ -56571,7 +56622,7 @@ class MailMessage {
           if (value2 && value2.url) {
             let comment = (value2.comment || "").toString().replace(/\r?\n|\r/g, " ");
             const needsEncoding = !isPlainText(comment) || /\x7f/.test(comment);
-            if (key.toLowerCase().trim() === "id") {
+            if (key2.toLowerCase().trim() === "id") {
               comment = needsEncoding ? encodeWord(comment) : quoteString(comment);
               return (value2.comment ? comment + " " : "") + this._formatListUrl(value2.url).replace(/^<[^:]+:\/{0,2}/, "<");
             }
@@ -56785,7 +56836,7 @@ class Mail extends EventEmitter {
             this.logger.debug({
               tnx: "DKIM",
               messageId: mail.message.messageId(),
-              dkimDomains: dkim.keys.map((key) => key.keySelector + "." + key.domainName).join(", ")
+              dkimDomains: dkim.keys.map((key2) => key2.keySelector + "." + key2.domainName).join(", ")
             }, "Signing outgoing message with %s keys", dkim.keys.length);
             return dkim.sign(input, mail.data._dkim);
           });
@@ -56969,11 +57020,11 @@ class Mail extends EventEmitter {
       callback();
     });
   }
-  set(key, value) {
-    return this.meta.set(key, value);
+  set(key2, value) {
+    return this.meta.set(key2, value);
   }
-  get(key) {
-    return this.meta.get(key);
+  get(key2) {
+    return this.meta.get(key2);
   }
 }
 var mailer_default = Mail;
@@ -57173,10 +57224,10 @@ class SMTPConnection extends EventEmitter2 {
       sid: this.id
     });
     this.customAuth = new Map;
-    for (const key of Object.keys(this.options.customAuth || {})) {
-      const mapKey = (key || "").toString().trim().toUpperCase();
+    for (const key2 of Object.keys(this.options.customAuth || {})) {
+      const mapKey = (key2 || "").toString().trim().toUpperCase();
       if (mapKey) {
-        this.customAuth.set(mapKey, this.options.customAuth[key]);
+        this.customAuth.set(mapKey, this.options.customAuth[key2]);
       }
     }
     this.version = version5;
@@ -57334,9 +57385,9 @@ class SMTPConnection extends EventEmitter2 {
         resolved: resolved.host,
         cached: !!resolved.cached
       }, "Resolved %s as %s [cache %s]", opts.host, resolved.host, resolved.cached ? "hit" : "miss");
-      for (const key of Object.keys(resolved)) {
-        if (key.charAt(0) !== "_" && resolved[key]) {
-          opts[key] = resolved[key];
+      for (const key2 of Object.keys(resolved)) {
+        if (key2.charAt(0) !== "_" && resolved[key2]) {
+          opts[key2] = resolved[key2];
         }
       }
       callback(resolved);
@@ -58665,9 +58716,9 @@ class XOAuth2 extends Stream {
     }
     const customParams = this.options.customParams || {};
     Object.assign(urlOptions, customParams);
-    for (const key of Object.keys(customParams)) {
-      const param = customParams[key];
-      loggedUrlOptions[key] = (param === undefined || param === null ? "" : String(param)).substr(0, 6) + "...";
+    for (const key2 of Object.keys(customParams)) {
+      const param = customParams[key2];
+      loggedUrlOptions[key2] = (param === undefined || param === null ? "" : String(param)).substr(0, 6) + "...";
     }
     this.logger.debug({
       tnx: "OAUTH2",
@@ -59751,10 +59802,10 @@ var services = {
 
 // node_modules/nodemailer/dist/esm/well-known/index.js
 var normalized = {};
-Object.keys(services).forEach((key) => {
-  const service = services[key];
+Object.keys(services).forEach((key2) => {
+  const service = services[key2];
   const normalizedService = normalizeService(service);
-  normalized[normalizeKey(key)] = normalizedService;
+  normalized[normalizeKey(key2)] = normalizedService;
   [].concat(service.aliases || []).forEach((alias) => {
     normalized[normalizeKey(alias)] = normalizedService;
   });
@@ -59762,21 +59813,21 @@ Object.keys(services).forEach((key) => {
     normalized[normalizeKey(domain)] = normalizedService;
   });
 });
-function normalizeKey(key) {
-  return key.replace(/[^a-zA-Z0-9.-]/g, "").toLowerCase();
+function normalizeKey(key2) {
+  return key2.replace(/[^a-zA-Z0-9.-]/g, "").toLowerCase();
 }
 function normalizeService(service) {
   const response = {};
-  Object.keys(service).forEach((key) => {
-    if (!["domains", "aliases"].includes(key)) {
-      response[key] = service[key];
+  Object.keys(service).forEach((key2) => {
+    if (!["domains", "aliases"].includes(key2)) {
+      response[key2] = service[key2];
     }
   });
   return response;
 }
-function wellKnown(key) {
-  key = normalizeKey(key.split("@").pop());
-  return normalized[key] || false;
+function wellKnown(key2) {
+  key2 = normalizeKey(key2.split("@").pop());
+  return normalized[key2] || false;
 }
 
 // node_modules/nodemailer/dist/esm/smtp-pool/index.js
@@ -60302,7 +60353,7 @@ class SMTPTransport extends EventEmitter5 {
     }
     const authData = Object.assign({}, this.options.auth && typeof this.options.auth === "object" ? this.options.auth : {});
     if (typeof authOpts === "object") {
-      copyOwnKeys(authData, authOpts, (key) => !MESSAGE_AUTH_KEYS.includes(key));
+      copyOwnKeys(authData, authOpts, (key2) => !MESSAGE_AUTH_KEYS.includes(key2));
     }
     if (Object.keys(authData).length === 0) {
       return false;
@@ -61047,7 +61098,7 @@ function createTransport3(transporter, defaults) {
     const urlConfig = typeof transporter === "string" ? transporter : transporter.url;
     if (urlConfig) {
       const parsed = parseConnectionUrl(urlConfig);
-      options = typeof transporter === "object" ? assign(false, copyOwnKeys({}, transporter, (key) => key === "url"), parsed) : parsed;
+      options = typeof transporter === "object" ? assign(false, copyOwnKeys({}, transporter, (key2) => key2 === "url"), parsed) : parsed;
     } else {
       options = transporter;
     }
@@ -61146,8 +61197,8 @@ function getTestMessageUrl(info) {
     const open = response.indexOf("[", response.lastIndexOf("]", response.length - 2) + 1);
     if (open >= 0 && open < response.length - 2) {
       const props = response.substring(open + 1, response.length - 1);
-      props.replace(/\b([A-Z0-9]+)=([^\s]+)/g, (m, key, value) => {
-        infoProps.set(key, value);
+      props.replace(/\b([A-Z0-9]+)=([^\s]+)/g, (m, key2, value) => {
+        infoProps.set(key2, value);
         return m;
       });
     }
@@ -61187,7 +61238,7 @@ async function sendMail(m) {
 }
 
 // server/sec/emailAuth.ts
-import { createHmac as createHmac2, randomInt, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
+import { createHmac as createHmac3, randomInt, timingSafeEqual as timingSafeEqual2 } from "node:crypto";
 var CODE_TTL_MS = 10 * 60000;
 var MAX_ATTEMPTS = 5;
 var RESEND_GAP_MS = 45000;
@@ -61202,13 +61253,13 @@ function normalizeEmail(v2) {
   return /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(e) ? e : null;
 }
 function emailHash(email, secret) {
-  return createHmac2("sha256", secret).update(`ubq-email:${email}`).digest("hex");
+  return createHmac3("sha256", secret).update(`ubq-email:${email}`).digest("hex");
 }
 function circleUserId(email, secret) {
-  return `e_${createHmac2("sha256", secret).update(`ubq-email-user:${email}`).digest("hex").slice(0, 40)}`;
+  return `e_${createHmac3("sha256", secret).update(`ubq-email-user:${email}`).digest("hex").slice(0, 40)}`;
 }
 function codeHash(code, email, secret) {
-  return createHmac2("sha256", secret).update(`ubq-code:${email}:${code}`).digest("hex");
+  return createHmac3("sha256", secret).update(`ubq-code:${email}:${code}`).digest("hex");
 }
 function makeCode() {
   return String(randomInt(0, 1e6)).padStart(6, "0");
@@ -61250,15 +61301,15 @@ It expires in 10 minutes. If you did not ask for it, ignore this email.
 }
 var emailAuth = new Hono3;
 emailAuth.post("/request", rateLimit("email-request", 10, 10 * 60000), async (c) => {
-  const key = secret();
-  if (!emailLoginReady() || !key)
+  const key2 = secret();
+  if (!emailLoginReady() || !key2)
     return c.json({ error: "Email sign-in is not available right now." }, 503);
   const body = await c.req.json().catch(() => ({}));
   const email = normalizeEmail(body.email);
   if (!email)
     return c.json({ error: "Enter a valid email address." }, 400);
   const now = Date.now();
-  const h2 = emailHash(email, key);
+  const h2 = emailHash(email, key2);
   await exec("DELETE FROM email_otps WHERE expires_at < $1", [now - HOUR_MS]);
   const row = await one("SELECT code_hash, expires_at, attempts, sends, window_start, last_sent_at FROM email_otps WHERE email_hash = $1", [h2]);
   let sends = 1;
@@ -61277,7 +61328,7 @@ emailAuth.post("/request", rateLimit("email-request", 10, 10 * 60000), async (c)
   await exec(`INSERT INTO email_otps (email_hash, code_hash, expires_at, attempts, sends, window_start, last_sent_at)
      VALUES ($1, $2, $3, 0, $4, $5, $6)
      ON CONFLICT (email_hash) DO UPDATE SET code_hash = EXCLUDED.code_hash, expires_at = EXCLUDED.expires_at,
-       attempts = 0, sends = EXCLUDED.sends, window_start = EXCLUDED.window_start, last_sent_at = EXCLUDED.last_sent_at`, [h2, codeHash(code, email, key), now + CODE_TTL_MS, sends, windowStart, now]);
+       attempts = 0, sends = EXCLUDED.sends, window_start = EXCLUDED.window_start, last_sent_at = EXCLUDED.last_sent_at`, [h2, codeHash(code, email, key2), now + CODE_TTL_MS, sends, windowStart, now]);
   try {
     await sendCode(email, code);
   } catch (e) {
@@ -61288,19 +61339,19 @@ emailAuth.post("/request", rateLimit("email-request", 10, 10 * 60000), async (c)
   return c.json({ ok: true, expiresInSec: CODE_TTL_MS / 1000, resendAfterSec: RESEND_GAP_MS / 1000 });
 });
 emailAuth.post("/verify", rateLimit("email-verify", 30, 10 * 60000), async (c) => {
-  const key = secret();
-  if (!emailLoginReady() || !key || !circleClient)
+  const key2 = secret();
+  if (!emailLoginReady() || !key2 || !circleClient)
     return c.json({ error: "Email sign-in is not available right now." }, 503);
   const body = await c.req.json().catch(() => ({}));
   const email = normalizeEmail(body.email);
   const code = typeof body.code === "string" ? body.code.trim() : "";
   if (!email || !/^\d{6}$/.test(code))
     return c.json({ error: "Enter the 6-digit code from your email." }, 400);
-  const h2 = emailHash(email, key);
+  const h2 = emailHash(email, key2);
   const row = await one("SELECT code_hash, expires_at, attempts FROM email_otps WHERE email_hash = $1", [h2]);
   if (!row)
     return c.json({ error: "That code is not valid. Ask for a new one." }, 400);
-  const result = checkCode(row, code, email, key, Date.now());
+  const result = checkCode(row, code, email, key2, Date.now());
   if (result === "locked")
     return c.json({ error: "Too many wrong tries. Ask for a new code." }, 429);
   if (result === "expired")
@@ -61311,7 +61362,7 @@ emailAuth.post("/verify", rateLimit("email-verify", 30, 10 * 60000), async (c) =
     return c.json({ error: left > 0 ? `That code is not right. ${left} ${left === 1 ? "try" : "tries"} left.` : "Too many wrong tries. Ask for a new code." }, 400);
   }
   await exec("DELETE FROM email_otps WHERE email_hash = $1", [h2]);
-  const userId = circleUserId(email, key);
+  const userId = circleUserId(email, key2);
   try {
     await circleClient.createUser({ userId }).catch(() => {
       return;
@@ -61319,7 +61370,7 @@ emailAuth.post("/verify", rateLimit("email-verify", 30, 10 * 60000), async (c) =
     const t = await circleClient.createUserToken({ userId });
     if (!t.data?.userToken || !t.data.encryptionKey)
       throw new Error("missing token");
-    return c.json({ userToken: t.data.userToken, encryptionKey: t.data.encryptionKey });
+    return c.json({ userToken: t.data.userToken, encryptionKey: t.data.encryptionKey, emailTicket: makeEmailTicket(email) });
   } catch {
     return c.json({ error: "The wallet service is busy. Please try again." }, 502);
   }
@@ -61333,7 +61384,7 @@ function maskEmail(email) {
 }
 var dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
 function unsubscribeToken(address, secret2) {
-  const sig = createHmac3("sha256", secret2).update(`unsubscribe:${address.toLowerCase()}`).digest("hex").slice(0, 32);
+  const sig = createHmac4("sha256", secret2).update(`unsubscribe:${address.toLowerCase()}`).digest("hex").slice(0, 32);
   return Buffer.from(`${address.toLowerCase()}.${sig}`).toString("base64url");
 }
 function addressFromUnsubscribeToken(token, secret2) {
@@ -61358,8 +61409,8 @@ var siteUrl = () => (process.env.PUBLIC_SITE_URL ?? "https://ubq-global-marketpl
 var emailAlertsAvailable = () => encryptionConfigured() && secret2() !== null && mailerReady();
 async function emailNotification(address, title, body, kind = "order") {
   try {
-    const key = secret2();
-    if (!key || !mailerReady())
+    const key2 = secret2();
+    if (!key2 || !mailerReady())
       return;
     const row = await one("SELECT * FROM notification_emails WHERE address = $1 AND verified = 1 AND enabled = 1", [address.toLowerCase()]);
     if (!row)
@@ -61376,7 +61427,7 @@ async function emailNotification(address, title, body, kind = "order") {
       return;
     const to2 = decryptSecret(row.email_enc);
     const link = `${siteUrl()}/`;
-    const unsub = `${siteUrl()}/api/unsubscribe?t=${unsubscribeToken(address, key)}`;
+    const unsub = `${siteUrl()}/api/unsubscribe?t=${unsubscribeToken(address, key2)}`;
     await Promise.race([
       sendMail({
         to: to2,
@@ -61421,8 +61472,8 @@ notifyEmail.get("/", async (c) => {
 });
 notifyEmail.post("/request", rateLimit("notify-email-request", 6, 10 * 60000), async (c) => {
   const user = c.get("user");
-  const key = secret2();
-  if (!emailAlertsAvailable() || !key)
+  const key2 = secret2();
+  if (!emailAlertsAvailable() || !key2)
     return c.json({ error: "Email alerts are not available right now." }, 503);
   const body = await c.req.json().catch(() => ({}));
   const email = normalizeEmail(body.email);
@@ -61438,7 +61489,7 @@ notifyEmail.post("/request", rateLimit("notify-email-request", 6, 10 * 60000), a
      VALUES ($1, $2, $3, 0, 0, $4, $5, 0, $6, $6)
      ON CONFLICT (address) DO UPDATE SET email_enc = EXCLUDED.email_enc, email_hash = EXCLUDED.email_hash,
        verified = 0, enabled = 0, code_hash = EXCLUDED.code_hash, code_expires = EXCLUDED.code_expires,
-       attempts = 0, last_code_at = EXCLUDED.last_code_at`, [user.address, encryptSecret(email), emailHash(email, key), codeHash(code, email, key), now + CODE_TTL_MS, now]);
+       attempts = 0, last_code_at = EXCLUDED.last_code_at`, [user.address, encryptSecret(email), emailHash(email, key2), codeHash(code, email, key2), now + CODE_TTL_MS, now]);
   try {
     if (devMode())
       console.log(`[email-dev] ${email} ${code}`);
@@ -61463,8 +61514,8 @@ It expires in 10 minutes. If you did not ask for it, ignore this email.
 });
 notifyEmail.post("/verify", rateLimit("notify-email-verify", 20, 10 * 60000), async (c) => {
   const user = c.get("user");
-  const key = secret2();
-  if (!key)
+  const key2 = secret2();
+  if (!key2)
     return c.json({ error: "Email alerts are not available right now." }, 503);
   const body = await c.req.json().catch(() => ({}));
   const code = typeof body.code === "string" ? body.code.trim() : "";
@@ -61474,7 +61525,7 @@ notifyEmail.post("/verify", rateLimit("notify-email-verify", 20, 10 * 60000), as
   if (!row || !row.code_hash || !row.code_expires)
     return c.json({ error: "Ask for a new code first." }, 400);
   const email = decryptSecret(row.email_enc);
-  const result = checkCode({ code_hash: row.code_hash, expires_at: row.code_expires, attempts: row.attempts }, code, email, key, Date.now());
+  const result = checkCode({ code_hash: row.code_hash, expires_at: row.code_expires, attempts: row.attempts }, code, email, key2, Date.now());
   if (result === "expired")
     return c.json({ error: "That code has expired. Ask for a new one." }, 400);
   if (result === "locked")
@@ -61495,8 +61546,8 @@ notifyEmail.delete("/", async (c) => {
 });
 var unsubscribe = new Hono3;
 unsubscribe.get("/", async (c) => {
-  const key = secret2();
-  const address = key ? addressFromUnsubscribeToken(c.req.query("t") ?? "", key) : null;
+  const key2 = secret2();
+  const address = key2 ? addressFromUnsubscribeToken(c.req.query("t") ?? "", key2) : null;
   let message = "This link is not valid.";
   if (address) {
     await exec("UPDATE notification_emails SET enabled = 0 WHERE address = $1", [address]);
@@ -61903,9 +61954,9 @@ payments.post("/precheck", rateLimit("precheck", 30, 60000), async (c) => {
   if (mode !== "off" && proofCurrent) {
     const orderUuid = randomUUID2();
     const onchainId = orderIdHex(orderUuid);
-    const key = orderKeyOf(user.address, l.seller, onchainId);
+    const key2 = orderKeyOf(user.address, l.seller, onchainId);
     await exec(`INSERT INTO orders (id, listing_id, buyer, seller, amount_usdc, status, risk_score, created_at, expires_at, escrow, onchain_order_id, onchain_order_key, content_hash)
-       VALUES ($1, $2, $3, $4, $5, 'escrow_pending', $6, $7, $8, 1, $9, $10, $11)`, [orderUuid, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS, onchainId, key, l.onchain_hash]);
+       VALUES ($1, $2, $3, $4, $5, 'escrow_pending', $6, $7, $8, 1, $9, $10, $11)`, [orderUuid, l.id, user.address, l.seller, l.price_usdc, ev.score, Date.now(), Date.now() + PENDING_TTL_MS, onchainId, key2, l.onchain_hash]);
     return c.json({
       mode: "escrow",
       orderId: orderUuid,
@@ -62236,6 +62287,7 @@ security.get("/export", rateLimit("export", 5, 3600000), async (c) => {
     profile: {
       address: user.address,
       signInMethod: user.method,
+      signInEmail: storedSignInEmail(user.sign_in_email_enc),
       displayName: user.display_name,
       shopName: user.shop_name,
       shopBio: user.shop_bio,
@@ -62438,7 +62490,7 @@ async function execute(action, payload, actor) {
       const u = await one("SELECT * FROM users WHERE address = $1", [address]);
       if (!u)
         throw new Error("User not found.");
-      await exec("UPDATE users SET display_name = '', shop_name = '', shop_bio = '', email = NULL, circle_wallet_id = NULL, country_code = NULL WHERE address = $1", [address]);
+      await exec("UPDATE users SET display_name = '', shop_name = '', shop_bio = '', email = NULL, sign_in_email_enc = NULL, login_kind = NULL, circle_wallet_id = NULL, country_code = NULL WHERE address = $1", [address]);
       await exec("DELETE FROM sessions WHERE address = $1", [address]);
       await exec("DELETE FROM user_devices WHERE address = $1", [address]);
       await exec("UPDATE listings SET status = 'removed' WHERE seller = $1", [address]);
@@ -63023,7 +63075,8 @@ function publicUser(u) {
   return {
     address: u.address,
     method: u.method,
-    email: u.email,
+    email: storedSignInEmail(u.sign_in_email_enc),
+    loginKind: u.method === "wallet" ? "wallet" : u.login_kind ?? "circle",
     walletId: u.circle_wallet_id,
     displayName: u.display_name,
     shopName: u.shop_name,

@@ -7,6 +7,7 @@ import { CURRENCY_OPTIONS, useCurrency } from '@/lib/currency'
 import { COUNTRY_LIST } from '@/services/useCountryFilter'
 import { StatusPill } from '@/components/ShopPage'
 import { OrderDetail } from '@/components/OrderDetail'
+import { SignInInfo } from '@/components/SignInInfo'
 import { Btn, Card } from '@/security/ui'
 
 export interface Prefs {
@@ -139,6 +140,7 @@ export function Dashboard({ onBack, onPrefsSaved, onOpenSecurity, onOrderChanged
         <ArrowLeft size={16} /> Back
       </button>
       <h2 className="display font-bold text-2xl" style={{ color: 'var(--ink)' }}>Your dashboard</h2>
+      <Card title="Your account"><SignInInfo user={user} /></Card>
 
       {failed && <p className="text-sm" style={{ color: 'var(--danger)' }}>We could not load everything. <button className="underline" onClick={reload}>Try again</button></p>}
 

@@ -56,6 +56,7 @@ export interface AppUser {
   address: `0x${string}`
   method: 'circle' | 'wallet'
   email: string | null
+  loginKind?: 'email' | 'google' | 'circle' | 'wallet'
   walletId: string | null
   displayName: string
   shopName: string

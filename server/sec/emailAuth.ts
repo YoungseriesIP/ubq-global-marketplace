@@ -8,6 +8,7 @@ import { devMode, mailerReady, sendMail } from './mailer'
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto'
 import { exec, one } from '../db'
 import { rateLimit } from '../auth'
+import { makeEmailTicket } from './signinEmail'
 import { circleClient } from '../wallet'
 
 export const CODE_TTL_MS = 10 * 60_000
@@ -155,7 +156,7 @@ emailAuth.post('/verify', rateLimit('email-verify', 30, 10 * 60_000), async (c) 
     await circleClient.createUser({ userId }).catch(() => undefined) // already exists on later sign-ins
     const t = await circleClient.createUserToken({ userId })
     if (!t.data?.userToken || !t.data.encryptionKey) throw new Error('missing token')
-    return c.json({ userToken: t.data.userToken, encryptionKey: t.data.encryptionKey })
+    return c.json({ userToken: t.data.userToken, encryptionKey: t.data.encryptionKey, emailTicket: makeEmailTicket(email) })
   } catch {
     return c.json({ error: 'The wallet service is busy. Please try again.' }, 502)
   }

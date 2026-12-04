@@ -1,6 +1,7 @@
 // TradePort API: accounts, shops, shared listings, orders, FX rates and wallets.
 // Shared app. Entry points: server/index.ts (Bun server) and api/index.ts (Vercel function).
 
+import { storedSignInEmail } from './sec/signinEmail'
 import { Hono } from 'hono'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { verifyMessage } from 'viem'
@@ -130,7 +131,8 @@ function publicUser(u: UserRow) {
   return {
     address: u.address,
     method: u.method,
-    email: u.email,
+    email: storedSignInEmail(u.sign_in_email_enc),
+    loginKind: u.method === 'wallet' ? 'wallet' : (u.login_kind ?? 'circle'),
     walletId: u.circle_wallet_id,
     displayName: u.display_name,
     shopName: u.shop_name,

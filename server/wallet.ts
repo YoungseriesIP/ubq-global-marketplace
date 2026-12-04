@@ -2,6 +2,7 @@
 // Every transaction is only a *challenge*: the user must approve it with their
 // PIN in Circle's hosted UI, so this server can never move a user's funds.
 
+import { recordSignIn } from './sec/signinEmail'
 import { Hono } from 'hono'
 import { initiateUserControlledWalletsClient } from '@circle-fin/user-controlled-wallets'
 import { requireChain, getUsdc } from '../src/onchain-facts'
@@ -126,6 +127,7 @@ wallet.post('/session', async (c) => {
     if (!w?.address) return c.json({ needsWallet: true })
     const address = w.address.toLowerCase()
     const user = await upsertUser({ address, method: 'circle', walletId: w.id })
+    await recordSignIn(address, body.emailTicket, body.via)
     const { token } = await createSession(address, clientMeta(c, body.deviceId))
     return c.json({
       token,

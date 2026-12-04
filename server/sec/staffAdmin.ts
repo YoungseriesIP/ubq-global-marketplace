@@ -85,7 +85,7 @@ async function execute(action: SensitiveAction, payload: Record<string, unknown>
       const u = await one<UserRow>('SELECT * FROM users WHERE address = $1', [address])
       if (!u) throw new Error('User not found.')
       // Personal profile data is removed. Payment records stay for legal retention, linked only by wallet address.
-      await exec("UPDATE users SET display_name = '', shop_name = '', shop_bio = '', email = NULL, circle_wallet_id = NULL, country_code = NULL WHERE address = $1", [address])
+      await exec("UPDATE users SET display_name = '', shop_name = '', shop_bio = '', email = NULL, sign_in_email_enc = NULL, login_kind = NULL, circle_wallet_id = NULL, country_code = NULL WHERE address = $1", [address])
       await exec('DELETE FROM sessions WHERE address = $1', [address])
       await exec('DELETE FROM user_devices WHERE address = $1', [address])
       await exec("UPDATE listings SET status = 'removed' WHERE seller = $1", [address])

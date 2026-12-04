@@ -1,3 +1,4 @@
+import { SignInInfo } from '@/components/SignInInfo'
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Copy, Droplets, LayoutDashboard, LogOut, ShieldCheck, ShieldAlert, Store, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
@@ -94,6 +95,10 @@ export function AccountMenu({ chainId, onOpenShop, onOpenDashboard, onOpenSecuri
                 Verify again to see your balance and pay
               </button>
             )}
+          </div>
+
+          <div className="p-3 border-b" style={{ borderColor: 'var(--border)' }}>
+            <SignInInfo user={user} compact />
           </div>
 
           <div className="p-3 border-b" style={{ borderColor: 'var(--border)' }}>
