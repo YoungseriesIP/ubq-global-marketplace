@@ -4,7 +4,7 @@ import { AccountMenu } from '@/auth/AccountMenu'
 import { NotificationsBell } from '@/components/NotificationsBell'
 import { CURRENCY_OPTIONS, useCurrency } from '@/lib/currency'
 
-export type AppView = 'marketplace' | 'my-listings' | 'services' | 'security' | 'staff'
+export type AppView = 'marketplace' | 'my-listings' | 'services' | 'security' | 'staff' | 'dashboard'
 
 function CurrencyPicker() {
   const { currency, isManual, setCurrency } = useCurrency()
@@ -125,7 +125,7 @@ export function Navbar({ onSell, view, setView, isAdmin, onAdmin }: NavbarProps)
           <CurrencyPicker />
           {user && <NotificationsBell onOpenShop={() => setView('my-listings')} />}
           {user ? (
-            <AccountMenu chainId={config?.chainId ?? 5042002} onOpenShop={() => setView('my-listings')} onOpenSecurity={() => setView('security')} onOpenStaff={() => setView('staff')} />
+            <AccountMenu chainId={config?.chainId ?? 5042002} onOpenShop={() => setView('my-listings')} onOpenDashboard={() => setView('dashboard')} onOpenSecurity={() => setView('security')} onOpenStaff={() => setView('staff')} />
           ) : (
             <button
               onClick={openSignIn}

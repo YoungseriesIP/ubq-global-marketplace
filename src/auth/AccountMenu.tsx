@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Copy, Droplets, LogOut, ShieldCheck, ShieldAlert, Store, Wallet } from 'lucide-react'
+import { ChevronDown, Copy, Droplets, LayoutDashboard, LogOut, ShieldCheck, ShieldAlert, Store, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from './AuthContext'
 import { useUsdcBalance } from './payments'
@@ -11,11 +11,12 @@ import { requireChain } from '@/onchain-facts'
 interface AccountMenuProps {
   chainId: number
   onOpenShop: () => void
+  onOpenDashboard: () => void
   onOpenSecurity: () => void
   onOpenStaff: () => void
 }
 
-export function AccountMenu({ chainId, onOpenShop, onOpenSecurity, onOpenStaff }: AccountMenuProps) {
+export function AccountMenu({ chainId, onOpenShop, onOpenDashboard, onOpenSecurity, onOpenStaff }: AccountMenuProps) {
   const { user, signOut, needsReauth, openSignIn } = useAuth()
   const { balance } = useUsdcBalance(chainId)
   const { localText } = useCurrency()
@@ -118,6 +119,14 @@ export function AccountMenu({ chainId, onOpenShop, onOpenSecurity, onOpenStaff }
             )}
           </div>
 
+          <button
+            role="menuitem"
+            onClick={() => { setOpen(false); onOpenDashboard() }}
+            className="w-full flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-left transition-opacity hover:opacity-80"
+            style={{ color: 'var(--ink)' }}
+          >
+            <LayoutDashboard size={15} /> My dashboard
+          </button>
           <button
             role="menuitem"
             onClick={() => { setOpen(false); onOpenShop() }}

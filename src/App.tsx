@@ -15,13 +15,15 @@ import { useKyc } from './services/useKyc'
 import { useReviews } from './services/useReviews'
 import { useBookings } from './services/useBookings'
 import { useMessages } from './services/useMessages'
-import { useCountryFilter } from './services/useCountryFilter'
+import { COUNTRY_LIST, useCountryFilter } from './services/useCountryFilter'
 import { useAuth } from './auth/AuthContext'
 import { SecurityPage } from './security/SecurityPage'
 import { StaffConsole } from './security/StaffConsole'
 import { CurrencyProvider } from './lib/currency'
 import { api, toListing } from './lib/api'
 import type { ApiListing } from './lib/api'
+import { Dashboard, type Prefs } from './pages/Dashboard'
+import { PrefsSync } from './components/PrefsSync'
 import { ShopPage } from './components/ShopPage'
 import { AnchorModal } from './components/AnchorModal'
 import type { Listing, Category } from './types'
@@ -121,6 +123,15 @@ export default function App() {
     setReloadKey((k) => k + 1)
   }, [])
 
+  const applyPrefs = useCallback((p: Prefs) => {
+    // A saved country wins over the automatic guess. "All countries" is applied only when saved on the dashboard.
+    if (p.country) {
+      const hit = COUNTRY_LIST.find((c) => c.code === p.country)
+      if (hit) countryFilter.setCountry(hit)
+    }
+    if (p.category) setActiveCategory(p.category as Category)
+  }, [countryFilter])
+
   function handleCreated(listing: Listing) {
     setListings((prev) => [listing, ...prev])
     toast.success('Your item is live')
@@ -147,6 +158,7 @@ export default function App() {
 
   return (
     <CurrencyProvider countryCode={countryFilter.country}>
+    <PrefsSync onApply={applyPrefs} />
     <div className="min-h-dvh" style={{ background: 'var(--bg-gradient)' }}>
       <Navbar
         onSell={() => setShowCreate(true)}
@@ -160,6 +172,14 @@ export default function App() {
       <CountryFilterBanner filter={countryFilter} />
 
       <main className="max-w-6xl mx-auto pb-20">
+        {view === 'dashboard' && (
+          <Dashboard
+            onBack={() => setView('marketplace')}
+            onPrefsSaved={(p) => { applyPrefs(p); if (!p.country) countryFilter.setCountry(null) }}
+            onOpenSecurity={() => setView('security')}
+            onOrderChanged={() => setReloadKey((k) => k + 1)}
+          />
+        )}
         {view === 'security' && <SecurityPage onBack={() => setView('marketplace')} />}
         {view === 'staff' && <StaffConsole onBack={() => setView('marketplace')} />}
         {view === 'services' && (

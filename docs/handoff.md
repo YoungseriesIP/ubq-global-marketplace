@@ -144,3 +144,9 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - Sends through the same Gmail SMTP as sign-in codes (`SMTP_USER`, `SMTP_PASS`). Optional `PUBLIC_SITE_URL` sets the link base (default: the live Vercel address).
 - Code: `server/sec/notifyEmail.ts`, `mailer.ts`, hook in `notify.ts`, UI `src/security/EmailAlerts.tsx`. Tests: `bun run tests/notify-email-live.ts` (22 checks) and `server/sec/notifyEmail.test.ts`.
 - Privacy notice updated to say what is stored.
+
+## Update: dashboard and preferences
+
+- **My dashboard** (account menu): totals for buying and selling, full order history with filters and search, and an order detail window with a timeline and a receipt (copy, print, explorer links, contract link). Escrow actions (confirm delivery, dispute, refund, review) work inside the detail window.
+- **Preferences** saved on the server (`user_prefs`): price currency, country, starting category, and which email groups (orders, disputes, refunds, reviews) to receive. Applied automatically at sign-in (`src/components/PrefsSync.tsx`); email groups are enforced in `notifyEmail.ts`. The bell always shows everything.
+- Code: `server/sec/dashboard.ts` (routes `/api/me/dashboard`, `/api/me/prefs`), `src/pages/Dashboard.tsx`, `src/components/OrderDetail.tsx`. Tests: `bun run tests/dashboard-live.ts` (13 checks) and `server/sec/dashboard.test.ts`.

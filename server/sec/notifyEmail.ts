@@ -6,6 +6,7 @@ import { Hono } from 'hono'
 import { exec, one } from '../db'
 import { rateLimit, requireAuth, type AuthEnv } from '../auth'
 import { audit } from './audit'
+import { groupOfKind, loadPrefs } from './dashboard'
 import { decryptSecret, encryptionConfigured, encryptSecret } from './crypto'
 import { CODE_TTL_MS, MAX_ATTEMPTS, RESEND_GAP_MS, checkCode, codeHash, emailHash, makeCode, normalizeEmail } from './emailAuth'
 import { devMode, mailerReady, sendMail } from './mailer'
@@ -58,12 +59,14 @@ export const emailAlertsAvailable = (): boolean => encryptionConfigured() && sec
 
 // ── Sending (called by notify) ─────────────────────────────────────────────
 
-export async function emailNotification(address: string, title: string, body: string): Promise<void> {
+export async function emailNotification(address: string, title: string, body: string, kind = 'order'): Promise<void> {
   try {
     const key = secret()
     if (!key || !mailerReady()) return
     const row = await one<Row>('SELECT * FROM notification_emails WHERE address = $1 AND verified = 1 AND enabled = 1', [address.toLowerCase()])
     if (!row) return
+    const prefs = await loadPrefs(address)
+    if (prefs.emailGroups[groupOfKind(kind)] === false) return
     const day = dayKey(Date.now())
     const slot = await one<{ sends_count: number }>(
       `UPDATE notification_emails

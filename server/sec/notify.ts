@@ -21,7 +21,7 @@ export async function notify(n: NotifyInput): Promise<void> {
       [n.address.toLowerCase(), n.kind, n.title.slice(0, 120), n.body.slice(0, 400), n.ref ?? null, Date.now()],
     )
     // Only a genuinely new notification is also emailed, so repeats never double-send.
-    if (inserted.length > 0) await emailNotification(n.address, n.title.slice(0, 120), n.body.slice(0, 400))
+    if (inserted.length > 0) await emailNotification(n.address, n.title.slice(0, 120), n.body.slice(0, 400), n.kind)
   } catch {
     // intentionally ignored
   }

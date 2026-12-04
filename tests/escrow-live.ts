@@ -107,6 +107,8 @@ try {
   await rpc('anvil_setCode', [USDC, mock])
 
   const seller = await login(), buyer = await login(), buyer2 = await login(), stranger = await login()
+  // The fee wallet may already hold real credits on the live contract, so compare against that starting point.
+  const feeBase = (await pub.readContract({ address: MARKETPLACE_DEFAULT_ADDRESS, abi: mp, functionName: 'claimableOf', args: [FEE_WALLET] })) as bigint
   addrs.push(...[seller, buyer, buyer2, stranger].map((w) => w.account.address.toLowerCase()))
 
   // ── 1. Happy path ───────────────────────────────────────────────────────
@@ -143,7 +145,7 @@ try {
   const feeBefore = await usdc(FEE_WALLET)
   await send(seller, MARKETPLACE_DEFAULT_ADDRESS, mp, 'claim', [seller.account.address])
   check('the seller withdrew exactly that amount', (await usdc(seller.account.address)) === 24_500_000n)
-  check('the fee wallet can withdraw its 2%', ((await pub.readContract({ address: MARKETPLACE_DEFAULT_ADDRESS, abi: mp, functionName: 'claimableOf', args: [FEE_WALLET] })) as bigint) === 500_000n && feeBefore >= 0n)
+  check('the fee wallet can withdraw its 2%', ((await pub.readContract({ address: MARKETPLACE_DEFAULT_ADDRESS, abi: mp, functionName: 'claimableOf', args: [FEE_WALLET] })) as bigint) - feeBase === 500_000n && feeBefore >= 0n)
   const rec = await call('GET', `/payments/${a.orderId}/receipt`, buyer)
   check('the receipt shows an escrow order', rec.json.receipt?.escrow === true && rec.json.receipt?.verified === true, rec.json)
   const sellerStats = await call('GET', `/chain/seller/${seller.account.address}`)

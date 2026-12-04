@@ -113,6 +113,9 @@ export interface ApiOrder {
   disputedAt?: number | null
   chainStatus?: string | null
   reviewStatus?: string | null
+  verifiedAt?: number | null
+  finalAt?: number | null
+  onchainOrderKey?: string | null
 }
 
 import type { Listing } from '@/types'

@@ -275,6 +275,7 @@ export const SEC_SCHEMA: string[] = [
      verified INTEGER NOT NULL DEFAULT 0, enabled INTEGER NOT NULL DEFAULT 0,
      code_hash TEXT, code_expires DOUBLE PRECISION, attempts INTEGER NOT NULL DEFAULT 0, last_code_at DOUBLE PRECISION,
      sends_day TEXT, sends_count INTEGER NOT NULL DEFAULT 0, created_at DOUBLE PRECISION NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS user_prefs (address TEXT PRIMARY KEY, prefs TEXT NOT NULL, updated_at DOUBLE PRECISION NOT NULL)`,
   // One-time shelf clean-up: items already paid for should not stay on sale.
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`,
 ]

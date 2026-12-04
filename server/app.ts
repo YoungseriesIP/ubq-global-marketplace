@@ -17,6 +17,7 @@ import { security } from './sec/userRoutes'
 import { staff } from './sec/staffRoutes'
 import { emailAuth, emailLoginReady } from './sec/emailAuth'
 import { notifications } from './sec/notify'
+import { dashboard } from './sec/dashboard'
 import { notifyEmail, unsubscribe } from './sec/notifyEmail'
 import { chainApi, fingerprintOf } from './sec/chainRoutes'
 import { marketplace } from './sec/marketplaceChain'
@@ -433,6 +434,9 @@ api.get('/orders/mine', requireAuth, async (c) => {
       seller: o.seller,
       fundedAt: o.funded_at ? Number(o.funded_at) : null,
       disputedAt: o.disputed_at ? Number(o.disputed_at) : null,
+      verifiedAt: o.verified_at ? Number(o.verified_at) : null,
+      finalAt: o.final_at ? Number(o.final_at) : null,
+      onchainOrderKey: o.onchain_order_key,
       chainStatus: o.chain_status,
       reviewStatus: o.review_status,
       createdAt: new Date(Number(o.created_at)).toISOString(),
@@ -447,6 +451,7 @@ api.route('/orders', orderExtras)
 api.route('/chain', chainApi)
 api.route('/notifications', notifications)
 api.route('/notify-email', notifyEmail as unknown as Hono<AuthEnv>)
+api.route('/me', dashboard as unknown as Hono<AuthEnv>)
 api.route('/unsubscribe', unsubscribe)
 api.route('/security', security)
 api.route('/staff', staff as unknown as Hono<AuthEnv>)

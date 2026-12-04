@@ -24,7 +24,8 @@
     "test:chain": "bun run tests/chain-live.ts",
     "test:escrow": "bun run tests/escrow-live.ts",
     "test:disputes": "bun run tests/dispute-live.ts",
-    "test:email-alerts": "bun run tests/notify-email-live.ts"
+    "test:email-alerts": "bun run tests/notify-email-live.ts",
+    "test:dashboard": "bun run tests/dashboard-live.ts"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.18.0",

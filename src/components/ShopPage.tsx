@@ -25,7 +25,7 @@ interface ShopPageProps {
 
 const inputStyle = { background: 'var(--surface-muted)', color: 'var(--ink)', border: '1.5px solid var(--border)' }
 
-const STATUS_LABEL: Record<ApiOrder['status'], { text: string; bg: string; fg: string }> = {
+export const STATUS_LABEL: Record<ApiOrder['status'], { text: string; bg: string; fg: string }> = {
   verified: { text: 'Confirmed on the network', bg: 'rgba(26,128,71,0.12)', fg: 'var(--success)' },
   unverified: { text: 'Awaiting confirmation', bg: 'rgba(245,158,11,0.14)', fg: '#92400e' },
   pending_payment: { text: 'Not paid yet', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
@@ -36,7 +36,7 @@ const STATUS_LABEL: Record<ApiOrder['status'], { text: string; bg: string; fg: s
   refunded: { text: 'Refunded', bg: 'var(--surface-muted)', fg: 'var(--muted)' },
 }
 
-function StatusPill({ status }: { status: ApiOrder['status'] }) {
+export function StatusPill({ status }: { status: ApiOrder['status'] }) {
   const m = STATUS_LABEL[status]
   return (
     <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold" style={{ background: m.bg, color: m.fg }}>

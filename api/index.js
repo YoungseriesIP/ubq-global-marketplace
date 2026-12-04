@@ -35176,7 +35176,7 @@ var functionModifiers2 = new Set([
 ]);
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiItem.js
-class InvalidAbiItemError extends BaseError5 {
+class InvalidAbiItemError2 extends BaseError5 {
   constructor({ signature }) {
     super("Failed to parse ABI item.", {
       details: `parseAbiItem(${JSON.stringify(signature, null, 2)})`,
@@ -35191,7 +35191,7 @@ class InvalidAbiItemError extends BaseError5 {
   }
 }
 
-class UnknownTypeError2 extends BaseError5 {
+class UnknownTypeError3 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [
@@ -35207,7 +35207,7 @@ class UnknownTypeError2 extends BaseError5 {
   }
 }
 
-class UnknownSolidityTypeError2 extends BaseError5 {
+class UnknownSolidityTypeError3 extends BaseError5 {
   constructor({ type }) {
     super("Unknown type.", {
       metaMessages: [`Type "${type}" is not a valid ABI type.`]
@@ -35222,7 +35222,7 @@ class UnknownSolidityTypeError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/abiParameter.js
-class InvalidAbiParametersError extends BaseError5 {
+class InvalidAbiParametersError2 extends BaseError5 {
   constructor({ params }) {
     super("Failed to parse ABI parameters.", {
       details: `parseAbiParameters(${JSON.stringify(params, null, 2)})`,
@@ -35237,7 +35237,7 @@ class InvalidAbiParametersError extends BaseError5 {
   }
 }
 
-class InvalidParameterError2 extends BaseError5 {
+class InvalidParameterError3 extends BaseError5 {
   constructor({ param }) {
     super("Invalid ABI parameter.", {
       details: param
@@ -35251,7 +35251,7 @@ class InvalidParameterError2 extends BaseError5 {
   }
 }
 
-class SolidityProtectedKeywordError2 extends BaseError5 {
+class SolidityProtectedKeywordError3 extends BaseError5 {
   constructor({ param, name }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35268,7 +35268,7 @@ class SolidityProtectedKeywordError2 extends BaseError5 {
   }
 }
 
-class InvalidModifierError2 extends BaseError5 {
+class InvalidModifierError3 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35285,7 +35285,7 @@ class InvalidModifierError2 extends BaseError5 {
   }
 }
 
-class InvalidFunctionModifierError2 extends BaseError5 {
+class InvalidFunctionModifierError3 extends BaseError5 {
   constructor({ param, type, modifier }) {
     super("Invalid ABI parameter.", {
       details: param,
@@ -35303,7 +35303,7 @@ class InvalidFunctionModifierError2 extends BaseError5 {
   }
 }
 
-class InvalidAbiTypeParameterError2 extends BaseError5 {
+class InvalidAbiTypeParameterError3 extends BaseError5 {
   constructor({ abiParameter }) {
     super("Invalid ABI parameter.", {
       details: JSON.stringify(abiParameter, null, 2),
@@ -35319,7 +35319,7 @@ class InvalidAbiTypeParameterError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/signature.js
-class InvalidSignatureError2 extends BaseError5 {
+class InvalidSignatureError3 extends BaseError5 {
   constructor({ signature, type }) {
     super(`Invalid ${type} signature.`, {
       details: signature
@@ -35333,7 +35333,7 @@ class InvalidSignatureError2 extends BaseError5 {
   }
 }
 
-class UnknownSignatureError2 extends BaseError5 {
+class UnknownSignatureError3 extends BaseError5 {
   constructor({ signature }) {
     super("Unknown signature.", {
       details: signature
@@ -35347,7 +35347,7 @@ class UnknownSignatureError2 extends BaseError5 {
   }
 }
 
-class InvalidStructSignatureError2 extends BaseError5 {
+class InvalidStructSignatureError3 extends BaseError5 {
   constructor({ signature }) {
     super("Invalid struct signature.", {
       details: signature,
@@ -35363,7 +35363,7 @@ class InvalidStructSignatureError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/struct.js
-class CircularReferenceError2 extends BaseError5 {
+class CircularReferenceError3 extends BaseError5 {
   constructor({ type }) {
     super("Circular reference detected.", {
       metaMessages: [`Struct "${type}" is a circular reference.`]
@@ -35378,7 +35378,7 @@ class CircularReferenceError2 extends BaseError5 {
 }
 
 // node_modules/abitype/dist/esm/human-readable/errors/splitParameters.js
-class InvalidParenthesisError2 extends BaseError5 {
+class InvalidParenthesisError3 extends BaseError5 {
   constructor({ current, depth }) {
     super("Unbalanced parentheses.", {
       metaMessages: [
@@ -35481,17 +35481,17 @@ function parseSignature2(signature, structs = {}) {
       type: "receive",
       stateMutability: "payable"
     };
-  throw new UnknownSignatureError2({ signature });
+  throw new UnknownSignatureError3({ signature });
 }
 function parseFunctionSignature2(signature, structs = {}) {
   const match2 = execFunctionSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "function" });
+    throw new InvalidSignatureError3({ signature, type: "function" });
   const inputParams = splitParameters2(match2.parameters);
   const inputs = [];
   const inputLength = inputParams.length;
   for (let i = 0;i < inputLength; i++) {
-    inputs.push(parseAbiParameter3(inputParams[i], {
+    inputs.push(parseAbiParameter4(inputParams[i], {
       modifiers: functionModifiers2,
       structs,
       type: "function"
@@ -35502,7 +35502,7 @@ function parseFunctionSignature2(signature, structs = {}) {
     const outputParams = splitParameters2(match2.returns);
     const outputLength = outputParams.length;
     for (let i = 0;i < outputLength; i++) {
-      outputs.push(parseAbiParameter3(outputParams[i], {
+      outputs.push(parseAbiParameter4(outputParams[i], {
         modifiers: functionModifiers2,
         structs,
         type: "function"
@@ -35520,12 +35520,12 @@ function parseFunctionSignature2(signature, structs = {}) {
 function parseEventSignature2(signature, structs = {}) {
   const match2 = execEventSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "event" });
+    throw new InvalidSignatureError3({ signature, type: "event" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter3(params[i], {
+    abiParameters.push(parseAbiParameter4(params[i], {
       modifiers: eventModifiers2,
       structs,
       type: "event"
@@ -35535,23 +35535,23 @@ function parseEventSignature2(signature, structs = {}) {
 function parseErrorSignature2(signature, structs = {}) {
   const match2 = execErrorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "error" });
+    throw new InvalidSignatureError3({ signature, type: "error" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "error" }));
+    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "error" }));
   return { name: match2.name, type: "error", inputs: abiParameters };
 }
 function parseConstructorSignature2(signature, structs = {}) {
   const match2 = execConstructorSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "constructor" });
+    throw new InvalidSignatureError3({ signature, type: "constructor" });
   const params = splitParameters2(match2.parameters);
   const abiParameters = [];
   const length = params.length;
   for (let i = 0;i < length; i++)
-    abiParameters.push(parseAbiParameter3(params[i], { structs, type: "constructor" }));
+    abiParameters.push(parseAbiParameter4(params[i], { structs, type: "constructor" }));
   return {
     type: "constructor",
     stateMutability: match2.stateMutability ?? "nonpayable",
@@ -35561,7 +35561,7 @@ function parseConstructorSignature2(signature, structs = {}) {
 function parseFallbackSignature2(signature) {
   const match2 = execFallbackSignature2(signature);
   if (!match2)
-    throw new InvalidSignatureError2({ signature, type: "fallback" });
+    throw new InvalidSignatureError3({ signature, type: "fallback" });
   return {
     type: "fallback",
     stateMutability: match2.stateMutability ?? "nonpayable"
@@ -35570,16 +35570,16 @@ function parseFallbackSignature2(signature) {
 var abiParameterWithoutTupleRegex2 = /^(?<type>[a-zA-Z$_][a-zA-Z0-9$_]*(?:\spayable)?)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var abiParameterWithTupleRegex2 = /^\((?<type>.+?)\)(?<array>(?:\[\d*?\])+?)?(?:\s(?<modifier>calldata|indexed|memory|storage{1}))?(?:\s(?<name>[a-zA-Z$_][a-zA-Z0-9$_]*))?$/;
 var dynamicIntegerRegex2 = /^u?int$/;
-function parseAbiParameter3(param, options) {
+function parseAbiParameter4(param, options) {
   const parameterCacheKey = getParameterCacheKey2(param, options?.type, options?.structs);
   if (parameterCache2.has(parameterCacheKey))
     return parameterCache2.get(parameterCacheKey);
   const isTuple = isTupleRegex2.test(param);
   const match2 = execTyped2(isTuple ? abiParameterWithTupleRegex2 : abiParameterWithoutTupleRegex2, param);
   if (!match2)
-    throw new InvalidParameterError2({ param });
+    throw new InvalidParameterError3({ param });
   if (match2.name && isSolidityKeyword2(match2.name))
-    throw new SolidityProtectedKeywordError2({ param, name: match2.name });
+    throw new SolidityProtectedKeywordError3({ param, name: match2.name });
   const name = match2.name ? { name: match2.name } : {};
   const indexed = match2.modifier === "indexed" ? { indexed: true } : {};
   const structs = options?.structs ?? {};
@@ -35591,7 +35591,7 @@ function parseAbiParameter3(param, options) {
     const components_ = [];
     const length = params.length;
     for (let i = 0;i < length; i++) {
-      components_.push(parseAbiParameter3(params[i], { structs }));
+      components_.push(parseAbiParameter4(params[i], { structs }));
     }
     components = { components: components_ };
   } else if (match2.type in structs) {
@@ -35604,17 +35604,17 @@ function parseAbiParameter3(param, options) {
   } else {
     type = match2.type;
     if (!(options?.type === "struct") && !isSolidityType2(type))
-      throw new UnknownSolidityTypeError2({ type });
+      throw new UnknownSolidityTypeError3({ type });
   }
   if (match2.modifier) {
     if (!options?.modifiers?.has?.(match2.modifier))
-      throw new InvalidModifierError2({
+      throw new InvalidModifierError3({
         param,
         type: options?.type,
         modifier: match2.modifier
       });
     if (functionModifiers2.has(match2.modifier) && !isValidDataLocation2(type, !!match2.array))
-      throw new InvalidFunctionModifierError2({
+      throw new InvalidFunctionModifierError3({
         param,
         type: options?.type,
         modifier: match2.modifier
@@ -35648,7 +35648,7 @@ function splitParameters2(params, result = [], current = "", depth = 0) {
   if (current === "")
     return result;
   if (depth !== 0)
-    throw new InvalidParenthesisError2({ current, depth });
+    throw new InvalidParenthesisError3({ current, depth });
   result.push(current.trim());
   return result;
 }
@@ -35673,7 +35673,7 @@ function parseStructs2(signatures) {
       continue;
     const match2 = execStructSignature2(signature);
     if (!match2)
-      throw new InvalidSignatureError2({ signature, type: "struct" });
+      throw new InvalidSignatureError3({ signature, type: "struct" });
     const properties = match2.properties.split(";");
     const components = [];
     const propertiesLength = properties.length;
@@ -35682,13 +35682,13 @@ function parseStructs2(signatures) {
       const trimmed = property.trim();
       if (!trimmed)
         continue;
-      const abiParameter = parseAbiParameter3(trimmed, {
+      const abiParameter = parseAbiParameter4(trimmed, {
         type: "struct"
       });
       components.push(abiParameter);
     }
     if (!components.length)
-      throw new InvalidStructSignatureError2({ signature });
+      throw new InvalidStructSignatureError3({ signature });
     shallowStructs[match2.name] = components;
   }
   const resolvedStructs = {};
@@ -35712,11 +35712,11 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
     else {
       const match2 = execTyped2(typeWithoutTupleRegex2, abiParameter.type);
       if (!match2?.type)
-        throw new InvalidAbiTypeParameterError2({ abiParameter });
+        throw new InvalidAbiTypeParameterError3({ abiParameter });
       const { array, type } = match2;
       if (type in structs) {
         if (ancestors.has(type))
-          throw new CircularReferenceError2({ type });
+          throw new CircularReferenceError3({ type });
         components.push({
           ...abiParameter,
           type: `tuple${array ?? ""}`,
@@ -35726,7 +35726,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
         if (isSolidityType2(type))
           components.push(abiParameter);
         else
-          throw new UnknownTypeError2({ type });
+          throw new UnknownTypeError3({ type });
       }
     }
   }
@@ -35734,7 +35734,7 @@ function resolveStructs2(abiParameters = [], structs = {}, ancestors = new Set) 
 }
 
 // node_modules/abitype/dist/esm/human-readable/parseAbiItem.js
-function parseAbiItem2(signature) {
+function parseAbiItem3(signature) {
   let abiItem;
   if (typeof signature === "string")
     abiItem = parseSignature2(signature);
@@ -35750,17 +35750,17 @@ function parseAbiItem2(signature) {
     }
   }
   if (!abiItem)
-    throw new InvalidAbiItemError({ signature });
+    throw new InvalidAbiItemError2({ signature });
   return abiItem;
 }
 // node_modules/abitype/dist/esm/human-readable/parseAbiParameters.js
-function parseAbiParameters2(params) {
+function parseAbiParameters3(params) {
   const abiParameters = [];
   if (typeof params === "string") {
     const parameters = splitParameters2(params);
     const length = parameters.length;
     for (let i = 0;i < length; i++) {
-      abiParameters.push(parseAbiParameter3(parameters[i], { modifiers: modifiers2 }));
+      abiParameters.push(parseAbiParameter4(parameters[i], { modifiers: modifiers2 }));
     }
   } else {
     const structs = parseStructs2(params);
@@ -35772,12 +35772,12 @@ function parseAbiParameters2(params) {
       const parameters = splitParameters2(signature);
       const length2 = parameters.length;
       for (let k = 0;k < length2; k++) {
-        abiParameters.push(parseAbiParameter3(parameters[k], { modifiers: modifiers2, structs }));
+        abiParameters.push(parseAbiParameter4(parameters[k], { modifiers: modifiers2, structs }));
       }
     }
   }
   if (abiParameters.length === 0)
-    throw new InvalidAbiParametersError({ params });
+    throw new InvalidAbiParametersError2({ params });
   return abiParameters;
 }
 // node_modules/ox/_esm/core/AbiItem.js
@@ -36195,9 +36195,9 @@ function from6(abiItem, options = {}) {
   const { prepare = true } = options;
   const item = (() => {
     if (Array.isArray(abiItem))
-      return parseAbiItem2(abiItem);
+      return parseAbiItem3(abiItem);
     if (typeof abiItem === "string")
-      return parseAbiItem2(abiItem);
+      return parseAbiItem3(abiItem);
     return abiItem;
   })();
   return {
@@ -37176,9 +37176,9 @@ function encodePacked2(types, values) {
 })(encodePacked2 || (encodePacked2 = {}));
 function from7(parameters) {
   if (Array.isArray(parameters) && typeof parameters[0] === "string")
-    return parseAbiParameters2(parameters);
+    return parseAbiParameters3(parameters);
   if (typeof parameters === "string")
-    return parseAbiParameters2(parameters);
+    return parseAbiParameters3(parameters);
   return parameters;
 }
 
@@ -47339,6 +47339,7 @@ var SEC_SCHEMA = [
      verified INTEGER NOT NULL DEFAULT 0, enabled INTEGER NOT NULL DEFAULT 0,
      code_hash TEXT, code_expires DOUBLE PRECISION, attempts INTEGER NOT NULL DEFAULT 0, last_code_at DOUBLE PRECISION,
      sends_day TEXT, sends_count INTEGER NOT NULL DEFAULT 0, created_at DOUBLE PRECISION NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS user_prefs (address TEXT PRIMARY KEY, prefs TEXT NOT NULL, updated_at DOUBLE PRECISION NOT NULL)`,
   `UPDATE listings SET status = 'sold' WHERE status = 'active' AND id IN (SELECT listing_id FROM orders WHERE status = 'verified')`
 ];
 
@@ -47421,7 +47422,7 @@ async function batch(stmts) {
   await c.transaction(stmts.map(([text, params]) => c.query(text, params ?? [])));
 }
 var readyPromise = null;
-var SCHEMA_VERSION = 11;
+var SCHEMA_VERSION = 12;
 async function init() {
   const current = await rawQuery("SELECT value FROM security_config WHERE key = 'schema_version'").catch(() => []);
   if (current[0]?.value === String(SCHEMA_VERSION))
@@ -48903,6 +48904,77 @@ import { randomUUID as randomUUID2 } from "node:crypto";
 
 // server/sec/notifyEmail.ts
 import { createHmac as createHmac3, timingSafeEqual as timingSafeEqual3 } from "node:crypto";
+
+// server/sec/dashboard.ts
+var EMAIL_GROUPS = ["orders", "disputes", "refunds", "reviews"];
+var DEFAULT_PREFS = {
+  currency: null,
+  country: null,
+  category: null,
+  emailGroups: { orders: true, disputes: true, refunds: true, reviews: true }
+};
+var CATEGORIES = ["Electronics", "Fashion", "Art", "Books", "Collectibles", "Home", "Sports", "Other"];
+function groupOfKind(kind) {
+  if (kind.startsWith("dispute"))
+    return "disputes";
+  if (kind === "refund_ready" || kind === "order_refunded")
+    return "refunds";
+  if (kind === "review_received")
+    return "reviews";
+  return "orders";
+}
+function cleanPrefs(input) {
+  const o = input && typeof input === "object" ? input : {};
+  const pick = (v2, ok) => typeof v2 === "string" && ok(v2) ? v2 : null;
+  const groups = o.emailGroups && typeof o.emailGroups === "object" ? o.emailGroups : {};
+  return {
+    currency: pick(o.currency, (s) => /^[A-Z]{3}$/.test(s)),
+    country: pick(o.country, (s) => /^[A-Z]{2}$/.test(s)),
+    category: pick(o.category, (s) => CATEGORIES.includes(s)),
+    emailGroups: Object.fromEntries(EMAIL_GROUPS.map((g) => [g, groups[g] !== false]))
+  };
+}
+async function loadPrefs(address) {
+  const row = await one("SELECT prefs FROM user_prefs WHERE address = $1", [address.toLowerCase()]);
+  if (!row)
+    return DEFAULT_PREFS;
+  try {
+    return cleanPrefs(JSON.parse(row.prefs));
+  } catch {
+    return DEFAULT_PREFS;
+  }
+}
+var dashboard = new Hono3;
+dashboard.use("*", requireAuth);
+dashboard.get("/prefs", async (c) => c.json(await loadPrefs(c.get("user").address)));
+dashboard.put("/prefs", async (c) => {
+  const user = c.get("user");
+  const body = await c.req.json().catch(() => null);
+  if (!body || JSON.stringify(body).length > 2000)
+    return c.json({ error: "Those settings could not be saved." }, 400);
+  const prefs = cleanPrefs(body);
+  await exec(`INSERT INTO user_prefs (address, prefs, updated_at) VALUES ($1, $2, $3)
+     ON CONFLICT (address) DO UPDATE SET prefs = EXCLUDED.prefs, updated_at = EXCLUDED.updated_at`, [user.address, JSON.stringify(prefs), Date.now()]);
+  return c.json(prefs);
+});
+dashboard.get("/dashboard", async (c) => {
+  const user = c.get("user");
+  const rows = await q(`SELECT CASE WHEN buyer = $1 THEN 'buyer' ELSE 'seller' END AS role, status, COUNT(*)::int AS n, SUM(amount_usdc::numeric)::text AS total
+     FROM orders WHERE buyer = $1 OR seller = $1 GROUP BY 1, 2`, [user.address]);
+  const sum = (role, statuses) => rows.filter((r) => r.role === role && statuses.includes(r.status)).reduce((a2, r) => a2 + Number(r.total ?? 0), 0);
+  const count = (role, statuses) => rows.filter((r) => r.role === role && statuses.includes(r.status)).reduce((a2, r) => a2 + r.n, 0);
+  const open = ["escrowed", "disputed", "unverified", "escrow_pending"];
+  const listings = await q("SELECT status, COUNT(*)::int AS n FROM listings WHERE seller = $1 GROUP BY status", [user.address]);
+  const lc = (s) => listings.find((l) => l.status === s)?.n ?? 0;
+  return c.json({
+    buying: { open: count("buyer", ["escrowed", "disputed", "unverified"]), completed: count("buyer", ["verified"]), spentUsdc: sum("buyer", ["verified"]).toFixed(2), refundedUsdc: sum("buyer", ["refunded"]).toFixed(2) },
+    selling: { open: count("seller", ["escrowed", "disputed", "unverified"]), completed: count("seller", ["verified"]), earnedUsdc: sum("seller", ["verified"]).toFixed(2) },
+    disputes: count("buyer", ["disputed"]) + count("seller", ["disputed"]),
+    listings: { active: lc("active"), review: lc("review"), reserved: lc("reserved"), sold: lc("sold") },
+    waitingForPayment: count("buyer", ["escrow_pending", "pending_payment"]),
+    openStatuses: open
+  });
+});
 
 // node_modules/nodemailer/dist/esm/mailer/index.js
 import { EventEmitter } from "node:events";
@@ -61284,13 +61356,16 @@ var secret2 = () => {
 };
 var siteUrl = () => (process.env.PUBLIC_SITE_URL ?? "https://ubq-global-marketplace.vercel.app").replace(/\/$/, "");
 var emailAlertsAvailable = () => encryptionConfigured() && secret2() !== null && mailerReady();
-async function emailNotification(address, title, body) {
+async function emailNotification(address, title, body, kind = "order") {
   try {
     const key = secret2();
     if (!key || !mailerReady())
       return;
     const row = await one("SELECT * FROM notification_emails WHERE address = $1 AND verified = 1 AND enabled = 1", [address.toLowerCase()]);
     if (!row)
+      return;
+    const prefs = await loadPrefs(address);
+    if (prefs.emailGroups[groupOfKind(kind)] === false)
       return;
     const day = dayKey(Date.now());
     const slot = await one(`UPDATE notification_emails
@@ -61439,7 +61514,7 @@ async function notify(n) {
     const inserted = await q(`INSERT INTO notifications (address, kind, title, body, ref, created_at)
        VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING RETURNING id`, [n.address.toLowerCase(), n.kind, n.title.slice(0, 120), n.body.slice(0, 400), n.ref ?? null, Date.now()]);
     if (inserted.length > 0)
-      await emailNotification(n.address, n.title.slice(0, 120), n.body.slice(0, 400));
+      await emailNotification(n.address, n.title.slice(0, 120), n.body.slice(0, 400), n.kind);
   } catch {}
 }
 var notifications = new Hono3;
@@ -62861,7 +62936,7 @@ function isOwnImagePath(v2) {
 }
 
 // server/app.ts
-var CATEGORIES = new Set(["Electronics", "Fashion", "Art", "Books", "Collectibles", "Home", "Sports", "Other"]);
+var CATEGORIES2 = new Set(["Electronics", "Fashion", "Art", "Books", "Collectibles", "Home", "Sports", "Other"]);
 var DEFAULT_CHAIN = requireChain(DEFAULT_CHAIN_ID);
 var api = new Hono3;
 api.get("/health", (c) => c.json({ ok: true }));
@@ -63029,7 +63104,7 @@ api.post("/listings", requireAuth, rateLimit("listing", 20, 60000), async (c) =>
   const description = str(body.description, 2000);
   const price = usdcAmount(body.priceUsdc);
   const location = str(body.location, 120);
-  const category = typeof body.category === "string" && CATEGORIES.has(body.category) ? body.category : null;
+  const category = typeof body.category === "string" && CATEGORIES2.has(body.category) ? body.category : null;
   if (!title || !description || !price || !location || !category) {
     return c.json({ error: "Title, description, price, category and location are required." }, 400);
   }
@@ -63119,7 +63194,7 @@ api.patch("/listings/:id", requireAuth, rateLimit("listing-edit", 30, 60000), as
   const description = "description" in body ? str(body.description, 2000) : cur.description;
   const price = "priceUsdc" in body ? usdcAmount(body.priceUsdc) : cur.price_usdc;
   const location = "location" in body ? str(body.location, 120) : cur.location;
-  const category = "category" in body ? typeof body.category === "string" && CATEGORIES.has(body.category) ? body.category : null : cur.category;
+  const category = "category" in body ? typeof body.category === "string" && CATEGORIES2.has(body.category) ? body.category : null : cur.category;
   if (!title || !description || !price || !location || !category) {
     return c.json({ error: "Title, description, price, category and location cannot be empty or invalid." }, 400);
   }
@@ -63206,6 +63281,9 @@ api.get("/orders/mine", requireAuth, async (c) => {
       seller: o.seller,
       fundedAt: o.funded_at ? Number(o.funded_at) : null,
       disputedAt: o.disputed_at ? Number(o.disputed_at) : null,
+      verifiedAt: o.verified_at ? Number(o.verified_at) : null,
+      finalAt: o.final_at ? Number(o.final_at) : null,
+      onchainOrderKey: o.onchain_order_key,
       chainStatus: o.chain_status,
       reviewStatus: o.review_status,
       createdAt: new Date(Number(o.created_at)).toISOString()
@@ -63219,6 +63297,7 @@ api.route("/orders", orderExtras);
 api.route("/chain", chainApi);
 api.route("/notifications", notifications);
 api.route("/notify-email", notifyEmail);
+api.route("/me", dashboard);
 api.route("/unsubscribe", unsubscribe);
 api.route("/security", security);
 api.route("/staff", staff);
