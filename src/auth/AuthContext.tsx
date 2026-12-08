@@ -19,7 +19,10 @@ export interface SignInFlow {
   error?: string
 }
 
-interface CircleCreds { userToken: string; encryptionKey: string }
+interface CircleCreds { userToken: string; encryptionKey: string; issuedAt?: number }
+// Circle's wallet token lasts about an hour. We renew it a little early.
+const CREDS_LIFETIME_MS = 50 * 60_000
+const isFresh = (c: CircleCreds | null): c is CircleCreds => !!c && typeof c.issuedAt === 'number' && Date.now() - c.issuedAt < CREDS_LIFETIME_MS
 interface SocialDevice { deviceToken: string; deviceEncryptionKey: string }
 
 interface AuthContextValue {
@@ -43,6 +46,8 @@ interface AuthContextValue {
   refreshUser: () => Promise<void>
   updateProfile: (patch: Partial<Pick<AppUser, 'displayName' | 'shopName' | 'shopBio' | 'countryCode'>>) => Promise<void>
   executeChallenge: (challengeId: string) => Promise<void>
+  /** A wallet token that is still valid, renewed quietly for email sign-ins. Null means the person must sign in again. */
+  ensureCircleCreds: (force?: boolean) => Promise<CircleCreds | null>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -147,9 +152,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const ensureCircleCreds = useCallback(async (force = false): Promise<CircleCreds | null> => {
+    const current = credsRef.current
+    if (!force && isFresh(current)) return current
+    if (user?.loginKind !== 'email') return null
+    try {
+      const r = await api<{ userToken: string; encryptionKey: string }>('/circle/refresh', { method: 'POST', body: {} })
+      const next: CircleCreds = { userToken: r.userToken, encryptionKey: r.encryptionKey, issuedAt: Date.now() }
+      sessionStorage.setItem(CREDS_KEY, JSON.stringify(next))
+      credsRef.current = next
+      setCreds(next)
+      return next
+    } catch {
+      return null
+    }
+  }, [user])
+
   // ── Finish a Circle login: open an app session, create the wallet if needed ─
   const finishCircleLogin = useCallback(async (c: CircleCreds, extra?: { emailTicket?: string; via?: 'google' }) => {
     try {
+      c = { ...c, issuedAt: Date.now() }
       sessionStorage.setItem(CREDS_KEY, JSON.stringify(c))
       credsRef.current = c
       setCreds(c)
@@ -313,7 +335,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     config,
     flow,
-    needsReauth: user?.method === 'circle' && creds === null,
+    needsReauth: user?.method === 'circle' && creds === null && user.loginKind !== 'email',
     circleCreds: creds,
     signInOpen,
     openSignIn: () => { setFlow({ step: 'idle' }); setSignInOpen(true) },
@@ -323,11 +345,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     resetFlow,
     signInWithGoogle,
     signInWithWallet,
+    ensureCircleCreds,
     signOut,
     refreshUser,
     updateProfile,
     executeChallenge,
-  }), [user, loading, config, flow, creds, signInOpen, sendEmailCode, submitEmailCode, resetFlow, signInWithGoogle, signInWithWallet, signOut, refreshUser, updateProfile, executeChallenge])
+  }), [user, loading, config, flow, creds, signInOpen, sendEmailCode, submitEmailCode, resetFlow, signInWithGoogle, signInWithWallet, signOut, refreshUser, updateProfile, executeChallenge, ensureCircleCreds])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

@@ -27,7 +27,8 @@
     "test:email-alerts": "bun run tests/notify-email-live.ts",
     "test:dashboard": "bun run tests/dashboard-live.ts",
     "test:signin-email": "bun run tests/signin-email-live.ts",
-    "test:funds": "bun run tests/funds-live.ts"
+    "test:funds": "bun run tests/funds-live.ts",
+    "test:refresh": "bun run tests/circle-refresh-live.ts"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.18.0",

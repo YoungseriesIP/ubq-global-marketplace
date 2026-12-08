@@ -3,7 +3,7 @@
 //   - wallet users pay with their own wallet through wagmi
 // Amounts are exact USDC strings; local-currency numbers are display only.
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback } from 'react'
 import { erc20Abi } from 'viem'
 import type { Address } from 'viem'
 import { useAccount, usePublicClient, useReadContract, useSwitchChain, useWriteContract } from 'wagmi'
@@ -39,7 +39,7 @@ export class NeedsSignInError extends Error {
 }
 
 export function useWalletActions(chainId: number) {
-  const { user, circleCreds, needsReauth, openSignIn, executeChallenge, config } = useAuth()
+  const { user, needsReauth, openSignIn, executeChallenge, ensureCircleCreds, config } = useAuth()
   const { address: wagmiAddress, chainId: wagmiChainId } = useAccount()
   const { switchChainAsync } = useSwitchChain()
   const { writeContractAsync } = useWriteContract()
@@ -53,22 +53,33 @@ export function useWalletActions(chainId: number) {
   /** Run a Circle challenge and wait for the resulting transaction to complete. */
   const runCircle = useCallback(async (path: string, body: Record<string, unknown>, label: string): Promise<`0x${string}`> => {
     if (!user?.walletId) throw new Error('Your wallet is not ready yet.')
-    if (!circleCreds) { openSignIn(); throw new NeedsSignInError() }
-    const base = { userToken: circleCreds.userToken, walletId: user.walletId }
-    const before = await api<TxInfo>('/wallet/latest-tx', { body: base, auth: false })
-    const { challengeId } = await api<{ challengeId: string }>(path, { body: { ...base, ...body }, auth: false })
-    await executeChallenge(challengeId)
-    const tx = await waitForSuccessfulTransaction<TxInfo>(
-      async () => {
-        const r = await api<TxInfo>('/wallet/latest-tx', { body: base, auth: false })
-        return r.id && r.id !== before.id ? r : {}
-      },
-      (v) => v.state,
-      { label, intervalMs: 2000 },
-    )
-    if (!tx.txHash) throw new Error('The payment finished but no receipt was returned.')
-    return tx.txHash as `0x${string}`
-  }, [user, circleCreds, openSignIn, executeChallenge])
+    const walletId = user.walletId
+    const attempt = async (force: boolean): Promise<`0x${string}`> => {
+      const creds = await ensureCircleCreds(force)
+      if (!creds) { openSignIn(); throw new NeedsSignInError() }
+      const base = { userToken: creds.userToken, walletId }
+      const before = await api<TxInfo>('/wallet/latest-tx', { body: base, auth: false })
+      const { challengeId } = await api<{ challengeId: string }>(path, { body: { ...base, ...body }, auth: false })
+      await executeChallenge(challengeId)
+      const tx = await waitForSuccessfulTransaction<TxInfo>(
+        async () => {
+          const r = await api<TxInfo>('/wallet/latest-tx', { body: base, auth: false })
+          return r.id && r.id !== before.id ? r : {}
+        },
+        (v) => v.state,
+        { label, intervalMs: 2000 },
+      )
+      if (!tx.txHash) throw new Error('The payment finished but no receipt was returned.')
+      return tx.txHash as `0x${string}`
+    }
+    try {
+      return await attempt(false)
+    } catch (e) {
+      // The wallet token can run out between our check and Circle's. Renew once and try again.
+      if (/expired|invalid.*token|155104|155105/i.test((e as Error).message ?? '')) return attempt(true)
+      throw e
+    }
+  }, [user, openSignIn, executeChallenge, ensureCircleCreds])
 
   const ensureWagmi = useCallback(async () => {
     if (!wagmiAddress || wagmiAddress.toLowerCase() !== user?.address.toLowerCase()) {
@@ -191,13 +202,10 @@ export function useWalletActions(chainId: number) {
   return { payUsdc, callEscrow, callMarketplace, approveMarketplace, isCircle, needsReauth, escrowAddress: escrowAddress ?? null, marketplaceAddress: marketplaceAddress ?? null }
 }
 
-/** USDC balance (ERC-20 view, human-readable) for the signed-in account. */
+/** USDC balance (ERC-20 view, human-readable) for the signed-in account. Read straight from the chain, so it never depends on a sign-in token. */
 export function useUsdcBalance(chainId: number): { balance: string | null; refresh: () => void } {
-  const { user, circleCreds } = useAuth()
+  const { user } = useAuth()
   const usdc = getUsdc(chainId)
-  const isCircle = user?.method === 'circle'
-  const [circleBalance, setCircleBalance] = useState<string | null>(null)
-  const [tick, setTick] = useState(0)
 
   const { data: raw, refetch } = useReadContract({
     address: usdc?.address as Address | undefined,
@@ -205,25 +213,10 @@ export function useUsdcBalance(chainId: number): { balance: string | null; refre
     functionName: 'balanceOf',
     args: user ? [user.address] : undefined,
     chainId,
-    query: { enabled: !!user && !isCircle && !!usdc },
+    query: { enabled: !!user && !!usdc, refetchInterval: 20_000 },
   })
 
-  useEffect(() => {
-    if (!isCircle || !user?.walletId || !circleCreds) return
-    let cancelled = false
-    api<{ usdc: string }>('/wallet/balance', {
-      body: { userToken: circleCreds.userToken, walletId: user.walletId }, auth: false,
-    })
-      .then((r) => { if (!cancelled) setCircleBalance(r.usdc) })
-      .catch(() => { if (!cancelled) setCircleBalance(null) })
-    return () => { cancelled = true }
-  }, [isCircle, user, circleCreds, tick])
+  const refresh = useCallback(() => { void refetch() }, [refetch])
 
-  const refresh = useCallback(() => {
-    setTick((t) => t + 1)
-    void refetch()
-  }, [refetch])
-
-  if (isCircle) return { balance: circleBalance, refresh }
   return { balance: raw !== undefined ? formatUsdc(raw) : null, refresh }
 }
