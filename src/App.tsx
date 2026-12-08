@@ -1,3 +1,4 @@
+import { WalletPage } from './pages/WalletPage'
 import { useState, useMemo, useEffect, useCallback } from 'react'
 import { toast } from 'sonner'
 import { PackageOpen, TrendingUp, Globe, ShieldCheck, Lock } from 'lucide-react'
@@ -172,6 +173,7 @@ export default function App() {
       <CountryFilterBanner filter={countryFilter} />
 
       <main className="max-w-6xl mx-auto pb-20">
+        {view === 'wallet' && <WalletPage onBack={() => setView('marketplace')} />}
         {view === 'dashboard' && (
           <Dashboard
             onBack={() => setView('marketplace')}
@@ -211,6 +213,13 @@ export default function App() {
                 title="Listings are unavailable"
                 body={listingsError}
                 cta={{ label: 'Try again', onClick: reloadListings }}
+              />
+            ) : listings.length === 0 ? (
+              <EmptyState
+                icon={<PackageOpen size={40} strokeWidth={1.5} style={{ color: 'var(--subtle)' }} />}
+                title="No listings yet"
+                body="Be the first to sell something. Add a photo, set your price, and buyers are protected by escrow."
+                cta={{ label: 'List an item', onClick: () => setShowCreate(true) }}
               />
             ) : filteredListings.length === 0 ? (
               <EmptyState

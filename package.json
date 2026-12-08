@@ -26,7 +26,8 @@
     "test:disputes": "bun run tests/dispute-live.ts",
     "test:email-alerts": "bun run tests/notify-email-live.ts",
     "test:dashboard": "bun run tests/dashboard-live.ts",
-    "test:signin-email": "bun run tests/signin-email-live.ts"
+    "test:signin-email": "bun run tests/signin-email-live.ts",
+    "test:funds": "bun run tests/funds-live.ts"
   },
   "dependencies": {
     "@circle-fin/adapter-viem-v2": "^1.18.0",
@@ -47,6 +48,7 @@
     "hono": "^4.13.17",
     "lucide-react": "^0.468.0",
     "nodemailer": "^10.6.1",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sonner": "^1.7.1",
@@ -60,6 +62,7 @@
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/nodemailer": "^8.0.2",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

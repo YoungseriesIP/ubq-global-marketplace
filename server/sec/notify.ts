@@ -1,5 +1,7 @@
 // In-app notifications. Best effort: a failure here must never break an order, dispute or review.
 import { Hono } from 'hono'
+import { syncIncoming } from './funds'
+import { marketplace } from './marketplaceChain'
 import { exec, q } from '../db'
 import { requireAuth, type AuthEnv } from '../auth'
 import { emailNotification } from './notifyEmail'
@@ -31,6 +33,8 @@ export const notifications = new Hono<AuthEnv>()
 notifications.use('*', requireAuth)
 
 notifications.get('/', async (c) => {
+  // Money that arrived since last time becomes bell items. Never allowed to slow or break this call.
+  await Promise.race([syncIncoming(c.get('user').address, marketplace.chainId).catch(() => undefined), new Promise((r) => setTimeout(r, 4000))])
   const user = c.get('user')
   const items = await q<{ id: string; kind: string; title: string; body: string; created_at: number; read_at: number | null }>(
     'SELECT id, kind, title, body, created_at, read_at FROM notifications WHERE address = $1 ORDER BY created_at DESC LIMIT 25',

@@ -163,3 +163,12 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - Light and dark colour tokens live in `src/index.css` (`html[data-theme='dark']`). A small script in `index.html` picks the saved or device theme before paint. `src/lib/theme.ts` holds the shared choice (Match my device / Light / Dark, kept in this browser as `ubq_theme`). The top-bar button is `src/components/ThemeToggle.tsx`; the dashboard preferences also have an Appearance setting.
 - Warning, info and error text colours use tokens (`--warn-ink`, `--info-ink`, `--danger-ink`) instead of fixed hex values.
 - Tests: `server/sec/theme.test.ts` checks the choice rules and the reading contrast (WCAG AA 4.5:1) of the dark colours straight from the stylesheet.
+
+## Update: wallet page (phase 1 of send, receive and withdraw)
+
+- **My wallet** (account menu, `src/pages/WalletPage.tsx`): balance, free test USDC button on testnet, marketplace earnings card, **Receive** with a QR code and the wallet address, and a history of money in and out.
+- History is read from the public Arc explorer (`server/sec/funds.ts`, `GET /api/funds/history`). Other sides are named when they are a platform shop or the marketplace contract. Transfers under 0.01 USDC are flagged as very small (a common address-poisoning trick).
+- Incoming money creates bell alerts without any timer: `syncIncoming` runs when the bell loads, at most every 2 minutes per user; the first check only sets a starting point (`wallet_sync` table).
+- New package: `qrcode` (QR images, drawn dark on white in every theme).
+- Not built yet: **Send** to platform users (phase 2) and **Withdraw** to outside addresses with safeguards (phase 3). No new contract is needed.
+- Tests: `server/sec/funds.test.ts` (7) and `tests/funds-live.ts` (7).

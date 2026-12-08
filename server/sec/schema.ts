@@ -276,6 +276,10 @@ export const SEC_SCHEMA: string[] = [
      code_hash TEXT, code_expires DOUBLE PRECISION, attempts INTEGER NOT NULL DEFAULT 0, last_code_at DOUBLE PRECISION,
      sends_day TEXT, sends_count INTEGER NOT NULL DEFAULT 0, created_at DOUBLE PRECISION NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS user_prefs (address TEXT PRIMARY KEY, prefs TEXT NOT NULL, updated_at DOUBLE PRECISION NOT NULL)`,
+  // Sample listings and sample sellers are gone for good: only real people's listings remain.
+  `DELETE FROM listings WHERE seller IN (SELECT address FROM users WHERE is_demo = 1)`,
+  `DELETE FROM users WHERE is_demo = 1`,
+  `CREATE TABLE IF NOT EXISTS wallet_sync (address TEXT PRIMARY KEY, last_sync DOUBLE PRECISION NOT NULL, last_seen_at DOUBLE PRECISION NOT NULL)`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS sign_in_email_enc TEXT`,
   `ALTER TABLE users ADD COLUMN IF NOT EXISTS login_kind TEXT`,
   // One-time shelf clean-up: items already paid for should not stay on sale.

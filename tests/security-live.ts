@@ -122,7 +122,7 @@ try {
   check('seller trust is factual (no identity badge)', pub.json.listings.find((l: any) => l.id === good.json.listing.id)?.sellerTrust?.emailVerified === false)
 
   // ── Payment intents ────────────────────────────────────────────────────
-  check('demo listings cannot be bought', (await call('POST', '/payments/precheck', tB, { listingId: 'seed-1' }, 'buyer')).status === 400)
+  check('a listing that does not exist cannot be bought', (await call('POST', '/payments/precheck', tB, { listingId: 'does-not-exist' }, 'buyer')).status === 404)
   check('own listing cannot be bought', (await call('POST', '/payments/precheck', tA2, { listingId: good.json.listing.id }, 'seller2')).status === 400)
   const pc = await call('POST', '/payments/precheck', tB, { listingId: good.json.listing.id }, 'buyer')
   check('precheck approves a normal payment', pc.status === 200 && pc.json.orderId && pc.json.payTo === seller.address.toLowerCase(), pc.json)

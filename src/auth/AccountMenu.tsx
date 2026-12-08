@@ -13,11 +13,12 @@ interface AccountMenuProps {
   chainId: number
   onOpenShop: () => void
   onOpenDashboard: () => void
+  onOpenWallet: () => void
   onOpenSecurity: () => void
   onOpenStaff: () => void
 }
 
-export function AccountMenu({ chainId, onOpenShop, onOpenDashboard, onOpenSecurity, onOpenStaff }: AccountMenuProps) {
+export function AccountMenu({ chainId, onOpenShop, onOpenDashboard, onOpenWallet, onOpenSecurity, onOpenStaff }: AccountMenuProps) {
   const { user, signOut, needsReauth, openSignIn } = useAuth()
   const { balance } = useUsdcBalance(chainId)
   const { localText } = useCurrency()
@@ -124,6 +125,14 @@ export function AccountMenu({ chainId, onOpenShop, onOpenDashboard, onOpenSecuri
             )}
           </div>
 
+          <button
+            role="menuitem"
+            onClick={() => { setOpen(false); onOpenWallet() }}
+            className="w-full flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-left transition-opacity hover:opacity-80"
+            style={{ color: 'var(--ink)' }}
+          >
+            <Wallet size={15} /> My wallet
+          </button>
           <button
             role="menuitem"
             onClick={() => { setOpen(false); onOpenDashboard() }}

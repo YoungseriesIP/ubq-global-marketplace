@@ -1,6 +1,7 @@
 // TradePort API: accounts, shops, shared listings, orders, FX rates and wallets.
 // Shared app. Entry points: server/index.ts (Bun server) and api/index.ts (Vercel function).
 
+import { funds } from './sec/funds'
 import { storedSignInEmail } from './sec/signinEmail'
 import { Hono } from 'hono'
 import { randomBytes, randomUUID } from 'node:crypto'
@@ -452,6 +453,7 @@ api.route('/payments', payments)
 api.route('/orders', orderExtras)
 api.route('/chain', chainApi)
 api.route('/notifications', notifications)
+api.route('/funds', funds as unknown as Hono)
 api.route('/notify-email', notifyEmail as unknown as Hono<AuthEnv>)
 api.route('/me', dashboard as unknown as Hono<AuthEnv>)
 api.route('/unsubscribe', unsubscribe)
