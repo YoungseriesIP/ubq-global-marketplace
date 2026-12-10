@@ -8,6 +8,7 @@ import type { ApiListing, ApiOrder } from '@/lib/api'
 import { buildTxExplorerUrl } from '@/onchain-facts'
 import { SellerBadge } from './SellerBadge'
 import { OrderActions } from './OrderActions'
+import { OrderDetail } from './OrderDetail'
 import { EarningsCard } from './EarningsCard'
 import { ListingCard } from './ListingCard'
 import type { Listing } from '../types'
@@ -86,9 +87,12 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, onOrderChanged, r
     return () => { cancelled = true }
   }, [user, ordersTick, reloadKey])
 
+  const [market, setMarket] = useState<{ address: string | null; explorerBase: string | null } | null>(null)
+  const [detail, setDetail] = useState<ApiOrder | null>(null)
+
   useEffect(() => {
-    api<{ releaseTimeoutSeconds: number | null; disputeTimeoutSeconds: number | null }>('/chain/marketplace', { auth: false })
-      .then((r) => { setReleaseSeconds(r.releaseTimeoutSeconds); setDisputeSeconds(r.disputeTimeoutSeconds) })
+    api<{ address: string | null; explorerBase: string | null; releaseTimeoutSeconds: number | null; disputeTimeoutSeconds: number | null }>('/chain/marketplace', { auth: false })
+      .then((r) => { setMarket({ address: r.address, explorerBase: r.explorerBase }); setReleaseSeconds(r.releaseTimeoutSeconds); setDisputeSeconds(r.disputeTimeoutSeconds) })
       .catch(() => { /* the collect date simply is not shown */ })
   }, [])
 
@@ -272,6 +276,9 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, onOrderChanged, r
                     <p className="text-xs flex flex-wrap items-center gap-x-2 gap-y-1" style={{ color: 'var(--subtle)' }}>
                       <span>{sold ? 'Sold' : 'Bought'} · {new Date(o.createdAt).toLocaleDateString()}</span>
                       <StatusPill status={o.status} />
+                      <button onClick={() => setDetail(o)} className="font-semibold underline" style={{ color: 'var(--accent-hover)' }}>
+                        Timeline and receipt
+                      </button>
                       {((o.status === 'unverified' && o.txHash) || (o.escrow && o.status === 'escrow_pending')) && (
                         <button onClick={() => void recheck(o.id)} className="font-semibold underline" style={{ color: 'var(--accent-hover)' }}>
                           Check again
@@ -306,6 +313,19 @@ export function ShopPage({ onSell, onRemove, onEdit, onAnchor, onOrderChanged, r
           </ul>
         )}
       </section>
+
+      {detail && (
+        <OrderDetail
+          order={detail}
+          chainId={chainId}
+          contract={market?.address ?? null}
+          explorerBase={market?.explorerBase ?? null}
+          releaseSeconds={releaseSeconds}
+          disputeSeconds={disputeSeconds}
+          onClose={() => setDetail(null)}
+          onChanged={() => { setOrdersTick((t) => t + 1); onOrderChanged() }}
+        />
+      )}
     </div>
   )
 }

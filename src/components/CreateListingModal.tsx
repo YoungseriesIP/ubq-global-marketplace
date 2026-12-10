@@ -138,7 +138,7 @@ export function CreateListingModal({ listing, onClose, onCreated, onChanged, onE
         </div>
 
         {/* Form */}
-        <form onSubmit={(e) => void handleSubmit(e)} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={(e) => void handleSubmit(e)} className="p-6 pb-24 space-y-4 max-h-[75vh] overflow-y-auto">
           {/* Title */}
           <div>
             <label className="block text-sm font-semibold mb-1.5" style={{ color: 'var(--ink-2)' }}>
@@ -360,7 +360,15 @@ export function CreateListingModal({ listing, onClose, onCreated, onChanged, onE
             />
           </div>
 
-          {/* Error */}
+          {/* What makes a listing trustworthy: shown live so sellers know what buyers look for */}
+        <div className="rounded-xl border p-3 text-xs space-y-1" style={{ background: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--muted)' }}>
+          <p className="font-semibold" style={{ color: 'var(--ink-2)' }}>Listings that look real sell faster</p>
+          <p style={{ color: imageUrl ? 'var(--success)' : undefined }}>{imageUrl ? '✓' : '○'} A clear photo of the actual item</p>
+          <p style={{ color: description.trim().length >= 40 ? 'var(--success)' : undefined }}>{description.trim().length >= 40 ? '✓' : '○'} A detailed description (condition, size, what is included)</p>
+          <p>○ An onchain proof, which you can add right after saving</p>
+        </div>
+
+        {/* Error */}
           {error && (
             <p className="text-sm font-medium" style={{ color: 'var(--danger)' }}>
               {error}

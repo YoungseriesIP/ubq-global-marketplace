@@ -172,3 +172,22 @@ Circle's own email-code step never delivered real codes through Gmail (test emai
 - New package: `qrcode` (QR images, drawn dark on white in every theme).
 - Not built yet: **Send** to platform users (phase 2) and **Withdraw** to outside addresses with safeguards (phase 3). No new contract is needed.
 - Tests: `server/sec/funds.test.ts` (7) and `tests/funds-live.ts` (7).
+
+## Current figures (9 December 2026)
+
+Read live from the Arc Testnet explorer and the database. Re-read them before quoting.
+
+**Contracts: 1 deployed.** UbqMarketplace at 0x0e9fa5ee5bcd8948fd984e4bf950cc3b6d534635, verified on the explorer. `ServiceEscrow.sol` is in the project but was never deployed. USDC is Circle's contract, not ours.
+
+**Onchain activity on UbqMarketplace (1 to 8 December 2026):**
+- 69 transactions to the contract, from 6 distinct wallets
+- 5 sellers registered (5 soulbound badges)
+- 21 listing fingerprints anchored
+- 16 orders funded into escrow, 13 delivered and completed, 3 refunded
+- 3 disputes opened, 3 rulings with a reason fingerprint
+- 7 withdrawals of earnings (claims)
+- 1 review anchored
+
+**Marketplace data (includes the owner's own test accounts):** 23 accounts, 3 shops, 10 active listings (35 in total counting sold and hidden), 21 listings carrying an onchain proof, 34 orders, 25 completed, 1 published review.
+
+**Tests:** 112 contract tests, 52 fork integration checks on the deployed contract, 73 app unit tests, and about 253 live checks across 11 suites (`bun run test:security`, `test:listings`, `test:chain`, `test:escrow`, `test:disputes`, and the others in package.json). Not independently audited.

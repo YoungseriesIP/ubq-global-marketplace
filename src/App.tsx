@@ -3,6 +3,8 @@ import { useState, useMemo, useEffect, useCallback } from 'react'
 import { toast } from 'sonner'
 import { PackageOpen, TrendingUp, Globe, ShieldCheck, Lock } from 'lucide-react'
 import { Navbar } from './components/Navbar'
+import { SellerPage } from './components/SellerPage'
+import { sortByQuality } from './lib/ranking'
 import type { AppView } from './components/Navbar'
 import { ListingCard } from './components/ListingCard'
 import { CreateListingModal } from './components/CreateListingModal'
@@ -63,6 +65,8 @@ export default function App() {
   const [showAdmin, setShowAdmin] = useState(false)
   const [showCreate, setShowCreate] = useState(false)
   const [editTarget, setEditTarget] = useState<Listing | null>(null)
+  const [sellerAddress, setSellerAddress] = useState<string | null>(null)
+  const openSeller = (address: string) => { setSellerAddress(address); setView('seller') }
   const [anchorTarget, setAnchorTarget] = useState<Listing | null>(null)
   const [buyTarget, setBuyTarget] = useState<Listing | null>(null)
   const [proofOnly, setProofOnly] = useState(false)
@@ -74,7 +78,7 @@ export default function App() {
 
   // Filter for marketplace view (includes country filter)
   const filteredListings = useMemo(() => {
-    return listings.filter((l) => {
+    return sortByQuality(listings.filter((l) => {
       const matchesCategory = activeCategory === 'All' || l.category === activeCategory
       const q = query.toLowerCase()
       const matchesQuery =
@@ -91,7 +95,7 @@ export default function App() {
         l.countryCode === countryFilter.country
       const matchesProof = !proofOnly || (!!l.proof?.anchored && l.proof.current)
       return matchesCategory && matchesQuery && matchesCountry && matchesProof
-    })
+    }))
   }, [listings, query, activeCategory, countryFilter.country, proofOnly])
   const proofCount = useMemo(
     () => listings.filter((l) => l.proof?.anchored && l.proof.current).length,
@@ -174,6 +178,9 @@ export default function App() {
 
       <main className="max-w-6xl mx-auto pb-20">
         {view === 'wallet' && <WalletPage onBack={() => setView('marketplace')} />}
+        {view === 'seller' && sellerAddress && (
+          <SellerPage address={sellerAddress} onBack={() => setView('marketplace')} onBuy={setBuyTarget} />
+        )}
         {view === 'dashboard' && (
           <Dashboard
             onBack={() => setView('marketplace')}
@@ -230,7 +237,7 @@ export default function App() {
             ) : (
               <>
               {(proofCount > 0 || proofOnly) && (
-                <div className="px-4 pb-3 flex">
+                <div className="px-4 pb-3 flex flex-col gap-2 items-start">
                   <button
                     type="button"
                     onClick={() => setProofOnly((v) => !v)}
@@ -244,6 +251,9 @@ export default function App() {
                   >
                     {proofOnly ? 'Showing only listings with onchain proof' : `Only listings with onchain proof (${proofCount})`}
                   </button>
+                  <p className="text-xs max-w-xl" style={{ color: 'var(--muted)' }}>
+                    Verified onchain means the seller recorded this listing's exact words and price on Arc. Your payment is tied to it, so the listing cannot be changed after you buy. Items with proof are shown first.
+                  </p>
                 </div>
               )}
               <div className="px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -252,6 +262,7 @@ export default function App() {
                     key={listing.id}
                     listing={listing}
                     onBuy={setBuyTarget}
+                    onSeller={openSeller}
                     isOwner={
                       !!address &&
                       listing.sellerAddress.toLowerCase() === address.toLowerCase()
@@ -300,6 +311,7 @@ export default function App() {
       {buyTarget && (
         <BuyModal
           listing={buyTarget}
+          onSeller={(a) => { setBuyTarget(null); openSeller(a) }}
           onClose={() => { setBuyTarget(null); setReloadKey((k) => k + 1) }}
         />
       )}

@@ -52,6 +52,6 @@ bun run dev
 
 ## UbqMarketplace contract (Arc Testnet)
 - Address: 0x0e9fa5ee5bcd8948fd984e4bf950cc3b6d534635 (deployed 2026-11-28, tx 0x73d8755414561f4ed489745972c3ca1dda8f296160cefcd9244cb210863a29fa).
-- Source: contracts/UbqMarketplace.sol. Design: contracts/UbqMarketplace-design.md. Tests: contracts/test/UbqMarketplace.*.t.sol (112 pass).
+- Source: contracts/UbqMarketplace.sol. Design: contracts/UbqMarketplace-design.md. Tests: contracts/test/UbqMarketplace.*.t.sol (112 pass). Live figures on 9 Dec 2026: 69 transactions from 6 wallets, 21 listings anchored, 16 orders funded, 13 completed, 3 refunded, 3 disputes ruled, 1 review (see docs/handoff.md).
 - Constructor: USDC 0x3600...0000, fee wallet 0x515e...31a7, admin 0x1e38...62af, fee 200 bps, seller collect 14 days, buyer reclaim 7 days.
 - Fixed contract, no upgrade path. Needs an independent audit before any mainnet use. Not yet wired into the app.

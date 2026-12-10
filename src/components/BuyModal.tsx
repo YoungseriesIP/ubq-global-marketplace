@@ -15,6 +15,8 @@ import type { Listing } from '../types'
 interface BuyModalProps {
   listing: Listing
   onClose: () => void
+  /** Open the seller's public shop page. */
+  onSeller?: (address: string) => void
 }
 
 function friendlyError(error: unknown): string {
@@ -27,7 +29,7 @@ function friendlyError(error: unknown): string {
   return 'The payment did not go through. Nothing was charged. Please try again.'
 }
 
-export function BuyModal({ listing, onClose }: BuyModalProps) {
+export function BuyModal({ listing, onClose, onSeller }: BuyModalProps) {
   const { user, openSignIn, needsReauth, signOut } = useAuth()
   const { payUsdc, approveMarketplace, callMarketplace, isCircle } = useWalletActions(listing.chainId)
   const { balance, refresh } = useUsdcBalance(listing.chainId)
@@ -256,7 +258,14 @@ export function BuyModal({ listing, onClose }: BuyModalProps) {
                     </span>
                   </div>
                 )}
-                <div className="mt-2"><SellerBadge address={listing.sellerAddress} compact /></div>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <SellerBadge address={listing.sellerAddress} compact />
+                  {onSeller && (
+                    <button type="button" onClick={() => onSeller(listing.sellerAddress)} className="text-[11px] font-semibold underline underline-offset-2" style={{ color: 'var(--accent-hover)' }}>
+                      View shop
+                    </button>
+                  )}
+                </div>
                 <div className="mt-3"><SellerReviews address={listing.sellerAddress} /></div>
                 {listing.proof?.anchored && (
                   <p className="text-[11px] mt-2" style={{ color: listing.proof.current ? 'var(--success)' : 'var(--warn-ink)' }}>

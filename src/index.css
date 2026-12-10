@@ -65,6 +65,8 @@ html[data-theme='dark'] ::placeholder { color: var(--subtle); }
 
 body {
   margin: 0;
+  /* room under the page so the floating platform badge never covers the last buttons */
+  padding-bottom: 80px;
   font-family: 'DM Sans', sans-serif;
   min-height: 100dvh;
   background: var(--bg-gradient);

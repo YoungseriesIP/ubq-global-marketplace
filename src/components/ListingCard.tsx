@@ -10,6 +10,8 @@ interface ListingCardProps {
   onRemove?: (id: string) => void
   onEdit?: (listing: Listing) => void
   onAnchor?: (listing: Listing) => void
+  /** Open this seller's public shop page. */
+  onSeller?: (address: string) => void
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -23,11 +25,14 @@ const CATEGORY_COLORS: Record<string, string> = {
   Other: '#374151',
 }
 
-export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAnchor }: ListingCardProps) {
+export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAnchor, onSeller }: ListingCardProps) {
   const categoryColor = CATEGORY_COLORS[listing.category] ?? CATEGORY_COLORS['Other']
   const timeAgo = getTimeAgo(listing.createdAt)
   const { localText } = useCurrency()
   const local = localText(listing.price)
+  const proofOk = listing.proof?.anchored && listing.proof.current
+  const proofStale = listing.proof?.anchored && !listing.proof.current
+  const locked = listing.status === 'sold' || listing.status === 'reserved'
 
   return (
     <div
@@ -69,6 +74,16 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
         >
           {listing.chain}
         </span>
+        {/* Onchain proof: shown on the photo so it is the first thing a buyer sees */}
+        {(proofOk || proofStale) && (
+          <span
+            className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold shadow-md"
+            style={proofOk ? { background: '#1a8047', color: '#ffffff' } : { background: '#b45309', color: '#ffffff' }}
+          >
+            {proofOk ? <ShieldCheck size={13} /> : <ShieldAlert size={13} />}
+            {proofOk ? 'Verified onchain' : 'Edited since proof'}
+          </span>
+        )}
       </div>
 
       {/* Content */}
@@ -87,21 +102,21 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
         </p>
 
         {listing.sellerName && (
-          <p className="flex items-center gap-1 text-xs mb-2" style={{ color: 'var(--muted)' }}>
-            <Store size={11} /> {listing.sellerName}
-          </p>
-        )}
-
-        {listing.proof?.anchored && (
-          <p
-            className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full mb-2"
-            style={listing.proof.current
-              ? { background: 'rgba(26,128,71,0.12)', color: 'var(--success)' }
-              : { background: 'rgba(245,158,11,0.14)', color: 'var(--warn-ink)' }}
-          >
-            {listing.proof.current ? <ShieldCheck size={11} /> : <ShieldAlert size={11} />}
-            {listing.proof.current ? 'Proof onchain' : 'Edited since proof'}
-          </p>
+          onSeller && listing.sellerAddress ? (
+            <button
+              type="button"
+              onClick={() => onSeller(listing.sellerAddress)}
+              className="inline-flex items-center gap-1 text-xs mb-2 font-semibold underline-offset-2 hover:underline"
+              style={{ color: 'var(--accent-hover)' }}
+              aria-label={`Open ${listing.sellerName}'s shop`}
+            >
+              <Store size={11} /> {listing.sellerName}
+            </button>
+          ) : (
+            <p className="flex items-center gap-1 text-xs mb-2" style={{ color: 'var(--muted)' }}>
+              <Store size={11} /> {listing.sellerName}
+            </p>
+          )
         )}
 
         {/* Location + time */}
@@ -117,7 +132,7 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
         </div>
 
         {/* Price + CTA row */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-1.5">
               {local ? null : <TokenUSDC variant="branded" size={18} />}
@@ -136,47 +151,7 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
             )}
           </div>
 
-          {isOwner ? (
-            listing.status === 'sold' || listing.status === 'reserved' ? (
-              <span
-                className="px-3 py-1.5 rounded-lg text-xs font-bold"
-                style={listing.status === 'sold'
-                  ? { background: 'rgba(26,128,71,0.12)', color: 'var(--success)' }
-                  : { background: 'rgba(245,158,11,0.14)', color: 'var(--warn-ink)' }}
-              >
-                {listing.status === 'sold' ? 'Sold' : 'Payment pending'}
-              </span>
-            ) : (
-              <div className="flex items-center gap-2">
-                {listing.status === 'review' && (
-                  <span className="text-xs font-semibold" style={{ color: 'var(--warn-ink)' }}>Under review</span>
-                )}
-                {listing.status !== 'review' && !listing.proof?.current && onAnchor && (
-                  <button
-                    onClick={() => onAnchor(listing)}
-                    className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95"
-                    style={{ background: 'var(--accent)', color: '#fff' }}
-                  >
-                    {listing.proof?.anchored ? 'Update proof' : 'Add proof'}
-                  </button>
-                )}
-                <button
-                  onClick={() => onEdit?.(listing)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95"
-                  style={{ background: 'var(--surface-muted)', color: 'var(--accent)' }}
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => onRemove?.(listing.id)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-95"
-                  style={{ background: 'var(--surface-muted)', color: 'var(--danger)' }}
-                >
-                  Remove
-                </button>
-              </div>
-            )
-          ) : (
+          {!isOwner && (
             <button
               onClick={() => onBuy(listing)}
               className="px-4 py-2 rounded-xl text-sm font-semibold transition-all active:scale-95 hover:opacity-90"
@@ -186,6 +161,60 @@ export function ListingCard({ listing, onBuy, isOwner, onRemove, onEdit, onAncho
             </button>
           )}
         </div>
+
+        {/* Owner actions: their own full-width row, so nothing is squeezed or clipped on a phone */}
+        {isOwner && (
+          <div className="mt-3 pt-3 border-t" style={{ borderColor: 'var(--border)' }}>
+            {locked ? (
+              <p
+                className="text-xs font-semibold rounded-lg px-3 py-2"
+                style={listing.status === 'sold'
+                  ? { background: 'rgba(26,128,71,0.12)', color: 'var(--success)' }
+                  : { background: 'rgba(245,158,11,0.14)', color: 'var(--warn-ink)' }}
+              >
+                {listing.status === 'sold'
+                  ? 'Sold. This listing is closed.'
+                  : 'A payment is on this item, so it cannot be edited until the order settles.'}
+              </p>
+            ) : (
+              <>
+                {listing.status === 'review' && (
+                  <p className="text-xs font-semibold mb-2" style={{ color: 'var(--warn-ink)' }}>
+                    Under review. It will appear once it has been checked.
+                  </p>
+                )}
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onEdit?.(listing)}
+                    className="min-h-[44px] px-3 rounded-xl text-sm font-semibold transition-all active:scale-95"
+                    style={{ background: 'var(--accent)', color: '#ffffff' }}
+                  >
+                    Edit price and details
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRemove?.(listing.id)}
+                    className="min-h-[44px] px-3 rounded-xl text-sm font-semibold transition-all active:scale-95 border"
+                    style={{ background: 'transparent', color: 'var(--danger-ink)', borderColor: 'var(--border-strong)' }}
+                  >
+                    Remove
+                  </button>
+                  {listing.status !== 'review' && !listing.proof?.current && onAnchor && (
+                    <button
+                      type="button"
+                      onClick={() => onAnchor(listing)}
+                      className="col-span-2 min-h-[44px] px-3 rounded-xl text-sm font-semibold transition-all active:scale-95 border"
+                      style={{ background: 'var(--surface-muted)', color: 'var(--ink)', borderColor: 'var(--border-strong)' }}
+                    >
+                      {listing.proof?.anchored ? 'Update the onchain proof' : 'Add an onchain proof'}
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   )

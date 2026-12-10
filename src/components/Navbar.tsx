@@ -5,7 +5,7 @@ import { AccountMenu } from '@/auth/AccountMenu'
 import { NotificationsBell } from '@/components/NotificationsBell'
 import { CURRENCY_OPTIONS, useCurrency } from '@/lib/currency'
 
-export type AppView = 'marketplace' | 'my-listings' | 'services' | 'security' | 'staff' | 'dashboard' | 'wallet'
+export type AppView = 'marketplace' | 'my-listings' | 'services' | 'security' | 'staff' | 'dashboard' | 'wallet' | 'seller'
 
 function CurrencyPicker() {
   const { currency, isManual, setCurrency } = useCurrency()
